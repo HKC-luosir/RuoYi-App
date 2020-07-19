@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+	<th:block th:include="include :: header('新增用户消息')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-memberMsgInfo-add">
+			<div class="form-group" style="display: none">
+				<label class="col-sm-3 control-label">发送人：</label>
+				<div class="col-sm-8">
+					<input id="sendUser" name="sendUser" class="form-control" type="text" value="admin">
+				</div>
+			</div>
+			<div class="form-group" style="display: none">
+				<label class="col-sm-3 control-label">发送时间：</label>
+				<div class="col-sm-8">
+					<input id="sendTime" name="sendTime" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">消息内容：</label>
+				<div class="col-sm-8">
+					<textarea id="sendMsg" name="sendMsg" class="form-control">
+
+					</textarea>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">接收人：</label>
+				<div class="col-sm-8">
+					<input id="receiveUser" name="receiveUser" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group" style="display: none">
+				<label class="col-sm-3 control-label">是否已读：</label>
+				<div class="col-sm-8">
+					<input id="isRead" name="isRead" class="form-control" type="text" value="N">
+				</div>
+			</div>
+			<div class="form-group" style="display: none">
+				<label class="col-sm-3 control-label">阅读时间：</label>
+				<div class="col-sm-8">
+					<input id="readTime" name="readTime" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group" style="display: none">
+				<label class="col-sm-3 control-label">是否系统消息：</label>
+				<div class="col-sm-8">
+					<input id="isSys" name="isSys" class="form-control" type="text" value="Y">
+				</div>
+			</div>
+		</form>
+	</div>
+    <div th:include="include::footer"></div>
+    <script type="text/javascript">
+		var prefix = ctx + "cms/memberMsgInfo"
+		$("#form-memberMsgInfo-add").validate({
+			rules:{
+				xxxx:{
+					required:true,
+				},
+			},
+			focusCleanup: true
+		});
+		
+		function submitHandler() {
+	        if ($.validate.form()) {
+	            $.operate.save(prefix + "/add", $('#form-memberMsgInfo-add').serialize());
+	        }
+	    }
+	</script>
+</body>
+</html>

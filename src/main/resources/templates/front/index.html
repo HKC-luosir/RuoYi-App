@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block
+	th:include="front_include :: fheader('DEMO程序园|java毕业设计|源码|javaweb项目|ssm项目设计|springboot程序设计')" />
+<meta name="keywords"
+	content="demo程序园,毕设，java毕业设计,java视频教程，java教程视频，java视频下载,java资料,java面试,面试宝典">
+<meta name="description"
+	content="DEMO程序园,毕设，java毕业设计，专注于分享DEMO程序，传播java技术。 ">
+<div th:replace="front_include::web_show_js"></div>
+<!-- 引入百度自动推广js -->
+</head>
+<body>
+	<th:block th:include="front_include :: front_header" />
+	<br>
+	<div class="layui-container">
+		<div class="layui-row layui-col-space15">
+			<div class="layui-col-md8">
+
+				<div class="fly-panel">
+					<div class="layui-carousel fly-topline" id="FLY_topline"
+						style="width: 100%; height: auto;" lay-anim="fade"
+						lay-indicator="inside" lay-arrow="hover">
+						<div carousel-item="" style="text-align: center;">
+							<div  th:each="adhref:${@adHref.getAdHrefs('1',5)}">
+								<a th:href="${adhref.href}" target="_blank" th:title="${adhref.name}"
+									rel="nofollow"> <img src="static/images/fly.jpg" th:src="${adhref.pic}" style="width:100%;height: 100%;"
+									th:alt="${adhref.name}">
+								</a>
+							</div>
+						</div>
+						<button class="layui-icon layui-carousel-arrow" lay-type="sub"></button>
+						<button class="layui-icon layui-carousel-arrow" lay-type="add"></button>
+					</div>
+				</div>
+
+				<div class="fly-panel">
+					<div class="fly-panel-title fly-filter">
+						<a>通知公告</a> <a href="#signin"
+							class="layui-hide-sm layui-show-xs-block fly-right"
+							id="LAY_goSignin" style="color: #FF5722;">通知公告</a>
+					</div>
+					<ul class="fly-list">
+						<li th:each="notice:${page.list}"><a href="javascript:void(0)"
+							class="fly-avatar"> <img src="" th:src=@{/img/100.png}
+								alt="DEMO程序园">
+						</a>
+							<h2>
+								<a class="layui-badge"
+									th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">资讯</a>
+								<a th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}"
+									th:text="${notice.noticeTitle}"
+									th:title="${notice.noticeTitle}">基于 layui 的极简社区页面模版</a>
+							</h2>
+							<div class="fly-list-info">
+								<a href="javascript:void(0)" link> <cite>DEMO程序园</cite></a> <span
+									th:text="${#dates.format(notice.createTime, 'yyyy-MM-dd')}">刚刚</span>
+							</div>
+							<div class="fly-list-badge"></div></li>
+
+					</ul>
+				</div>
+				
+				<div class="fly-panel">
+					<div class="fly-panel-title fly-filter">
+						<a>最新发布</a> <a href="#signin"
+							class="layui-hide-sm layui-show-xs-block fly-right"
+							id="LAY_goSignin" style="color: #FF5722;"></a>
+					</div>
+					<ul class="fly-list">
+						<li th:each="project:${@projectSource.getProjectSources(10,'create_date desc')}"><a href="javascript:void(0)"
+							class="fly-avatar"> <img src="" th:src="${@memberService.getById(project.memberId).picture}"
+								alt="DEMO程序园">
+						</a>
+							<h2>
+								<!--<a class="layui-badge layui-bg-red" th:text="${@dict.getLabel('cms_project_lable',project.projectLable)}">资讯</a>
+								<a class="layui-badge layui-bg-black" th:if="${project.isRecommend=='Y'}">精品</a>
+								<a class="layui-badge layui-bg-blue" th:if="${project.isCheck=='Y'}">验证</a>-->
+								<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}"
+									th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'">基于 layui 的极简社区页面模版</a>
+							</h2>
+							<div class="fly-list-info">
+								<!--<span class="layui-badge layui-bg-red" th:text="${@dict.getLabel('cms_project_lable',project.projectLable)}" >DEMO程序</span>-->
+								<span class="layui-badge layui-bg-red" th:text="${@projectSource.getTypeName(project.projectType)}">JAVA源码</span>
+								<span class="layui-badge layui-bg-black" th:if="${project.isRecommend=='Y'}">精品</span>
+								<span class="layui-badge layui-bg-green" th:if="${project.isSys=='Y'}">原创</span>
+								<span class="layui-badge layui-bg-blue"  th:if="${project.isCheck=='Y'}">验证</span>
+								<span class="layui-badge layui-bg-orange"  th:if="${project.isVipFree=='Y'}">VIP免费</span>
+								<a href="javascript:void(0)" link> <cite th:text="${@memberService.getById(project.memberId).username}">DEMO程序园</cite></a>
+								<span th:text="${#dates.format(project.createDate, 'yyyy-MM-dd')}">刚刚</span>
+							</div>
+							<div class="fly-list-badge"></div></li>
+
+					</ul>
+					<div style="text-align: center">
+			          <div class="laypage-main">
+			            <a href="/f/projects/index.html?projectType=1" class="laypage-next">查看更多</a>
+			          </div>
+			        </div>
+				</div>
+
+			</div>
+			<div class="layui-col-md4">
+			
+				<div class="fly-panel fly-signin">
+					<div class="fly-panel-title">
+						签到 <i class="fly-mid"></i> <!-- <a href="javascript:;" class="fly-link"
+							id="LAY_signinHelp">说明</a> <i class="fly-mid"></i>
+							<span class="fly-signin-days">已连续签到<cite>16</cite>天
+						</span> -->
+					</div>
+					<div class="fly-panel-main fly-signin-main">
+						<button th:if="${!haveRegit}"  class="layui-btn layui-btn-danger" th:onclick="regitLgoin();" id="buttonMsg">今日签到</button>
+						<span  th:if="${!haveRegit}" >可获得<cite>5</cite>积分 </span>
+
+						<!-- 已签到状态 -->
+						
+        				<button th:if="${haveRegit}" class="layui-btn layui-btn-disabled">今日已签到</button>
+         
+					</div>
+				</div>
+
+				<div class="fly-panel">
+					<h3 class="fly-panel-title">推荐阅读</h3>
+					<ul class="fly-panel-main fly-list-static">
+						<li th:each="adhref:${@adHref.getAdHrefs('3',5)}"><a
+							th:href="${adhref.href}" target="_blank" th:text="${adhref.name}"
+							th:title="${adhref.name}"></a></li>
+					</ul>
+				</div>
+
+				<div class="fly-panel fly-rank fly-rank-reply" id="LAY_replyRank">
+					<h3 class="fly-panel-title">广告栏位</h3>
+					<dl>
+						<dd th:each="adhref:${@adHref.getAdHrefs('4',5)}">
+							<a th:href="${adhref.href}" target="_blank"> <img th:src="${adhref.pic}"><cite></cite><i th:text="${adhref.name}">广告标题</i>
+							</a>
+						</dd>
+					</dl>
+				</div>
+				
+				<div class="fly-panel" style="padding: 20px 0; text-align: center;">
+					<img src="../../res/images/weixin.jpg"
+						th:src="@{/front/img/weixin.jpg}" style="max-width: 100%;"
+						alt="layui">
+					<p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
+				</div>
+
+				<div class="fly-panel">
+					<div class="fly-panel-title">特别鸣谢</div>
+					<div class="fly-panel-main">
+						<div style="padding-bottom: 10px;"  th:each="adhref:${@adHref.getAdHrefs('5',20)}">
+						<a th:href="${adhref.href}" target="_blank" class="fly-zanzhu"
+								th:text="${adhref.name}" th:title="${adhref.name}"
+							th:style="'background-color:'+ ${adhref.remarks}+';'">JAVA1234知识分享网</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="fly-panel fly-link">
+					<h3 class="fly-panel-title">友情链接</h3>
+					<dl class="fly-panel-main">
+						<dd th:each="adhref:${@adHref.getAdHrefs('2',20)}">
+							<a th:href="${adhref.href}" target="_blank"
+								th:text="${adhref.name}" th:title="${adhref.name}">layui</a>
+						<dd>
+					</dl>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="front_include::ffooter"></div>
+	<script>
+		layui.use(["layer","carousel"], function() {
+			var layer = layui.layer;
+			var carousel = layui.carousel;
+			//建造实例
+			var ins = carousel.render({
+				elem : '#FLY_topline',
+				width : '100%' //设置容器宽度
+				,
+				arrow : 'always' //始终显示箭头
+			//,anim: 'updown' //切换动画方式
+			});
+			ins.reload({
+				elem : '#FLY_topline',
+				width : '100%' //设置容器宽度
+				,
+				arrow : 'always' //始终显示箭头
+			});
+		});
+		
+		
+		function regitLgoin(){
+			$.ajax({
+				type : 'post',
+				async : false,
+				url : "/f/public/regitLogin",
+				success : function(data) {
+					if (data.code == 1) {
+						layer.msg("签到成功!相应积分奖励已下发至您的账户。");
+						$("#buttonMsg").text("今日已签到！");
+						$("#buttonMsg").attr("class","layui-btn layui-btn-disabled");
+						$("#buttonMsg").attr("onclick","");
+					} else {
+						layer.msg(data.msg);
+					}
+				}
+			});
+		}
+	</script>
+
+</body>
+
+</html>

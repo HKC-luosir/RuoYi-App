@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+	<th:block th:include="include :: header('新增项目源码')" />
+	<th:block th:include="include :: select2-css" />
+	<th:block th:include="include :: bootstrap-fileinput-css" />
+	<th:block th:include="include :: summernote-css" />
+	<th:block th:include="include :: tagsinput-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-projectSource-add">
+
+			<div class="form-group">
+				<label class="col-sm-3 control-label">归属栏目：</label>
+				<div class="col-sm-8">
+					<div class="input-group">
+						<input id="treeId" name="projectType" type="hidden"/>
+						<input class="form-control" type="text" onclick="selectCmsTree()" id="treeName" readonly="true">
+						<span class="input-group-addon"><i class="fa fa-search"></i></span>
+					</div>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">标题：</label>
+				<div class="col-sm-8">
+					<input id="title" name="title" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">主图：</label>
+				<div class="col-sm-8">
+					<!-- <input id="mainPic" name="mainPic" class="form-control" type="text"> -->
+                    <input type="file" id="uploadfile" class="file-loading" multiple="multiple">
+					<input id="urlLink" name="mainPic" class="form-control" type="text" placeholder="请上传图片或直接输入访问地址">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">文章标签：</label>
+				<div class="col-sm-8">
+					<input id="projectLable" name="projectLable" type="text" required>
+				</div>
+			</div>
+
+			<div class="form-group">
+				<label class="col-sm-3 control-label">简介：</label>
+				<div class="col-sm-8">
+					<textarea  id="projectContent" name="projectContent" rows="5" cols=""  class="form-control"></textarea>
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="col-sm-3 control-label">内容详情：</label>
+				<div class="col-sm-8">
+					<textarea rows="" cols="" id="fuctionContent" name="fuctionContent"></textarea>
+				</div>
+			</div>
+
+			<div class="form-group">
+				<label class="col-sm-3 control-label">网盘路径：</label>
+				<div class="col-sm-8">
+					<input id="skyDrivePath" name="skyDrivePath" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">备用地址：</label>
+				<div class="col-sm-8">
+					<input id="fileUrl" name="fileUrl" class="form-control" type="text">
+				</div>
+			</div>
+			<!--<div class="form-group">
+				<label class="col-sm-3 control-label">短视频链接：</label>
+				<div class="col-sm-8">
+					<input id="videoUrl" name="videoUrl" class="form-control" type="hidden">
+					<div class="summernote"></div>
+				</div>
+			</div>-->
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">下载积分：</label>
+				<div class="col-sm-8">
+					<input id="downloadIntegral" name="downloadIntegral" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group"  style="display: none;">
+				<label class="col-sm-3 control-label">浏览量：</label>
+				<div class="col-sm-8">
+					<input id="lookNum" name="lookNum" class="form-control" type="text" value="0">
+				</div>
+			</div>
+			<div class="form-group" style="display: none;">	
+				<label class="col-sm-3 control-label">下载次数：</label>
+				<div class="col-sm-8">
+					<input id="downloads" name="downloads" class="form-control" type="text" value="0">
+				</div>
+			</div>
+			<div class="form-group" style="display: none;">	
+				<label class="col-sm-3 control-label">创建时间：</label>
+				<div class="col-sm-8">
+					<input id="createDate" name="createDate" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">VIP免费：</label>
+				<div class="col-sm-8">
+					<select  id="isVipFree" name="isVipFree" th:with="type=${@dict.getType('sys_yes_no')}" class="form-control">
+					  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" >
+					  </option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">是否验证：</label>
+				<div class="col-sm-8">
+					<select  id="isCheck" name="isCheck" th:with="type=${@dict.getType('sys_yes_no')}" class="form-control">
+					  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" >
+					  </option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">是否推荐：</label>
+				<div class="col-sm-8">
+					<select  id="isRecommend" name="isRecommend" th:with="type=${@dict.getType('sys_yes_no')}" class="form-control">
+					  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" >
+					  </option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">审核状态：</label>
+				<div class="col-sm-8">
+					<select  id="auditType" name="auditType" th:with="type=${@dict.getType('sys_audit_type')}" class="form-control">
+					  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+					  </option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">是否原创：</label>
+				<div class="col-sm-8">
+					<select  id="isSys" name="isSys" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+					  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+					  </option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="col-sm-3 control-label">是否博文：</label>
+				<div class="col-sm-8">
+					<select  id="isBlog" name="isBlog" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+						<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+						</option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">备注：</label>
+				<div class="col-sm-8">
+					<input id="remarks" name="remarks" class="form-control" type="text">
+				</div>
+			</div>
+		</form>
+	</div>
+    <div th:include="include::footer"></div>
+    <th:block th:include="include :: select2-js" />
+    <th:block th:include="include :: bootstrap-fileinput-js" /> 
+    <th:block th:include="include :: ueditor-js" />
+    <th:block th:include="include :: summernote-js" />
+	<th:block th:include="include :: tagsinput-js" />
+    <!-- <th:block th:include="include :: datetimepicker-js" /> -->
+    <script type="text/javascript">
+		$('#projectLable').tagsInput();
+    
+    $('.summernote').summernote({
+    	placeholder: '请输入简介',
+		height : 192,
+		lang : 'zh-CN',
+		followingToolbar: false,
+		callbacks: {
+            onImageUpload: function (files) {
+                sendFile(files[0], this);
+            }
+        }
+	});
+    
+    // 上传文件
+    function sendFile(file, obj) {
+        var data = new FormData();
+        data.append("file", file);
+        $.ajax({
+            type: "POST",
+            url: ctx + "common/upload",
+            data: data,
+            cache: false,
+            contentType: false,
+            processData: false,
+            dataType: 'json',
+            success: function(result) {
+                if (result.code == web_status.SUCCESS) {
+                	$(obj).summernote('editor.insertImage', result.url, result.fileName);
+				} else {
+					$.modal.alertError(result.msg);
+				}
+            },
+            error: function(error) {
+                $.modal.alertWarning("图片上传失败。");
+            }
+        });
+    }
+	
+	$("#form-notice-add").validate({
+		focusCleanup: true
+	});
+    
+    var ue = UE.getEditor('fuctionContent',{
+    	toolbars: [
+                   [
+                       'undo', //撤销
+                       'redo', //重做
+                       'bold', //加粗
+                       'indent', //首行缩进
+                       'snapscreen', //截图
+                       'italic', //斜体
+                       'underline', //下划线
+                       'strikethrough', //删除线
+                       'subscript', //下标
+                       'fontborder', //字符边框
+                       'superscript', //上标
+                       'formatmatch', //格式刷
+                       'source', //源代码
+                       'blockquote', //引用
+                       'pasteplain', //纯文本粘贴模式
+                       'horizontal', //分隔线
+                       'removeformat', //清除格式
+                       'cleardoc', //清空文档
+                       'insertcode', //代码语言
+                       'fontfamily', //字体
+                       'fontsize', //字号
+                       'paragraph', //段落格式
+                       'simpleupload', //单图上传
+                       'insertimage', //多图上传
+                       'link', //超链接
+                       'emotion', //表情
+                       'spechars', //特殊字符
+                       'searchreplace', //查询替换
+                       'justifyleft', //居左对齐
+                       'justifyright', //居右对齐
+                       'justifycenter', //居中对齐
+                       'justifyjustify', //两端对齐
+                       'forecolor', //字体颜色
+                       'backcolor', //背景色
+                       'insertorderedlist', //有序列表
+                       'insertunorderedlist', //无序列表
+                       'fullscreen', //全屏
+                       'rowspacingtop', //段前距
+                       'rowspacingbottom', //段后距
+                       'pagebreak', //分页
+                       'imageleft', //左浮动
+                       'imageright', //右浮动
+                       'imagecenter', //居中
+                       'lineheight', //行间距
+                       'autotypeset', //自动排版
+                   ]
+               ],
+	   	        autoHeightEnabled: false,
+	   	        autoFloatEnabled: true,
+	   	        initialFrameHeight:500,
+   	     		initialFrameWeight:null,
+	   	        
+    });
+    
+    UE.Editor.prototype._bkGetActionUrl = UE.Editor.prototype.getActionUrl;  
+    UE.Editor.prototype.getActionUrl = function(action) {  
+        if (action == 'uploadimage' || action == 'uploadscrawl' || action == 'listimage') {  
+            return '/ueUploadController/upload?type=image';  
+        }if(action == 'uploadvideo'){
+        	return '/ueUploadController/upload?type=video';
+        }if(action == 'uploadfile'){
+        	return '/ueUploadController/upload?type=video';
+        } else {  
+            return this._bkGetActionUrl.call(this, action); 
+        }  
+    } 
+    
+		var prefix = ctx + "cms/projectSource"
+		$("#form-projectSource-add").validate({
+			rules:{
+				title:{
+					required:true,
+				},
+				projectLable:{
+					required:true,
+				},
+				downloadIntegral:{
+					required:true,
+					number:true
+				},
+				isCheck:{
+					required:true,
+				},
+				isRecommend:{
+					required:true,
+				},
+				auditType:{
+					required:true,
+				},
+				isSys:{
+					required:true,
+				},
+				
+				
+				    
+			},
+			focusCleanup: true
+		});
+		
+		function submitHandler() {
+	        if ($.validate.form()) {
+	        	var sHTML = $('.summernote').summernote('code');
+				$("#videoUrl").val(sHTML);
+	            $.operate.save(prefix + "/add", $('#form-projectSource-add').serialize());
+	        }
+	    }
+		
+		$("#uploadfile").fileinput({
+		    language: 'zh', //设置语言
+		    uploadUrl: "/ajaxUpload/pic", //上传的地址，改成自己的
+		    allowedFileExtensions: ['jpg', 'gif', 'png'],//接收的文件后缀
+		    initialPreviewAsData:true,
+		    initialPreview: $("#urlLink").val(),//vm.cmsVideoProduct.tcpPic这是avalon定义好，在getById里面已经赋值，取回显路径，不要直接复制
+		    /* initialCaption: row.fileName, */
+		    uploadAsync: true, //默认异步上传
+		    showUpload: true, //是否显示上传按钮
+		    showRemove : true, //显示移除按钮
+		    showPreview : true, //是否显示预览
+		    showCaption: false,//是否显示标题
+		    browseClass: "btn btn-primary", //按钮样式     
+		    dropZoneEnabled: false,//是否显示拖拽区域
+		    maxFileCount: 5, //表示允许同时上传的最大文件个数
+		    maxFileSize:2 *1024 *1024,
+		    messages: {maxFileSize:'文件上传的最大大小为 2MB',acceptFileTypes:'此文件是不支持的图片格式'    },
+		    enctype: 'multipart/form-data',
+		    validateInitialCount:true
+		});
+		
+		//导入文件上传完成之后的事件
+	    $("#uploadfile").on("fileuploaded", function (event, data, previewId, index) {
+	        var response = data.response;
+	        $("#fileMd5").val(response.fileMd5);
+	        $("#version").val(response.newVersionName);
+	        $("#url").val(response.filePath);
+	        var imgPath = $("#urlLink").val();
+	        // if(imgPath!=null && imgPath !=''){
+	        // 	$("#urlLink").val(imgPath+"|"+response.filePath);
+	        // }else{
+	        // 	$("#urlLink").val(response.filePath);
+	        // }
+			$("#urlLink").val(response.filePath);
+	    });
+		
+		$('#uploadfile').on('filepreupload', function(event, data, previewId, index) {
+		   var form = data.form, files = data.files, extra = data.extra,
+		    response = data.response, reader = data.reader;
+		});
+
+
+	/*文章类型-新增-选择父部门树*/
+	function selectCmsTree() {
+		var options = {
+			title: '文章类型选择',
+			width: "380",
+			url: ctx + "cms/cms" + "/selectCmsTree/" + $("#treeId").val(),
+			callBack: doSubmit
+		};
+		$.modal.openOptions(options);
+	}
+
+	function doSubmit(index, layero){
+		var body = layer.getChildFrame('body', index);
+		$("#treeId").val(body.find('#treeId').val());
+		$("#treeName").val(body.find('#treeName').val());
+		layer.close(index);
+	}
+		
+	</script>
+</body>
+</html>

@@ -82,4 +82,11 @@ public class NoticeServiceImpl implements INoticeService
     {
         return noticeMapper.deleteNoticeByIds(Convert.toStrArray(ids));
     }
+
+    @Override
+    public int updateNoticeLookNum(Notice notice) {
+        return noticeMapper.updateNotice(notice);
+    }
+
+
 }

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:include="include :: fheader('个人中心')" />
+</head>
+<body>
+
+	<th:block th:include="front_include :: front_header" />
+
+	<div class="layui-container fly-marginTop fly-user-main">
+		<!-- 引入用户菜单 -->
+		<th:block th:include="front_include :: user_menu" />
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+
+		<div class="fly-panel fly-panel-user" pad20>
+			<div class="layui-tab layui-tab-brief" lay-filter="user">
+				<ul class="layui-tab-title" id="LAY_mine">
+					<li class="layui-this" lay-id="info">我的资料</li>
+					<li lay-id="avatar">头像</li>
+					<li lay-id="pass"  style="display: none;">密码</li>
+					<li lay-id="money">积分信息</li>
+					<li lay-id="bind" style="" th:if="${session.member.actCode!='isBind'}">帐号绑定</li>
+				</ul>
+				<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-form layui-form-pane layui-tab-item layui-show">
+						<form action="/f/user/updateUserInfo" method="post">
+							<input type="hidden" name="id" th:value="${session.member.id}">
+							<div class="layui-form-item" style="">
+								<label for="L_email" class="layui-form-label">邮箱</label>
+								<div class="layui-input-inline">
+									<input type="text" th:value="${session.member.email}"  readonly class="layui-input">
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<label for="L_username" class="layui-form-label">昵称</label>
+								<div class="layui-input-inline">
+									<input type="text" id="L_username" name="username"
+										th:value="${session.member.username}" required
+										lay-verify="required" autocomplete="off" value=""
+										class="layui-input">
+								</div>
+								<div class="layui-inline">
+									<div class="layui-input-inline">
+										<input type="radio" name="sex" value="男"
+											th:checked="${session.member.sex=='男'}" title="男"> <input
+											type="radio" name="sex" value="女" title="女"
+											th:checked="${session.member.sex=='女'}">
+									</div>
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<label for="L_city" class="layui-form-label">注册时间</label>
+								<div class="layui-input-inline">
+									<input type="text" id="L_city" autocomplete="off" value=""
+										class="layui-input"
+										th:value="${#dates.format(session.member.regitTime, 'yyyy-MM-dd HH:mm')}"
+										readonly="readonly">
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<label for="L_city" class="layui-form-label">最近登录</label>
+								<div class="layui-input-inline">
+									<input type="text" id="L_city" autocomplete="off" value=""
+										class="layui-input"
+										th:value="${#dates.format(session.member.laterLoginTime, 'yyyy-MM-dd HH:mm')}"
+										readonly="readonly">
+								</div>
+							</div>
+							<div class="layui-form-item layui-form-text">
+								<label for="L_sign" class="layui-form-label">签名</label>
+								<div class="layui-input-block">
+									<textarea placeholder="随便写些什么刷下存在感" id="L_sign"
+										th:text="${session.member.signature}" name="signature"
+										autocomplete="off" class="layui-textarea"
+										style="height: 80px;"></textarea>
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<button class="layui-btn" key="set-mine" lay-filter="formDemo"
+									lay-submit>确认修改</button>
+								<!-- <button class="layui-btn" type="submit">确认修改</button> -->
+							</div>
+						</form>
+					</div>
+
+					<div class="layui-form layui-form-pane layui-tab-item">
+						<div class="layui-form-item">
+							<div class="avatar-add">
+								<!-- <p>建议尺寸168*168，支持jpg、png、gif，最大不能超过50KB</p>
+								<button type="button" class="layui-btn upload-img">
+									<i class="layui-icon">&#xe67c;</i>上传头像
+								</button> -->
+								<img th:src="${session.member.picture}"
+									src="https://tva1.sinaimg.cn/crop.0.0.118.118.180/5db11ff4gw1e77d3nqrv8j203b03cweg.jpg">
+								<span class="loading"></span>
+							</div>
+						</div>
+					</div>
+
+					<div class="layui-form layui-form-pane layui-tab-item">
+						<form action="/user/repass" method="post">
+							<div class="layui-form-item">
+								<label for="L_nowpass" class="layui-form-label">当前密码</label>
+								<div class="layui-input-inline">
+									<input type="password" id="L_nowpass" name="nowpass" required
+										lay-verify="required" autocomplete="off" class="layui-input">
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<label for="L_pass" class="layui-form-label">新密码</label>
+								<div class="layui-input-inline">
+									<input type="password" id="L_pass" name="pass" required
+										lay-verify="required" autocomplete="off" class="layui-input">
+								</div>
+								<div class="layui-form-mid layui-word-aux">6到16个字符</div>
+							</div>
+							<div class="layui-form-item">
+								<label for="L_repass" class="layui-form-label">确认密码</label>
+								<div class="layui-input-inline">
+									<input type="password" id="L_repass" name="repass" required
+										lay-verify="required" autocomplete="off" class="layui-input">
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<button class="layui-btn" key="set-mine" lay-filter="*"
+									lay-submit>确认修改</button>
+							</div>
+						</form>
+					</div>
+
+					<div class="layui-form layui-form-pane layui-tab-item">
+						<ul class="app-bind">
+							<li class="fly-msg app-havebind"><i class="iconfont icon-qq"></i>
+								<span>剩余积分：<span th:text="${session.member.sources}"></span></span>
+								<a th:href="@{/f/user/userPay}" class="acc-unbind" type="qq_id">积分充值</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+								<span>免费下载次数：<span th:text="${session.member.freeDowns}"></span></span>
+								<a th:href="@{/f/user/publishCode}" class="acc-unbind" type="qq_id">分享源码</a>
+								<!-- <a href="" onclick="layer.msg('正在绑定微博QQ', {icon:16, shade: 0.1, time:0})" class="acc-bind" type="qq_id">立即绑定</a>
+                <span>，即可使用QQ帐号登录Fly社区</span> --></li>
+							<li class="fly-msg"><i class="iconfont icon-qq"></i> <span>活跃度：<span
+									th:text="${session.member.activeValue}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									活跃等级：<span th:text="${session.member.activeGrade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									会员级别：<span th:text="'VIP'+${session.member.grade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+							</span></li>
+						</ul>
+					</div>
+
+					<div class="layui-form layui-form-pane layui-tab-item" >
+						<form action="/f/user/updateUserInfo" method="post" >
+							<div class="layui-form-item" style="">
+								<label for="check_email" class="layui-form-label">邮箱</label>
+								<div class="layui-input-inline">
+									<input type="text" id="check_email" name="email"
+										   th:value="${session.member.email}" required lay-verify="email"
+										   autocomplete="off" value="" class="layui-input">
+								</div>
+								<div class="layui-form-mid layui-word-aux">
+									绑定邮箱主要用于接收网站重要邮件通知，成功绑定邮箱可获得20积分。
+								</div>
+							</div>
+							<div class="layui-form-item" style="">
+								<label for="code" class="layui-form-label">验证码</label>
+								<div class="layui-input-inline">
+									<input type="text" id="code" name="code" lay-verify="required"
+										   autocomplete="off" value="" class="layui-input">
+								</div>
+								<div class="layui-form-mid layui-word-aux" id="code_msg">
+									<a class="layui-btn-sm" onclick="getCode();">获取验证码</a>
+								</div>
+							</div>
+							<div class="layui-form-item">
+								<button class="layui-btn" key="set-mine" lay-filter="checkCode"
+										lay-submit>提交</button>
+							</div>
+						</form>
+
+						<ul class="app-bind" style="display: none">
+							<li class="fly-msg app-havebind"><i class="iconfont icon-qq"></i>
+								<span>已成功绑定邮箱，如需更改请联系客服更改。</span> <!--<a
+								href="javascript:;" class="acc-unbind" type="qq_id">解除绑定</a>-->
+							</li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="include::ffooter"></div>
+
+	<script>
+	//Demo
+	layui.use(["layer","form"], function(){
+	  var form = layui.form;
+	  var layer = layui.layer;
+	  //监听提交
+	  form.on('submit(formDemo)', function(data){
+		$.ajax({
+			type : 'post',
+			async : false,
+			url : "/f/user/updateUserInfo",
+			data : JSON.stringify(data.field),
+			dataType : "json",
+			contentType : "application/json",
+			success : function(data) {
+				if (data.code == 1) {
+					layer.msg("更新成功!");
+				} else {
+					layer.msg(data.msg);
+				}
+			}
+		});
+		return false;
+	  });
+
+		//监听提交绑定邮箱
+		form.on('submit(checkCode)', function(data){
+			$.ajax({
+				type : 'post',
+				async : false,
+				url : "/f/user/checkCode",
+				data : data.field,
+				dataType : "json",
+				success : function(data) {
+					if (data.code == 1) {
+						layer.msg("更新成功!");
+					} else {
+						layer.msg(data.msg);
+					}
+				}
+			});
+			return false;
+		});
+
+
+	});
+
+	function getCode() {
+		var email = $("#check_email").val();
+		if (email==""){
+			layer.msg("请正确输入邮箱账号！");
+			return;
+		}
+		$.ajax({
+			type : 'post',
+			async : false,
+			url : "/f/user/sendCode",
+			data : {"email":email},
+			dataType : "json",
+			success : function(data) {
+				if ("1"==data.code){
+					$("#code_msg").text(data.msg);
+				}else{
+					layer.msg(data.msg);
+				}
+
+			}
+		});
+	}
+</script>
+
+</body>
+</html>

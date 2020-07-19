@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.memberOpenidRef.mapper.MemberOpenidRefMapper">
+    
+    <resultMap type="MemberOpenidRef" id="MemberOpenidRefResult">
+        <result property="id"    column="id"    />
+        <result property="openId"    column="open_id"    />
+        <result property="memberId"    column="member_id"    />
+        <result property="type"    column="type"    />
+    </resultMap>
+	
+	<sql id="selectMemberOpenidRefVo">
+        select id, open_id, member_id, type from cms_member_openid_ref
+    </sql>
+	
+    <select id="selectMemberOpenidRefList" parameterType="MemberOpenidRef" resultMap="MemberOpenidRefResult">
+        <include refid="selectMemberOpenidRefVo"/>
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="openId != null  and openId != '' "> and open_id = #{openId}</if>
+             <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
+             <if test="type != null  and type != '' "> and type = #{type}</if>
+         </where>
+    </select>
+    
+    <select id="selectMemberOpenidRefById" parameterType="String" resultMap="MemberOpenidRefResult">
+        <include refid="selectMemberOpenidRefVo"/>
+        where id = #{id}
+    </select>
+    
+    <select id="selectMemberOpenidRefByOpenId" parameterType="String" resultMap="MemberOpenidRefResult">
+        <include refid="selectMemberOpenidRefVo"/>
+        where open_id = #{openId}
+    </select>
+        
+    <insert id="insertMemberOpenidRef" parameterType="MemberOpenidRef">
+        insert into cms_member_openid_ref
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="openId != null  and openId != ''  ">open_id,</if>
+			<if test="memberId != null  and memberId != ''  ">member_id,</if>
+			<if test="type != null  and type != ''  ">type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="openId != null  and openId != ''  ">#{openId},</if>
+			<if test="memberId != null  and memberId != ''  ">#{memberId},</if>
+			<if test="type != null  and type != ''  ">#{type},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateMemberOpenidRef" parameterType="MemberOpenidRef">
+        update cms_member_openid_ref
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openId != null  and openId != ''  ">open_id = #{openId},</if>
+            <if test="memberId != null  and memberId != ''  ">member_id = #{memberId},</if>
+            <if test="type != null  and type != ''  ">type = #{type},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteMemberOpenidRefById" parameterType="String">
+        delete from cms_member_openid_ref where id = #{id}
+    </delete>
+	
+    <delete id="deleteMemberOpenidRefByIds" parameterType="String">
+        delete from cms_member_openid_ref where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html style="background-color: #e2e2e2;"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block
+	th:include="front_include :: fheader('java毕业设计-源码-javaweb项目-ssm项目设计-springboot程序设计-DEMO程序园|')" />
+<meta name="keywords" content="javaweb毕业设计-demo程序园">
+<meta name="description"
+	content="DEMO程序园-专业定做javaweb毕业设计-课程设计-学生设计-管理系统-h5开发等程序-专注于分享DEMO程序-传播java技术。 ">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<style>
+.header {
+	border-bottom: 1px solid #404553;
+	border-right: 1px solid #404553;
+}
+
+.tips-head {
+    background-color: #FA4169;
+    color: white;
+    width: 27px;
+    padding: 1px 25px;
+    font-size: 12px;
+    transform:rotate(-45deg);
+    position: absolute;
+    left: -19px;
+    top:20px;
+    z-index: 1;
+}
+
+.content-hidden{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+</style>
+<div th:replace="front_include::web_show_js"></div>
+<!-- 引入百度自动推广js -->
+</head>
+<body class="fly-full">
+
+	<th:block th:include="front_include :: front_header" />
+
+	<div class="fly-main" style="overflow: hidden;">
+		<br>
+		<form id="searchForm" action="/f/projects/index.html" method="post">
+			<input id="pageNum" name="pageNum" type="hidden"
+				th:value="${page.pageNum}" />
+			<input id="projectType" name="projectType" type="hidden"
+				th:value="${poProjectSource.projectType}" />
+			<div class="layui-card">
+				<div class="layui-card-header">分类检索</div>
+				<div class="layui-card-body">
+					<div class="layui-row">
+						<div class="fly-panel fly-column">
+							<div class="layui-container">
+								<ul class="layui-clear">
+									<li class=""
+										th:classappend="${parentId == poProjectSource.projectType ?' layui-this':''}"><a
+										th:href="@{'/f/projects/index.html?projectType='+${parentId}}">全部</a></li>
+									<li class="" th:each="proType:${@projectSource.getTypes(parentId)}"
+										th:classappend="${proType.id==poProjectSource.projectType ?' layui-this':''}"><a
+										th:href="@{'/f/projects/index.html?projectType='+${proType.id}}" th:text="${proType.name}">java资讯</a></li>
+									<li
+										class="layui-hide-xs layui-hide-sm layui-show-md-inline-block"><span
+										class="fly-mid"></span></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div class="layui-row">
+						<div class="layui-col-md10 layui-col-xs9 layui-col-sm9">
+							<input type="text" id="title" name="title"
+								th:value="${poProjectSource.title}" autocomplete="off"
+								class="layui-input" placeholder="请输入标题关键字"
+								style="height: 30px; border-radius: 9px;">
+						</div>
+						<div class="layui-col-md2 layui-col-xs2 layui-col-sm3">
+							<input type="submit"
+								class="layui-btn layui-btn-radius layui-btn-sm"
+								value="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;搜索&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ">
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</form>
+		<!-- <div class="layui-tab layui-tab-brief">
+    <ul class="layui-tab-title">
+      <li class="layui-this"><a href="">按提交时间</a></li>
+      <li><a href="">按点赞排行</a></li>
+    </ul>
+  </div> -->
+
+		<ul class="fly-case-list">
+			<li data-id="123" th:each="projectScorce:${page.list}"><a
+				class="fly-case-img"
+				th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
+				target="_blank" th:title="${projectScorce.title}+'【javaweb毕业设计】'"
+				rel="tag"> <img src="static/images/fly.jpg"
+					th:src="${projectScorce.mainPic}"
+					th:alt="${projectScorce.title}+'【javaweb毕业设计】'"> <cite
+					class="layui-btn layui-btn-primary layui-btn-small">查看详情</cite>
+			</a>
+				<h2>
+					<a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
+						rel="tag" target="_blank" th:text="${projectScorce.title}"
+						th:title="${projectScorce.title}+'【javaweb毕业设计】'">标题</a>
+				</h2>
+				<p class="fly-case-desc" style="font-size: 14px;" th:text="${projectScorce.projectContent}">
+					<!--项目技术：<span th:text="${projectScorce.projectSkill}"></span><br>
+					运行环境：<span th:text="${projectScorce.runtimeEnvironment}"></span>-->
+				</p>
+				<div class="fly-case-info content-hidden">
+					<div class="tips-head" th:if="${projectScorce.isVipFree == 'Y'}">VIP免费</div>
+					<a href="javascript:void(0);" class="fly-case-user" target="_blank"
+						rel="tag" th:title="${projectScorce.title}+'【javaweb毕业设计】'">
+						<img th:src="${@memberService.getById(projectScorce.memberId).picture}" th:alt="${projectScorce.title}+'【javaweb毕业设计】'">
+					</a>
+					<p class="layui-elip" style="font-size: 12px;">
+						<span style="color: #666;">发布时间：</span><span
+							th:text="${#dates.format(projectScorce.createDate, 'yyyy-MM-dd')}"></span>
+					</p>
+					<p>
+						需要<a class="fly-case-nums fly-case-active"
+							href="javascript:void(0);"
+							style="padding: 0 5px; color: #01AAED;"
+							th:text="${projectScorce.downloadIntegral}"></a>积分
+					</p>
+					<!-- <button class="layui-btn layui-btn-primary" >搜藏</button> -->
+					<button class="layui-btn  fly-case-active"  th:onclick="collect([[${projectScorce.id}]],[[${projectScorce.title}]])">搜藏</button>
+				</div></li>
+		</ul>
+		<div style="text-align: center;">
+			<div class="laypage-main">
+
+				<a href="javascript:void(0);" class="laypage-first" title="首页"
+					th:onclick="'javascript:page(1)'">首页</a> <a
+					href="javascript:void(0);" class="laypage-prev"
+					th:if="${page.hasPreviousPage }"
+					th:onclick="'javascript:page('+${page.pageNum-1}+')'">上一页</a> <a
+					href="javascript:void(0);"
+					th:each="page_Num:${page.navigatepageNums }"
+					th:class="${page_Num == page.pageNum ? 'laypage-curr':''}"
+					th:text="${page_Num }" th:id="${page_Num }" onclick="page(this.id)">1</a>
+				<a href="javascript:void(0);" class="laypage-last" title="尾页"
+					th:onclick="'javascript:page('+${page.pages}+')'">尾页</a> <a
+					href="javascript:void(0);" class="laypage-next"
+					th:if="${page.hasNextPage }"
+					th:onclick="'javascript:page('+${page.pageNum+1}+')'">下一页</a>
+			</div>
+		</div>
+
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="front_include::ffooter"></div>
+	<script type="text/javascript">
+		function page(n) {
+			$("#pageNum").val(n);
+			$("#searchForm").submit();
+			return false;
+		}
+		
+		layui.use(["layer"], function(){
+			  var layer = layui.layer;
+			});
+
+		function collect(proId,title){
+			var data = {
+				tableName : "cms_project_source",
+				tableId : proId,
+				tableTitle : title
+			}
+			$.ajax({
+				type : 'post',
+				async : false,
+				url : "/f/public/saveCollect",
+				data : JSON.stringify(data),
+				dataType : "json",
+				contentType : "application/json",
+				success : function(data) {
+					if (data.code == 1) {
+						$("#content").val(" ");
+						layer.msg("搜藏成功!");
+					} else {
+						layer.msg(data.msg);
+					}
+				}
+			});
+		}
+		
+	</script>
+</body>
+</html>

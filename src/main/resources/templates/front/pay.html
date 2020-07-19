@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>小叮当支付 JAVA Demo</title>
+</head>
+<body>
+
+    <form>
+        <p><input id="inputmoney" type="text" name="inputmoney" class="form-control" placeholder="请输入金额" required></p>
+
+        <div class="radio">
+            <label>
+                <p><input type="radio" name="demo1" id="demo1-alipay" value="43" checked="">
+                    支付宝支付</p>
+            </label>
+        </div>
+        <div class="radio">
+            <label>
+                <p><input type="radio" name="demo1" id="demo1-weixin" value="44">
+                微信支付</p>
+            </label>
+        </div>
+        <button type="button" id="demoBtn1">确认购买</button>
+    </form>
+
+    <form style='display:none;' id='formpay' name='formpay' method='post' action='https://api.6688pay.com:8080/?input_charset=utf-8'>
+		<input name='order_no' id='order_no' type='text' value=''/>
+        <input name='subject' id='subject' type='text' value='' />
+        <input name='pay_type' id='pay_type' type='text' value='' />
+        <input name='money' id='money' type='text' value=''/>
+        <input name='app_id' id='app_id' type='text' value=''/>
+        <input name='extra' id='extra' type='text' value=''/>
+		<input name='sign' id='sign' type='text' value=''/>
+        <input type='submit' id='submitdemo1'>
+    </form>
+
+<!-- Jquery files -->
+<script type="text/javascript" src="https://cdn.staticfile.org/jquery/1.11.1/jquery.min.js"></script>
+<script type="text/javascript">
+$().ready(function(){
+    function getistype(){
+        return ($("#demo1-alipay").is(':checked') ? "43" : "44" );
+    }
+
+    $("#demoBtn1").click(function(){
+        $.get(
+            "/f/pay/pay",
+            {
+                money : $("#inputmoney").val(),
+                pay_type : getistype(),
+            },
+            function(respon){
+                alert(JSON.stringify(respon))
+                var data = respon.data;
+                $("#order_no").val(data.order_no);
+				$('#subject').val(data.subject);
+                $("#pay_type").val(data.pay_type);
+                $('#money').val(data.money);
+                $('#app_id').val(data.app_id);
+                $('#extra').val(data.extra);
+                $('#sign').val(data.sign);
+                $('#submitdemo1').click();
+            }, "json"
+        );
+    });
+});
+</script>
+
+
+</body>
+</html>

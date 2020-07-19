@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+	<th:block th:include="include :: header('新增评论')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-comment-add">
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">表名：</label>
+				<div class="col-sm-8">
+					<input id="tableName" name="tableName" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">表ID：</label>
+				<div class="col-sm-8">
+					<input id="tableId" name="tableId" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">评论内容：</label>
+				<div class="col-sm-8">
+					<input id="content" name="content" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">会员id：</label>
+				<div class="col-sm-8">
+					<input id="createUserId" name="createUserId" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">评论人：</label>
+				<div class="col-sm-8">
+					<input id="createUser" name="createUser" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">用户头像：</label>
+				<div class="col-sm-8">
+					<input id="createUserPic" name="createUserPic" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">父级编号：</label>
+				<div class="col-sm-8">
+					<input id="parentId" name="parentId" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">@用户昵称：</label>
+				<div class="col-sm-8">
+					<input id="parentName" name="parentName" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">评论时间：</label>
+				<div class="col-sm-8">
+					<input id="createDate" name="createDate" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">审核状态：</label>
+				<div class="col-sm-8">
+					<input id="auditType" name="auditType" class="form-control" type="text">
+				</div>
+			</div>
+		</form>
+	</div>
+    <div th:include="include::footer"></div>
+    <script type="text/javascript">
+		var prefix = ctx + "cms/comment"
+		$("#form-comment-add").validate({
+			rules:{
+				xxxx:{
+					required:true,
+				},
+			},
+			focusCleanup: true
+		});
+		
+		function submitHandler() {
+	        if ($.validate.form()) {
+	            $.operate.save(prefix + "/add", $('#form-comment-add').serialize());
+	        }
+	    }
+	</script>
+</body>
+</html>

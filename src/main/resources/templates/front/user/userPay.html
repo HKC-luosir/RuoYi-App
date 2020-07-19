@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:include="include :: fheader('个人中心')" />
+</head>
+<body>
+
+	<th:block th:include="front_include :: front_header" />
+
+	<div class="layui-container fly-marginTop fly-user-main">
+		<!-- 引入用户菜单 -->
+		<th:block th:include="front_include :: user_menu" />
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+
+		<div class="fly-panel fly-panel-user" pad20>
+			<div class="layui-tab layui-tab-brief" lay-filter="user">
+				<ul class="layui-tab-title" id="LAY_mine">
+					<li data-type="mine-jie" lay-id="index" class="layui-this">积分充值</li>
+				</ul>
+
+				<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-row">
+						<div class="layui-col-md12" style="padding-left:20px;">
+							<p style="font-size:20px;"><input type="radio" value="1" name="subjectId">100积分（<em style="color: red">￥：4.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="2" name="subjectId">200积分（<em style="color: red">￥：9.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="3" name="subjectId">800积分（<em style="color: red">￥：19.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="4" name="subjectId" checked><em style="color: red">VIP一年（限时促销）</em>（<em style="color: red">￥：49.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="44" name="payWay" checked>微信&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="43" name="payWay">支付宝</p><hr>
+							<p><button class="layui-btn  fly-case-active" id="demoBtn1">支付</button></p>
+							<input type="hidden" id="memberId" th:value="${session.member.id}">
+						</div>
+
+						<div class="layui-col-md12" style="padding-left:20px;">
+							<br>
+							<p style="font-size:20px;color: #b94a48;" th:text="${msg}">支付成功</p>
+						</div>
+
+						<div class="layui-col-md12" style="padding-left:20px;">
+							<br>
+							<p style="font-size:20px;color: black;">充值说明：</p><br>
+							<p style="font-size:16px;color: grey;">1. 充值实时生效，如未生效，请重新登录（若重新登录还未生效，请联系客服人员）；</p><br>
+							<p style="font-size:16px;color: grey;">2. 充值VIP，可以每日免费下载网站上所有资料，为避免搜藏档，每日限制仅可VIP下载一次；</p><br>
+							<p style="font-size:16px;color: grey;">3. 如有其他任何疑问，请联系网站下方QQ客服。</p><br>
+						</div>
+					</div>
+				</div>
+
+
+				<!--<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-row">
+						<div class="layui-col-md3">
+					     	<img th:src="@{/img/wechatpay.jpg}" style="width: 100%">
+					    </div>
+					    <div class="layui-col-md9" style="padding-left:20px;">
+					    	<p style="color: green;font-size:20px;">微信充值说明：</p><hr>
+					    	<p style="color: green;font-size:16px;">1.积分主要用于下载源码，1元=20积分。</p>
+					    	<p style="color: green;font-size:16px;">2.充值后积分一般自动到账，如没有到账，可以点击<a target="_blank" href="http://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="http://wpa.qq.com/pa?p=2:2534754276:51" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>进行咨询。</p>
+					    </div>
+					</div>
+				</div>	
+				<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-row">
+						<div class="layui-col-md3">
+					     	<img th:src="@{/img/alishop.jpg}" style="width: 100%">
+					    </div>
+					    <div class="layui-col-md9" style="padding-left:20px;">
+					    	<p style="color: blue;font-size:20px;">支付充值说明：</p><hr>
+					    	<p style="color: blue;font-size:16px;">1.扫码进入DEMO程序园小店。</p>
+					    	<p style="color: blue;font-size:16px;">2.选择对应的积分充值券商品，填写相应的充值账号信息。</p>
+					    	<p style="color: blue;font-size:16px;">3.下单后后台根据填入的充值信息进行充值，积分一般立马到账，如没有及时到账，可以点击<a target="_blank" href="http://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="http://wpa.qq.com/pa?p=2:2534754276:51" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>进行咨询。</p>
+					    </div>
+					</div>
+				</div>	-->
+			</div>
+		</div>
+	</div>
+
+
+	<form style='display:none;' id='formpay' name='formpay' method='post' action='http://gate.xddpay.com:8083/?input_charset=utf-8'>
+		<input name='order_no' id='order_no' type='text' value=''/>
+		<input name='subject' id='subject' type='text' value='' />
+		<input name='pay_type' id='pay_type' type='text' value='' />
+		<input name='money' id='money' type='text' value=''/>
+		<input name='app_id' id='app_id' type='text' value=''/>
+		<input name='extra' id='extra' type='text' value=''/>
+		<input name='sign' id='sign' type='text' value=''/>
+		<input type='submit' id='submitdemo1'>
+	</form>
+
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="include::ffooter"></div>
+
+	<script>
+		$().ready(function(){
+			$("#demoBtn1").click(function(){
+				var subjectId = $('input:radio[name="subjectId"]:checked').val();
+
+				var payWay = $('input:radio[name="payWay"]:checked').val();
+
+				$.get(
+						"/f/pay/pay",
+						{
+							subject : subjectId,
+							pay_type : payWay,
+							extra: $("#memberId").val()
+						},
+						function(respon){
+							var data = respon.data;
+							$("#order_no").val(data.order_no);
+							$('#subject').val(data.subject);
+							$("#pay_type").val(data.pay_type);
+							$('#money').val(data.money);
+							$('#app_id').val(data.app_id);
+							$('#extra').val(data.extra);
+							$('#sign').val(data.sign);
+							$('#submitdemo1').click();
+						}, "json"
+				);
+
+			})
+		})
+
+	</script>
+
+</body>
+</html>

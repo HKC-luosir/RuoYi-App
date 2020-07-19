@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.collectInfo.mapper.CollectInfoMapper">
+    
+    <resultMap type="CollectInfo" id="CollectInfoResult">
+        <result property="id"    column="id"    />
+        <result property="tableName"    column="table_name"    />
+        <result property="tableId"    column="table_id"    />
+        <result property="tableTitle"    column="table_title"    />
+        <result property="memberId"    column="member_id"    />
+        <result property="collectTime"    column="collect_time"    />
+    </resultMap>
+	
+	<sql id="selectCollectInfoVo">
+        select id, table_name, table_id,table_title, member_id, collect_time from cms_collect_info
+    </sql>
+	
+    <select id="selectCollectInfoList" parameterType="CollectInfo" resultMap="CollectInfoResult">
+        <include refid="selectCollectInfoVo"/>
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="tableName != null  and tableName != '' "> and table_name = #{tableName}</if>
+             <if test="tableId != null  and tableId != '' "> and table_id = #{tableId}</if>
+             <if test="tableTitle != null  and tableTitle != '' ">AND table_title like concat('%', #{tableTitle}, '%')</if>
+             <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
+             <if test="collectTime != null "> and collect_time = #{collectTime}</if>
+         </where>
+    </select>
+    
+    <select id="selectCollectInfoById" parameterType="String" resultMap="CollectInfoResult">
+        <include refid="selectCollectInfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCollectInfo" parameterType="CollectInfo">
+        insert into cms_collect_info
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="tableName != null  and tableName != ''  ">table_name,</if>
+			<if test="tableId != null  and tableId != ''  ">table_id,</if>
+			<if test="tableTitle != null  and tableTitle != '' ">table_title,</if>
+			<if test="memberId != null  and memberId != ''  ">member_id,</if>
+			<if test="collectTime != null  ">collect_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="tableName != null  and tableName != ''  ">#{tableName},</if>
+			<if test="tableId != null  and tableId != ''  ">#{tableId},</if>
+			<if test="tableTitle != null  and tableTitle != '' ">#{tableTitle},</if>
+			<if test="memberId != null  and memberId != ''  ">#{memberId},</if>
+			<if test="collectTime != null  ">#{collectTime},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateCollectInfo" parameterType="CollectInfo">
+        update cms_collect_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tableName != null  and tableName != ''  ">table_name = #{tableName},</if>
+            <if test="tableId != null  and tableId != ''  ">table_id = #{tableId},</if>
+            <if test="tableTitle != null  and tableTitle != '' ">table_title = #{tableTitle},</if>
+            <if test="memberId != null  and memberId != ''  ">member_id = #{memberId},</if>
+            <if test="collectTime != null  ">collect_time = #{collectTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteCollectInfoById" parameterType="String">
+        delete from cms_collect_info where id = #{id}
+    </delete>
+	
+    <delete id="deleteCollectInfoByIds" parameterType="String">
+        delete from cms_collect_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

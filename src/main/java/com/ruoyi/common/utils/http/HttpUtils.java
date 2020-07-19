@@ -1,24 +1,34 @@
 package com.ruoyi.common.utils.http;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.security.cert.X509Certificate;
+import java.util.Map;
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
+
+import com.alibaba.fastjson.JSONObject;
+import org.apache.commons.io.FileUtils;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.impl.client.CloseableHttpClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.ruoyi.common.constant.Constants;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
 /**
  * 通用http发送方法
@@ -231,6 +241,59 @@ public class HttpUtils
         }
         return result.toString();
     }
+
+    /**
+     * RestTemplate post请求
+     *
+     * @param url
+     * @param paramMap
+     * @return
+     */
+    public static String doPost(String url, Map<String, Object> paramMap) {
+        try {
+            MultiValueMap<String, Object> params = new LinkedMultiValueMap<String, Object>();
+            for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
+                params.add(entry.getKey(), entry.getValue());
+            }
+            RestTemplate rst = new RestTemplate();
+            HttpHeaders headers = new HttpHeaders();
+            HttpEntity<MultiValueMap<String, Object>> httpEntity = new HttpEntity<MultiValueMap<String, Object>>(params,
+                    headers);
+            ResponseEntity<String> response2 = rst.postForEntity(url, httpEntity, String.class);
+            JSONObject repJson = JSONObject.parseObject(response2.getBody());
+            log.info(repJson.toString());
+            return repJson.toString();
+        } catch (RestClientException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    /**
+     * 爬虫同步指定方法 不需要爬虫数据同步了可以删除
+     * @param url
+     * @param client
+     * @param filePath
+     * @return
+     */
+    public static String downloadImg(String url, CloseableHttpClient client, String filePath) {
+        try {
+            HttpGet httpGet = new HttpGet(url);
+            HttpResponse httpResponse = client.execute(httpGet);
+            org.apache.http.HttpEntity entity = httpResponse.getEntity();
+            if (entity!=null){
+                String contentType = entity.getContentType().getValue();
+                InputStream content = entity.getContent();
+                FileUtils.copyInputStreamToFile(content,new File(filePath));
+                return filePath;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
 
     private static class TrustAnyTrustManager implements X509TrustManager
     {

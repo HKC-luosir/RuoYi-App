@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('广告列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="formId">
+					<div class="select-list">
+						<ul>
+							<li>
+								图片：<input type="text" name="pic"/>
+							</li>
+
+							<li>
+								名称：<input type="text" name="name"/>
+							</li>
+
+							<li>
+								链接：<input type="text" name="href"/>
+							</li>
+
+							<li>
+								目标：<input type="text" name="target"/>
+							</li>
+
+							<li>
+								排序：<input type="text" name="sort"/>
+							</li>
+
+							<li>
+								类型：<input type="text" name="type"/>
+							</li>
+
+							<li>
+								：<input type="text" name="remarks"/>
+							</li>
+
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+						</ul>
+					</div>
+				</form>
+			</div>
+			
+	        <div class="btn-group-sm" id="toolbar" role="group">
+				<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="cms:adHref:add">
+					<i class="fa fa-plus"></i> 添加
+				</a>
+				<a class="btn btn-primary btn-edit disabled" onclick="$.operate.edit()" shiro:hasPermission="cms:adHref:edit">
+					<i class="fa fa-edit"></i> 修改
+				</a>
+				<a class="btn btn-danger btn-del disabled" onclick="$.operate.removeAll()" shiro:hasPermission="cms:adHref:remove">
+					<i class="fa fa-remove"></i> 删除
+				</a>
+				<a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="cms:adHref:export">
+						<i class="fa fa-download"></i> 导出
+				 </a>
+			</div>
+			<div class="col-sm-12 select-table table-striped">
+				<table id="bootstrap-table" data-mobile-responsive="true"></table>
+			</div>
+		</div>
+	</div>
+    <div th:include="include :: footer"></div>
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('cms:adHref:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('cms:adHref:remove')}]];
+        var datas = [[${@dict.getType('cms_ad_type')}]];
+        var prefix = ctx + "cms/adHref";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+				exportUrl: prefix + "/export",
+                modalName: "广告",
+		        showExport: true,
+                columns: [{
+		            checkbox: true
+		        },
+				{
+					field : 'id', 
+					title : 'ID',
+					visible: false
+				},
+				{
+					field : 'type', 
+					title : '类型',
+					sortable: true,
+					formatter: function(value, row, index) {
+					    return $.table.selectDictLabel(datas, value);
+					}
+				},
+				{
+					field : 'name', 
+					title : '名称',
+					sortable: true
+				},
+				/* {
+					field : 'pic', 
+					title : '图片',
+					sortable: true,
+					formatter: function(value, row, index) {
+					    return '<img src="'+value+'" style="width:100px;height:100px;">';
+					}
+				}, */
+				/* {
+					field : 'href', 
+					title : '链接',
+					sortable: true
+				}, */
+				/* {
+					field : 'target', 
+					title : '目标',
+					sortable: true
+				}, */
+				{
+					field : 'sort', 
+					title : '排序',
+					sortable: true
+				},
+				/* {
+					field : 'remarks', 
+					title : '备注',
+					sortable: true
+				}, */
+		        {
+		            title: '操作',
+		            align: 'center',
+		            formatter: function(value, row, index) {
+		            	var actions = [];
+		            	actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+						return actions.join('');
+		            }
+		        }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

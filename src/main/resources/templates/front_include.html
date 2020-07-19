@@ -1,0 +1,203 @@
+<!-- 通用CSS -->
+<head th:fragment=fheader(title)>
+<meta charset="utf-8">
+<title th:text="${title}"></title>
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="stylesheet" href="static/layui/css/layui.css"
+	th:href="@{/front/layui/css/layui.css}">
+<link rel="stylesheet" href="static/css/global.css"
+	th:href="@{/front/css/global.css}">
+</head>
+
+
+<!-- 通用前端JS -->
+<div th:fragment="ffooter">
+	<script th:src="@{/js/jquery.min.js}"></script>
+	<script src="static/layui/layui.js" th:src="@{/front/layui/layui.all.js}"></script>
+	<script th:inline="javascript"> var ctx = [[@{/}]]; </script>
+	<script>
+		layui.cache.page = 'case';
+		layui.cache.user = {
+		  username: '游客'
+		  ,uid: -1
+		  ,avatar: '../res/images/avatar/00.jpg'
+		  ,experience: 83
+		  ,sex: '男'
+		};
+		layui.config({
+		  version: "3.0.0"
+		  ,base: ctx+'front/mods/' //这里实际使用时，建议改成绝对路径
+		}).extend({
+		  fly: 'index'
+		}).use('fly');
+	</script>
+</div>
+
+<!-- 以下是百度统计JS百度链接提交代码 -->
+<head th:fragment="web_show_js">
+	<script>
+			var _hmt = _hmt || [];
+			(function() {
+			  var hm = document.createElement("script");
+			  hm.src = "https://hm.baidu.com/hm.js?ce295a9bc75aedd6b1bee21d73999c0a";
+			  var s = document.getElementsByTagName("script")[0]; 
+			  s.parentNode.insertBefore(hm, s);
+			})();
+		</script>
+	<script>
+		(function(){
+		    var bp = document.createElement('script');
+		    var curProtocol = window.location.protocol.split(':')[0];
+		    if (curProtocol === 'https') {
+		        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+		    }
+		    else {
+		        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+		    }
+		    var s = document.getElementsByTagName("script")[0];
+		    s.parentNode.insertBefore(bp, s);
+		})();
+	</script>
+</head>
+
+<!-- 前端通用界面 -->
+<!-- 头部 -->
+<div th:fragment="front_header">
+	<div class="fly-header layui-bg-black">
+		<div class="layui-container">
+			<a class="fly-logo" href="/f" th:href="@{/f/index.html}"> <img src="static/images/12040.png"
+				th:src="@{/front/images/12040.png}" alt="layui">
+			</a>
+			<ul class="layui-nav fly-nav layui-hide-xs">
+				<li class="layui-nav-item" th:classappend="${method=='main_index'?' layui-this':''}">
+					<a th:href="@{/f/index.html}"><i class="iconfont icon-shouye"></i>首页</a>
+				</li>
+
+
+				<li class="layui-nav-item" th:classappend="${method=='pro_'+proType.id ? ' layui-this':''}" th:each="proType:${@projectSource.getTypes(0)}">
+					<a th:href="@{'/f/projects/index.html?projectType='+${proType.id}}"><i th:class="${proType.icon}"></i>[[${proType.name}]]</a>
+				</li>
+
+				<li class="layui-nav-item" th:if="${session.member !=null}">
+					<a th:classappend="${method=='user_pay' ? ' layui-this':''}" th:href="@{/f/user/userPay}"><i class="iconfont icon-ui"></i>积分充值</a>
+				</li>
+
+				<li class="layui-nav-item">
+					<a  th:classappend="${method=='search' ? ' layui-this':''}"  th:href="@{/f/projects/search.html}"><i class="iconfont icon-ui"></i>全站搜索</a>
+				</li>
+			</ul>
+
+			<ul class="layui-nav fly-nav-user">
+
+				<!-- 未登入的状态 -->
+				 <!--<li  class="layui-nav-item" th:if="${session.member == null}"><a
+					href="/f/qqLoginTest"
+					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
+					title="QQ登入" class="iconfont icon-qq">测试</a></li>-->
+				<li class="layui-nav-item" th:if="${session.member ==null}"><a
+					href="/f/qqLogin"
+					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
+					title="QQ登入" class="iconfont icon-qq"></a></li>
+				<!-- 登入后的状态 -->
+				<li class="layui-nav-item" th:if="${session.member !=null}"><a
+					class="fly-nav-avatar" href="javascript:;"> <cite
+						class="layui-hide-xs" th:text="${session.member.username}">DEMO程序园</cite>
+						<i class="iconfont icon-renzheng layui-hide-xs"
+						th:title="${session.member.username}"></i> <i
+						class="layui-badge fly-badge-vip layui-hide-xs"
+						th:text="'VIP'+${session.member.grade}">VIP3</i> <img
+						src="https://tva1.sinaimg.cn/crop.0.0.118.118.180/5db11ff4gw1e77d3nqrv8j203b03cweg.jpg"
+						th:src="${session.member.picture}">
+				</a>
+					<dl class="layui-nav-child">
+						<dd>
+							<a href="/f/user"><i class="layui-icon">&#xe620;</i>用户中心</a>
+						</dd>
+						<hr style="margin: 5px 0;">
+						<dd>
+							<a href="/f/flogout/" style="text-align: center;">退出</a>
+						</dd>
+					</dl></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="fly-panel fly-column layui-hide-sm layui-show-md">
+		<div class="layui-container">
+			<ul class="layui-clear">
+				<li class=""
+					th:classappend="${method=='main_index'?' layui-this':''}"><a
+					th:href="@{/f/index.html}">首页</a></li>
+				<li class="" th:classappend="${method=='pro_'+proType.id ? ' layui-this':''}" th:each="proType:${@projectSource.getTypes(0)}"><a
+						th:href="@{'/f/projects/index.html?projectType='+${proType.id}}"
+					th:title="${proType.name}">[[${proType.name}]]</a></li>
+				<li class="" th:if="${session.member !=null}"
+					th:classappend="${method=='user_pay' ? ' layui-this':''}"><a
+						th:href="@{/f/user/userPay}">积分充值</a></li>
+				<li class="" th:classappend="${method=='search'?' layui-this':''}"><a
+						th:href="@{/f/projects/search.html}">全站搜索</a></li>
+				<li class="layui-hide-xs layui-hide-sm layui-show-md-inline-block"><span
+					class="fly-mid"></span></li>
+
+				<!--<li class="layui-hide-xs layui-hide-sm layui-show-md-inline-block">
+					<a href="user/index.html">发布源码</a>
+				</li>-->
+			</ul>
+
+			<!-- <div class="fly-column-right layui-hide-xs">
+					<span class="fly-search"><i class="layui-icon"></i></span>
+					<a href="jie/add.html" class="layui-btn">发表新帖</a>
+				</div>
+				<div class="layui-hide-sm layui-show-xs-block" style="margin-top: -10px; padding-bottom: 10px; text-align: center;">
+					<a href="jie/add.html" class="layui-btn">发表新帖</a>
+				</div> -->
+		</div>
+	</div>
+</div>
+
+<!-- 底部 -->
+<div th:fragment="front_footer">
+	<div class="fly-footer">
+		<p>
+			<a href="https://www.democxy.com" target="_blank">DEMO程序园</a> 2019
+			&copy; <a href="https://www.democxy.com" target="_blank">democxy.com
+				出品</a>
+            <!--&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:void(0)">粤ICP备18119990号-1--></a>
+		</p>
+		<p>
+            版权所有<a target="_blank" href="http://www.beian.miit.gov.cn">粤ICP备18119990号-1</a>
+		</p>
+		<p>
+			友链申请，广告投放，源码投稿请<a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="/img/qq1.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>联系。
+		</p>
+		<p>
+			<a target="_blank" href="/f/user/mianze">免责声明</a>：网站部分资源从网上收集或用户自行上传，其所有权归原作者所有，如原作者认为我们侵犯了您的权益，请<a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="/img/qq2.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>告知，我们会在第一时间处理。
+		</p>
+	</div>
+</div>
+
+<!-- 用户菜单 -->
+<div  th:fragment="user_menu">
+	<ul class="layui-nav layui-nav-tree layui-inline" lay-filter="user">
+			<li class="layui-nav-item" th:classappend="${user_method=='user_info'?' layui-this':''}">
+				<a th:href="@{/f/user}"> <i class="layui-icon">&#xe612;</i> 个人信息 </a>
+			</li>
+			<li class="layui-nav-item" th:classappend="${user_method=='user_down'?' layui-this':''}">
+				<a th:href="@{/f/user/myDownLoads}"> <i class="layui-icon">&#xe601;</i> 我的下载 </a>
+			</li>
+			<li class="layui-nav-item" th:classappend="${user_method=='user_pay'?' layui-this':''}">
+				<a th:href="@{/f/user/userPay}"> <i class="layui-icon">&#xe609;</i> 积分充值 </a>
+			</li>
+			<li class="layui-nav-item" th:classappend="${user_method=='my_collect'?' layui-this':''}">
+				<a th:href="@{/f/user/myCollect}"> <i class="layui-icon">&#xe600;</i> 我的搜藏 </a>
+			</li>
+			 <li class="layui-nav-item" th:classappend="${user_method=='publishCode'?' layui-this':''}">
+				<a th:href="@{/f/user/publishCode}"> <i class="layui-icon">&#xe641;</i> 发布源码 </a>
+			</li>
+
+			<li class="layui-nav-item" th:classappend="${user_method=='myMsgs'?' layui-this':''}">
+				<a th:href="@{/f/user/myMsgs}"> <i class="layui-icon">&#xe667;</i> 消息中心<span style="color: red;" th:if="${@msgServer.getCount(session.member.id)>0}" th:text="${'（'+@msgServer.getCount(session.member.id)+'）'}"></span> </a>
+			</li>
+		</ul>
+</div>

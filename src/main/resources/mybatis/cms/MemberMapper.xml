@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.member.mapper.MemberMapper">
+    
+    <resultMap type="Member" id="MemberResult">
+        <result property="id"    column="id"    />
+        <result property="email"    column="email"    />
+        <result property="username"    column="username"    />
+        <result property="password"    column="password"    />
+        <result property="tel"    column="tel"    />
+        <result property="sex"    column="sex"    />
+        <result property="picture"    column="picture"    />
+        <result property="birthday"    column="birthday"    />
+        <result property="sources"    column="sources"    />
+        <result property="signature"    column="signature"    />
+        <result property="regitTime"    column="regit_time"    />
+        <result property="activeValue"    column="active_value"    />
+        <result property="activeGrade"    column="active_grade"    />
+        <result property="grade"    column="grade"    />
+        <result property="arriveTime"    column="arrive_time"    />
+        <result property="status"    column="status"    />
+        <result property="actCode"    column="act_code"    />
+        <result property="laterLoginTime"    column="later_login_time"    />
+        <result property="freeDowns"    column="free_downs"    />
+
+    </resultMap>
+	
+	<sql id="selectMemberVo">
+        select id, email, username, password, tel, sex, picture, birthday, sources, signature, regit_time, active_value, active_grade, grade, arrive_time, status, act_code, later_login_time,free_downs from cms_member
+    </sql>
+	
+    <select id="selectMemberList" parameterType="Member" resultMap="MemberResult">
+        <include refid="selectMemberVo"/>
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="email != null  and email != '' "> and email = #{email}</if>
+             <if test="username != null  and username != '' "> and username = #{username}</if>
+             <if test="password != null  and password != '' "> and password = #{password}</if>
+             <if test="tel != null  and tel != '' "> and tel = #{tel}</if>
+             <if test="sex != null  and sex != '' "> and sex = #{sex}</if>
+             <if test="picture != null  and picture != '' "> and picture = #{picture}</if>
+             <if test="birthday != null "> and birthday = #{birthday}</if>
+             <if test="sources != null "> and sources = #{sources}</if>
+             <if test="signature != null  and signature != '' "> and signature = #{signature}</if>
+             <if test="regitTime != null "> and regit_time = #{regitTime}</if>
+             <if test="activeValue != null "> and active_value = #{activeValue}</if>
+             <if test="activeGrade != null  and activeGrade != '' "> and active_grade = #{activeGrade}</if>
+             <if test="grade != null  and grade != '' "> and grade = #{grade}</if>
+             <if test="arriveTime != null "> and arrive_time = #{arriveTime}</if>
+             <if test="status != null  and status != '' "> and status = #{status}</if>
+             <if test="actCode != null  and actCode != '' "> and act_code = #{actCode}</if>
+             <if test="laterLoginTime != null "> and later_login_time = #{laterLoginTime}</if>
+         </where>
+    </select>
+
+    <select id="selectMemberForNotBind" parameterType="Member" resultMap="MemberResult">
+        SELECT
+            a.id,
+            a.username,
+            a.picture,
+            a.later_login_time,
+            b.open_id
+        FROM
+            cms_member a
+        LEFT JOIN cms_member_openid_ref b ON a.id = b.member_id
+        <where>
+            b.open_id is null
+            <if test="username != null  and username != '' "> and username = #{username}</if>
+        </where>
+        order by later_login_time desc
+    </select>
+
+    
+    <select id="selectMemberById" parameterType="String" resultMap="MemberResult">
+        <include refid="selectMemberVo"/>
+        where id = #{id}
+    </select>
+
+
+    <select id="countRegit" parameterType="java.util.Map" resultMap="MemberResult">
+        SELECT
+        tbl._date AS act_code,
+        IFNULL(tbr.totalnum, 0) AS free_downs
+        FROM
+        (
+        SELECT
+        @s :=@s + 1 AS _index,
+        DATE(
+        DATE_SUB(CURRENT_DATE, INTERVAL @s DAY)
+        ) AS _date
+        FROM
+        information_schema.tables,
+        # mysql.help_topic,
+        # 关联任意一张系统表; 一定的是系统表;
+        (SELECT @s := - 1) temp
+        WHERE
+        @s &lt; 30
+        ORDER BY
+        _date
+        ) AS tbl
+        LEFT JOIN (
+        SELECT   count(*) AS totalnum,  DATE(${querys}) createdate
+        FROM cms_member    GROUP BY  createdate  ) AS tbr ON tbl._date = tbr.createdate
+        GROUP BY    tbl._date ;
+    </select>
+        
+    <insert id="insertMember" parameterType="Member">
+        insert into cms_member
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="email != null  and email != ''  ">email,</if>
+			<if test="username != null  and username != ''  ">username,</if>
+			<if test="password != null  and password != ''  ">password,</if>
+			<if test="tel != null  and tel != ''  ">tel,</if>
+			<if test="sex != null  and sex != ''  ">sex,</if>
+			<if test="picture != null  and picture != ''  ">picture,</if>
+			<if test="birthday != null  ">birthday,</if>
+			<if test="sources != null  ">sources,</if>
+			<if test="signature != null  and signature != ''  ">signature,</if>
+			<if test="regitTime != null  ">regit_time,</if>
+			<if test="activeValue != null  ">active_value,</if>
+			<if test="activeGrade != null  and activeGrade != ''  ">active_grade,</if>
+			<if test="grade != null  and grade != ''  ">grade,</if>
+			<if test="arriveTime != null  ">arrive_time,</if>
+			<if test="status != null  and status != ''  ">status,</if>
+			<if test="actCode != null  and actCode != ''  ">act_code,</if>
+			<if test="laterLoginTime != null  ">later_login_time,</if>
+            <if test="freeDowns != null">free_downs,</if>
+
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="email != null  and email != ''  ">#{email},</if>
+			<if test="username != null  and username != ''  ">#{username},</if>
+			<if test="password != null  and password != ''  ">#{password},</if>
+			<if test="tel != null  and tel != ''  ">#{tel},</if>
+			<if test="sex != null  and sex != ''  ">#{sex},</if>
+			<if test="picture != null  and picture != ''  ">#{picture},</if>
+			<if test="birthday != null  ">#{birthday},</if>
+			<if test="sources != null  ">#{sources},</if>
+			<if test="signature != null  and signature != ''  ">#{signature},</if>
+			<if test="regitTime != null  ">#{regitTime},</if>
+			<if test="activeValue != null  ">#{activeValue},</if>
+			<if test="activeGrade != null  and activeGrade != ''  ">#{activeGrade},</if>
+			<if test="grade != null  and grade != ''  ">#{grade},</if>
+			<if test="arriveTime != null  ">#{arriveTime},</if>
+			<if test="status != null  and status != ''  ">#{status},</if>
+			<if test="actCode != null  and actCode != ''  ">#{actCode},</if>
+			<if test="laterLoginTime != null">#{laterLoginTime},</if>
+            <if test="freeDowns != null">#{freeDowns},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateMember" parameterType="Member">
+        update cms_member
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="email != null  and email != ''  ">email = #{email},</if>
+            <if test="username != null  and username != ''  ">username = #{username},</if>
+            <if test="password != null  and password != ''  ">password = #{password},</if>
+            <if test="tel != null  and tel != ''  ">tel = #{tel},</if>
+            <if test="sex != null  and sex != ''  ">sex = #{sex},</if>
+            <if test="picture != null  and picture != ''  ">picture = #{picture},</if>
+            <if test="birthday != null  ">birthday = #{birthday},</if>
+            <if test="sources != null  ">sources = #{sources},</if>
+            <if test="signature != null  and signature != ''  ">signature = #{signature},</if>
+            <if test="regitTime != null  ">regit_time = #{regitTime},</if>
+            <if test="activeValue != null  ">active_value = #{activeValue},</if>
+            <if test="activeGrade != null  and activeGrade != ''  ">active_grade = #{activeGrade},</if>
+            <if test="grade != null  and grade != ''  ">grade = #{grade},</if>
+            <if test="arriveTime != null  ">arrive_time = #{arriveTime},</if>
+            <if test="status != null  and status != ''  ">status = #{status},</if>
+            <if test="actCode != null  and actCode != ''  ">act_code = #{actCode},</if>
+            <if test="laterLoginTime != null  ">later_login_time = #{laterLoginTime},</if>
+            <if test="freeDowns != null">free_downs = #{freeDowns},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteMemberById" parameterType="String">
+        delete from cms_member where id = #{id}
+    </delete>
+	
+    <delete id="deleteMemberByIds" parameterType="String">
+        delete from cms_member where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

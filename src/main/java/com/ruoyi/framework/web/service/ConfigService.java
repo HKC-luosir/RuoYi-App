@@ -1,5 +1,6 @@
 package com.ruoyi.framework.web.service;
 
+import com.ruoyi.framework.config.RuoYiConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.project.system.config.service.IConfigService;
@@ -26,4 +27,9 @@ public class ConfigService
         return configService.selectConfigByKey(configKey);
     }
 
+
+    public String getImgServer()
+    {
+        return RuoYiConfig.getImgServer();
+    }
 }

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.memberSorcesChange.mapper.MemberSorcesChangeMapper">
+    
+    <resultMap type="MemberSorcesChange" id="MemberSorcesChangeResult">
+        <result property="id"    column="id"    />
+        <result property="memberId"    column="member_id"    />
+        <result property="oldSources"    column="old_sources"    />
+        <result property="changeSources"    column="change_sources"    />
+        <result property="laterSources"    column="later_sources"    />
+        <result property="changeTime"    column="change_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+	
+	<sql id="selectMemberSorcesChangeVo">
+        select id, member_id, old_sources, change_sources, later_sources, change_time, remark from cms_member_sorces_change
+    </sql>
+	
+    <select id="selectMemberSorcesChangeList" parameterType="MemberSorcesChange" resultMap="MemberSorcesChangeResult">
+        <include refid="selectMemberSorcesChangeVo"/>
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
+             <if test="oldSources != null "> and old_sources = #{oldSources}</if>
+             <if test="changeSources != null "> and change_sources = #{changeSources}</if>
+             <if test="laterSources != null "> and later_sources = #{laterSources}</if>
+             <if test="changeTime != null "> and change_time = #{changeTime}</if>
+             <if test="remark != null  and remark != '' "> and remark = #{remark}</if>
+         </where>
+    </select>
+    
+    <select id="selectMemberSorcesChangeById" parameterType="String" resultMap="MemberSorcesChangeResult">
+        <include refid="selectMemberSorcesChangeVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMemberSorcesChange" parameterType="MemberSorcesChange">
+        insert into cms_member_sorces_change
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="memberId != null  and memberId != ''  ">member_id,</if>
+			<if test="oldSources != null  ">old_sources,</if>
+			<if test="changeSources != null  ">change_sources,</if>
+			<if test="laterSources != null  ">later_sources,</if>
+			<if test="changeTime != null  ">change_time,</if>
+			<if test="remark != null  and remark != ''  ">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="memberId != null  and memberId != ''  ">#{memberId},</if>
+			<if test="oldSources != null  ">#{oldSources},</if>
+			<if test="changeSources != null  ">#{changeSources},</if>
+			<if test="laterSources != null  ">#{laterSources},</if>
+			<if test="changeTime != null  ">#{changeTime},</if>
+			<if test="remark != null  and remark != ''  ">#{remark},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateMemberSorcesChange" parameterType="MemberSorcesChange">
+        update cms_member_sorces_change
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="memberId != null  and memberId != ''  ">member_id = #{memberId},</if>
+            <if test="oldSources != null  ">old_sources = #{oldSources},</if>
+            <if test="changeSources != null  ">change_sources = #{changeSources},</if>
+            <if test="laterSources != null  ">later_sources = #{laterSources},</if>
+            <if test="changeTime != null  ">change_time = #{changeTime},</if>
+            <if test="remark != null  and remark != ''  ">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteMemberSorcesChangeById" parameterType="String">
+        delete from cms_member_sorces_change where id = #{id}
+    </delete>
+	
+    <delete id="deleteMemberSorcesChangeByIds" parameterType="String">
+        delete from cms_member_sorces_change where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

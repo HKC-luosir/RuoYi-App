@@ -1,0 +1,305 @@
+package com.ruoyi.project.front;
+
+import com.alibaba.fastjson.JSON;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.qq.connect.QQConnectException;
+import com.qq.connect.api.OpenID;
+import com.qq.connect.api.qzone.UserInfo;
+import com.qq.connect.javabeans.AccessToken;
+import com.qq.connect.javabeans.qzone.UserInfoBean;
+import com.qq.connect.oauth.Oauth;
+import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.common.utils.IdGenUtil;
+import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.comment.domain.Comment;
+import com.ruoyi.project.cms.comment.service.ICommentService;
+import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
+import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
+import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
+import com.ruoyi.project.front.utils.MemberUtils;
+import com.ruoyi.project.system.notice.domain.Notice;
+import com.ruoyi.project.system.notice.service.INoticeService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.PrintWriter;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Controller
+@RequestMapping("/f")
+public class QQLoginController {
+
+	private String prefix = "front";
+	
+	private Logger logger = LoggerFactory.getLogger(QQLoginController.class);
+	
+	@Autowired
+	private IMemberOpenidRefService memberOpenidRefService;
+	@Autowired
+	private IMemberService memberService;
+	@Autowired
+	private INoticeService noticeService;
+	@Autowired
+	private ICommentService commentService;
+	@Autowired
+	RedisUtil redisUtil;
+	
+	@RequestMapping("/index.html")
+	public String index(Integer pageNum, Integer pageSize, Notice notice, Model model, HttpServletRequest request) {
+		model.addAttribute("notice", notice);
+		if (pageNum == null)
+			pageNum = 1;
+		if (pageSize == null)
+			pageSize = 5;
+		// 查出所有的项目数据
+		notice.setNoticeType("1");//只查系统通知
+		PageHelper.startPage(pageNum, pageSize,"create_time desc");
+		List<Notice> notices = noticeService.selectNoticeList(notice);
+		PageInfo<Notice> page = new PageInfo<Notice>(notices);
+		model.addAttribute("page", page);
+		model.addAttribute("method", "main_index");
+		//
+		
+		Member currentMember = MemberUtils.currentMember(request);
+		if (currentMember!=null) {
+			String date = DateUtils.dateTime();
+			String redisKey = date+":"+currentMember.getId();
+			Object object = redisUtil.get(redisKey);
+			if (object!=null) {
+				//已经签到了
+				model.addAttribute("haveRegit", true);
+			}else {
+				model.addAttribute("haveRegit", false);
+			}
+		}else {
+			System.out.println("未登录！！");
+			model.addAttribute("haveRegit", false);
+		}
+		
+		return prefix + "/index";
+	}
+	
+	@RequestMapping("/notice/index.html")
+	public String projectSource(Integer pageNum, Integer pageSize, Notice notice, Model model) {
+		model.addAttribute("notice", notice);
+		if (pageNum == null)
+			pageNum = 1;
+		if (pageSize == null)
+			pageSize = 10;
+		// 查出所有的项目数据
+		PageHelper.startPage(pageNum, pageSize,"create_time desc");
+		List<Notice> notices = noticeService.selectNoticeList(notice);
+		PageInfo<Notice> page = new PageInfo<Notice>(notices);
+		model.addAttribute("page", page);
+		model.addAttribute("method", "notice_index");
+		return prefix + "/notice/index";
+	}
+	
+	@GetMapping("/notice/detail/{id}.html")
+	public String detail(Model model, @PathVariable("id") Long id) {
+		Notice selectNoticeById = null;
+		List<Comment> selectCommentList = null;
+		
+		Map<Object, Object> hmget = redisUtil.hmget("notices:"+id);
+		if (hmget!=null && hmget.size()>0) {
+			selectNoticeById = JSON.parseObject(hmget.get("entity").toString(), Notice.class);
+			selectCommentList = JSON.parseArray(hmget.get("commonts").toString(), Comment.class);
+		}else {
+			//查出文章详情
+			selectNoticeById = noticeService.selectNoticeById(id);
+			//查出所有审核通过的评论
+			Comment queryComment = new Comment();
+			queryComment.setAuditType("1");
+			queryComment.setTableName("sys_notice");
+			queryComment.setTableId(id+"");
+			selectCommentList = commentService.selectCommentList(queryComment);
+			//将记录缓存2小时
+			Map<String, Object> map = new HashMap<String, Object>();
+			map.put("entity", JSON.toJSONString(selectNoticeById));
+			map.put("commonts", JSON.toJSONString(selectCommentList));
+			redisUtil.hmset("notices:"+id, map,60*60*2);
+		}
+		//缓存浏览量
+		Integer lookNums = 0;
+		Object hget = redisUtil.hget("lookNum:notice", selectNoticeById.getNoticeId()+"");
+		if (hget!=null) {
+			lookNums = Integer.parseInt(hget.toString());
+		}else {
+			lookNums = selectNoticeById.getLookNum();
+		}
+		redisUtil.hset("lookNum:notice", selectNoticeById.getNoticeId()+"", lookNums+1);
+		selectNoticeById.setLookNum(lookNums+1);
+		//响应数据到页面显示
+		model.addAttribute("notice", selectNoticeById);
+		model.addAttribute("commentList", selectCommentList);
+		return prefix + "/notice/detail";
+	}
+	
+	
+	/**
+     * qq登录 带参数发送服务器
+     * @param request
+     * @param response
+     * @throws Exception
+     */
+	
+	@RequestMapping("/qqLogin")
+    public void qqLogin(HttpServletRequest request, HttpServletResponse response)throws Exception{
+        response.setContentType("text/html;charset=utf-8");
+        try {
+        	//缓存当前页面路径，方便登录成功后回调
+			String referer = request.getHeader("referer");
+			request.getSession().setAttribute("befor_login_url",referer);
+			//调用QQ授权登录
+			String authorizeURL = new Oauth().getAuthorizeURL(request);
+			response.sendRedirect(authorizeURL);
+        } catch (QQConnectException e) {
+            e.printStackTrace();
+        }
+    }
+	
+	@RequestMapping("/qqLoginTest")
+    public String qqLoginTest(HttpServletRequest request, HttpServletResponse response)throws Exception{
+	 
+		 Member selectMemberById = memberService.selectMemberById("03A61DB986A14FC1B3AC7B76D6993BCE");
+		 request.getSession().setAttribute("member", selectMemberById);
+		Object befor_login_url = request.getSession().getAttribute("befor_login_url");
+		if (befor_login_url!=null){
+			request.getSession().removeAttribute("befor_login_url");
+			return "redirect:"+befor_login_url.toString();
+		}else{
+			return "redirect:/f/index.html";
+		}
+    }
+	 
+	
+	 /**
+     * 回调
+     * @param request
+     * @param response
+     * @throws Exception
+     */
+    @RequestMapping("/getQQUserInfo")
+    public String getQQUserInfo(HttpServletRequest request, HttpServletResponse response)throws Exception{
+        response.setContentType("text/html; charset=utf-8");
+        PrintWriter out = response.getWriter();
+        try {
+            AccessToken accessTokenObj = (new Oauth()).getAccessTokenByRequest(request);
+            String accessToken   = null,
+                    openID        = null;
+            long tokenExpireIn = 0L;
+            if (accessTokenObj.getAccessToken().equals("")) {
+//                我们的网站被CSRF攻击了或者用户取消了授权
+//                做一些数据统计工作
+                logger.info("授权失败");
+            } else {
+                accessToken = accessTokenObj.getAccessToken();
+                tokenExpireIn = accessTokenObj.getExpireIn();
+                request.getSession().setAttribute("demo_access_token", accessToken);
+                request.getSession().setAttribute("demo_token_expirein", String.valueOf(tokenExpireIn));
+                // 利用获取到的accessToken 去获取当前用的openid -------- start
+                OpenID openIDObj =  new OpenID(accessToken);
+                openID = openIDObj.getUserOpenID();
+                MemberOpenidRef selectMemberOpenidRefByOpenId = memberOpenidRefService.selectMemberOpenidRefByOpenId(openID);
+                if (selectMemberOpenidRefByOpenId!=null) {
+					//
+                	logger.info("已经注册");
+                	Member member = memberService.selectMemberById(selectMemberOpenidRefByOpenId.getMemberId());
+                	if ("1".equals(member.getStatus())) {
+                		member.setLaterLoginTime(new Date());
+                    	if (member.getActiveValue()!=null) {
+    						member.setActiveValue(member.getActiveValue()+1);
+    					}else {
+    						member.setActiveValue(1);
+    					}
+                    	memberService.updateMember(member);
+                    	request.getSession().setAttribute("member", member);
+					}else {
+						
+					}
+                	
+				}else {
+					logger.info("未注册！");
+					UserInfo qzoneUserInfo = new UserInfo(accessToken, openID);
+	                UserInfoBean userInfoBean = qzoneUserInfo.getUserInfo();
+	                if (userInfoBean.getRet() == 0) {
+	                    Member inserMember = new Member();
+						inserMember.setUsername(userInfoBean.getNickname());
+						inserMember.setSex(userInfoBean.getGender());
+						String avatarURL100 = userInfoBean.getAvatar().getAvatarURL100().replace("http://","https://");
+						inserMember.setPicture(avatarURL100);
+						inserMember.setSources(0);
+						inserMember.setStatus("1");
+						inserMember.setRegitTime(new Date());
+						inserMember.setGrade("0");
+						inserMember.setId(IdGenUtil.UUID());
+						inserMember.setLaterLoginTime(new Date());
+						inserMember.setActiveValue(1);
+						inserMember.setActiveGrade("LV1");
+						inserMember.setFreeDowns(0);//设置默认的免费下载次数为0
+						memberService.insertMember(inserMember);
+						//插入关系表
+						MemberOpenidRef insertMemberOpenidRef = new MemberOpenidRef();
+						insertMemberOpenidRef.setOpenId(openID);
+						insertMemberOpenidRef.setMemberId(inserMember.getId());
+						insertMemberOpenidRef.setType("1");
+						insertMemberOpenidRef.setId(IdGenUtil.UUID());
+						memberOpenidRefService.insertMemberOpenidRef(insertMemberOpenidRef);
+						//
+						request.getSession().setAttribute("member", inserMember);
+	                } else {
+	                    out.println("很抱歉，我们没能正确获取到您的信息，原因是： " + userInfoBean.getMsg());
+	                }
+				}
+				Object befor_login_url = request.getSession().getAttribute("befor_login_url");
+				if (befor_login_url!=null){
+					request.getSession().removeAttribute("befor_login_url");
+					return "redirect:"+befor_login_url.toString();
+				}else{
+					return "redirect:/f/index.html";
+				}
+            }
+        } catch (QQConnectException e) {
+        }
+        
+        return "redirect:/f/index.html";
+    }
+    
+    
+	@RequestMapping(value = "flogout")
+	public String logout(HttpServletRequest request) {
+		request.getSession().removeAttribute("member");
+		return "redirect:/f/index.html";
+	}
+    
+    /**
+	 * qq登录回调地址
+	 * @param
+	 * @return
+	 */
+	/*
+	 * @RequestMapping(value = "getQQUserInfo") public String getQQUserInfo(Model
+	 * model) { return "front/reback"; }
+	 */
+	
+	
+	@ResponseBody
+	@RequestMapping(value = "login")
+	public Map<String, String> login(@RequestBody String req,HttpServletRequest request) {
+		Map<String, String> map = new HashMap<String, String>();
+		System.out.println(req);
+		map.put("code", "1");
+		return map;
+	}
+}

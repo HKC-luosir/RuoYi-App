@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.memberMsgInfo.mapper.MemberMsgInfoMapper">
+    
+    <resultMap type="MemberMsgInfo" id="MemberMsgInfoResult">
+        <result property="id"    column="id"    />
+        <result property="sendUser"    column="send_user"    />
+        <result property="sendTime"    column="send_time"    />
+        <result property="sendMsg"    column="send_msg"    />
+        <result property="receiveUser"    column="receive_user"    />
+        <result property="isRead"    column="is_read"    />
+        <result property="readTime"    column="read_time"    />
+        <result property="isSys"    column="is_sys"    />
+    </resultMap>
+	
+	<sql id="selectMemberMsgInfoVo">
+        select id, send_user, send_time, send_msg, receive_user, is_read, read_time, is_sys from cms_member_msg_info
+    </sql>
+	
+    <select id="selectMemberMsgInfoList" parameterType="MemberMsgInfo" resultMap="MemberMsgInfoResult">
+        <include refid="selectMemberMsgInfoVo"/>
+        <where>  
+            <if test="id != null "> and id = #{id}</if>
+             <if test="sendUser != null  and sendUser != '' "> and send_user = #{sendUser}</if>
+             <if test="sendTime != null "> and send_time = #{sendTime}</if>
+             <if test="sendMsg != null  and sendMsg != '' "> and send_msg = #{sendMsg}</if>
+             <if test="receiveUser != null  and receiveUser != '' "> and receive_user = #{receiveUser}</if>
+             <if test="isRead != null  and isRead != '' "> and is_read = #{isRead}</if>
+             <if test="readTime != null "> and read_time = #{readTime}</if>
+             <if test="isSys != null  and isSys != '' "> and is_sys = #{isSys}</if>
+         </where>
+    </select>
+    
+    <select id="selectMemberMsgInfoById" parameterType="Integer" resultMap="MemberMsgInfoResult">
+        <include refid="selectMemberMsgInfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMemberMsgInfo" parameterType="MemberMsgInfo">
+        insert into cms_member_msg_info
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  ">id,</if>
+			<if test="sendUser != null  and sendUser != ''  ">send_user,</if>
+			<if test="sendTime != null  ">send_time,</if>
+			<if test="sendMsg != null  and sendMsg != ''  ">send_msg,</if>
+			<if test="receiveUser != null  and receiveUser != ''  ">receive_user,</if>
+			<if test="isRead != null  and isRead != ''  ">is_read,</if>
+			<if test="readTime != null  ">read_time,</if>
+			<if test="isSys != null  and isSys != ''  ">is_sys,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  ">#{id},</if>
+			<if test="sendUser != null  and sendUser != ''  ">#{sendUser},</if>
+			<if test="sendTime != null  ">#{sendTime},</if>
+			<if test="sendMsg != null  and sendMsg != ''  ">#{sendMsg},</if>
+			<if test="receiveUser != null  and receiveUser != ''  ">#{receiveUser},</if>
+			<if test="isRead != null  and isRead != ''  ">#{isRead},</if>
+			<if test="readTime != null  ">#{readTime},</if>
+			<if test="isSys != null  and isSys != ''  ">#{isSys},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateMemberMsgInfo" parameterType="MemberMsgInfo">
+        update cms_member_msg_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sendUser != null  and sendUser != ''  ">send_user = #{sendUser},</if>
+            <if test="sendTime != null  ">send_time = #{sendTime},</if>
+            <if test="sendMsg != null  and sendMsg != ''  ">send_msg = #{sendMsg},</if>
+            <if test="receiveUser != null  and receiveUser != ''  ">receive_user = #{receiveUser},</if>
+            <if test="isRead != null  and isRead != ''  ">is_read = #{isRead},</if>
+            <if test="readTime != null  ">read_time = #{readTime},</if>
+            <if test="isSys != null  and isSys != ''  ">is_sys = #{isSys},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+
+    <update id="updateMemberMsgInfoByReceiveUser" parameterType="MemberMsgInfo">
+        update cms_member_msg_info SET is_read = "Y",read_time = CURRENT_TIMESTAMP()
+        where is_read = 'N' and receive_user = #{receiveUser}
+    </update>
+
+	<delete id="deleteMemberMsgInfoById" parameterType="Integer">
+        delete from cms_member_msg_info where id = #{id}
+    </delete>
+	
+    <delete id="deleteMemberMsgInfoByIds" parameterType="String">
+        delete from cms_member_msg_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <delete id="deleteMemberMsgInfoByMember" parameterType="MemberMsgInfo">
+        delete from cms_member_msg_info
+        <where>
+            <if test="id != null "> and id = #{id}</if>
+            <if test="sendUser != null  and sendUser != '' "> and send_user = #{sendUser}</if>
+            <if test="receiveUser != null  and receiveUser != '' "> and receive_user = #{receiveUser}</if>
+        </where>
+
+    </delete>
+
+
+    <select id="contTotal" parameterType="String" resultType="java.lang.Integer">
+
+        select count(*) total from cms_member_msg_info where is_read = 'N' and  receive_user = #{receiveUser}
+
+    </select>
+    
+</mapper>

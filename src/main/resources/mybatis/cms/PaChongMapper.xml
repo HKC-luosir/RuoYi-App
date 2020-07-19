@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.projectSource.mapper.PaChongMapper">
+
+    <select id="findList" resultType="com.ruoyi.project.cms.projectSource.domain.ProjectSource">
+
+        select id,title,content as fuctionContent,download_url skyDrivePath,is_publish isSys from article where is_publish = '0'
+
+    </select>
+
+    <update id="updateStaus" parameterType="java.lang.String">
+        update article set is_publish = '1' where id = #{id}
+    </update>
+    
+</mapper>

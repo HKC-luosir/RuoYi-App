@@ -30,6 +30,8 @@ public class Notice extends BaseEntity
     /** 公告状态（0正常 1关闭） */
     private String status;
 
+    private Integer lookNum;
+
     public Long getNoticeId()
     {
         return noticeId;
@@ -80,6 +82,14 @@ public class Notice extends BaseEntity
     public String getStatus()
     {
         return status;
+    }
+
+    public Integer getLookNum() {
+        return lookNum;
+    }
+
+    public void setLookNum(Integer lookNum) {
+        this.lookNum = lookNum;
     }
 
     @Override

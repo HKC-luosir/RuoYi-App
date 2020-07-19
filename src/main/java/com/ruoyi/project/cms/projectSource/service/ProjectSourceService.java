@@ -1,0 +1,78 @@
+package com.ruoyi.project.cms.projectSource.service;
+
+import com.alibaba.fastjson.JSON;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
+import com.ruoyi.project.cms.projectSource.domain.ProjectType;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 项目源码 服务层
+ * 
+ * @author shiling_deng
+ * @date 2019-07-25
+ */
+@Service("projectSource")
+public class ProjectSourceService{
+	
+	@Autowired
+	IProjectSourceService projectSourceService;
+	@Autowired
+	IProjectTypeService projectTypeService;
+
+	@Autowired
+	RedisUtil redisUtil;
+	
+	/**
+	 * 
+	 * @return
+	 */
+	public List<ProjectSource> getProjectSources(Integer pageSize,String orderBy){
+		//定义接收返回的数据集合
+		List<ProjectSource> reList = new ArrayList<ProjectSource>();
+		//先从缓存获取数据，缓存没有再从数据库获取数据
+		Object object = redisUtil.get("adproright:"+orderBy);
+		if (object!=null) {
+			reList = JSON.parseArray(object.toString(), ProjectSource.class);
+		}else {
+			ProjectSource querProjectSource = new ProjectSource();
+			querProjectSource.setAuditType("1");
+			PageHelper.startPage(1, pageSize,orderBy);
+			List<ProjectSource> selectProjectSourceList = projectSourceService.selectProjectSourceList(querProjectSource);
+			PageInfo<ProjectSource> pageInfo = new PageInfo<ProjectSource>(selectProjectSourceList);
+			reList = pageInfo.getList();
+			//将数据缓存2小时
+			redisUtil.set("adproright:"+orderBy, JSON.toJSONString(reList), 60*60*2);
+		}
+		return reList;
+	}
+
+	public int getCountByAudit(){
+		return projectSourceService.getCountByAudit();
+	}
+
+
+	/**
+	 * 获取所有的父级类目 头部展示
+	 * @return
+	 */
+	public List<ProjectType> getTypes(long parentId){
+		ProjectType projectType = new ProjectType();
+		projectType.setParentId(parentId);
+		projectType.setIsTop("Y");
+		List<ProjectType> projectTypes = projectTypeService.selectProjectTypeList(projectType);
+		return projectTypes;
+	}
+
+	public String getTypeName(long id){
+		ProjectType projectType = projectTypeService.selectProjectTypeById(id);
+		String name = projectTypeService.selectProjectTypeById(projectType.getParentId()).getName();
+		return name;
+	}
+}

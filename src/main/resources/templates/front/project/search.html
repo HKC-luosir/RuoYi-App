@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block
+	th:include="front_include :: fheader('DEMO程序园|java毕业设计|源码|javaweb项目|ssm项目设计|springboot程序设计')" />
+<meta name="keywords"
+	content="demo程序园,毕设，java毕业设计,java视频教程，java教程视频，java视频下载,java资料,java面试,面试宝典">
+<meta name="description"
+	content="DEMO程序园-专业定做javaweb毕业设计-课程设计-学生设计-管理系统-h5开发等程序-专注于分享DEMO程序-传播java技术。 ">
+<div th:replace="front_include::web_show_js"></div>
+<!-- 引入百度自动推广js -->
+
+
+	<style>
+		.fly-list li{
+			height: 60px;
+			padding: 15px 15px 15px 15px;
+		}
+	</style>
+</head>
+<body>
+	<th:block th:include="front_include :: front_header" />
+	<br>
+	<div class="layui-container">
+		<div class="layui-row layui-col-space15">
+			<div class="layui-col-md8">
+				<form id="searchForm" action="/f/projects/search.html" method="post">
+					<input id="pageNo" name="pageNo" type="hidden"
+						   th:value="${pageNo}" />
+					<div class="layui-card">
+						<div class="layui-card-header">全站检索</div>
+						<div class="layui-card-body">
+							<div class="layui-row">
+								<div class="layui-col-md10 layui-col-xs9 layui-col-sm9">
+									<input type="text" id="query_q" name="q"
+										   th:value="${q}" autocomplete="off"
+										   class="layui-input" placeholder="请输入标题关键字"
+										   style="height: 30px; border-radius: 9px;">
+								</div>
+								<div class="layui-col-md2 layui-col-xs2 layui-col-sm3">
+									<input type="button" th:onclick="'javascript:page(1)'"
+										   class="layui-btn layui-btn-radius layui-btn-sm"
+										   value="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;搜索&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ">
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</form>
+
+				<br>
+
+				<div class="fly-panel">
+					<div th:if="${total!=0}" class="fly-panel-title fly-filter">
+						<a>查询结果：&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: red;" th:if="${total!=0}">共查询到<b th:text="${total}"></b>条记录！总共<b th:text="${totalPage}"></b>页</span></a>
+					</div>
+					<div th:if="${total==0}" class="fly-panel-title fly-filter">
+						<p th:if="${q!=null}">关键字<b style="color: red">“[[${q}]]”</b>未查询到相关内容，我们为您推荐了相关内容：</p>
+						<p th:if="${q==null}">请输入关键字查询，以下是我们为您推荐的相关内容：</p>
+					</div>
+					<ul class="fly-list">
+						<li th:if="${total!=0}" th:each="projectScorce:${list}">
+							<h2>
+								<!--<a class="layui-badge"
+									th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">资讯</a>-->
+								<a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
+									th:utext="${projectScorce.title}"
+									th:title="${projectScorce.title}">基于 layui 的极简社区页面模版</a>
+							</h2>
+							<div class="fly-list-info">
+								<a href="javascript:void(0)" link> <cite th:text="${@memberService.getById(projectScorce.memberId).username}">DEMO程序园</cite></a> <span
+									th:text="${#dates.format(projectScorce.createDate, 'yyyy-MM-dd')}">刚刚</span>
+							</div>
+							<div class="fly-list-info" th:utext="${projectScorce.projectContent}"></div>
+							<div class="fly-list-badge"></div>
+						</li>
+
+						<!--没有查询到结果，推荐相关数据-->
+						<li th:if="${total==0}" th:each="projectScorce:${@projectSource.getProjectSources(10,'downloads desc')}">
+							<h2>
+								<!--<a class="layui-badge"
+									th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">资讯</a>-->
+								<a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
+								   th:utext="${projectScorce.title}"
+								   th:title="${projectScorce.title}">基于 layui 的极简社区页面模版</a>
+							</h2>
+							<div class="fly-list-info">
+								<a href="javascript:void(0)" link> <cite th:text="${@memberService.getById(projectScorce.memberId).username}">DEMO程序园</cite></a> <span
+									th:text="${#dates.format(projectScorce.createDate, 'yyyy-MM-dd')}">刚刚</span>
+							</div>
+							<div class="fly-list-info" th:utext="${projectScorce.projectContent}"></div>
+							<div class="fly-list-badge"></div>
+						</li>
+
+					</ul>
+
+					<hr>
+					<div th:if="${total!=0}" style="text-align: center;">
+						<div class="laypage-main">
+							<a href="javascript:void(0);" class="laypage-first" title="首页" th:if="${pageNo > 1 }"
+							   th:onclick="'javascript:page(1)'">首页</a> <a
+								href="javascript:void(0);" class="laypage-prev"
+								th:if="${pageNo > 1 }"
+								th:onclick="'javascript:page('+${pageNo-1}+')'">上一页</a>
+							<!--<a
+                                href="javascript:void(0);"
+                                th:each="page_Num:${page.navigatepageNums }"
+                                th:class="${page_Num == page.pageNum ? 'laypage-curr':''}"
+                                th:text="${page_Num }" th:id="${page_Num }"
+                                onclick="page(this.id)">1</a> -->
+							<a href="javascript:void(0);" class="laypage-curr" th:text="${pageNo }"></a>
+							<a
+									href="javascript:void(0);" class="laypage-next"
+									th:if="${totalPage > pageNo }"
+									th:onclick="'javascript:page('+${pageNo+1}+')'">下一页</a>
+							<a href="javascript:void(0);"
+							   class="laypage-last" title="尾页" th:if="${totalPage > pageNo }"
+							   th:onclick="'javascript:page('+${totalPage}+')'">尾页</a>
+						</div>
+					</div>
+				</div>
+
+
+
+			</div>
+
+			<div class="layui-col-md4">
+
+				<!--<div class="fly-panel">
+					<h3 class="fly-panel-title">推荐阅读</h3>
+					<ul class="fly-panel-main fly-list-static">
+						<li th:each="adhref:${@adHref.getAdHrefs('3',5)}"><a th:href="${adhref.href}"  target="_blank" th:text="${adhref.name}" th:title="${adhref.name}"></a></li>
+					</ul>
+				</div>-->
+
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">最新发布</dt>
+
+					<dd th:each="project:${@projectSource.getProjectSources(10,'create_date desc')}">
+						<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}"  rel="tag" target="_blank" th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+						<span><i th:text="${#dates.format(project.createDate, 'yyyy-MM-dd')}">15</i></span>
+					</dd>
+				</dl>
+
+				<div class="fly-panel" style="padding: 20px 0; text-align: center;">
+					<img src="../../res/images/weixin.jpg"
+						th:src="@{/front/img/weixin.jpg}" style="max-width: 100%;"
+						alt="layui">
+					<p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
+				</div>
+
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">最新源码</dt>
+					
+					<dd th:each="project:${@projectSource.getProjectSources(10,'create_date desc')}">
+			          <a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}"  rel="tag" target="_blank" th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+			          <span><i th:text="${#dates.format(project.createDate, 'yyyy-MM-dd')}">15</i></span>
+			        </dd>
+				</dl>
+
+				<div class="fly-panel fly-link">
+					<h3 class="fly-panel-title">友情链接</h3>
+					<dl class="fly-panel-main">
+						<dd th:each="adhref:${@adHref.getAdHrefs('2',5)}">
+							<a th:href="${adhref.href}" target="_blank"
+								th:text="${adhref.name}" th:title="${adhref.name}">layui</a>
+						<dd>
+					</dl>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="front_include::ffooter"></div>
+	<script>
+		layui.use('carousel', function() {
+			var carousel = layui.carousel;
+			//建造实例
+			var ins = carousel.render({
+				elem : '#FLY_topline',
+				width : '100%' //设置容器宽度
+				,
+				arrow : 'always' //始终显示箭头
+			//,anim: 'updown' //切换动画方式
+			});
+			ins.reload({
+				elem : '#FLY_topline',
+				width : '100%' //设置容器宽度
+				,
+				arrow : 'always' //始终显示箭头
+			});
+		});
+	</script>
+
+
+	<script type="text/javascript">
+		function page(n) {
+			$("#pageNo").val(n);
+			$("#searchForm").submit();
+			return false;
+		}
+	</script>
+
+</body>
+
+</html>

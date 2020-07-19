@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:include="include :: fheader('我的消息')" />
+</head>
+<body>
+	<!-- 引入公共头部 -->
+	<th:block th:include="front_include :: front_header" />
+
+	<div class="layui-container fly-marginTop fly-user-main">
+		<!-- 引入用户菜单 -->
+		<th:block th:include="front_include :: user_menu" />
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+
+		<div class="fly-panel fly-panel-user" pad20>
+
+			<form id="searchForm" th:action="@{/f/user/myMsgs}" method="post">
+				<input id="pageNum" name="pageNum" type="hidden" th:value="${page.pageNum}" />
+				<input id="pageSize" name="pageSize" type="hidden" th:value="10" />
+			</form>
+
+			<div class="layui-tab layui-tab-brief" lay-filter="user" id="LAY_msg" style="margin-top: 15px;">
+				<button class="layui-btn layui-btn-danger" id="del_all">清空全部消息</button>
+				<input type="hidden" th:value="${page.total}" id="msgTotal">
+				<div id="LAY_minemsg" style="margin-top: 10px;">
+					<!--<div class="fly-none">您暂时没有最新消息</div>-->
+					<ul class="mine-msg"  th:if="${page.total>0}">
+						<li data-id="123"  th:each="msgInfo:${page.list}">
+							<blockquote class="layui-elem-quote" th:utext="${msgInfo.sendMsg}">
+							</blockquote>
+							<p><span th:text="${#dates.format(msgInfo.sendTime, 'yyyy-MM-dd HH:mm:ss')}">1小时前</span><a th:href="@{'/f/user/delMsgs?id='+${msgInfo.id}}" class="layui-btn layui-btn-small layui-btn-danger fly-delete">删除</a></p>
+						</li>
+					</ul>
+
+					<ul class="mine-msg"  th:if="${page.total==0}">
+						<li data-id="123">
+							<blockquote class="layui-elem-quote">
+								暂无任何记录，快去逛逛网站吧！
+							</blockquote>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="layui-tab layui-tab-brief" lay-filter="user" th:if="${page.total>0}">
+				<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-tab-item layui-show">
+						<div id="LAY_page">
+							<div class="laypage-main">
+	
+								<a href="javascript:void(0);" class="laypage-first" title="首页"
+									th:onclick="'javascript:page(1)'">首页</a> <a
+									href="javascript:void(0);" class="laypage-prev"
+									th:if="${page.hasPreviousPage }"
+									th:onclick="'javascript:page('+${page.pageNum-1}+')'">上一页</a> <a
+									href="javascript:void(0);"
+									th:each="page_Num:${page.navigatepageNums }"
+									th:class="${page_Num == page.pageNum ? 'laypage-curr':''}"
+									th:text="${page_Num }" th:id="${page_Num }" onclick="page(this.id)">1</a>
+								<a href="javascript:void(0);" class="laypage-last" title="尾页"
+									th:onclick="'javascript:page('+${page.pages}+')'">尾页</a> <a
+									href="javascript:void(0);" class="laypage-next"
+									th:if="${page.hasNextPage }"
+									th:onclick="'javascript:page('+${page.pageNum+1}+')'">下一页</a>
+							</div>
+						</div>
+					</div>
+					<div class="layui-tab-item">
+						<ul class="mine-view jie-row">
+							<li><a class="jie-title" href="../jie/detail.html"
+								target="_blank">基于 layui 的极简社区页面模版</a> <i>收藏于23小时前</i></li>
+						</ul>
+						<div id="LAY_page1"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="include::ffooter"></div>
+	
+	<script type="text/javascript">
+	function page(n) {
+		$("#pageNum").val(n);
+		$("#searchForm").submit();
+		return false;
+	}
+
+	//Demo
+	layui.use(["layer","form"], function() {
+		var layer = layui.layer;
+
+		$('#del_all').on('click',function(){
+			var total = $("#msgTotal").val();
+			if (total>0) {
+				layer.confirm('确定要删除所有信息吗?', function () {
+					window.location.href = "/f/user/delMsgs"
+				});
+			}else{
+				layer.msg("没有消息可以删除了！")
+			}
+
+		});
+
+	})
+
+	</script>
+</body>
+</html>

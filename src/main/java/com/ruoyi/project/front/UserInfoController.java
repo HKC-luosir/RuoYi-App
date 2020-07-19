@@ -1,0 +1,332 @@
+package com.ruoyi.project.front;
+
+import com.alibaba.fastjson.JSON;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.EmailUtil;
+import com.ruoyi.common.utils.IdGenUtil;
+import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
+import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
+import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
+import com.ruoyi.project.cms.downloadRecords.service.IDownloadRecordsService;
+import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
+import com.ruoyi.project.cms.memberMsgInfo.domain.MemberMsgInfo;
+import com.ruoyi.project.cms.memberMsgInfo.service.IMemberMsgInfoService;
+import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
+import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
+import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
+import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
+import com.ruoyi.project.front.utils.MemberUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 前端源码控制类
+ * 
+ * @author Administrator
+ *
+ */
+@Controller
+@RequestMapping("/f/user")
+public class UserInfoController {
+
+	private String prefix = "front/user";
+
+	@Autowired
+	private IMemberService memberService;
+	@Autowired
+	private ICollectInfoService collectInfoService;
+
+	@Autowired
+	private IDownloadRecordsService downloadRecordsService;
+	@Autowired
+	private IMemberSorcesChangeService memberSorcesChangeService;
+	@Autowired
+	private IProjectSourceService projectSourceService;
+	@Autowired
+	private IMemberMsgInfoService memberMsgInfoService;
+
+	@GetMapping()
+	public String projectSource(Model model) {
+		model.addAttribute("user_method", "user_info");
+		return prefix + "/userInfo";
+	}
+
+	/**
+	 * 更新基本信息
+	 * 
+	 * @param reqString
+	 * @return
+	 */
+	@RequestMapping("/updateUserInfo")
+	@ResponseBody
+	public Map<String, Object> index(@RequestBody String reqString, HttpServletRequest request) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		try {
+			Member member = JSON.parseObject(reqString, Member.class);
+			memberService.updateMember(member);
+			Member selectMemberById = memberService.selectMemberById(member.getId());
+			request.getSession().setAttribute("member", selectMemberById);
+			map.put("code", 1);
+		} catch (Exception e) {
+			e.printStackTrace();
+			map.put("code", 500);
+			map.put("msg", "服务异常");
+		}
+		return map;
+	}
+
+	/**
+	 * 我的下载
+	 * 
+	 * @param model
+	 * @param request
+	 * @return
+	 */
+
+	@RequestMapping("/myDownLoads")
+	public String myDownLoads(Model model, Integer pageNum, Integer pageSize, DownloadRecords downloadRecords, HttpServletRequest request) {
+		model.addAttribute("user_method", "user_down");
+		Member currentMember = MemberUtils.currentMember(request);
+		downloadRecords.setMemberId(currentMember.getId());
+		pageNum = (pageNum!=null?pageNum:1);
+		pageSize = (pageSize!=null?pageSize:10);
+		PageHelper.startPage(pageNum, pageSize,"down_time desc");
+		List<DownloadRecords> selectDownloadRecordsList = downloadRecordsService
+				.selectDownloadRecordsList(downloadRecords);
+		PageInfo<DownloadRecords> page = new PageInfo<DownloadRecords>(selectDownloadRecordsList);
+		model.addAttribute("page", page);
+		return prefix + "/myDownLoads";
+	}
+	
+	/**
+	 * 用户充值
+	 * @param model
+	 * @return
+	 */
+	@GetMapping("/userPay")
+	public String userPay(Model model) {
+		model.addAttribute("user_method", "user_pay");
+		model.addAttribute("method","user_pay");
+		return prefix + "/userPay";
+	}
+	
+	/**
+	 * 我的搜藏信息--分页查询
+	 * @param model
+	 * @param pageNum
+	 * @param pageSize
+	 * @param collectInfo
+	 * @param request
+	 * @return
+	 */
+	@RequestMapping("/myCollect")
+	public String myCollect(Model model, Integer pageNum, Integer pageSize, CollectInfo collectInfo, HttpServletRequest request) {
+		model.addAttribute("user_method", "my_collect");
+		Member currentMember = MemberUtils.currentMember(request);
+		collectInfo.setMemberId(currentMember.getId());
+		pageNum = (pageNum!=null?pageNum:1);
+		pageSize = (pageSize!=null?pageSize:10);
+		PageHelper.startPage(pageNum, pageSize,"collect_time desc");
+		List<CollectInfo> selectCollectInfoList = collectInfoService.selectCollectInfoList(collectInfo);
+		PageInfo<CollectInfo> page = new PageInfo<CollectInfo>(selectCollectInfoList);
+		model.addAttribute("page", page);
+		return prefix + "/myCollects";
+	}
+
+
+	/**
+	 * 邮箱绑定
+	 * @param email 绑定的邮箱
+	 * @param request 请求
+	 * @return
+	 */
+	@RequestMapping("/sendCode")
+	@ResponseBody
+	public Map<String, Object> sendCode(String email, HttpServletRequest request) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		try {
+			Member currentMember = MemberUtils.currentMember(request);
+			if (StringUtils.isEmpty(currentMember.getActCode())){
+				//生成4位随机验证码
+				String randomCode = IdGenUtil.getRandomCode(4);
+				currentMember.setActCode(randomCode);//保存随机验证码
+				//发送验证码到绑定的邮箱
+				boolean type = new EmailUtil().sendEmail("DEMO程序园邮箱绑定操作", "您正在进行DEMO程序园邮箱绑定操作，验证码为："+randomCode+";如不是本人操作，忽略本邮件即可。", email);
+				request.getSession().setAttribute("member", currentMember);
+				if (type){
+					map.put("code", 1);
+					map.put("msg", "验证码发送成功，请注意查收。");
+				}else{
+					map.put("code", 500);
+					map.put("msg", "发送邮件失败，请确保输入的是合法且可用的邮箱地址。");
+				}
+			}else {
+				map.put("code", 1);
+				map.put("msg", "验证码已发送至邮箱，请注意查收。");
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+
+		}
+		return map;
+	}
+
+	/**
+	 * 验证验证码
+	 * @param code
+	 * @param email
+	 * @param request
+	 * @return
+	 */
+	@RequestMapping("/checkCode")
+	@ResponseBody
+	public Map<String, Object> checkCode(String code,String email, HttpServletRequest request) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		try {
+			Member currentMember = MemberUtils.currentMember(request);
+			if (code.equals(currentMember.getActCode())){
+				currentMember.setEmail(email);
+				currentMember.setActCode("isBind");
+				currentMember.setSources(currentMember.getSources()+20);//更新积分
+				memberService.updateMember(currentMember);
+				request.getSession().setAttribute("member", currentMember);
+				//保存积分变更记录
+				MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
+				memberSorcesChange.setMemberId(currentMember.getId());
+				memberSorcesChange.setOldSources(currentMember.getSources()-20);
+				memberSorcesChange.setChangeSources(20);
+				memberSorcesChange.setLaterSources(currentMember.getSources());
+				memberSorcesChange.setChangeTime(new Date());
+				memberSorcesChange.setRemark("绑定邮箱赠送积分。");
+				memberSorcesChange.setId(IdGenUtil.UUID());
+				memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
+				map.put("code", 1);
+			}else {
+				map.put("code", 500);
+				map.put("msg", "验证码不匹配");
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			map.put("code", 500);
+			map.put("msg", "服务异常");
+		}
+		return map;
+	}
+
+
+	/**
+	 * 发布源码界面
+	 * @param model
+	 * @return
+	 */
+	@GetMapping("/publishCode")
+	public String publishCode(Model model) {
+		model.addAttribute("user_method", "publishCode");
+		return prefix + "/publishCode";
+	}
+
+	/**
+	 *
+	 * 提交源码
+	 *
+	 * @param projectSource
+	 * @param request
+	 * @return
+	 */
+	@RequestMapping("/saveCode")
+	@ResponseBody
+	public Map<String, Object> saveCode(@RequestBody ProjectSource projectSource, HttpServletRequest request) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		try {
+			//设置默认的参数
+			projectSource.setMainPic("http://img.democxy.com/upload/image/default.jpg");//设置默认的主图
+			projectSource.setLookNum(0);//初始化浏览量
+			projectSource.setDownloadIntegral(50);//设置下载积分
+			projectSource.setDownloads(0);//设置下载次数
+			projectSource.setCreateDate(new Date());//设置发布时间
+			projectSource.setIsCheck("N");//是否验证  没有
+			projectSource.setIsRecommend("N");//是否推荐
+			projectSource.setAuditType("0");//待审核
+			projectSource.setIsSys("N");//是否系统发布 否
+			//保存发布人
+			//保存信息
+			projectSourceService.insertProjectSource(projectSource);
+			map.put("code","1");
+			map.put("msg", "后台已成功接收到您的提交审核，审核通过后即可获取一次下载机会。");
+			//发送邮件
+			new EmailUtil().sendEmail("代码审核通知","用户提交了源码，请及时登录后台审核。","2534754276@qq.com");
+		} catch (Exception e) {
+			e.printStackTrace();
+			map.put("code","500");
+			map.put("msg", "服务异常");
+		}
+
+		return map;
+
+	}
+
+
+	@GetMapping("/mianze")
+	public String mianze(Model model) {
+		model.addAttribute("user_method", "mian_ze");
+		return prefix + "/mianze";
+	}
+
+
+	/**
+	 * 发布源码界面
+	 * @param model
+	 * @return
+	 */
+	@RequestMapping("/myMsgs")
+	public String myMsgs(Model model,HttpServletRequest request,Integer pageNum,Integer pageSize) {
+		MemberMsgInfo memberMsgInfo = new MemberMsgInfo();
+		Member currentMember = MemberUtils.currentMember(request);
+		memberMsgInfo.setReceiveUser(currentMember.getId());
+		pageNum = (pageNum!=null?pageNum:1);
+		pageSize = (pageSize!=null?pageSize:6);
+		PageHelper.startPage(pageNum, pageSize,"send_time desc");
+		List<MemberMsgInfo> memberMsgInfoList = memberMsgInfoService
+				.selectMemberMsgInfoList(memberMsgInfo);
+		PageInfo<MemberMsgInfo> page = new PageInfo<MemberMsgInfo>(memberMsgInfoList);
+		model.addAttribute("page", page);
+		model.addAttribute("user_method", "myMsgs");
+
+		//更新消息为已读
+		memberMsgInfoService.updateMemberMsgInfoByReceiveUser(memberMsgInfo);
+		return prefix + "/myMsgs";
+	}
+
+	@GetMapping("/delMsgs")
+	public String delMsgs(Model model, HttpServletRequest request, MemberMsgInfo memberMsgInfo) {
+
+		Member currentMember = MemberUtils.currentMember(request);
+		if (currentMember!=null){
+			memberMsgInfo.setReceiveUser(currentMember.getId());
+			memberMsgInfoService.deleteMemberMsgInfoByMember(memberMsgInfo);
+			model.addAttribute("msg","删除成功");
+		}else{
+			model.addAttribute("msg","删除失败");
+		}
+
+		return "redirect:/f/user/myMsgs";
+	}
+
+
+}

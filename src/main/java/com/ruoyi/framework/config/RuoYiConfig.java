@@ -30,6 +30,11 @@ public class RuoYiConfig
     /** 获取地址开关 */
     private static boolean addressEnabled;
 
+    private static String imgServer;
+
+    private String filePath;
+
+
     public String getName()
     {
         return name;
@@ -112,5 +117,22 @@ public class RuoYiConfig
     public static String getUploadPath()
     {
         return getProfile() + "/upload";
+    }
+
+    public static String getImgServer() {
+        return imgServer;
+    }
+
+    public void setImgServer(String imgServer)
+    {
+        RuoYiConfig.imgServer = imgServer;
+    }
+
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
     }
 }

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.projectSource.mapper.ProjectSourceMapper">
+    
+    <resultMap type="ProjectSource" id="ProjectSourceResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="mainPic"    column="main_pic"    />
+        <result property="projectLable"    column="project_lable"    />
+        <result property="runtimeEnvironment"    column="runtime_environment"    />
+        <result property="projectSkill"    column="project_skill"    />
+        <result property="skyDrivePath"    column="sky_drive_path"    /> 
+        <result property="fileUrl"    column="file_url"    />
+        <result property="projectContent"    column="project_content"    />
+        <result property="fuctionContent"    column="fuction_content"    />
+        <result property="videoUrl"    column="video_url"    />
+        <result property="lookNum"    column="look_num"    />
+        <result property="downloadIntegral"    column="download_integral"    />
+        <result property="downloads"    column="downloads"    />
+        <result property="createDate"    column="create_date"    />
+        <result property="isCheck"    column="is_check"    />
+        <result property="isRecommend"    column="is_recommend"    />
+        <result property="auditType"    column="audit_type"    />
+        <result property="isSys"    column="is_sys"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="isVipFree" column="is_vip_free"/>
+        <result property="memberId" column="member_id"/>
+        <result property="isBlog" column="is_blog"/>
+        <result property="projectTypeName" column="type_name"/>
+    </resultMap>
+	
+	<sql id="selectProjectSourceVo">
+        select a.id, a.title,a.project_type, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.file_url,
+        a.project_content, a.fuction_content, a.video_url, a.look_num, a.download_integral, a.downloads, a.create_date,
+        a.is_check, a.is_recommend, a.audit_type, a.is_sys, a.remarks,a.is_vip_free,a.member_id,a.is_blog,b.name type_name from cms_project_source a
+        left join cms_project_type b on b.id = a.project_type
+    </sql>
+	
+    <select id="selectProjectSourceList" parameterType="ProjectSource" resultMap="ProjectSourceResult">
+        select id, title,project_type, main_pic, project_lable, runtime_environment, project_skill, file_url, project_content,look_num, download_integral, downloads, create_date, is_check, is_recommend, audit_type, is_sys, remarks,is_vip_free,member_id,is_blog  from cms_project_source
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="title != null  and title != '' "> AND title like concat('%', #{title}, '%')</if>
+            <if test="projectType != null">
+                and ( project_type in (SELECT id from cms_project_type where parent_id = #{projectType}) OR project_type = #{projectType})
+            </if>
+             <if test="mainPic != null  and mainPic != '' "> and main_pic = #{mainPic}</if>
+             <if test="projectLable != null  and projectLable != '' "> and project_lable like concat('%', #{projectLable}, '%')</if>
+             <if test="runtimeEnvironment != null  and runtimeEnvironment != '' "> and runtime_environment = #{runtimeEnvironment}</if>
+             <if test="projectSkill != null  and projectSkill != '' "> and project_skill = #{projectSkill}</if>
+             <if test="skyDrivePath != null  and skyDrivePath != '' "> and sky_drive_path = #{skyDrivePath}</if>
+             <if test="fileUrl != null  and fileUrl != '' "> and file_url = #{fileUrl}</if>
+             <if test="projectContent != null  and projectContent != '' "> and project_content = #{projectContent}</if>
+             <if test="fuctionContent != null  and fuctionContent != '' "> and fuction_content = #{fuctionContent}</if>
+             <if test="videoUrl != null  and videoUrl != '' "> and video_url = #{videoUrl}</if>
+             <if test="lookNum != null "> and look_num = #{lookNum}</if>
+             <if test="downloadIntegral != null "> and download_integral = #{downloadIntegral}</if>
+             <if test="downloads != null "> and downloads = #{downloads}</if>
+             <if test="createDate != null "> and create_date = #{createDate}</if>
+             <if test="isCheck != null  and isCheck != '' "> and is_check = #{isCheck}</if>
+             <if test="isRecommend != null  and isRecommend != '' "> and is_recommend = #{isRecommend}</if>
+             <if test="auditType != null  and auditType != '' "> and audit_type = #{auditType}</if>
+             <if test="isSys != null  and isSys != '' "> and is_sys = #{isSys}</if>
+             <if test="remarks != null  and remarks != '' "> and remarks = #{remarks}</if>
+             <if test="isVipFree != null  and isVipFree != '' "> and is_vip_free = #{isVipFree}</if>
+            <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
+            <if test="isBlog != null  and isBlog != '' "> and is_blog = #{isBlog}</if>
+         </where>
+    </select>
+    
+    <select id="selectProjectSourceById" parameterType="String" resultMap="ProjectSourceResult">
+        <include refid="selectProjectSourceVo"/> 
+        where a.id = #{id}
+    </select>
+    
+    <select id="downloadPro" parameterType="String" resultMap="ProjectSourceResult">
+        select a.id, a.title, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.sky_drive_path, a.file_url,
+        a.project_content, a.fuction_content, a.video_url, a.look_num, a.download_integral, a.downloads, a.create_date, a.is_check,
+        a.is_recommend, a.audit_type, a.is_sys, a.remarks, a.is_vip_free,a.member_id,a.is_blog,b.name type_name from cms_project_source a
+        left join cms_project_type b on b.id = a.project_type
+        where a.id = #{id}
+    </select>
+
+
+    <select id="countDownloads" parameterType="java.lang.Integer" resultMap="ProjectSourceResult">
+        SELECT b.id,b.title,b.main_pic,a.total downloads from (
+        SELECT table_id,COUNT(*) total FROM cms_download_records
+        where DATE_SUB(CURDATE(), INTERVAL #{days} DAY) &lt;= date(down_time)
+        GROUP BY table_name,table_id
+        ORDER BY total desc) a
+        LEFT JOIN cms_project_source b ON a.table_id = b.id
+        limit 12
+    </select>
+
+    <select id="baiduPost" resultType="java.lang.String">
+        SELECT  CONCAT('http://www.democxy.com/f/projects/detail/',id,'.html') from cms_project_source
+    </select>
+        
+    <insert id="insertProjectSource" parameterType="ProjectSource">
+        insert into cms_project_source
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="title != null  and title != ''  ">title,</if>
+            <if test="projectType != null">project_type,</if>
+			<if test="mainPic != null  and mainPic != ''  ">main_pic,</if>
+			<if test="projectLable != null  and projectLable != ''  ">project_lable,</if>
+			<if test="runtimeEnvironment != null  and runtimeEnvironment != ''  ">runtime_environment,</if>
+			<if test="projectSkill != null  and projectSkill != ''  ">project_skill,</if>
+			<if test="skyDrivePath != null  and skyDrivePath != ''  ">sky_drive_path,</if>
+			<if test="fileUrl != null  and fileUrl != ''  ">file_url,</if>
+			<if test="projectContent != null  and projectContent != ''  ">project_content,</if>
+			<if test="fuctionContent != null  and fuctionContent != ''  ">fuction_content,</if>
+			<if test="videoUrl != null  and videoUrl != ''  ">video_url,</if>
+			<if test="lookNum != null  ">look_num,</if>
+			<if test="downloadIntegral != null  ">download_integral,</if>
+			<if test="downloads != null  ">downloads,</if>
+			<if test="createDate != null  ">create_date,</if>
+			<if test="isCheck != null  and isCheck != ''  ">is_check,</if>
+			<if test="isRecommend != null  and isRecommend != ''  ">is_recommend,</if>
+			<if test="auditType != null  and auditType != ''  ">audit_type,</if>
+			<if test="isSys != null  and isSys != ''  ">is_sys,</if>
+			<if test="remarks != null  and remarks != ''  ">remarks,</if>
+			<if test="isVipFree != null  and isVipFree != '' ">is_vip_free,</if>
+            <if test="memberId != null  and memberId != '' ">member_id,</if>
+            <if test="isBlog != null  and isBlog != '' ">is_blog,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="title != null  and title != ''  ">#{title},</if>
+            <if test="projectType != null">#{projectType},</if>
+			<if test="mainPic != null  and mainPic != ''  ">#{mainPic},</if>
+			<if test="projectLable != null  and projectLable != ''  ">#{projectLable},</if>
+			<if test="runtimeEnvironment != null  and runtimeEnvironment != ''  ">#{runtimeEnvironment},</if>
+			<if test="projectSkill != null  and projectSkill != ''  ">#{projectSkill},</if>
+			<if test="skyDrivePath != null  and skyDrivePath != ''  ">#{skyDrivePath},</if>
+			<if test="fileUrl != null  and fileUrl != ''  ">#{fileUrl},</if>
+			<if test="projectContent != null  and projectContent != ''  ">#{projectContent},</if>
+			<if test="fuctionContent != null  and fuctionContent != ''  ">#{fuctionContent},</if>
+			<if test="videoUrl != null  and videoUrl != ''  ">#{videoUrl},</if>
+			<if test="lookNum != null  ">#{lookNum},</if>
+			<if test="downloadIntegral != null  ">#{downloadIntegral},</if>
+			<if test="downloads != null  ">#{downloads},</if>
+			<if test="createDate != null  ">#{createDate},</if>
+			<if test="isCheck != null  and isCheck != ''  ">#{isCheck},</if>
+			<if test="isRecommend != null  and isRecommend != ''  ">#{isRecommend},</if>
+			<if test="auditType != null  and auditType != ''  ">#{auditType},</if>
+			<if test="isSys != null  and isSys != ''  ">#{isSys},</if>
+			<if test="remarks != null  and remarks != ''  ">#{remarks},</if>
+			<if test="isVipFree != null  and isVipFree != '' ">#{isVipFree},</if>
+            <if test="memberId != null  and memberId != '' ">#{memberId},</if>
+            <if test="isBlog != null  and isBlog != '' ">#{isBlog},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateProjectSource" parameterType="ProjectSource">
+        update cms_project_source
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null  and title != ''  ">title = #{title},</if>
+            <if test="projectType != null">project_type = #{projectType},</if>
+            <if test="mainPic != null  and mainPic != ''  ">main_pic = #{mainPic},</if>
+            <if test="projectLable != null  and projectLable != ''  ">project_lable = #{projectLable},</if>
+            <if test="runtimeEnvironment != null  and runtimeEnvironment != ''  ">runtime_environment = #{runtimeEnvironment},</if>
+            <if test="projectSkill != null  and projectSkill != ''  ">project_skill = #{projectSkill},</if>
+            <if test="skyDrivePath != null  and skyDrivePath != ''  ">sky_drive_path = #{skyDrivePath},</if>
+            <if test="fileUrl != null  and fileUrl != ''  ">file_url = #{fileUrl},</if>
+            <if test="projectContent != null  and projectContent != ''  ">project_content = #{projectContent},</if>
+            <if test="fuctionContent != null  and fuctionContent != ''  ">fuction_content = #{fuctionContent},</if>
+            <if test="videoUrl != null  and videoUrl != ''  ">video_url = #{videoUrl},</if>
+            <if test="lookNum != null  ">look_num = #{lookNum},</if>
+            <if test="downloadIntegral != null  ">download_integral = #{downloadIntegral},</if>
+            <if test="downloads != null  ">downloads = #{downloads},</if>
+            <if test="createDate != null  ">create_date = #{createDate},</if>
+            <if test="isCheck != null  and isCheck != ''  ">is_check = #{isCheck},</if>
+            <if test="isRecommend != null  and isRecommend != ''  ">is_recommend = #{isRecommend},</if>
+            <if test="auditType != null  and auditType != ''  ">audit_type = #{auditType},</if>
+            <if test="isSys != null  and isSys != ''  ">is_sys = #{isSys},</if>
+            <if test="remarks != null  and remarks != ''  ">remarks = #{remarks},</if>
+            <if test="isVipFree != null  and isVipFree != '' ">is_vip_free = #{isVipFree},</if>
+            <if test="memberId != null  and memberId != '' ">member_id = #{memberId},</if>
+            <if test="isBlog != null  and isBlog != '' ">is_blog = #{isBlog},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteProjectSourceById" parameterType="String">
+        delete from cms_project_source where id = #{id}
+    </delete>
+	
+    <delete id="deleteProjectSourceByIds" parameterType="String">
+        delete from cms_project_source where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <select id="getCountByAudit" parameterType="String" resultType="java.lang.Integer">
+        select count(*) total from cms_project_source where audit_type = '0'
+
+    </select>
+    
+</mapper>

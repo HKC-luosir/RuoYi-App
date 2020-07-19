@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.adHref.mapper.AdHrefMapper">
+    
+    <resultMap type="AdHref" id="AdHrefResult">
+        <result property="id"    column="id"    />
+        <result property="pic"    column="pic"    />
+        <result property="name"    column="name"    />
+        <result property="href"    column="href"    />
+        <result property="target"    column="target"    />
+        <result property="sort"    column="sort"    />
+        <result property="type"    column="type"    />
+        <result property="remarks"    column="remarks"    />
+    </resultMap>
+	
+	<sql id="selectAdHrefVo">
+        select id, pic, name, href, target, sort, type, remarks from cms_ad_href
+    </sql>
+	
+    <select id="selectAdHrefList" parameterType="AdHref" resultMap="AdHrefResult">
+        <include refid="selectAdHrefVo"/>
+        <where>  
+            <if test="id != null  and id != '' "> and id = #{id}</if>
+             <if test="pic != null  and pic != '' "> and pic = #{pic}</if>
+             <if test="name != null  and name != '' "> and name = #{name}</if>
+             <if test="href != null  and href != '' "> and href = #{href}</if>
+             <if test="target != null  and target != '' "> and target = #{target}</if>
+             <if test="sort != null "> and sort = #{sort}</if>
+             <if test="type != null  and type != '' "> and type = #{type}</if>
+             <if test="remarks != null  and remarks != '' "> and remarks = #{remarks}</if>
+         </where>
+    </select>
+    
+    <select id="selectAdHrefById" parameterType="String" resultMap="AdHrefResult">
+        <include refid="selectAdHrefVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertAdHref" parameterType="AdHref">
+        insert into cms_ad_href
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">id,</if>
+			<if test="pic != null  and pic != ''  ">pic,</if>
+			<if test="name != null  and name != ''  ">name,</if>
+			<if test="href != null  and href != ''  ">href,</if>
+			<if test="target != null  and target != ''  ">target,</if>
+			<if test="sort != null  ">sort,</if>
+			<if test="type != null  and type != ''  ">type,</if>
+			<if test="remarks != null  and remarks != ''  ">remarks,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null  and id != ''  ">#{id},</if>
+			<if test="pic != null  and pic != ''  ">#{pic},</if>
+			<if test="name != null  and name != ''  ">#{name},</if>
+			<if test="href != null  and href != ''  ">#{href},</if>
+			<if test="target != null  and target != ''  ">#{target},</if>
+			<if test="sort != null  ">#{sort},</if>
+			<if test="type != null  and type != ''  ">#{type},</if>
+			<if test="remarks != null  and remarks != ''  ">#{remarks},</if>
+         </trim>
+    </insert>
+	 
+    <update id="updateAdHref" parameterType="AdHref">
+        update cms_ad_href
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pic != null  and pic != ''  ">pic = #{pic},</if>
+            <if test="name != null  and name != ''  ">name = #{name},</if>
+            <if test="href != null  and href != ''  ">href = #{href},</if>
+            <if test="target != null  and target != ''  ">target = #{target},</if>
+            <if test="sort != null  ">sort = #{sort},</if>
+            <if test="type != null  and type != ''  ">type = #{type},</if>
+            <if test="remarks != null  and remarks != ''  ">remarks = #{remarks},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+	<delete id="deleteAdHrefById" parameterType="String">
+        delete from cms_ad_href where id = #{id}
+    </delete>
+	
+    <delete id="deleteAdHrefByIds" parameterType="String">
+        delete from cms_ad_href where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

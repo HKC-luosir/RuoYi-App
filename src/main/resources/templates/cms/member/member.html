@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('会员列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="formId">
+					<div class="select-list">
+						<ul>
+							<li>
+								邮箱：<input type="text" name="email"/>
+							</li>
+
+							<li>
+								昵称：<input type="text" name="username"/>
+							</li>
+							<li>
+								会员级别：
+								<select name="grade" th:with="type=${@dict.getType('member_grade')}">
+								  <option value="">所有</option>
+								  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+								  </option>
+								</select>
+							</li>
+
+							<li>
+								账号状态：
+								<select name="status" th:with="type=${@dict.getType('member_type')}">
+								  <option value="">所有</option>
+								  <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+								  </option>
+								</select>
+							</li>
+
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+						</ul>
+					</div>
+				</form>
+			</div>
+			
+	        <div class="btn-group-sm" id="toolbar" role="group">
+				<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="cms:member:add">
+					<i class="fa fa-plus"></i> 添加
+				</a>
+				<a class="btn btn-primary btn-edit disabled" onclick="$.operate.edit()" shiro:hasPermission="cms:member:edit">
+					<i class="fa fa-edit"></i> 修改
+				</a>
+				<a class="btn btn-danger btn-del disabled" onclick="$.operate.removeAll()" shiro:hasPermission="cms:member:remove">
+					<i class="fa fa-remove"></i> 删除
+				</a>
+				<a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="cms:member:export">
+						<i class="fa fa-download"></i> 导出
+				 </a>
+			</div>
+			<div class="col-sm-12 select-table table-striped">
+				<table id="bootstrap-table" data-mobile-responsive="true"></table>
+			</div>
+		</div>
+	</div>
+    <div th:include="include :: footer"></div>
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('cms:member:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('cms:member:remove')}]];
+        var member_grade = [[${@dict.getType('member_grade')}]];
+        var member_type = [[${@dict.getType('member_type')}]];
+        var prefix = ctx + "cms/member";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+				exportUrl: prefix + "/export",
+                modalName: "会员",
+		        showExport: true,
+                columns: [{
+		            checkbox: true
+		        },
+				{
+					field : 'id', 
+					title : '编号',
+					visible: false
+				},
+				/*{
+					field : 'email', 
+					title : '邮箱',
+					sortable: true
+				},*/
+				{
+					field : 'username', 
+					title : '昵称',
+					sortable: true
+				},
+				/* {
+					field : 'password', 
+					title : '密码',
+					sortable: true
+				}, */
+				/* {
+					field : 'tel', 
+					title : '联系电话',
+					sortable: true
+				}, */
+				{
+					field : 'sex', 
+					title : '性别',
+					sortable: true
+				},
+				{
+					field : 'picture', 
+					title : '头像',
+					sortable: true,
+					formatter: function(value, row, index) {
+						return '<img src="'+value+'" style="width: 50px;height: 50px;">'
+					}
+				},
+				/* {
+					field : 'birthday', 
+					title : '生日',
+					sortable: true
+				}, */
+				{
+					field : 'sources', 
+					title : '积分',
+					sortable: true
+				},
+				/* {
+					field : 'signature', 
+					title : '个性签名',
+					sortable: true
+				}, */
+				{
+					field : 'regitTime', 
+					title : '注册时间',
+					sortable: true
+				},
+				{
+					field : 'activeValue', 
+					title : '活跃度',
+					sortable: true
+				},
+				/*{
+					field : 'activeGrade', 
+					title : '活跃等级',
+					sortable: true
+				},*/
+				{
+					field : 'grade', 
+					title : '会员级别',
+					sortable: true,
+					formatter: function(value, row, index) {
+					    return $.table.selectDictLabel(member_grade, value);
+					}
+				},
+				/* {
+					field : 'arriveTime', 
+					title : '会员过期时间',
+					sortable: true
+				}, */
+				{
+					field : 'status', 
+					title : '账号状态',
+					sortable: true,
+					formatter: function(value, row, index) {
+					    return $.table.selectDictLabel(member_type, value);
+					}
+				},
+				/* {
+					field : 'actCode', 
+					title : '激活码',
+					sortable: true
+				}, */
+				{
+					field : 'laterLoginTime', 
+					title : '上次登录时间',
+					sortable: true
+				},
+		        {
+		            title: '操作',
+		            align: 'center',
+		            formatter: function(value, row, index) {
+		            	var actions = [];
+		            	actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+						return actions.join('');
+		            }
+		        }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

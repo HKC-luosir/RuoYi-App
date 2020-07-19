@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:include="include :: fheader('免责声明')" />
+</head>
+<body>
+
+	<th:block th:include="front_include :: front_header" />
+
+	<div class="layui-container fly-marginTop fly-user-main">
+		<!-- 引入用户菜单 -->
+		<ul class="layui-nav layui-nav-tree layui-inline" lay-filter="user">
+			<li class="layui-nav-item">
+				<a th:href="@{/f/user/mianze}"> <i class="layui-icon">&#xe645;</i> 免责声明 </a>
+			</li>
+		</ul>
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+		<div class="site-tree-mobile layui-hide">
+			<i class="layui-icon">&#xe602;</i>
+		</div>
+		<div class="site-mobile-shade"></div>
+
+
+		<div class="fly-panel fly-panel-user" pad20>
+			<div class="layui-tab layui-tab-brief" lay-filter="user">
+				<ul class="layui-tab-title" id="LAY_mine">
+					<li class="layui-this"  lay-id="money">免责声明</li>
+				</ul>
+				<div class="layui-tab-content" style="padding: 20px 0;">
+					<div class="layui-form layui-form-pane layui-tab-item layui-show">
+						<ul class="app-bind">
+							<li class="fly-msg app-havebind">
+								1、本站资源的所有权益归上传用户所有；
+							</li>
+							<li class="fly-msg app-havebind">
+								2、DEMO程序园仅提供交流学习平台，并不能对任何下载资源负责；
+							</li>
+							<li class="fly-msg app-havebind">
+								3、本站部分资源源自互联网收集及网友分享，本站只审核资源可用性不判断是否侵权，如原作者发现有侵权请及时联系网站在线客服删除；
+							</li>
+							<li class="fly-msg app-havebind">
+								4、本站所有源码均验证可运行，仅供学习不可直接用于作业上交课程设计等学习任务，否则产生的一切后果自行负责；
+							</li>
+							<li class="fly-msg app-havebind">
+								5、对于不当转载或引用本网站内容而引起的民事纷争、行政处理或其他损失，本网站不承担责任；
+							</li>
+
+							<li class="fly-msg app-havebind">
+								6、对不遵守本声明或其他违法、恶意使用本网站内容者，本网站保留追究其法律责任的权利。
+							</li>
+							<li class="fly-msg app-havebind">
+								7、关于本站资源版权的免责说明（下载本站资源即表示你已经阅读）。
+							</li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	</div>
+
+	<th:block th:include="front_include :: front_footer" />
+
+	<div th:include="include::ffooter"></div>
+
+
+</body>
+</html>

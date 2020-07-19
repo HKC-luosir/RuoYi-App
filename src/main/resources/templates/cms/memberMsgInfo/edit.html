@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+	<th:block th:include="include :: header('修改用户消息')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-memberMsgInfo-edit" th:object="${memberMsgInfo}">
+            <input id="id" name="id" th:field="*{id}"  type="hidden">
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">发送人：</label>
+				<div class="col-sm-8">
+					<input id="sendUser" name="sendUser" th:field="*{sendUser}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">发送时间：</label>
+				<div class="col-sm-8">
+					<input id="sendTime" name="sendTime" th:field="*{sendTime}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">消息内容：</label>
+				<div class="col-sm-8">
+					<input id="sendMsg" name="sendMsg" th:field="*{sendMsg}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">接收人：</label>
+				<div class="col-sm-8">
+					<input id="receiveUser" name="receiveUser" th:field="*{receiveUser}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">是否已读：</label>
+				<div class="col-sm-8">
+					<input id="isRead" name="isRead" th:field="*{isRead}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">阅读时间：</label>
+				<div class="col-sm-8">
+					<input id="readTime" name="readTime" th:field="*{readTime}" class="form-control" type="text">
+				</div>
+			</div>
+			<div class="form-group">	
+				<label class="col-sm-3 control-label">是否系统消息：</label>
+				<div class="col-sm-8">
+					<input id="isSys" name="isSys" th:field="*{isSys}" class="form-control" type="text">
+				</div>
+			</div>
+		</form>
+    </div>
+    <div th:include="include::footer"></div>
+    <script type="text/javascript">
+		var prefix = ctx + "cms/memberMsgInfo";
+		$("#form-memberMsgInfo-edit").validate({
+			rules:{
+				xxxx:{
+					required:true,
+				},
+			},
+			focusCleanup: true
+		});
+		
+		function submitHandler() {
+	        if ($.validate.form()) {
+	            $.operate.save(prefix + "/edit", $('#form-memberMsgInfo-edit').serialize());
+	        }
+	    }
+	</script>
+</body>
+</html>

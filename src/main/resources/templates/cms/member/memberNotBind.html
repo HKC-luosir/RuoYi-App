@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('会员列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="formId">
+					<div class="select-list">
+						<ul>
+							<li>
+								昵称：<input type="text" name="username"/>
+							</li>
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+						</ul>
+					</div>
+				</form>
+			</div>
+			
+	        <div class="btn-group-sm" id="toolbar" role="group">
+				<a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="cms:member:export">
+						<i class="fa fa-download"></i> 导出
+				 </a>
+			</div>
+			<div class="col-sm-12 select-table table-striped">
+				<table id="bootstrap-table" data-mobile-responsive="true"></table>
+			</div>
+		</div>
+	</div>
+    <div th:include="include :: footer"></div>
+    <script th:inline="javascript">
+        var prefix = ctx + "cms/member";
+
+        $(function() {
+            var options = {
+                url: prefix + "/listNotBind",
+				exportUrl: prefix + "/export",
+                modalName: "会员",
+		        showExport: true,
+                columns: [{
+		            checkbox: true
+		        },
+				{
+					field : 'id', 
+					title : '编号',
+				},
+				{
+					field : 'username', 
+					title : '昵称',
+					sortable: true
+				},
+				{
+					field : 'picture', 
+					title : '头像',
+					sortable: true,
+					formatter: function(value, row, index) {
+						return '<img src="'+value+'" style="height: 50px;width: 50px;">'
+					}
+				},
+				{
+					field : 'laterLoginTime', 
+					title : '上次登录时间',
+					sortable: true
+				},
+		        ]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>
