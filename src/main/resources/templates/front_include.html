@@ -91,10 +91,10 @@
 			<ul class="layui-nav fly-nav-user">
 
 				<!-- 未登入的状态 -->
-				 <li  class="layui-nav-item" th:if="${session.member == null}"><a
+				 <!--<li  class="layui-nav-item" th:if="${session.member == null}"><a
 					href="/f/qqLoginTest"
 					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
-					title="QQ登入" class="iconfont icon-qq">测试</a></li>
+					title="QQ登入" class="iconfont icon-qq">测试</a></li>-->
 				<li class="layui-nav-item" th:if="${session.member ==null}"><a
 					href="/f/qqLogin"
 					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
