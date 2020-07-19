@@ -23,7 +23,7 @@ import com.ruoyi.framework.web.domain.AjaxResult;
 @Controller
 public class LoginController extends BaseController
 {
-    @GetMapping("/login")
+    @GetMapping("/loginso")
     public String login(HttpServletRequest request, HttpServletResponse response)
     {
         // 如果是Ajax请求，返回Json字符串。
