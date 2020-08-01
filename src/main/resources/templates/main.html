@@ -19,7 +19,21 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title" style="text-align: center;">
                         <span class="label label-success pull-right"></span>
-                        <b>待审核源码</b>
+                        <b>文章发布</b>
+                    </div>
+                    <div class="ibox-content" style="text-align: center;">
+                        <a onclick="$.modal.openTab('文章发布','/cms/projectSource/publish');">
+                            <img src="/img/add_s.png" style="width: 100px;height: 100px;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-2">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title" style="text-align: center;">
+                        <span class="label label-success pull-right"></span>
+                        <b>待审核文章</b>
                     </div>
                     <div class="ibox-content" style="text-align: center;">
                         <a onclick="$.modal.openTab('审核源码','/cms/projectSource?auditType=0');">
@@ -35,25 +49,13 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title" style="text-align: center;">
                         <span class="label label-success pull-right"></span>
-                        <b>文章发布</b>
+                        <b>待审核评论</b>
                     </div>
                     <div class="ibox-content" style="text-align: center;">
-                        <a onclick="$.modal.openTab('文章发布','/cms/projectSource/publish');">
-                          <img src="/img/add_s.png" style="width: 100px;height: 100px;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-sm-2">
-                <div class="ibox float-e-margins">
-                    <div class="ibox-title" style="text-align: center;">
-                        <span class="label label-success pull-right"></span>
-                        <b>发布通知</b>
-                    </div>
-                    <div class="ibox-content" style="text-align: center;">
-                        <a onclick="$.modal.openTab('发布通知','/system/notice');">
-                            <img src="/img/add_new.png" style="width: 100px;height: 100px;">
+                        <a href="javascript:void(0);">
+                            <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
+                                <b style="font-size: 60px;" >0</b>
+                            </div>
                         </a>
                     </div>
                 </div>
@@ -75,7 +77,37 @@
                 </div>
             </div>
 
+            <div class="col-sm-2">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title" style="text-align: center;">
+                        <span class="label label-success pull-right"></span>
+                        <b>今日点击</b>
+                    </div>
+                    <div class="ibox-content" style="text-align: center;">
+                        <a href="javascript:void(0);">
+                            <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
+                                <b style="font-size: 60px;">0</b>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
 
+            <div class="col-sm-2">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title" style="text-align: center;">
+                        <span class="label label-success pull-right"></span>
+                        <b>总点击量</b>
+                    </div>
+                    <div class="ibox-content" style="text-align: center;">
+                        <a href="javascript:void(0);">
+                            <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
+                                <b style="font-size: 60px;">0</b>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="row">
@@ -195,13 +227,17 @@
                 grid:{
                     x:30,
                     x2:40,
-                    y2:24
+                    height:'50%'
                 },
                 calculable : true,
                 xAxis : [
                     {
                         type : 'category',
-                        data : [[${objects}]]
+                        data : [[${objects}]],
+                        axisLabel: {
+                            interval: 0, //显示所有X轴信息
+                            rotate: 50 //倾斜角度
+                        },
                     }
                 ],
                 yAxis : [
