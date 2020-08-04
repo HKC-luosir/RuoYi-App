@@ -86,7 +86,7 @@
                     <div class="ibox-content" style="text-align: center;">
                         <a href="javascript:void(0);">
                             <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
-                                <b style="font-size: 60px;">0</b>
+                                <b style="font-size: 60px;" th:text="${@frontService.getCurDayTotal('day')}">0</b>
                             </div>
                         </a>
                     </div>
@@ -102,7 +102,7 @@
                     <div class="ibox-content" style="text-align: center;">
                         <a href="javascript:void(0);">
                             <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
-                                <b style="font-size: 60px;">0</b>
+                                <b style="font-size: 60px;" th:text="${@frontService.getCurDayTotal('total')}">0</b>
                             </div>
                         </a>
                     </div>

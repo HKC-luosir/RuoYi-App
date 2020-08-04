@@ -18,6 +18,7 @@ import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
 import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
+import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.system.notice.domain.Notice;
 import com.ruoyi.project.system.notice.service.INoticeService;
@@ -55,6 +56,7 @@ public class QQLoginController {
 	@Autowired
 	RedisUtil redisUtil;
 	
+	@WebCount
 	@RequestMapping("/index.html")
 	public String index(Integer pageNum, Integer pageSize, Notice notice, Model model, HttpServletRequest request) {
 		model.addAttribute("notice", notice);
@@ -91,6 +93,7 @@ public class QQLoginController {
 	}
 	
 	@RequestMapping("/notice/index.html")
+	@WebCount
 	public String projectSource(Integer pageNum, Integer pageSize, Notice notice, Model model) {
 		model.addAttribute("notice", notice);
 		if (pageNum == null)
@@ -107,6 +110,7 @@ public class QQLoginController {
 	}
 	
 	@GetMapping("/notice/detail/{id}.html")
+	@WebCount
 	public String detail(Model model, @PathVariable("id") Long id) {
 		Notice selectNoticeById = null;
 		List<Comment> selectCommentList = null;

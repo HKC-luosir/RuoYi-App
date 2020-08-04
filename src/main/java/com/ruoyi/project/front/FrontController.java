@@ -20,6 +20,7 @@ import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
+import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.Patterns;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +72,7 @@ public class FrontController {
      * @param model
      * @return
      */
+    @WebCount
     @RequestMapping("/index.html")
     public String index(Integer pageNum, ProjectSource poProjectSource, Integer pageSize, Model model) {
         model.addAttribute("method","pro_"+poProjectSource.getProjectType());
@@ -102,6 +104,7 @@ public class FrontController {
      * @param id
      * @return
      */
+    @WebCount
     @GetMapping("/detail/{id}.html")
     public String detail(Model model, @PathVariable("id") String id) {
         ProjectSource projectSource = null;
@@ -150,6 +153,7 @@ public class FrontController {
 
     @ResponseBody
     @RequestMapping(value = "downloadProject")
+    @WebCount
     public Map<String, String> downloadProject(String id, HttpServletRequest request) {
         ProjectSource projectSource = projectSourceService.downloadPro(id);
         Member currentMember = MemberUtils.currentMember(request);
