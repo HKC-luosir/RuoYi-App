@@ -1,7 +1,11 @@
 package com.ruoyi.project.system.config.service;
 
 import java.util.List;
+import java.util.Map;
 import javax.annotation.PostConstruct;
+
+import com.alibaba.fastjson.JSONObject;
+import com.ruoyi.project.system.config.domain.WebSiteConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.common.constant.Constants;
@@ -12,6 +16,7 @@ import com.ruoyi.common.utils.security.ShiroUtils;
 import com.ruoyi.common.utils.text.Convert;
 import com.ruoyi.project.system.config.domain.Config;
 import com.ruoyi.project.system.config.mapper.ConfigMapper;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 参数配置 服务层实现
@@ -188,5 +193,28 @@ public class ConfigServiceImpl implements IConfigService
     private String getCacheKey(String configKey)
     {
         return Constants.SYS_CONFIG_KEY + configKey;
+    }
+
+
+    @Transactional
+    public int saveWebSiteConfig(WebSiteConfig webSiteConfig){
+        String jsonString = JSONObject.toJSONString(webSiteConfig);
+        Map<String,String> map = JSONObject.parseObject(jsonString, Map.class);
+        for (Map.Entry<String,String> entry:map.entrySet()){
+            Config config = new Config();
+            config.setConfigKey(entry.getKey());
+            Config retConfig = configMapper.selectConfig(config);
+            if (StringUtils.isNotNull(retConfig)){
+                retConfig.setConfigValue(entry.getValue());
+                this.updateConfig(retConfig);
+            }else {
+                config.setConfigKey(entry.getKey());
+                config.setConfigName(entry.getKey());
+                config.setConfigType("N");
+                config.setConfigValue(entry.getValue());
+                this.insertConfig(config);
+            }
+        }
+        return 0;
     }
 }

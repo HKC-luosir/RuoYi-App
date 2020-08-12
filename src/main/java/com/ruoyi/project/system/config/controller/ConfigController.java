@@ -1,9 +1,15 @@
 package com.ruoyi.project.system.config.controller;
 
 import java.util.List;
+import java.util.Map;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.ruoyi.project.system.config.domain.WebSiteConfig;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -150,5 +156,31 @@ public class ConfigController extends BaseController
     public String checkConfigKeyUnique(Config config)
     {
         return configService.checkConfigKeyUnique(config);
+    }
+
+
+    /**
+     * 新增参数配置
+     */
+    @GetMapping("/websiteSet")
+    public String websiteSet(Model model){
+        WebSiteConfig webSiteConfig = new WebSiteConfig();
+        String jsonString = JSON.toJSONString(webSiteConfig);
+        Map<String,String> map = JSONObject.parseObject(jsonString, Map.class);
+        for (Map.Entry<String,String> entry : map.entrySet()){
+            String configByKey = configService.selectConfigByKey(entry.getKey());
+            map.put(entry.getKey(),configByKey);
+        }
+        WebSiteConfig webSiteConfig1 = JSONObject.parseObject(JSONObject.toJSONString(map), WebSiteConfig.class);
+        model.addAttribute("websiteConfig",webSiteConfig1);
+        return prefix + "/websiteSet";
+    }
+
+    @PostMapping("/saveSiteSet")
+    @ResponseBody
+    public AjaxResult saveSiteSet(WebSiteConfig webSiteConfig) {
+        System.out.println(JSON.toJSONString(webSiteConfig));
+        configService.saveWebSiteConfig(webSiteConfig);
+        return success();
     }
 }

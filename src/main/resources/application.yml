@@ -26,7 +26,7 @@ spring:
     time-zone: GMT+8
     date-format: yyyy-MM-dd HH:mm:ss
   profiles: 
-    active: prod
+    active: dev
   # 文件上传
   servlet:
      multipart:

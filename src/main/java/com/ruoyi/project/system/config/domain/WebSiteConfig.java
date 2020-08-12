@@ -1,0 +1,173 @@
+package com.ruoyi.project.system.config.domain;
+
+public class WebSiteConfig {
+
+    private String siteLogoUrl;
+
+    private String siteName;
+
+    private String siteWxLogoUrl;
+
+    private String siteFooterCopyright;
+
+    private String siteRecordNumber;
+
+    private String siteOpenPay;
+
+    private String siteDingDangId;
+
+    private String siteDingDangKey;
+
+    private String siteDingDangGateWay;
+
+    private String siteOpenComment;
+
+    private String siteShieldWords;
+
+    private String siteOpenLogin;
+
+    private String siteKeywords;
+
+    private String siteContent;
+
+    private String siteCountCode;
+
+    public WebSiteConfig() {
+        this.siteLogoUrl = "";
+        this.siteName = "";
+        this.siteWxLogoUrl = "";
+        this.siteFooterCopyright = "";
+        this.siteRecordNumber = "";
+        this.siteOpenPay = "";
+        this.siteDingDangId = "";
+        this.siteDingDangKey = "";
+        this.siteDingDangGateWay = "";
+        this.siteOpenComment = "";
+        this.siteShieldWords = "";
+        this.siteOpenLogin = "";
+        this.siteKeywords = "";
+        this.siteContent = "";
+        this.siteCountCode = "";
+    }
+
+
+    public String getSiteLogoUrl() {
+        return siteLogoUrl;
+    }
+
+    public void setSiteLogoUrl(String siteLogoUrl) {
+        this.siteLogoUrl = siteLogoUrl;
+    }
+
+    public String getSiteName() {
+        return siteName;
+    }
+
+    public void setSiteName(String siteName) {
+        this.siteName = siteName;
+    }
+
+    public String getSiteWxLogoUrl() {
+        return siteWxLogoUrl;
+    }
+
+    public void setSiteWxLogoUrl(String siteWxLogoUrl) {
+        this.siteWxLogoUrl = siteWxLogoUrl;
+    }
+
+    public String getSiteFooterCopyright() {
+        return siteFooterCopyright;
+    }
+
+    public void setSiteFooterCopyright(String siteFooterCopyright) {
+        this.siteFooterCopyright = siteFooterCopyright;
+    }
+
+    public String getSiteRecordNumber() {
+        return siteRecordNumber;
+    }
+
+    public void setSiteRecordNumber(String siteRecordNumber) {
+        this.siteRecordNumber = siteRecordNumber;
+    }
+
+    public String getSiteOpenPay() {
+        return siteOpenPay;
+    }
+
+    public void setSiteOpenPay(String siteOpenPay) {
+        this.siteOpenPay = siteOpenPay;
+    }
+
+    public String getSiteDingDangId() {
+        return siteDingDangId;
+    }
+
+    public void setSiteDingDangId(String siteDingDangId) {
+        this.siteDingDangId = siteDingDangId;
+    }
+
+    public String getSiteDingDangKey() {
+        return siteDingDangKey;
+    }
+
+    public void setSiteDingDangKey(String siteDingDangKey) {
+        this.siteDingDangKey = siteDingDangKey;
+    }
+
+    public String getSiteDingDangGateWay() {
+        return siteDingDangGateWay;
+    }
+
+    public void setSiteDingDangGateWay(String siteDingDangGateWay) {
+        this.siteDingDangGateWay = siteDingDangGateWay;
+    }
+
+    public String getSiteOpenComment() {
+        return siteOpenComment;
+    }
+
+    public void setSiteOpenComment(String siteOpenComment) {
+        this.siteOpenComment = siteOpenComment;
+    }
+
+    public String getSiteShieldWords() {
+        return siteShieldWords;
+    }
+
+    public void setSiteShieldWords(String siteShieldWords) {
+        this.siteShieldWords = siteShieldWords;
+    }
+
+    public String getSiteOpenLogin() {
+        return siteOpenLogin;
+    }
+
+    public void setSiteOpenLogin(String siteOpenLogin) {
+        this.siteOpenLogin = siteOpenLogin;
+    }
+
+    public String getSiteKeywords() {
+        return siteKeywords;
+    }
+
+    public void setSiteKeywords(String siteKeywords) {
+        this.siteKeywords = siteKeywords;
+    }
+
+    public String getSiteContent() {
+        return siteContent;
+    }
+
+    public void setSiteContent(String siteContent) {
+        this.siteContent = siteContent;
+    }
+
+    public String getSiteCountCode() {
+        return siteCountCode;
+    }
+
+    public void setSiteCountCode(String siteCountCode) {
+        this.siteCountCode = siteCountCode;
+    }
+}

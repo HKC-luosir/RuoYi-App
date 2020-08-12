@@ -1,6 +1,8 @@
 package com.ruoyi.project.system.config.service;
 
 import com.ruoyi.project.system.config.domain.Config;
+import com.ruoyi.project.system.config.domain.WebSiteConfig;
+
 import java.util.List;
 
 /**
@@ -70,4 +72,6 @@ public interface IConfigService
      * @return 结果
      */
     public String checkConfigKeyUnique(Config config);
+
+    public int saveWebSiteConfig(WebSiteConfig webSiteConfig);
 }
