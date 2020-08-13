@@ -3,8 +3,10 @@ package com.ruoyi.common.utils.ajax;
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.http.HttpUtils;
 import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.project.system.config.service.IConfigService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -23,8 +25,9 @@ import java.util.Map;
 public class UploadController {
 
 	private Logger logger = LoggerFactory.getLogger(UploadController.class);
-	
 
+	@Autowired
+	IConfigService configService;
 //	private String baseUrl = "F:/projectFiles";// 拿到配置文件配置的路径
 
 	@RequestMapping(value = "/pic")
@@ -38,11 +41,11 @@ public class UploadController {
 			Object obj = i.next();
 			multipartFile = (MultipartFile) map.get(obj);
 		}
-		String url = RuoYiConfig.getImgServer()+"/upload/fileUpload";
+		String url = configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload";
 		Map<String, Object> mapParm = new HashMap<String, Object>();
 		mapParm.put("file", multipartFile.getResource());
-		mapParm.put("appId", "1000");
-		mapParm.put("appKey","5F316574881C445F8DB3D7FB187D3CC9");
+		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
+		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
 		mapParm.put("folderName", "mainpic");
 		String doPost = HttpUtils.doPost(url, mapParm);
 		logger.info(doPost);
@@ -57,7 +60,7 @@ public class UploadController {
 			resultMap.put("newVersionName", data.get("fileNewName"));
 			resultMap.put("fileMd5", "");
 			resultMap.put("fileType", data.get("fileType"));
-			resultMap.put("filePath", RuoYiConfig.getImgServer()+ data.get("filePath"));
+			resultMap.put("filePath", configService.selectConfigByKey("siteImgServer")+ data.get("filePath"));
 		}else {
 			resultMap.put("state", false);
 		}

@@ -67,7 +67,7 @@
 	<div class="fly-header layui-bg-black">
 		<div class="layui-container">
 			<a class="fly-logo" href="/f" th:href="@{/f/index.html}"> <img src="static/images/12040.png"
-				th:src="@{/front/images/12040.png}" alt="layui">
+				th:src="${@config.getKey('siteLogoUrl')}" alt="layui">
 			</a>
 			<ul class="layui-nav fly-nav layui-hide-xs">
 				<li class="layui-nav-item" th:classappend="${method=='main_index'?' layui-this':''}">
@@ -79,7 +79,7 @@
 					<a th:href="@{'/f/projects/index.html?projectType='+${proType.id}}"><i th:class="${proType.icon}"></i>[[${proType.name}]]</a>
 				</li>
 
-				<li class="layui-nav-item" th:if="${session.member !=null}">
+				<li class="layui-nav-item" th:if="${@config.getKey('siteOpenPay') == 'Y' && session.member !=null}">
 					<a th:classappend="${method=='user_pay' ? ' layui-this':''}" th:href="@{/f/user/userPay}"><i class="iconfont icon-ui"></i>积分充值</a>
 				</li>
 
@@ -91,16 +91,16 @@
 			<ul class="layui-nav fly-nav-user">
 
 				<!-- 未登入的状态 -->
-				 <!--<li  class="layui-nav-item" th:if="${session.member == null}"><a
+				 <li  class="layui-nav-item" th:if="${@config.getKey('siteOpenLogin') == 'Y' && session.member == null}"><a
 					href="/f/qqLoginTest"
 					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
-					title="QQ登入" class="iconfont icon-qq">测试</a></li>-->
-				<li class="layui-nav-item" th:if="${session.member ==null}"><a
+					title="QQ登入" class="iconfont icon-qq">测试</a></li>
+				<li class="layui-nav-item" th:if="${@config.getKey('siteOpenLogin') == 'Y' && session.member ==null}"><a
 					href="/f/qqLogin"
 					onclick="layer.msg('正在通过QQ登入', {icon:16, shade: 0.1, time:0})"
 					title="QQ登入" class="iconfont icon-qq"></a></li>
 				<!-- 登入后的状态 -->
-				<li class="layui-nav-item" th:if="${session.member !=null}"><a
+				<li class="layui-nav-item" th:if="${@config.getKey('siteOpenLogin') == 'Y' && session.member !=null}"><a
 					class="fly-nav-avatar" href="javascript:;"> <cite
 						class="layui-hide-xs" th:text="${session.member.username}">DEMO程序园</cite>
 						<i class="iconfont icon-renzheng layui-hide-xs"
@@ -132,7 +132,7 @@
 				<li class="" th:classappend="${method=='pro_'+proType.id ? ' layui-this':''}" th:each="proType:${@projectSource.getTypes(0)}"><a
 						th:href="@{'/f/projects/index.html?projectType='+${proType.id}}"
 					th:title="${proType.name}">[[${proType.name}]]</a></li>
-				<li class="" th:if="${session.member !=null}"
+				<li class="" th:if="${@config.getKey('siteOpenPay') == 'Y' && session.member !=null}"
 					th:classappend="${method=='user_pay' ? ' layui-this':''}"><a
 						th:href="@{/f/user/userPay}">积分充值</a></li>
 				<li class="" th:classappend="${method=='search'?' layui-this':''}"><a
@@ -169,10 +169,10 @@
             版权所有<a target="_blank" href="http://www.beian.miit.gov.cn">粤ICP备18119990号-1</a>
 		</p>
 		<p>
-			友链申请，广告投放，源码投稿请<a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="/img/qq1.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>联系。
+			友链申请，广告投放，源码投稿请<a target="_blank" th:href="${'https://wpa.qq.com/msgrd?v=3&uin='+@config.getKey('siteOnlieQQ')+'&site=qq&menu=yes'}"><img border="0" src="/img/qq1.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>联系。
 		</p>
 		<p>
-			<a target="_blank" href="/f/user/mianze">免责声明</a>：网站部分资源从网上收集或用户自行上传，其所有权归原作者所有，如原作者认为我们侵犯了您的权益，请<a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes"><img border="0" src="/img/qq2.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>告知，我们会在第一时间处理。
+			<a target="_blank" href="/f/user/mianze">免责声明</a>：网站部分资源从网上收集或用户自行上传，其所有权归原作者所有，如原作者认为我们侵犯了您的权益，请<a target="_blank" th:href="${'https://wpa.qq.com/msgrd?v=3&uin='+@config.getKey('siteOnlieQQ')+'&site=qq&menu=yes'}"><img border="0" src="/img/qq2.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>告知，我们会在第一时间处理。
 		</p>
 	</div>
 </div>
@@ -186,7 +186,7 @@
 			<li class="layui-nav-item" th:classappend="${user_method=='user_down'?' layui-this':''}">
 				<a th:href="@{/f/user/myDownLoads}"> <i class="layui-icon">&#xe601;</i> 我的下载 </a>
 			</li>
-			<li class="layui-nav-item" th:classappend="${user_method=='user_pay'?' layui-this':''}">
+			<li th:if="${@config.getKey('siteOpenPay') == 'Y'}" class="layui-nav-item" th:classappend="${user_method=='user_pay'?' layui-this':''}">
 				<a th:href="@{/f/user/userPay}"> <i class="layui-icon">&#xe609;</i> 积分充值 </a>
 			</li>
 			<li class="layui-nav-item" th:classappend="${user_method=='my_collect'?' layui-this':''}">

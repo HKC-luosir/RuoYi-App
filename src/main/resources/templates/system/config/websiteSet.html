@@ -21,8 +21,12 @@
                 <div class="nav-tabs-custom">
                     <ul class="nav nav-tabs">
                         <li class="active"><a href="#base_info" data-toggle="tab" aria-expanded="true">基本信息</a></li>
-                        <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">权限设置</a></li>
+                        <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">评论设置</a></li>
+                        <li><a href="#payConfig" data-toggle="tab" aria-expanded="false">支付设置</a></li>
                         <li><a href="#seoSet" data-toggle="tab" aria-expanded="false">SEO设置</a></li>
+                        <li><a href="#imgServer" data-toggle="tab" aria-expanded="false">图片服务设置</a></li>
+                        <li><a href="#customerConfig" data-toggle="tab" aria-expanded="false">网站客服设置</a></li>
+
                     </ul>
                     <form class="form-horizontal m" id="form-projectSource-add">
                         <div class="tab-content">
@@ -42,13 +46,6 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">公众号LOGO：</label>
-                                    <div class="col-sm-9">
-                                        <input type="file" id="siteWxLogo" class="file-loading" multiple="multiple">
-                                        <input th:value="${websiteConfig.siteWxLogoUrl}" id="siteWxLogoUrl" name="siteWxLogoUrl" class="form-control" type="text" placeholder="请上传图片或直接输入访问地址">
-                                    </div>
-                                </div>
-                                <div class="form-group">
                                     <label class="col-sm-2 control-label">底部版权：</label>
                                     <div class="col-sm-9">
                                         <textarea th:text="${websiteConfig.siteFooterCopyright}"  id="siteFooterCopyright" name="siteFooterCopyright" rows="5" cols=""  class="form-control"></textarea>
@@ -63,6 +60,33 @@
                             </div>
 
                             <div class="tab-pane" id="modify_password">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">开启评论：</label>
+                                    <div class="col-sm-8">
+                                        <select id="siteOpenComment" name="siteOpenComment" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option th:selected="${websiteConfig.siteOpenComment == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">屏蔽词：</label>
+                                    <div class="col-sm-8">
+                                        <textarea th:text="${websiteConfig.siteShieldWords}"  id="siteShieldWords" name="siteShieldWords" rows="5" cols=""  class="form-control"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">开启注册：</label>
+                                    <div class="col-sm-8">
+                                        <select id="siteOpenLogin" name="siteOpenLogin" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option th:selected="${websiteConfig.siteOpenLogin == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="payConfig">
 
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">开启支付：</label>
@@ -91,30 +115,6 @@
                                         <input th:value="${websiteConfig.siteDingDangGateWay}" id="siteDingDangGateWay" name="siteDingDangGateWay" class="form-control" type="text">
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">开启评论：</label>
-                                    <div class="col-sm-5">
-                                        <select id="siteOpenComment" name="siteOpenComment" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
-                                            <option th:selected="${websiteConfig.siteOpenComment == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">屏蔽词：</label>
-                                    <div class="col-sm-5">
-                                        <textarea th:text="${websiteConfig.siteShieldWords}"  id="siteShieldWords" name="siteShieldWords" rows="5" cols=""  class="form-control"></textarea>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">开启注册：</label>
-                                    <div class="col-sm-5">
-                                        <select id="siteOpenLogin" name="siteOpenLogin" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
-                                            <option th:selected="${websiteConfig.siteOpenLogin == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
                             </div>
 
                             <div class="tab-pane" id="seoSet">
@@ -122,6 +122,13 @@
                                     <label class="col-sm-2 control-label">网站关键字：</label>
                                     <div class="col-sm-9">
                                         <input th:value="${websiteConfig.siteKeywords}" id="siteKeywords" name="siteKeywords" type="text" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">POST推送地址：</label>
+                                    <div class="col-sm-9">
+                                        <input th:value="${websiteConfig.siteBaiduPostUrl}" id="siteBaiduPostUrl" name="siteBaiduPostUrl" type="text" class="form-control"
+                                              placeholder="请输入百度POST方式提交地址：http://data.zz.baidu.com/urls?site=https://www.xxx.com&token=xxxxxx" required>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -138,12 +145,49 @@
                                 </div>
                             </div>
 
+                            <div class="tab-pane" id="imgServer">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">图片服务域名：</label>
+                                    <div class="col-sm-9">
+                                        <input th:value="${websiteConfig.siteImgServer}" id="siteImgServer" name="siteImgServer" type="text" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">图片服务AppId：</label>
+                                    <div class="col-sm-9">
+                                        <input th:value="${websiteConfig.siteImgAppId}" id="siteImgAppId" name="siteImgAppId" type="text" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">图片服务密钥：</label>
+                                    <div class="col-sm-9">
+                                        <input th:value="${websiteConfig.siteImgAppKey}" id="siteImgAppKey" name="siteImgAppKey" type="text" required class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="customerConfig">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">客服QQ：</label>
+                                    <div class="col-sm-9">
+                                        <input th:value="${websiteConfig.siteOnlieQQ}" id="siteOnlieQQ" name="siteOnlieQQ" type="text" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">公众号LOGO：</label>
+                                    <div class="col-sm-9">
+                                        <input type="file" id="siteWxLogo" class="file-loading" multiple="multiple">
+                                        <input th:value="${websiteConfig.siteWxLogoUrl}" id="siteWxLogoUrl" name="siteWxLogoUrl" class="form-control" type="text" placeholder="请上传图片或直接输入访问地址">
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </form>
 
                 </div>
                 <div style="width: 100%;text-align: center;">
-                    <input value="发布" class="btn btn-success" type="button" th:onclick="submitHandler()">
+                    <input value="保存" class="btn btn-success" type="button" th:onclick="submitHandler()">
                 </div>
 
             </div>
@@ -180,8 +224,6 @@
         function submitHandler() {
             if ($.validate.form()) {
                 var serialize = $('#form-projectSource-add').serialize();
-                console.info("dddd"+serialize)
-                alert(serialize)
                 var config = {
                     url: prefix + "/saveSiteSet",
                     type: "post",

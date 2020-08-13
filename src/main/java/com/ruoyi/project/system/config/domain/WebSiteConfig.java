@@ -32,6 +32,16 @@ public class WebSiteConfig {
 
     private String siteCountCode;
 
+    private String siteBaiduPostUrl;
+
+    private String siteImgServer;
+
+    private String siteImgAppId;
+
+    private String siteImgAppKey;
+
+    private String siteOnlieQQ;
+
     public WebSiteConfig() {
         this.siteLogoUrl = "";
         this.siteName = "";
@@ -48,6 +58,12 @@ public class WebSiteConfig {
         this.siteKeywords = "";
         this.siteContent = "";
         this.siteCountCode = "";
+        this.siteBaiduPostUrl = "";
+        this.siteImgServer = "";
+        this.siteImgAppId = "";
+        this.siteImgAppKey = "";
+        this.siteOnlieQQ = "";
+
     }
 
 
@@ -169,5 +185,45 @@ public class WebSiteConfig {
 
     public void setSiteCountCode(String siteCountCode) {
         this.siteCountCode = siteCountCode;
+    }
+
+    public String getSiteBaiduPostUrl() {
+        return siteBaiduPostUrl;
+    }
+
+    public void setSiteBaiduPostUrl(String siteBaiduPostUrl) {
+        this.siteBaiduPostUrl = siteBaiduPostUrl;
+    }
+
+    public String getSiteImgServer() {
+        return siteImgServer;
+    }
+
+    public void setSiteImgServer(String siteImgServer) {
+        this.siteImgServer = siteImgServer;
+    }
+
+    public String getSiteImgAppId() {
+        return siteImgAppId;
+    }
+
+    public void setSiteImgAppId(String siteImgAppId) {
+        this.siteImgAppId = siteImgAppId;
+    }
+
+    public String getSiteImgAppKey() {
+        return siteImgAppKey;
+    }
+
+    public void setSiteImgAppKey(String siteImgAppKey) {
+        this.siteImgAppKey = siteImgAppKey;
+    }
+
+    public String getSiteOnlieQQ() {
+        return siteOnlieQQ;
+    }
+
+    public void setSiteOnlieQQ(String siteOnlieQQ) {
+        this.siteOnlieQQ = siteOnlieQQ;
     }
 }

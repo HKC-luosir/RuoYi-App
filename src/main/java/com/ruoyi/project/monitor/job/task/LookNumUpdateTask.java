@@ -16,6 +16,7 @@ import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
+import com.ruoyi.project.system.config.service.IConfigService;
 import com.ruoyi.project.system.notice.domain.Notice;
 import com.ruoyi.project.system.notice.service.INoticeService;
 import org.apache.http.impl.client.CloseableHttpClient;
@@ -47,13 +48,15 @@ public class LookNumUpdateTask {
     RuoYiConfig ruoYiConfig;
 	@Autowired
     IMemberService memberService;
+	@Autowired
+	IConfigService configService;
 
 	// 推送链接到百度
 	public void pushUrls(){
 		List<String> list = projectSourceService.baiduPost();
         Object[] objects = list.toArray();
         if (Objects.nonNull(objects)){
-			String url = "http://data.zz.baidu.com/urls?site=https://www.democxy.com&token=rPDzUq2AEG3YRjOl";
+			String url = configService.selectConfigByKey("siteBaiduPostUrl");
 			String jsons = BaiduPost.Post(url, objects);
 			Object success = JSONObject.parseObject(jsons).get("success");
 			if (success != null){
@@ -106,18 +109,18 @@ public class LookNumUpdateTask {
 				String filePath = ruoYiConfig.getProfile() + "temp/" + IdGenUtil.getRandomNumr() + substring;
 				filePath = HttpUtils.downloadImg(src,client, filePath);
 				MultipartFile multipartFile = FileUtils.getMulFileByPath(filePath,title);
-				String url = RuoYiConfig.getImgServer()+"/upload/fileUpload";
+				String url = configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload";
 				Map<String, Object> mapParm = new HashMap<String, Object>();
 				mapParm.put("file", multipartFile.getResource());
-				mapParm.put("appId", "1000");
-				mapParm.put("appKey","5F316574881C445F8DB3D7FB187D3CC9");
+				mapParm.put("appId",  configService.selectConfigByKey("siteImgAppId"));
+				mapParm.put("appKey", configService.selectConfigByKey("siteImgAppKey"));
 				mapParm.put("folderName", "pic"); //上传到爬虫同步专有目录
 				String doPost = HttpUtils.doPost(url, mapParm);
 
 				JSONObject jsonObject = JSONObject.parseObject(doPost);
 				if ("200".equals(jsonObject.get("code"))){
 					JSONObject data = JSONObject.parseObject(jsonObject.get("data").toString());
-					String imgUrl = RuoYiConfig.getImgServer() + data.get("filePath");
+					String imgUrl = configService.selectConfigByKey("siteImgServer") + data.get("filePath");
 //					fuctionContent.replace(oldPic,imgUrl);
 					img.attr("src",imgUrl);
 				}

@@ -33,7 +33,7 @@
 					</div>
 				</div>
 
-				<div class="fly-panel detail-box" id="flyReply">
+				<div class="fly-panel detail-box" id="flyReply"  th:if="${@config.getKey('siteOpenComment') == 'Y'}">
 					<fieldset class="layui-elem-field layui-field-title"
 						style="text-align: center;">
 						<legend>评论</legend>
@@ -100,7 +100,7 @@
 
 				<div class="fly-panel" style="padding: 20px 0; text-align: center;">
 					<img src="../../res/images/weixin.jpg"
-						th:src="@{/front/img/weixin.jpg}" style="max-width: 100%;"
+						th:src="${@config.getKey('siteWxLogoUrl')}" style="max-width: 100%;"
 						alt="layui">
 					<p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
 				</div>

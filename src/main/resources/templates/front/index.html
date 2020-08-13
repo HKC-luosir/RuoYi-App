@@ -2,11 +2,10 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
 <th:block
-	th:include="front_include :: fheader('DEMO程序园|java毕业设计|源码|javaweb项目|ssm项目设计|springboot程序设计')" />
-<meta name="keywords"
+	th:include="front_include :: fheader(${@config.getKey('siteName')})" />
+<meta name="keywords" th:content="${@config.getKey('siteKeywords')}"
 	content="demo程序园,毕设，java毕业设计,java视频教程，java教程视频，java视频下载,java资料,java面试,面试宝典">
-<meta name="description"
-	content="DEMO程序园,毕设，java毕业设计，专注于分享DEMO程序，传播java技术。 ">
+<meta name="description" content="DEMO程序园,毕设，java毕业设计，专注于分享DEMO程序，传播java技术。 " th:content="${@config.getKey('siteContent')}">
 <div th:replace="front_include::web_show_js"></div>
 <!-- 引入百度自动推广js -->
 </head>
@@ -102,7 +101,7 @@
 			</div>
 			<div class="layui-col-md4">
 			
-				<div class="fly-panel fly-signin">
+				<div class="fly-panel fly-signin" th:if="${@config.getKey('siteOpenLogin') == 'Y'}">
 					<div class="fly-panel-title">
 						签到 <i class="fly-mid"></i> <!-- <a href="javascript:;" class="fly-link"
 							id="LAY_signinHelp">说明</a> <i class="fly-mid"></i>
@@ -141,7 +140,7 @@
 				
 				<div class="fly-panel" style="padding: 20px 0; text-align: center;">
 					<img src="../../res/images/weixin.jpg"
-						th:src="@{/front/img/weixin.jpg}" style="max-width: 100%;"
+						th:src="${@config.getKey('siteWxLogoUrl')}" style="max-width: 100%;"
 						alt="layui">
 					<p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
 				</div>

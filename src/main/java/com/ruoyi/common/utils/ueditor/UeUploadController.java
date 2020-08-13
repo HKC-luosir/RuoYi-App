@@ -4,6 +4,7 @@ package com.ruoyi.common.utils.ueditor;
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.http.HttpUtils;
 import com.ruoyi.framework.config.RuoYiConfig;
+import com.ruoyi.project.system.config.service.IConfigService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,8 @@ public class UeUploadController {
  
 	@Autowired
     RuoYiConfig ruoYiConfig;
+	@Autowired
+	IConfigService configService;
  
 	/**
 	 * 获取json字符串 代替jsp文件配置
@@ -40,7 +43,8 @@ public class UeUploadController {
 	@ResponseBody
     public String ueditor(HttpServletRequest request) {
  
-        return PublicMsg.UEDITOR_CONFIG;
+//        return PublicMsg.UEDITOR_CONFIG;
+		return PublicMsg.getUEDITOR_CONFIG(configService.selectConfigByKey("siteImgServer"));
     }
 	
 	/**
@@ -63,13 +67,12 @@ public class UeUploadController {
 	@ResponseBody
 	public String upPic(@RequestParam(value = "upfile", required = false) MultipartFile pic,
 			String type) throws IOException {
-		String url = RuoYiConfig.getImgServer()+"/upload/fileUpload";
 		Map<String, Object> mapParm = new HashMap<String, Object>();
 		mapParm.put("file", pic.getResource());
-		mapParm.put("appId", "1000");
-		mapParm.put("appKey","5F316574881C445F8DB3D7FB187D3CC9");
+		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
+		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
 		mapParm.put("folderName", "images");
-		String doPost = HttpUtils.doPost(url, mapParm);
+		String doPost = HttpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload", mapParm);
 		logger.info(doPost);
 		Map<String,Object> map = new HashMap<String,Object>();
 		JSONObject jsonObject = JSONObject.parseObject(doPost);

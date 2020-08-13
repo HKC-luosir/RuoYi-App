@@ -9,6 +9,7 @@ import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberMsgInfo.service.IMemberMsgInfoService;
 import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
 import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
+import com.ruoyi.project.system.config.service.IConfigService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,8 @@ public class PayController {
 	private IMemberSorcesChangeService memberSorcesChangeService;
 	@Autowired
 	private IMemberMsgInfoService memberMsgInfoService;
+	@Autowired
+	IConfigService configService;
 
 
 	@Autowired
@@ -68,9 +71,9 @@ public class PayController {
 		remoteMap.put("pay_type", pay_type);
 		remoteMap.put("order_no", PayUtil.getOrderIdByUUId());
 		remoteMap.put("subject", subject);
-		remoteMap.put("app_id", PayUtil.APP_ID);
+		remoteMap.put("app_id", configService.selectConfigByKey("siteDingDangId"));
 		remoteMap.put("extra", extra);
-		resultMap.put("data", PayUtil.payOrder(remoteMap));
+		resultMap.put("data", PayUtil.payOrder(remoteMap,configService.selectConfigByKey("siteDingDangKey")));
 		return resultMap;
 	}
 
@@ -78,7 +81,7 @@ public class PayController {
 	@ResponseBody
 	public String notifyPay(HttpServletRequest request, HttpServletResponse response, PayModel payModel) throws IOException {
 		// 保证密钥一致性
-		if (PayUtil.checkSign(payModel)) {
+		if (PayUtil.checkSign(payModel,configService.selectConfigByKey("siteDingDangKey"))) {
 			//这里业务处理
 			//如果支付金额是前端传递过来的，这里还要验证支付金额
 			logger.info("签名成功："+ JSON.toJSONString(payModel));
@@ -95,7 +98,7 @@ public class PayController {
 	public String returnPay(PayModel payModel, HttpServletRequest request, RedirectAttributes redirectAttributes) throws IOException {
 		Object object = request.getSession().getAttribute("member");
 			// 保证密钥一致性
-			if (PayUtil.checkSign(payModel)) {
+			if (PayUtil.checkSign(payModel,configService.selectConfigByKey("siteDingDangKey"))) {
 				// 建议本面仅显示支付结果,支付成功的业务处理放在如上的notifyPay里
 				logger.info("跳转-签名成功：");
 				Object obj = redisUtil.hget("orderList", payModel.getOrder_no());

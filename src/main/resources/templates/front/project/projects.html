@@ -4,11 +4,11 @@
 <html style="background-color: #e2e2e2;"
 	xmlns:th="http://www.thymeleaf.org">
 <head>
-<th:block
-	th:include="front_include :: fheader('java毕业设计-源码-javaweb项目-ssm项目设计-springboot程序设计-DEMO程序园|')" />
-<meta name="keywords" content="javaweb毕业设计-demo程序园">
-<meta name="description"
-	content="DEMO程序园-专业定做javaweb毕业设计-课程设计-学生设计-管理系统-h5开发等程序-专注于分享DEMO程序-传播java技术。 ">
+	<th:block
+			th:include="front_include :: fheader(${@config.getKey('siteName')})" />
+	<meta name="keywords" th:content="${@config.getKey('siteKeywords')}"
+		  content="demo程序园,毕设，java毕业设计,java视频教程，java教程视频，java视频下载,java资料,java面试,面试宝典">
+	<meta name="description" content="DEMO程序园,毕设，java毕业设计，专注于分享DEMO程序，传播java技术。 " th:content="${@config.getKey('siteContent')}">
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <style>
