@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-	<th:block th:include="front_include :: fheader(${projectSource.title}+'-DEMO程序园')" />
+	<th:block th:include="front_include :: fheader(${projectSource.title+'-'+ @config.getKey('siteName')})" />
 	<meta name="keywords" th:content="${projectSource.title+projectSource.projectLable}+'java毕业设计源码,javaweb项目,ssm项目设计,springboot程序设计'">
 	<meta name="description" content="DEMO程序园,毕设，java毕业设计，专注于分享DEMO程序，传播java技术。 " th:content="${@config.getKey('siteContent')}">
 	<div th:replace="front_include::web_show_js"></div><!-- 引入百度自动推广js -->
