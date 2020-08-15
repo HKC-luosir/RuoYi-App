@@ -91,7 +91,7 @@
 					</div>
 					<div class="layui-col-xs12 layui-col-sm8 layui-col-md7 layui-left">
 						<div class="item-cont">
-							<h2><a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}" th:text="${projectScorce.title+'-'+@config.getKey('siteName')}" th:title="${projectScorce.title+'-'+@config.getKey('siteName')}"></a></h2>
+							<h2><a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}" th:text="${projectScorce.title}" th:title="${projectScorce.title+'-'+@config.getKey('siteName')}"></a></h2>
 							<div class="fly-list-info">
 								<a href="javascript:void(0)" link> <cite th:text="${@memberService.getById(projectScorce.memberId).username}">DEMO程序园</cite></a> <span
 									th:text="${#dates.format(projectScorce.createDate, 'yyyy-MM-dd')}">刚刚</span>
