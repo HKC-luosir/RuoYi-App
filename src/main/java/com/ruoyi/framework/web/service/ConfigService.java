@@ -15,6 +15,8 @@ public class ConfigService
 {
     @Autowired
     private IConfigService configService;
+    @Autowired
+    private RuoYiConfig ruoYiConfig;
 
     /**
      * 根据键名查询参数配置信息
@@ -31,5 +33,9 @@ public class ConfigService
     public String getImgServer()
     {
         return RuoYiConfig.getImgServer();
+    }
+
+    public boolean getDemoEnable(){
+        return ruoYiConfig.isDemoEnabled();
     }
 }
