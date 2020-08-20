@@ -35,6 +35,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
 
+    <select id="checkIsDown" parameterType="String" resultMap="DownloadRecordsResult">
+        <include refid="selectDownloadRecordsVo"/>
+        where table_name = #{tableName} and table_id = #{tableId} and member_id = #{memberId}
+    </select>
+
     <select id="getLaterDowns" parameterType="java.lang.Integer" resultMap="DownloadRecordsResult">
         SELECT a.table_id,a.remark,a.member_id,b.username table_name,a.down_time FROM cms_download_records a
         LEFT JOIN cms_member b on b.id = a.member_id

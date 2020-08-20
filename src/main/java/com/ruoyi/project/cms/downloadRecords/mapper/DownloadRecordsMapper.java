@@ -19,6 +19,8 @@ public interface DownloadRecordsMapper
      * @return 下载记录信息
      */
 	public DownloadRecords selectDownloadRecordsById(String id);
+
+	DownloadRecords checkIsDown(DownloadRecords downloadRecords);
 	
 	/**
      * 查询下载记录列表

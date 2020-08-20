@@ -4,23 +4,18 @@ import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.DateUtils;
-import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.comment.service.ICommentService;
-import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
-import com.ruoyi.project.cms.downloadRecords.service.IDownloadRecordsService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
 import com.ruoyi.project.cms.member.domain.Member;
-import com.ruoyi.project.cms.member.service.IMemberService;
-import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
-import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
+import com.ruoyi.project.front.service.DownloadDoService;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.Patterns;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,16 +45,11 @@ public class FrontController {
     private IProjectSourceService projectSourceService;
 
     @Autowired
-    private IDownloadRecordsService downloadRecordsService;
-
-    @Autowired
-    private IMemberService memberService;
-    @Autowired
     private ICommentService commentService;
     @Autowired
-    private IMemberSorcesChangeService memberSorcesChangeService;
-    @Autowired
     private IProjectTypeService projectTypeService;
+    @Autowired
+    private DownloadDoService downloadDoService;
 
     @Autowired
     RedisUtil redisUtil;
@@ -171,61 +161,9 @@ public class FrontController {
                 Object object = redisUtil.get(redisKey);
                 boolean flag = "1".equals(currentMember.getGrade()) && object == null && "Y".equals(projectSource.getIsVipFree());
                 if (flag || currentMember.getFreeDowns() > 0 || projectSource.getDownloadIntegral() <= currentMember.getSources()) {
+                    downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,flag,redisKey,request);
                     map.put("code", "1");
                     map.put("msg", "已成功下载，请前往个人中心我的下载处查看！");
-                    // 添加下载记录
-                    DownloadRecords downloadRecords = new DownloadRecords();
-                    downloadRecords.setId(IdGenUtil.UUID());
-                    downloadRecords.setMemberId(currentMember.getId());
-                    downloadRecords.setTableName("cms_project_source");
-                    downloadRecords.setTableId(projectSource.getId());
-                    downloadRecords.setDownloadUrl(skyDrivePath);
-                    downloadRecords.setDownTime(new Date());
-                    downloadRecords.setRemark(projectSource.getTitle());
-                    downloadRecordsService.insertDownloadRecords(downloadRecords);
-                    //更新下载量
-                    projectSource.setDownloads(projectSource.getDownloads() + 1);
-                    projectSourceService.updateProjectSource(projectSource);
-
-                    if (!flag) {
-                        MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
-                        memberSorcesChange.setId(IdGenUtil.UUID());
-                        memberSorcesChange.setMemberId(currentMember.getId());
-                        memberSorcesChange.setOldSources(currentMember.getSources());
-                        memberSorcesChange.setChangeTime(new Date());
-                        // 不是会员 更新积分
-                        if (currentMember.getFreeDowns() > 0) {
-                            // 下发通知
-                            memberSorcesChange.setChangeSources(0);
-                            memberSorcesChange.setLaterSources(currentMember.getSources());
-                            memberSorcesChange.setRemark("使用免费下载次数下载《" + projectSource.getTitle() + "》源码，消耗一次免费下载次数。");
-                            //更新免费下载次数
-                            currentMember.setFreeDowns(currentMember.getFreeDowns() - 1);
-
-                        } else {//积分下载
-                            // 下发通知
-                            memberSorcesChange.setChangeSources(0 - projectSource.getDownloadIntegral());
-                            memberSorcesChange.setLaterSources(currentMember.getSources() - projectSource.getDownloadIntegral());
-                            memberSorcesChange.setRemark("下载《" + projectSource.getTitle() + "》源码时扣除积分。");
-                            //更新积分
-                            currentMember.setSources(currentMember.getSources() - projectSource.getDownloadIntegral());
-                        }
-                        memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
-                        memberService.updateMember(currentMember);
-                        //更新缓存
-                        request.getSession().setAttribute("member", currentMember);
-                    } else {
-                        MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
-                        memberSorcesChange.setMemberId(currentMember.getId());
-                        memberSorcesChange.setOldSources(currentMember.getSources());
-                        memberSorcesChange.setChangeSources(0);
-                        memberSorcesChange.setLaterSources(currentMember.getSources());
-                        memberSorcesChange.setChangeTime(new Date());
-                        memberSorcesChange.setRemark("使用会员身份下载《" + projectSource.getTitle() + "》源码。");
-                        memberSorcesChange.setId(IdGenUtil.UUID());
-                        memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
-                        redisUtil.set(redisKey, 1, 60 * 60 * 24);//一天时间
-                    }
                 } else {
                     map.put("code", "0");
                     String string = "";
