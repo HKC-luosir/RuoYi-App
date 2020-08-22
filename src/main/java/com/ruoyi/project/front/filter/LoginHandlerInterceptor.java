@@ -24,7 +24,7 @@ public class LoginHandlerInterceptor implements HandlerInterceptor {
                 requestURL = requestURL + "?" +queryString;
             }
             request.getSession().setAttribute("befor_login_url",requestURL);
-            response.sendRedirect("/f/qqLogin");
+            response.sendRedirect("/f/login.html");
             return false;
         }else{
             //已登陆，放行请求

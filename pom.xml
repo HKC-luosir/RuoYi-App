@@ -383,6 +383,16 @@
         </dependency>
         <!--引入爬虫相关JAR end-->
 
+        <!--引入hutool验证码工具包start-->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.4.0</version>
+        </dependency>
+
+
+        <!--引入hutool验证码工具包end-->
+
     </dependencies>
 
     <build>

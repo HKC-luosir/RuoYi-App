@@ -32,7 +32,11 @@ public class MemberServiceImpl implements IMemberService
 	{
 	    return memberMapper.selectMemberById(id);
 	}
-	
+
+	@Override
+	public Member selectMemberByEamil(String email) {
+		return memberMapper.selectMemberByEamil(email);
+	}
 	/**
      * 查询会员列表
      * 

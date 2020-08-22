@@ -20,6 +20,8 @@ public interface IMemberService
      * @return 会员信息
      */
 	public Member selectMemberById(String id);
+
+	Member selectMemberByEamil(String email);
 	
 	/**
      * 查询会员列表

@@ -1,5 +1,7 @@
 package com.ruoyi.common.utils;
 
+import com.ruoyi.common.utils.email.EmailConfig;
+
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.Session;
@@ -115,8 +117,17 @@ public class EmailUtil {
         }
         return type;
     }
+
+
+    public boolean sendRegitCode(String code,String receiveUser){
+        String subject = "DEMO程序园用户注册-验证码";
+        String format = String.format(EmailConfig.CODE_CONTENT, code);
+        return this.sendEmail(subject,format,receiveUser);
+    }
+
     public static void main(String[] args) {
-        new EmailUtil().sendEmail("代码审核通知","用户提交了源码，请及时登录后台审核。","2534754276@qq.com");
+//        new EmailUtil().sendEmail("代码审核通知","<b style='color:red;'>用户提交了源码</b>，请及时登录后台审核。","shilingdeng@163.com");
+        new EmailUtil().sendRegitCode("2321","shilingdeng@163.com");
     }
 
 }

@@ -1,5 +1,9 @@
 package com.ruoyi.project.front;
 
+import cn.hutool.captcha.CaptchaUtil;
+import cn.hutool.captcha.LineCaptcha;
+import cn.hutool.captcha.generator.RandomGenerator;
+import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -10,6 +14,7 @@ import com.qq.connect.javabeans.AccessToken;
 import com.qq.connect.javabeans.qzone.UserInfoBean;
 import com.qq.connect.oauth.Oauth;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.domain.Comment;
@@ -162,9 +167,6 @@ public class QQLoginController {
     public void qqLogin(HttpServletRequest request, HttpServletResponse response)throws Exception{
         response.setContentType("text/html;charset=utf-8");
         try {
-        	//缓存当前页面路径，方便登录成功后回调
-			String referer = request.getHeader("referer");
-			request.getSession().setAttribute("befor_login_url",referer);
 			//调用QQ授权登录
 			String authorizeURL = new Oauth().getAuthorizeURL(request);
 			response.sendRedirect(authorizeURL);
@@ -284,7 +286,8 @@ public class QQLoginController {
 	@RequestMapping(value = "flogout")
 	public String logout(HttpServletRequest request) {
 		request.getSession().removeAttribute("member");
-		return "redirect:/f/index.html";
+		String referer = request.getHeader("referer");
+		return "redirect:"+referer;
 	}
     
     /**
@@ -296,14 +299,155 @@ public class QQLoginController {
 	 * @RequestMapping(value = "getQQUserInfo") public String getQQUserInfo(Model
 	 * model) { return "front/reback"; }
 	 */
-	
-	
+
+
+	/**
+	 * 跳转到登录界面
+	 * @return
+	 */
+	@GetMapping(value = "login.html")
+	public String loginPage(HttpServletRequest request) {
+		//缓存当前页面路径，方便登录成功后回调
+		String referer = request.getHeader("referer");
+		if (!(referer.contains("login.html") || referer.contains("/regit.html"))){
+			request.getSession().setAttribute("befor_login_url",referer);
+		}
+		return prefix + "/login";
+	}
+
+	/**
+	 * 跳转到登录界面
+	 * @return
+	 */
+	@GetMapping(value = "regit.html")
+	public String regit() {
+		return prefix + "/regit";
+	}
+
 	@ResponseBody
-	@RequestMapping(value = "login")
-	public Map<String, String> login(@RequestBody String req,HttpServletRequest request) {
-		Map<String, String> map = new HashMap<String, String>();
-		System.out.println(req);
-		map.put("code", "1");
+	@PostMapping(value = "sendCode")
+	public Map<String,String> sendCode(String email){
+		Map<String,String> map = new HashMap<>();
+		try {
+			String randomCode = IdGenUtil.getRandomCode(4);
+			redisUtil.set("REGIT_CODE:"+email,randomCode,60*5);//缓存验证码
+			boolean sendResult = new EmailUtil().sendRegitCode(randomCode, email);
+			if (sendResult){
+				map.put("code","200");
+				map.put("msg","验证码发送至邮箱，请在5分钟内完成注册！");
+			}else {
+				map.put("code","500");
+				map.put("msg","邮件发送失败，请确定输入的邮箱是否正确！");
+			}
+		} catch (Exception e) {
+			map.put("code","500");
+			map.put("msg","服务异常！请反馈在线客服，谢谢支持！");
+		}
 		return map;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "doRegit")
+	public Map<String,String> doRegit(String email,String username,String emailCode,String password){
+		Map<String,String> map = new HashMap<>();
+		try {
+			Object emailCodeCahe = redisUtil.get("REGIT_CODE:" + email);
+			if (emailCodeCahe!=null){
+				if (emailCode.equals(emailCodeCahe.toString())){
+					Member checkMember = memberService.selectMemberByEamil(email);
+					if (checkMember!=null){
+						map.put("code","500");
+						map.put("msg","注册失败，该邮箱已经注册！");
+					}else {
+						//验证码验证通过
+						Member member = new Member();
+						member.setId(IdGenUtil.getRandomNumr());
+						member.setEmail(email);
+						member.setPicture("/front/images/header/header01.jpg");//设置默认头像
+						member.setUsername(username);
+						member.setPassword(SecureUtil.md5(email+password));
+						member.setSources(0);
+						member.setRegitTime(new Date());
+						member.setStatus("1");
+						memberService.insertMember(member);
+						map.put("code","200");
+						map.put("msg","注册成功！");
+						redisUtil.del("REGIT_CODE:" + email);
+					}
+				}
+			}else {
+				map.put("code","500");
+				map.put("msg","验证码无效或已过期，请重新获取验证码！");
+			}
+		} catch (Exception e) {
+			map.put("code","500");
+			map.put("msg","服务异常！请反馈在线客服，谢谢支持！");
+			logger.error("注册异常：",e);
+		}
+		return map;
+	}
+
+	@ResponseBody
+	@PostMapping(value = "login")
+	public Map<String,String> login(String email,String code,String password,HttpServletRequest request){
+
+		Map<String,String> map = new HashMap<>();
+		Object loginCode = request.getSession().getAttribute("loginCode");
+		if (loginCode!=null){
+			if (loginCode.toString().equals(code)){
+				Member member = memberService.selectMemberByEamil(email);
+				if (member!=null){
+					if (member.getPassword().equals(SecureUtil.md5(email+password))){
+						//登录成功
+						request.getSession().setAttribute("member", member);
+						map.put("code","200");
+						map.put("msg","登录成功！");
+						Object befor_login_url = request.getSession().getAttribute("befor_login_url");
+						if (befor_login_url!=null){
+							request.getSession().removeAttribute("befor_login_url");
+							map.put("url",befor_login_url.toString());
+						}else{
+							map.put("url","/f/index.html");
+						}
+					}else {
+						//密码不存在
+						map.put("code","500");
+						map.put("msg","密码错误！");
+					}
+				}else {
+					//该邮箱未注册
+					map.put("code","500");
+					map.put("msg","该邮箱未注册！");
+				}
+			}else {
+				//验证码错误
+				map.put("code","500");
+				map.put("msg","验证码不匹配！");
+			}
+		}else {
+			//验证码失效
+			map.put("code","500");
+			map.put("msg","验证码已失效！");
+		}
+
+		return map;
+	}
+
+	@GetMapping(value = "reCode")
+	public void reCode(HttpServletRequest request,HttpServletResponse response) throws Exception{
+		//刷新验证码
+//		LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(100, 30);
+		//输出到浏览器
+		// 自定义纯数字的验证码（随机4位数字，可重复）
+		RandomGenerator randomGenerator = new RandomGenerator("0123456789", 4);
+		LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(100, 30);
+		lineCaptcha.setGenerator(randomGenerator);
+		// 重新生成code
+		lineCaptcha.createCode();
+		String code = lineCaptcha.getCode();
+		System.out.println(code);
+		request.getSession().setAttribute("loginCode",code);//缓存验证码
+		lineCaptcha.write(response.getOutputStream());
+		System.out.println(lineCaptcha.verify(code));
 	}
 }
