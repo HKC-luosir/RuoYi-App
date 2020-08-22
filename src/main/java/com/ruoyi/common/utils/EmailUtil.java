@@ -88,7 +88,7 @@ public class EmailUtil {
             message.setRecipient(Message.RecipientType.TO, to);//还可以有CC、BCC
 
             // 邮件主题
-            message.setSubject(subject);
+            message.setSubject(subject,"UTF-8");
 
             String content = sendHtml.toString();
             // 邮件内容,也可以使纯文本"text/plain"
