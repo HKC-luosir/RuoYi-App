@@ -98,8 +98,13 @@ public class ProjectSourceController extends BaseController
 	}
 
 	@GetMapping("/publish")
-	public String publish()
+	public String publish(Model model,String id)
 	{
+		if (StringUtils.isEmpty(id)){
+			model.addAttribute("projectSource",new ProjectSource());
+		}else {
+			model.addAttribute("projectSource",projectSourceService.downloadPro(id));
+		}
 		return prefix + "/articlePublish";
 	}
 
@@ -115,15 +120,22 @@ public class ProjectSourceController extends BaseController
 		int i = 0;
 		try {
 			this.setDefaultValue(projectSource);
-			if ("N".equals(projectSource.getIsSys())){
-				List<Member> members = memberService.selectMemberForNotBind(new Member());
-				if (members != null && members.size() >0){
-					String memberId = members.get(IdGenUtil.getRandomInt(members.size())).getId();
-					projectSource.setMemberId(memberId);
+			if (StringUtils.isEmpty(projectSource.getId())){
+				if ("N".equals(projectSource.getIsSys())){
+					List<Member> members = memberService.selectMemberForNotBind(new Member());
+					if (members != null && members.size() >0){
+						String memberId = members.get(IdGenUtil.getRandomInt(members.size())).getId();
+						projectSource.setMemberId(memberId);
+					}
 				}
+				i = projectSourceService.insertProjectSource(projectSource);
+				return success("添加成功！");
+			}else {
+
+				i = projectSourceService.updateProjectSource(projectSource);
+				return success("更新成功！");
 			}
-			i = projectSourceService.insertProjectSource(projectSource);
-			return success("添加成功！");
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			return error("添加失败，带*号为必填项");

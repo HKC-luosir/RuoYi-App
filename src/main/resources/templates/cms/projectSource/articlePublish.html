@@ -56,13 +56,13 @@
                         <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">文章设置</a></li>
                     </ul>
                     <form class="form-horizontal m" id="form-projectSource-add">
-                        <input id="deptId" name="projectType" type="hidden" value="0"/>
-                        <input class="form-control" id="parentId" type="hidden" readonly="true" required>
+                        <input class="form-control" id="id" type="hidden" name="id" th:value="${projectSource.id}">
+                        <input id="deptId" name="projectType" type="hidden" value="0" th:value="${projectSource.projectType}"/>
                         <div class="tab-content">
                             <div class="tab-pane active" id="user_info">
                                 <div class="form-group">
                                     <div class="col-sm-12">
-                                        <textarea rows="" cols="" id="fuctionContent" name="fuctionContent"></textarea>
+                                        <textarea rows="" cols="" id="fuctionContent" name="fuctionContent">[[${projectSource.fuctionContent}]]</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -71,19 +71,19 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">标题<b style="color: red">*</b>：</label>
                                     <div class="col-sm-9">
-                                        <input id="title" name="title" class="form-control" type="text">
+                                        <input id="title" name="title" class="form-control" type="text" th:value="${projectSource.title}">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">简介：</label>
                                     <div class="col-sm-9">
-                                        <textarea  id="projectContent" name="projectContent" rows="5" cols=""  class="form-control"></textarea>
+                                        <textarea  id="projectContent" name="projectContent" rows="5" cols=""  class="form-control">[[${projectSource.projectContent}]]</textarea>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">文章标签：</label>
                                     <div class="col-sm-9">
-                                        <input id="projectLable" name="projectLable" type="text" required>
+                                        <input id="projectLable" name="projectLable" type="text" th:value="${projectSource.projectLable}" required>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -91,24 +91,29 @@
                                     <div class="col-sm-9">
                                         <!--<input id="mainPic" name="mainPic" class="form-control" type="text">-->
                                         <input type="file" id="uploadfile" class="file-loading" multiple="multiple">
-                                        <input id="urlLink" name="mainPic" class="form-control" type="text" placeholder="请上传图片或直接输入访问地址">
+                                        <input id="urlLink" name="mainPic" class="form-control" type="text" th:value="${projectSource.mainPic}" placeholder="请上传图片或直接输入访问地址">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">备注：</label>
                                     <div class="col-sm-9">
-                                        <input id="remarks" name="remarks" class="form-control" type="text">
+                                        <input id="remarks" name="remarks" class="form-control" type="text"  th:value="${projectSource.remarks}">
                                     </div>
                                 </div>
                             </div>
 
                             <div class="tab-pane" id="modify_password">
-
+                                <div class="form-group" id="sky-div">
+                                    <label class="col-sm-2 control-label">归属栏目<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" id="parentId" type="text" readonly="true" th:value="${projectSource.projectTypeName}" required>
+                                    </div>
+                                </div>
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">是否博文：</label>
                                     <div class="col-sm-5">
                                         <select th:onchange="isBlogChange()"  id="isBlog" name="isBlog" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
-                                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+                                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:selected="${projectSource.isBlog == dict.dictValue}">
                                             </option>
                                         </select>
                                     </div>
@@ -116,13 +121,13 @@
                                 <div class="form-group" id="sky-div">
                                     <label class="col-sm-2 control-label">网盘路径<b style="color: red">*</b>：</label>
                                     <div class="col-sm-9">
-                                        <input id="skyDrivePath" name="skyDrivePath" class="form-control" type="text">
+                                        <input id="skyDrivePath" name="skyDrivePath" class="form-control" type="text" th:value="${projectSource.skyDrivePath}">
                                     </div>
                                 </div>
                                 <div class="form-group" id="file-div">
                                     <label class="col-sm-2 control-label">备用地址：</label>
                                     <div class="col-sm-9">
-                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text">
+                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text" th:value="${projectSource.fileUrl}">
                                     </div>
                                 </div>
                                 <!--<div class="form-group">
@@ -135,19 +140,19 @@
                                 <div class="form-group" id="sourse-div">
                                     <label class="col-sm-2 control-label">下载积分<b style="color: red">*</b>：</label>
                                     <div class="col-sm-9">
-                                        <input id="downloadIntegral" name="downloadIntegral" class="form-control" type="text">
+                                        <input id="downloadIntegral" name="downloadIntegral" class="form-control" type="text" th:value="${projectSource.downloadIntegral}">
                                     </div>
                                 </div>
                                 <div class="form-group"  style="display: none;">
                                     <label class="col-sm-2 control-label">浏览量：</label>
                                     <div class="col-sm-9">
-                                        <input id="lookNum" name="lookNum" class="form-control" type="text" value="0">
+                                        <input id="lookNum" name="lookNum" class="form-control" type="text" value="0" th:value="${projectSource.lookNum}">
                                     </div>
                                 </div>
                                 <div class="form-group" style="display: none;">
                                     <label class="col-sm-2 control-label">下载次数：</label>
                                     <div class="col-sm-9">
-                                        <input id="downloads" name="downloads" class="form-control" type="text" value="0">
+                                        <input id="downloads" name="downloads" class="form-control" type="text" value="0" th:value="${projectSource.downloads}">
                                     </div>
                                 </div>
                                 <div class="form-group" style="display: none;">
@@ -160,7 +165,7 @@
                                     <label class="col-sm-2 control-label">VIP免费<b style="color: red">*</b>：</label>
                                     <div class="col-sm-8">
                                         <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
-                                            <input type="radio" th:id="${dict.dictCode}" name="isVipFree" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isVipFree" th:value="${dict.dictValue}" th:checked="${projectSource.isVipFree == dict.dictValue}">
                                             <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
                                         </div>
                                     </div>
@@ -169,7 +174,7 @@
                                     <label class="col-sm-2 control-label">是否验证<b style="color: red">*</b>：</label>
                                     <div class="col-sm-8">
                                         <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
-                                            <input type="radio" th:id="${dict.dictCode}" name="isCheck" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isCheck" th:value="${dict.dictValue}" th:checked="${projectSource.isCheck == dict.dictValue}">
                                             <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
                                         </div>
                                     </div>
@@ -178,7 +183,7 @@
                                     <label class="col-sm-2 control-label">是否推荐<b style="color: red">*</b>：</label>
                                     <div class="col-sm-8">
                                         <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
-                                            <input type="radio" th:id="${dict.dictCode}" name="isRecommend" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isRecommend" th:value="${dict.dictValue}" th:checked="${projectSource.isRecommend == dict.dictValue}">
                                             <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
                                         </div>
                                     </div>
@@ -187,7 +192,7 @@
                                     <label class="col-sm-2 control-label">审核状态<b style="color: red">*</b>：</label>
                                     <div class="col-sm-8">
                                         <div class="radio-box" th:each="dict : ${@dict.getType('sys_audit_type')}">
-                                            <input type="radio" th:id="${dict.dictCode}"  name="auditType" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                                            <input type="radio" th:id="${dict.dictCode}"  name="auditType" th:value="${dict.dictValue}" th:checked="${projectSource.auditType == dict.dictValue}">
                                             <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
                                         </div>
                                     </div>
@@ -196,7 +201,7 @@
                                     <label class="col-sm-2 control-label">是否原创<b style="color: red">*</b>：</label>
                                     <div class="col-sm-8">
                                         <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
-                                            <input type="radio" th:id="${dict.dictCode}" name="isSys" th:value="${dict.dictValue}" th:checked="${dict.default}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isSys" th:value="${dict.dictValue}" th:checked="${projectSource.isSys == dict.dictValue}">
                                             <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
                                         </div>
                                     </div>
@@ -209,6 +214,7 @@
                 </div>
                 <div style="width: 100%;text-align: center;">
                     <input value="发布" class="btn btn-success" type="button" th:onclick="submitHandler()">
+                    <a th:href="@{/cms/projectSource}" class="btn btn-default" >取消</a>
                 </div>
 
             </div>
@@ -233,12 +239,7 @@
             }
             //$('body').layout({initClosed: panehHidden, west__size: 185});
             queryDeptTree();
-            $("#sourse-div").hide();
-            $("#downloadIntegral").val(0);
-            $("#sky-div").hide();
-            $("#file-div").hide();
-            $("#vip-div").hide();
-            $("#check-div").hide();
+            isBlogChange();
         });
 
         function queryDeptTree() {
@@ -436,7 +437,8 @@
                         if(result.code == 0){
                             $.modal.msgSuccess("发布成功");
                             setTimeout(function () {
-                                window.location.reload();
+                                //window.location.reload();
+                                window.location.href = '/cms/projectSource';
                             }, 1000)
                         }else {
                             $.modal.msgError(result.msg);
