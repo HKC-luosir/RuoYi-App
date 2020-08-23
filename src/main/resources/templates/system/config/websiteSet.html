@@ -26,7 +26,7 @@
                         <li><a href="#seoSet" data-toggle="tab" aria-expanded="false">SEO设置</a></li>
                         <li><a href="#imgServer" data-toggle="tab" aria-expanded="false">图片服务设置</a></li>
                         <li><a href="#customerConfig" data-toggle="tab" aria-expanded="false">网站客服设置</a></li>
-
+                        <li><a href="#userConfig" data-toggle="tab" aria-expanded="false">登录注册设置</a></li>
                     </ul>
                     <form class="form-horizontal m" id="form-projectSource-add">
                         <div class="tab-content">
@@ -75,15 +75,6 @@
                                         <textarea th:text="${websiteConfig.siteShieldWords}"  id="siteShieldWords" name="siteShieldWords" rows="5" cols=""  class="form-control"></textarea>
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="col-sm-2 control-label">开启注册：</label>
-                                    <div class="col-sm-8">
-                                        <select id="siteOpenLogin" name="siteOpenLogin" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
-                                            <option th:selected="${websiteConfig.siteOpenLogin == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
                             </div>
 
                             <div class="tab-pane" id="payConfig">
@@ -92,6 +83,7 @@
                                     <label class="col-sm-2 control-label">开启支付：</label>
                                     <div class="col-sm-5">
                                         <select id="siteOpenPay" name="siteOpenPay" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option value="">-请选择-</option>
                                             <option th:selected="${websiteConfig.siteOpenPay == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
                                             </option>
                                         </select>
@@ -179,6 +171,53 @@
                                         <input type="file" id="siteWxLogo" class="file-loading" multiple="multiple">
                                         <input th:value="${websiteConfig.siteWxLogoUrl}" id="siteWxLogoUrl" name="siteWxLogoUrl" class="form-control" type="text" placeholder="请上传图片或直接输入访问地址">
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="userConfig">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">开启注册：</label>
+                                    <div class="col-sm-4">
+                                        <select id="siteOpenLogin" name="siteOpenLogin" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option value="">-请选择-</option>
+                                            <option th:selected="${websiteConfig.siteOpenLogin == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <label class="col-sm-4 control-label">
+                                        <p style="color: grey;">开启注册请配置好邮箱和密码</p>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">QQ邮箱：</label>
+                                    <div class="col-sm-4">
+                                        <input th:value="${websiteConfig.siteQQEmail}" id="siteQQEmail" name="siteQQEmail" type="text" required class="form-control">
+                                    </div>
+                                    <label class="col-sm-4 control-label">
+                                        <p style="color: grey;">请输入正确的QQ邮箱地址</p>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">QQ邮箱密码：</label>
+                                    <div class="col-sm-4">
+                                        <input th:value="${websiteConfig.siteQQEmailPass}" id="siteQQEmailPass" name="siteQQEmailPass" type="text" required class="form-control">
+                                    </div>
+                                    <label class="col-sm-4 control-label">
+                                        <p style="color: grey;">请输入邮箱密码</p>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">开启QQ登录：</label>
+                                    <div class="col-sm-4">
+                                        <select id="siteOpenQQLogin" name="siteOpenQQLogin" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option value="">-请选择-</option>
+                                            <option th:selected="${websiteConfig.siteOpenQQLogin == dict.dictValue}" th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <label class="col-sm-4 control-label">
+                                        <p style="color: grey;">开启QQ登录请确保后台已成功接入QQ互联平台</p>
+                                    </label>
                                 </div>
                             </div>
 

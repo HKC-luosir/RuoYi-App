@@ -19,6 +19,7 @@ import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeServi
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.front.utils.MemberUtils;
+import com.ruoyi.project.system.config.service.IConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -58,6 +59,8 @@ public class UserInfoController {
 	private IProjectSourceService projectSourceService;
 	@Autowired
 	private IMemberMsgInfoService memberMsgInfoService;
+	@Autowired
+	private IConfigService configService;
 
 	@GetMapping()
 	public String projectSource(Model model) {
@@ -270,6 +273,8 @@ public class UserInfoController {
 			map.put("code","1");
 			map.put("msg", "后台已成功接收到您的提交审核，审核通过后即可获取一次下载机会。");
 			//发送邮件
+			String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+			String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
 			new EmailUtil().sendEmail("代码审核通知","用户提交了源码，请及时登录后台审核。","2534754276@qq.com");
 		} catch (Exception e) {
 			e.printStackTrace();

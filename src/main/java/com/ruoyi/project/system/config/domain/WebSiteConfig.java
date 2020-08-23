@@ -42,6 +42,12 @@ public class WebSiteConfig {
 
     private String siteOnlieQQ;
 
+    private String siteQQEmail;
+
+    private String siteQQEmailPass;
+
+    private String siteOpenQQLogin;
+
     public WebSiteConfig() {
         this.siteLogoUrl = "";
         this.siteName = "";
@@ -63,7 +69,9 @@ public class WebSiteConfig {
         this.siteImgAppId = "";
         this.siteImgAppKey = "";
         this.siteOnlieQQ = "";
-
+        this.siteQQEmail = "";
+        this.siteQQEmailPass = "";
+        this.siteOpenQQLogin = "";
     }
 
 
@@ -225,5 +233,29 @@ public class WebSiteConfig {
 
     public void setSiteOnlieQQ(String siteOnlieQQ) {
         this.siteOnlieQQ = siteOnlieQQ;
+    }
+
+    public String getSiteQQEmail() {
+        return siteQQEmail;
+    }
+
+    public void setSiteQQEmail(String siteQQEmail) {
+        this.siteQQEmail = siteQQEmail;
+    }
+
+    public String getSiteQQEmailPass() {
+        return siteQQEmailPass;
+    }
+
+    public void setSiteQQEmailPass(String siteQQEmailPass) {
+        this.siteQQEmailPass = siteQQEmailPass;
+    }
+
+    public String getSiteOpenQQLogin() {
+        return siteOpenQQLogin;
+    }
+
+    public void setSiteOpenQQLogin(String siteOpenQQLogin) {
+        this.siteOpenQQLogin = siteOpenQQLogin;
     }
 }

@@ -39,10 +39,18 @@ public class EmailUtil {
      */
     private Transport transport;
 
-    private String nickname = "DEMO程序园";//昵称
+    private String nickname = "DEMOCXY";//昵称
     private String mailHost = "smtp.qq.com";//域名
-    private String sender_username = "2534754276@qq.com";//发送者账号
-    private String sender_password = "qauzotkjrglsebaa";//发送者密码
+    private String sender_username;//发送者账号
+    private String sender_password;//发送者密码
+
+    public EmailUtil() {
+    }
+
+    public EmailUtil(String sender_username, String sender_password) {
+        this.sender_username = sender_username;
+        this.sender_password = sender_password;
+    }
 
     //属性文件对象
     private Properties properties = new Properties();

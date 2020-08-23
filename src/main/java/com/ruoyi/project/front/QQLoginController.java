@@ -25,6 +25,7 @@ import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
 import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.MemberUtils;
+import com.ruoyi.project.system.config.service.IConfigService;
 import com.ruoyi.project.system.notice.domain.Notice;
 import com.ruoyi.project.system.notice.service.INoticeService;
 import org.slf4j.Logger;
@@ -58,6 +59,8 @@ public class QQLoginController {
 	private INoticeService noticeService;
 	@Autowired
 	private ICommentService commentService;
+	@Autowired
+	private IConfigService configService;
 	@Autowired
 	RedisUtil redisUtil;
 	
@@ -331,7 +334,9 @@ public class QQLoginController {
 		try {
 			String randomCode = IdGenUtil.getRandomCode(4);
 			redisUtil.set("REGIT_CODE:"+email,randomCode,60*5);//缓存验证码
-			boolean sendResult = new EmailUtil().sendRegitCode(randomCode, email);
+			String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+			String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
+			boolean sendResult = new EmailUtil(siteQQEmail,siteQQEmailPass).sendRegitCode(randomCode, email);
 			if (sendResult){
 				map.put("code","200");
 				map.put("msg","验证码发送至邮箱，请在5分钟内完成注册！");
