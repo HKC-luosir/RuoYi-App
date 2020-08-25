@@ -33,6 +33,25 @@ public class EmailConfig {
             "</p>";
 
 
+    public static final String AUDIT_CONTENT_MODEL = "<p>\n" +
+            "    <strong>标题</strong>：%s\n" +
+            "</p>\n" +
+            "<p>\n" +
+            "    <strong>标签</strong>：%s\n" +
+            "</p>\n" +
+            "<p>\n" +
+            "    <strong>网盘地址</strong>：%s\n" +
+            "</p>\n" +
+            "<p>\n" +
+            "    <strong>简介</strong>：\n" +
+            "</p>\n" +
+            "<p>\n" +
+            "    &nbsp;&nbsp;&nbsp;&nbsp;%s\n" +
+            "</p>\n" +
+            "<p>\n" +
+            "    <br/>\n" +
+            "</p>";
+
     public static void main(String[] args) {
         System.out.println(String.format(EmailConfig.CODE_CONTENT,"2222"));
     }

@@ -48,6 +48,8 @@ public class WebSiteConfig {
 
     private String siteOpenQQLogin;
 
+    private String siteReceiveEmail; //系统邮件接收邮箱
+
     public WebSiteConfig() {
         this.siteLogoUrl = "";
         this.siteName = "";
@@ -72,6 +74,7 @@ public class WebSiteConfig {
         this.siteQQEmail = "";
         this.siteQQEmailPass = "";
         this.siteOpenQQLogin = "";
+        this.siteReceiveEmail = "";
     }
 
 
@@ -257,5 +260,13 @@ public class WebSiteConfig {
 
     public void setSiteOpenQQLogin(String siteOpenQQLogin) {
         this.siteOpenQQLogin = siteOpenQQLogin;
+    }
+
+    public String getSiteReceiveEmail() {
+        return siteReceiveEmail;
+    }
+
+    public void setSiteReceiveEmail(String siteReceiveEmail) {
+        this.siteReceiveEmail = siteReceiveEmail;
     }
 }

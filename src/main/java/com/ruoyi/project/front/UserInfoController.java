@@ -1,11 +1,14 @@
 package com.ruoyi.project.front;
 
+import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.email.EmailConfig;
+import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
@@ -61,6 +64,8 @@ public class UserInfoController {
 	private IMemberMsgInfoService memberMsgInfoService;
 	@Autowired
 	private IConfigService configService;
+	@Autowired
+	private RedisUtil redisUtil;
 
 	@GetMapping()
 	public String projectSource(Model model) {
@@ -256,31 +261,45 @@ public class UserInfoController {
 	@ResponseBody
 	public Map<String, Object> saveCode(@RequestBody ProjectSource projectSource, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
-		try {
-			//设置默认的参数
-			projectSource.setMainPic("http://img.democxy.com/upload/image/default.jpg");//设置默认的主图
-			projectSource.setLookNum(0);//初始化浏览量
-			projectSource.setDownloadIntegral(50);//设置下载积分
-			projectSource.setDownloads(0);//设置下载次数
-			projectSource.setCreateDate(new Date());//设置发布时间
-			projectSource.setIsCheck("N");//是否验证  没有
-			projectSource.setIsRecommend("N");//是否推荐
-			projectSource.setAuditType("0");//待审核
-			projectSource.setIsSys("N");//是否系统发布 否
-			//保存发布人
-			//保存信息
-			projectSourceService.insertProjectSource(projectSource);
-			map.put("code","1");
-			map.put("msg", "后台已成功接收到您的提交审核，审核通过后即可获取一次下载机会。");
-			//发送邮件
-			String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
-			String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
-			new EmailUtil().sendEmail("代码审核通知","用户提交了源码，请及时登录后台审核。","2534754276@qq.com");
-		} catch (Exception e) {
-			e.printStackTrace();
+		String key = projectSource.getTitle() + projectSource.getProjectType() + projectSource.getSkyDrivePath() + projectSource.getProjectContent();
+		String redisKey = SecureUtil.md5(key);//幂等性处理
+		Object o = redisUtil.get(redisKey);
+		if (o!=null){
+			//重复提交了
 			map.put("code","500");
-			map.put("msg", "服务异常");
+			map.put("msg", "请勿重复提交");
+		}else {
+			redisUtil.set(redisKey,redisKey,10); //缓存10秒
+			try {
+				//设置默认的参数
+				projectSource.setMainPic("http://img.democxy.com/upload/image/default.jpg");//设置默认的主图
+				projectSource.setLookNum(0);//初始化浏览量
+				projectSource.setDownloadIntegral(50);//设置下载积分
+				projectSource.setDownloads(0);//设置下载次数
+				projectSource.setCreateDate(new Date());//设置发布时间
+				projectSource.setIsCheck("N");//是否验证  没有
+				projectSource.setIsRecommend("N");//是否推荐
+				projectSource.setAuditType("0");//待审核
+				projectSource.setIsSys("N");//是否系统发布 否
+				//保存发布人
+				//保存信息
+				projectSourceService.insertProjectSource(projectSource);
+				map.put("code","1");
+				map.put("msg", "后台已成功接收到您的提交审核，审核通过后即可获取一次下载机会。");
+				//发送邮件
+				String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+				String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
+				String content = String.format(EmailConfig.AUDIT_CONTENT_MODEL, projectSource.getTitle(), projectSource.getProjectLable(),
+						projectSource.getSkyDrivePath(), projectSource.getProjectContent());
+				String siteReceiveEmail = StringUtils.isEmpty(configService.selectConfigByKey("siteReceiveEmail")) ? siteQQEmail : configService.selectConfigByKey("siteReceiveEmail");
+				new EmailUtil(siteQQEmail,siteQQEmailPass).sendEmail("代码审核通知",content, siteReceiveEmail);
+			} catch (Exception e) {
+				e.printStackTrace();
+				map.put("code","500");
+				map.put("msg", "服务异常");
+			}
 		}
+
 
 		return map;
 

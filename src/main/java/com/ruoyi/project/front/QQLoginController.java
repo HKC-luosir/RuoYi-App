@@ -16,6 +16,7 @@ import com.qq.connect.oauth.Oauth;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.comment.service.ICommentService;
@@ -312,7 +313,7 @@ public class QQLoginController {
 	public String loginPage(HttpServletRequest request) {
 		//缓存当前页面路径，方便登录成功后回调
 		String referer = request.getHeader("referer");
-		if (!(referer.contains("login.html") || referer.contains("/regit.html"))){
+		if (StringUtils.isNotEmpty(referer) && !(referer.contains("login.html") || referer.contains("/regit.html"))){
 			request.getSession().setAttribute("befor_login_url",referer);
 		}
 		return prefix + "/login";

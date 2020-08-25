@@ -86,7 +86,11 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
 
         projectSource.setId(IdGenUtil.getRandomNumr());
         int result = projectSourceMapper.insertProjectSource(projectSource);
-        articleIndex.addIndex(projectSource);
+        if ("1".equals(projectSource.getAuditType())){
+            // 发布状态的才添加搜索索引
+            articleIndex.addIndex(projectSource);
+        }
+
         return result;
     }
 
@@ -99,7 +103,7 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
     @Override
     public int updateProjectSource(ProjectSource projectSource) {
 		int result = projectSourceMapper.updateProjectSource(projectSource);
-		articleIndex.updateIndex(projectSource);
+		articleIndex.deleteIndex(projectSource.getId());
 		//如果审核通过 是会员提交的  更新会员的免费下载次数
 		if ("1".equals(projectSource.getAuditType())){
 			String memberId = projectSource.getMemberId();
@@ -110,6 +114,7 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
 					memberMapper.updateMember(member);
 				}
 			}
+            articleIndex.updateIndex(projectSource);
 		}
         //查出所有审核通过的评论
         Comment queryComment = new Comment();

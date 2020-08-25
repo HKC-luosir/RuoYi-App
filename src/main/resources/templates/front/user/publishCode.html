@@ -1,197 +1,168 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-<th:block th:include="include :: fheader('个人中心')" />
+    <th:block th:include="include :: fheader('个人中心')"/>
+    <link th:href="@{/tagsinput/jquery.tagsinput.css}" rel="stylesheet"/>
 </head>
 <body>
 
-	<th:block th:include="front_include :: front_header" />
+<th:block th:include="front_include :: front_header"/>
 
-	<div class="layui-container fly-marginTop fly-user-main">
-		<!-- 引入用户菜单 -->
-		<th:block th:include="front_include :: user_menu" />
+<div class="layui-container fly-marginTop fly-user-main">
+    <!-- 引入用户菜单 -->
+    <th:block th:include="front_include :: user_menu"/>
 
-		<div class="site-tree-mobile layui-hide">
-			<i class="layui-icon">&#xe602;</i>
-		</div>
-		<div class="site-mobile-shade"></div>
+    <div class="site-tree-mobile layui-hide">
+        <i class="layui-icon">&#xe602;</i>
+    </div>
+    <div class="site-mobile-shade"></div>
 
-		<div class="site-tree-mobile layui-hide">
-			<i class="layui-icon">&#xe602;</i>
-		</div>
-		<div class="site-mobile-shade"></div>
+    <div class="site-tree-mobile layui-hide">
+        <i class="layui-icon">&#xe602;</i>
+    </div>
+    <div class="site-mobile-shade"></div>
 
 
-		<div class="fly-panel fly-panel-user" pad20>
-			<div class="layui-tab layui-tab-brief" lay-filter="user">
-				<ul class="layui-tab-title" id="LAY_mine">
-					<li class="layui-this" lay-id="info">发布源码</li>
-					<li lay-id="money">发布说明</li>
-				</ul>
-				<div class="layui-tab-content" style="padding: 20px 0;">
-					<div class="layui-form layui-form-pane layui-tab-item layui-show">
-						<form action="/f/user/updateUserInfo" method="post">
-							<input type="hidden" name="memberId" th:value="${session.member.id}">
-							<div class="layui-form-item" style="">
-								<label for="title" class="layui-form-label">源码名称</label>
-								<div class="layui-input-block">
-									<input type="text" name="title" id="title" class="layui-input" required	lay-verify="required">
-								</div>
-							</div>
+    <div class="fly-panel fly-panel-user" pad20>
+        <div class="layui-tab layui-tab-brief" lay-filter="user">
+            <ul class="layui-tab-title" id="LAY_mine">
+                <li class="layui-this" lay-id="info">发布源码</li>
+                <li lay-id="money">发布说明</li>
+            </ul>
+            <div class="layui-tab-content" style="padding: 20px 0;">
+                <div class="layui-form layui-form-pane layui-tab-item layui-show">
+                    <form action="/f/user/saveCode" method="post">
+                        <input type="hidden" name="memberId" th:value="${session.member.id}">
+                        <div class="layui-form-item" style="">
+                            <label for="title" class="layui-form-label">源码名称</label>
+                            <div class="layui-input-block">
+                                <input type="text" name="title" id="title" class="layui-input" required
+                                       lay-verify="required">
+                            </div>
+                        </div>
 
-							<div class="layui-form-item" pane="">
-								<label class="layui-form-label">项目标签</label>
-								<div class="layui-input-block"  th:with="type=${@dict.getType('cms_project_lable')}">
-									<input type="checkbox" name="projectLable" lay-skin="primary"  lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictValue}" >
-									<label style="display: none">
-										<input type="checkbox" checked name="projectLable" value="00"> <span></span>
-									</label>
-								</div>
-							</div>
+                        <div class="layui-form-item" style="">
+                            <label class="layui-form-label">项目标签</label>
+                            <div class="layui-input-block">
+                                <input type="text" name="projectLable" id="projectLable" class="layui-input" required
+                                       lay-verify="required">
+                            </div>
+                        </div>
 
-							<div class="layui-form-item" pane="">
-								<label class="layui-form-label">运行环境</label>
-								<div class="layui-input-block"  th:with="type=${@dict.getType('cms_runtime')}">
-									<input type="checkbox" name="runtimeEnvironment" lay-skin="primary"  lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
-								</div>
-							</div>
+                        <!--<div class="layui-form-item" pane="">
+                            <label class="layui-form-label">运行环境</label>
+                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_runtime')}">
+                                <input type="checkbox" name="runtimeEnvironment" lay-skin="primary"  lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
+                            </div>
+                        </div>
 
-							<div class="layui-form-item" pane="">
-								<label class="layui-form-label">项目技术</label>
-								<div class="layui-input-block"  th:with="type=${@dict.getType('cms_project_skill')}">
-									<input type="checkbox" name="projectSkill" lay-skin="primary" required lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
-								</div>
-							</div>
+                        <div class="layui-form-item" pane="">
+                            <label class="layui-form-label">项目技术</label>
+                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_project_skill')}">
+                                <input type="checkbox" name="projectSkill" lay-skin="primary" required lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
+                            </div>
+                        </div>-->
 
-							<div class="layui-form-item">
-								<label for="skyDrivePath" class="layui-form-label">网盘地址</label>
-								<div class="layui-input-block">
-									<input type="text" id="skyDrivePath" name="skyDrivePath"  required lay-verify="required" autocomplete="off" class="layui-input">
-								</div>
-							</div>
-							<div class="layui-form-item layui-form-text">
-								<label for="projectContent" class="layui-form-label">源码说明</label>
-								<div class="layui-input-block">
+                        <div class="layui-form-item">
+                            <label for="skyDrivePath" class="layui-form-label">网盘地址</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="skyDrivePath" name="skyDrivePath" required lay-verify="required"
+                                       autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item layui-form-text">
+                            <label for="projectContent" class="layui-form-label">源码说明</label>
+                            <div class="layui-input-block">
 									<textarea placeholder="简单描述一下源码，比如来源/所用技术/" id="projectContent"
-										name="projectContent"  required lay-verify="required"
-										autocomplete="off" class="layui-textarea"
-										style="height: 80px;"></textarea>
-								</div>
-							</div>
-							<div class="layui-form-item">
-								<button class="layui-btn" key="set-mine" lay-filter="formDemo"
-									lay-submit>确认提交</button>
-								<!-- <button class="layui-btn" type="submit">确认修改</button> -->
-							</div>
-						</form>
-					</div>
+                                              name="projectContent" required lay-verify="required"
+                                              autocomplete="off" class="layui-textarea"
+                                              style="height: 80px;"></textarea>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <button type="button" class="layui-btn" key="set-mine" lay-filter="formDemo"
+                                    lay-submit>确认提交
+                            </button>
+                            <!-- <button class="layui-btn" type="submit">确认修改</button> -->
+                        </div>
+                    </form>
+                </div>
 
-					<div class="layui-form layui-form-pane layui-tab-item">
-						<ul class="app-bind">
-							<li class="fly-msg app-havebind">
-								1.发布源码，后台审核通过后，可获得一次下载网站任意源码的机会；
-							</li>
-							<li class="fly-msg app-havebind"> 
-								2.提交审核的内容必须规范，不允许胡乱填写，否则封号处理。
-							</li>
-							<li class="fly-msg app-havebind">
-								3.网盘里的内容必须包含完整的源码、数据库脚本、及运行截图。
-							</li>
-							<li class="fly-msg app-havebind">
-								4.后台接收到审核提醒后会去对应的网盘地址下载源码进行审核，网盘链接需为永久的百度网盘地址；
-							</li>
-							<li class="fly-msg app-havebind">
-								5.为便于后期资源维护，审核通过的资源统一转存至网站指定网盘管理；
-							</li>
+                <div class="layui-form layui-form-pane layui-tab-item">
+                    <ul class="app-bind">
+                        <li class="fly-msg app-havebind">
+                            1.发布源码，后台审核通过后，可获得一次下载网站任意源码的机会；
+                        </li>
+                        <li class="fly-msg app-havebind">
+                            2.提交审核的内容必须规范，不允许胡乱填写，否则封号处理。
+                        </li>
+                        <li class="fly-msg app-havebind">
+                            3.网盘里的内容必须包含完整的源码、数据库脚本、及运行截图。
+                        </li>
+                        <li class="fly-msg app-havebind">
+                            4.后台接收到审核提醒后会去对应的网盘地址下载源码进行审核，网盘链接需为永久的百度网盘地址；
+                        </li>
+                        <li class="fly-msg app-havebind">
+                            5.为便于后期资源维护，审核通过的资源统一转存至网站指定网盘管理；
+                        </li>
 
-							<li class="fly-msg app-havebind" style="color: red;">
-								6.特别注意：不允许直接上传本站下载的源码；提交审核的内容本站只审核其可用性不判断是否侵权，如果侵权产生纠纷，后果由上传者自行承担。
-							</li>
-						</ul>
-					</div>
-
-
-
-
-				</div>
-
-			</div>
-		</div>
-	</div>
-	</div>
-
-	<th:block th:include="front_include :: front_footer" />
-
-	<div th:include="include::ffooter"></div>
-
-	<script>
-	//Demo
-	layui.use(["layer","form"], function(){
-	  var form = layui.form;
-	  var layer = layui.layer;
+                        <li class="fly-msg app-havebind" style="color: red;">
+                            6.特别注意：不允许直接上传本站下载的源码；提交审核的内容本站只审核其可用性不判断是否侵权，如果侵权产生纠纷，后果由上传者自行承担。
+                        </li>
+                    </ul>
+                </div>
 
 
+            </div>
 
-	  //监听提交
-	  form.on('submit(formDemo)', function(data){
+        </div>
+    </div>
+</div>
+</div>
 
-		  var id_array=new Array();
-		  $('input[name="runtimeEnvironment"]:checked').each(function(){
-			  id_array.push($(this).val());//向数组中添加元素
-		  });
-		  if (id_array.length<1){
-			  layer.msg("请选择运行环境");
-			  return ;
-		  }
-		  data.field.runtimeEnvironment = id_array.join(',');
+<th:block th:include="front_include :: front_footer"/>
 
-		  id_array=new Array();
-		  $('input[name="projectSkill"]:checked').each(function(){
-			  id_array.push($(this).val());//向数组中添加元素
-		  });
-		  if (id_array.length<1){
-			  layer.msg("请选择项目技术");
-			  return ;
-		  }
-		  data.field.projectSkill = id_array.join(',');
-
-		  id_array=new Array();
-		  $('input[name="projectLable"]:checked').each(function(){
-			  id_array.push($(this).val());//向数组中添加元素
-		  });
-		  if (id_array.length<2){
-			  layer.msg("请选择项目标签");
-			  return ;
-		  }
-		  data.field.projectLable = id_array.join(',');
-
-		$.ajax({
-			type : 'post',
-			async : false,
-			url : "/f/user/saveCode",
-			data : JSON.stringify(data.field),
-			dataType : "json",
-			contentType : "application/json",
-			success : function(data) {
-				if (data.code == 1) {
-					layer.msg(data.msg,{
-						icon: 1,
-						time: 2000 //2秒关闭（如果不配置，默认是3秒）
-					},function () {
-						window.location.reload();//重新加载
-					});
-
-				} else {
-					layer.msg(data.msg);
-				}
-			}
-		});
-		return false;
-	  });
+<div th:include="include::ffooter"></div>
+<script th:src="@{/tagsinput/jquery.tagsinput.js}"></script>
+<script>
+    $("#projectLable").tagsInput();
+    $("#projectLable_tagsinput").attr("style","width: 100%; min-height: 32px; height: 32px;");
+    //Demo
+    layui.use(["layer", "form"], function () {
+        var form = layui.form;
+        var layer = layui.layer;
 
 
+        //监听提交
+        form.on('submit(formDemo)', function (data) {
 
-	});
+
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: "/f/user/saveCode",
+                data: JSON.stringify(data.field),
+                dataType: "json",
+                contentType: "application/json",
+                success: function (data) {
+                    if (data.code == 1) {
+                        layer.msg(data.msg, {
+                            icon: 1,
+                            time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                        }, function () {
+                            window.location.reload();//重新加载
+                        });
+
+                    } else {
+                        layer.msg(data.msg);
+                    }
+                }
+            });
+            return false;
+        });
+
+
+    });
 
 
 </script>
