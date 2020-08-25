@@ -103,7 +103,7 @@
                             </div>
 
                             <div class="tab-pane" id="modify_password">
-                                <div class="form-group" id="sky-div">
+                                <div class="form-group" id="belongType">
                                     <label class="col-sm-2 control-label">归属栏目<b style="color: red">*</b>：</label>
                                     <div class="col-sm-9">
                                         <input class="form-control" id="parentId" type="text" readonly="true" th:value="${projectSource.projectTypeName}" required>
@@ -146,13 +146,13 @@
                                 <div class="form-group"  style="display: none;">
                                     <label class="col-sm-2 control-label">浏览量：</label>
                                     <div class="col-sm-9">
-                                        <input id="lookNum" name="lookNum" class="form-control" type="text" value="0" th:value="${projectSource.lookNum}">
+                                        <input id="lookNum" name="lookNum" class="form-control" type="text" th:value="${projectSource.lookNum}">
                                     </div>
                                 </div>
                                 <div class="form-group" style="display: none;">
                                     <label class="col-sm-2 control-label">下载次数：</label>
                                     <div class="col-sm-9">
-                                        <input id="downloads" name="downloads" class="form-control" type="text" value="0" th:value="${projectSource.downloads}">
+                                        <input id="downloads" name="downloads" class="form-control" type="text" th:value="${projectSource.downloads}">
                                     </div>
                                 </div>
                                 <div class="form-group" style="display: none;">
@@ -503,7 +503,6 @@
                 $("#file-div").show();
                 $("#vip-div").show();
                 $("#check-div").show();
-
             } else {
                 $("#sourse-div").hide();
                 $("#downloadIntegral").val(0);

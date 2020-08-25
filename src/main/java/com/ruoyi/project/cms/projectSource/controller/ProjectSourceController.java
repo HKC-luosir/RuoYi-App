@@ -101,7 +101,10 @@ public class ProjectSourceController extends BaseController
 	public String publish(Model model,String id)
 	{
 		if (StringUtils.isEmpty(id)){
-			model.addAttribute("projectSource",new ProjectSource());
+			ProjectSource projectSource = new ProjectSource();
+			projectSource.setLookNum(0);
+			projectSource.setDownloads(0);
+			model.addAttribute("projectSource", projectSource);
 		}else {
 			model.addAttribute("projectSource",projectSourceService.downloadPro(id));
 		}
