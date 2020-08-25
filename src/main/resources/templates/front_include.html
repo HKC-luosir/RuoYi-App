@@ -15,7 +15,9 @@
 <div th:fragment="ffooter">
 	<script th:src="@{/js/jquery.min.js}"></script>
 	<script src="static/layui/layui.js" th:src="@{/front/layui/layui.all.js}"></script>
-	<script th:inline="javascript"> var ctx = [[@{/}]]; </script>
+	<script th:inline="javascript"> var ctx = [[@{/}]];
+        var qq = [[${@config.getKey('siteOnlieQQ')}]]
+    </script>
 	<script>
 		layui.cache.page = 'case';
 		layui.cache.user = {
@@ -161,13 +163,15 @@
             <!--&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:void(0)">粤ICP备18119990号-1--></a>
 		</p>
 		<p>
-            版权所有<a target="_blank" href="http://www.beian.miit.gov.cn">粤ICP备18119990号-1</a>
+            版权所有<a target="_blank" href="http://www.beian.miit.gov.cn"  th:text="${@config.getKey('siteRecordNumber')}">粤ICP备xxxxx号-1</a>
 		</p>
 		<p>
 			友链申请，广告投放，源码投稿请<a target="_blank" th:href="${'https://wpa.qq.com/msgrd?v=3&uin='+@config.getKey('siteOnlieQQ')+'&site=qq&menu=yes'}"><img border="0" src="/img/qq1.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>联系。
 		</p>
 		<p>
-			<a target="_blank" href="/f/user/mianze">免责声明</a>：网站部分资源从网上收集或用户自行上传，其所有权归原作者所有，如原作者认为我们侵犯了您的权益，请<a target="_blank" th:href="${'https://wpa.qq.com/msgrd?v=3&uin='+@config.getKey('siteOnlieQQ')+'&site=qq&menu=yes'}"><img border="0" src="/img/qq2.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>告知，我们会在第一时间处理。
+			<a target="_blank" href="/f/user/mianze">免责声明</a>：
+            <span th:text="${@config.getKey('siteFooterCopyright')}"></span>
+            <a target="_blank" th:href="${'https://wpa.qq.com/msgrd?v=3&uin='+@config.getKey('siteOnlieQQ')+'&site=qq&menu=yes'}"><img border="0" src="/img/qq2.png" alt="点击这里给我发消息" title="点击这里给我发消息"/></a>
 		</p>
 	</div>
 </div>

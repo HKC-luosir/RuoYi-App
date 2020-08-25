@@ -613,7 +613,7 @@ layui.define(['layer', 'laytpl', 'form', 'element', 'upload', 'util'], function(
     ,click: function(type){
       if(type === 'bar1'){
     	  //layer.msg('打开 index.js，开启发表新帖的路径');
-        location.href = 'http://wpa.qq.com/msgrd?v=3&uin=2534754276&site=qq&menu=yes';
+        location.href = 'http://wpa.qq.com/msgrd?v=3&uin='+qq+'&site=qq&menu=yes';
       }
     }
   });
