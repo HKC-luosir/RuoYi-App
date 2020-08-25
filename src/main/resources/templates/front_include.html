@@ -80,11 +80,11 @@
 				</li>
 
 				<li class="layui-nav-item" th:if="${@config.getKey('siteOpenPay') == 'Y' && session.member !=null}">
-					<a th:classappend="${method=='user_pay' ? ' layui-this':''}" th:href="@{/f/user/userPay}"><i class="iconfont icon-ui"></i>积分充值</a>
+					<a th:classappend="${method=='user_pay' ? ' layui-this':''}" th:href="@{/f/user/userPay}"><i class="iconfont icon-ui"></i>积分</a>
 				</li>
 
 				<li class="layui-nav-item">
-					<a  th:classappend="${method=='search' ? ' layui-this':''}"  th:href="@{/f/projects/search.html}"><i class="iconfont icon-ui"></i>全站搜索</a>
+					<a  th:classappend="${method=='search' ? ' layui-this':''}"  th:href="@{/f/projects/search.html}"><i class="iconfont icon-ui"></i>搜索</a>
 				</li>
 			</ul>
 
@@ -129,9 +129,9 @@
 					th:title="${proType.name}">[[${proType.name}]]</a></li>
 				<li class="" th:if="${@config.getKey('siteOpenPay') == 'Y' && session.member !=null}"
 					th:classappend="${method=='user_pay' ? ' layui-this':''}"><a
-						th:href="@{/f/user/userPay}">积分充值</a></li>
+						th:href="@{/f/user/userPay}">积分</a></li>
 				<li class="" th:classappend="${method=='search'?' layui-this':''}"><a
-						th:href="@{/f/projects/search.html}">全站搜索</a></li>
+						th:href="@{/f/projects/search.html}">搜索</a></li>
 				<li class="layui-hide-xs layui-hide-sm layui-show-md-inline-block"><span
 					class="fly-mid"></span></li>
 

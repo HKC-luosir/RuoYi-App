@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <th:block th:include="include :: fheader('个人中心')"/>
-    <link th:href="@{/tagsinput/jquery.tagsinput.css}" rel="stylesheet"/>
+    <link th:href="@{/front/tagsinput/jquery.tagsinput.css}" rel="stylesheet"/>
 </head>
 <body>
 
@@ -123,7 +123,7 @@
 <th:block th:include="front_include :: front_footer"/>
 
 <div th:include="include::ffooter"></div>
-<script th:src="@{/tagsinput/jquery.tagsinput.js}"></script>
+<script th:src="@{/front/tagsinput/jquery.tagsinput.js}"></script>
 <script>
     $("#projectLable").tagsInput();
     $("#projectLable_tagsinput").attr("style","width: 100%; min-height: 32px; height: 32px;");
