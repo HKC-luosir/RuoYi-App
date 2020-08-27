@@ -106,14 +106,14 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
 		articleIndex.deleteIndex(projectSource.getId());
 		//如果审核通过 是会员提交的  更新会员的免费下载次数
 		if ("1".equals(projectSource.getAuditType())){
-			String memberId = projectSource.getMemberId();
+			/*String memberId = projectSource.getMemberId();
 			if (StringUtils.isNotEmpty(memberId)){
 				Member member = memberMapper.selectMemberById(memberId);
 				if (member!=null){
 					member.setFreeDowns(member.getFreeDowns()+1);
 					memberMapper.updateMember(member);
 				}
-			}
+			}*/
             articleIndex.updateIndex(projectSource);
 		}
         //查出所有审核通过的评论
