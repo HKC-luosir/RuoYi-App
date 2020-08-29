@@ -36,7 +36,7 @@
                         <b>待审核文章</b>
                     </div>
                     <div class="ibox-content" style="text-align: center;">
-                        <a onclick="$.modal.openTab('审核源码','/cms/projectSource?auditType=0');">
+                        <a onclick="$.modal.openTab('文章审核','/cms/projectSource?auditType=0');">
                         <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
                             <b style="font-size: 60px;" th:text="${@projectSource.getCountByAudit()}">0</b>
                         </div>
@@ -52,9 +52,9 @@
                         <b>待审核评论</b>
                     </div>
                     <div class="ibox-content" style="text-align: center;">
-                        <a href="javascript:void(0);">
+                        <a href="javascript:void(0);" onclick="$.modal.openTab('评论审核','/cms/comment');">
                             <div class="no-margins" style="width: 100%;height: 100px;line-height: 100px;text-align:center;">
-                                <b style="font-size: 60px;" >0</b>
+                                <b style="font-size: 60px;"  th:text="${@projectSource.getCommentAuditsNeeds()}">0</b>
                             </div>
                         </a>
                     </div>

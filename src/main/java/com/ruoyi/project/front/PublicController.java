@@ -1,6 +1,8 @@
 package com.ruoyi.project.front;
 
 import com.alibaba.fastjson.JSON;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.redis.RedisUtil;
@@ -68,7 +70,20 @@ public class PublicController {
 		
 		return baseRsponse;
 	}
-	
+
+	@RequestMapping("/getComments")
+	@ResponseBody
+	public BaseRsponse getComments(Comment comment,Integer pageNum, Integer pageSize){
+		BaseRsponse baseRsponse = new BaseRsponse();
+		comment.setAuditType("1");
+		PageHelper.startPage(pageNum, pageSize,"create_date desc");
+		List<Comment> comments = commentService.selectCommentList(comment);
+		PageInfo<Comment> page = new PageInfo<Comment>(comments);
+		baseRsponse.getDataMap().put("page",page);
+		baseRsponse.setCode("1");
+		return baseRsponse;
+	}
+
 	/**
 	 * 保存搜藏信息
 	 * @param requString

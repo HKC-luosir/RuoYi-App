@@ -1,5 +1,6 @@
 package com.ruoyi.project.cms.comment.controller;
 
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.framework.aspectj.lang.annotation.Log;
 import com.ruoyi.framework.aspectj.lang.enums.BusinessType;
@@ -46,6 +47,9 @@ public class CommentController extends BaseController
 	@ResponseBody
 	public TableDataInfo list(Comment comment)
 	{
+		if (StringUtils.isBlank(comment.getAuditType())){
+			comment.setAuditType("0");
+		}
 		startPage();
         List<Comment> list = commentService.selectCommentList(comment);
 		return getDataTable(list);

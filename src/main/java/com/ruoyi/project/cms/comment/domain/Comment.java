@@ -39,6 +39,8 @@ public class Comment extends BaseEntity
 	/** 审核状态 */
 	private String auditType;
 
+	private String auditRemark; //审核备注
+
 	public void setId(String id) 
 	{
 		this.id = id;
@@ -139,7 +141,15 @@ public class Comment extends BaseEntity
 		return auditType;
 	}
 
-    public String toString() {
+	public String getAuditRemark() {
+		return auditRemark;
+	}
+
+	public void setAuditRemark(String auditRemark) {
+		this.auditRemark = auditRemark;
+	}
+
+	public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
             .append("tableName", getTableName())
@@ -151,7 +161,7 @@ public class Comment extends BaseEntity
             .append("parentId", getParentId())
             .append("parentName", getParentName())
             .append("createDate", getCreateDate())
-            .append("auditType", getAuditType())
+            .append("auditType", getAuditType()).append("auditRemark",getAuditRemark())
             .toString();
     }
 }

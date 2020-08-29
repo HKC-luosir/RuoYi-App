@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.comment.mapper.CommentMapper;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,8 @@ public class ProjectSourceService{
 	IProjectSourceService projectSourceService;
 	@Autowired
 	IProjectTypeService projectTypeService;
+	@Autowired
+	CommentMapper commentMapper;
 
 	@Autowired
 	RedisUtil redisUtil;
@@ -57,6 +60,13 @@ public class ProjectSourceService{
 		return projectSourceService.getCountByAudit();
 	}
 
+	/**
+	 * 获取评论待审核数据
+	 * @return
+	 */
+	public int getCommentAuditsNeeds(){
+		return commentMapper.getAuditsNeeds();
+	}
 
 	/**
 	 * 获取所有的父级类目 头部展示

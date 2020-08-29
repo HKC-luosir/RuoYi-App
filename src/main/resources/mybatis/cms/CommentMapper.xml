@@ -16,10 +16,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="parentName"    column="parent_name"    />
         <result property="createDate"    column="create_date"    />
         <result property="auditType"    column="audit_type"    />
+        <result property="auditRemark"    column="audit_remark"    />
+
     </resultMap>
 	
 	<sql id="selectCommentVo">
-        select id, table_name, table_id, content, create_user_id, create_user, create_user_pic, parent_id, parent_name, create_date, audit_type from cms_comment
+        select id, table_name, table_id, content, create_user_id, create_user, create_user_pic, parent_id, parent_name, create_date, audit_type,audit_remark from cms_comment
     </sql>
 	
     <select id="selectCommentList" parameterType="Comment" resultMap="CommentResult">
@@ -43,6 +45,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectCommentVo"/>
         where id = #{id}
     </select>
+
+    <select id="getAuditsNeeds" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM cms_comment WHERE audit_type = '0'
+    </select>
         
     <insert id="insertComment" parameterType="Comment">
         insert into cms_comment
@@ -58,6 +64,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="parentName != null  and parentName != ''  ">parent_name,</if>
 			<if test="createDate != null  ">create_date,</if>
 			<if test="auditType != null  and auditType != ''  ">audit_type,</if>
+            <if test="auditRemark != null  and auditRemark != ''  ">audit_remark,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
 			<if test="id != null  and id != ''  ">#{id},</if>
@@ -71,6 +78,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="parentName != null  and parentName != ''  ">#{parentName},</if>
 			<if test="createDate != null  ">#{createDate},</if>
 			<if test="auditType != null  and auditType != ''  ">#{auditType},</if>
+            <if test="auditRemark != null  and auditRemark != ''  ">#{auditRemark},</if>
          </trim>
     </insert>
 	 
@@ -87,6 +95,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="parentName != null  and parentName != ''  ">parent_name = #{parentName},</if>
             <if test="createDate != null  ">create_date = #{createDate},</if>
             <if test="auditType != null  and auditType != ''  ">audit_type = #{auditType},</if>
+            <if test="auditRemark != null  and auditRemark != ''  ">audit_remark = #{auditRemark},</if>
         </trim>
         where id = #{id}
     </update>

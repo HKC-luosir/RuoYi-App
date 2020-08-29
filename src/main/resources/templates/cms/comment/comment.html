@@ -15,7 +15,13 @@
 							</li>
 
 							<li>
-								审核状态：<input type="text" name="auditType"/>
+								审核状态：
+								<select name="auditType" th:with="type=${@dict.getType('sys_audit_type')}">
+									<option value="">-未选择-</option>
+									<option th:each="dict : ${type}" th:selected="${auditType == dict.dictValue}"
+											th:text="${dict.dictLabel}" th:value="${dict.dictValue}">
+									</option>
+								</select>
 							</li>
 
 							<li>
@@ -34,7 +40,7 @@
 				<a class="btn btn-primary btn-edit disabled" onclick="$.operate.edit()" shiro:hasPermission="cms:comment:edit">
 					<i class="fa fa-edit"></i> 修改
 				</a> -->
-				<a class="btn btn-danger btn-del disabled" onclick="$.operate.removeAll()" shiro:hasPermission="cms:comment:remove">
+				<a class="btn btn-danger btn-del" onclick="$.operate.removeAll()" shiro:hasPermission="cms:comment:remove">
 					<i class="fa fa-remove"></i> 删除
 				</a>
 				<!-- <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="cms:comment:export">
@@ -72,6 +78,19 @@
 					visible: false
 				},
 				{
+					field : 'tableName',
+					title : '评论表',
+					formatter: function(value, row, index) {
+						if (row.tableName == 'cms_project_source'){
+							return '<a target="_blank" href="/f/projects/detail/'+row.tableId+'.html">查看文章</a>';
+						}
+						if (row.tableName == 'sys_notice'){
+							return '<a target="_blank" href="/f/notice/detail/'+row.tableId+'.html">查看文章</a>';
+						}
+
+					}
+				},
+				{
 					field : 'content', 
 					title : '评论内容',
 					sortable: true
@@ -100,7 +119,8 @@
 		            formatter: function(value, row, index) {
 		            	var actions = [];
 		            	if(row.auditType == '0'){
-		            	actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="accessAudit(\'' + row.id + '\')"><i class="fa fa-edit"></i>通过审核</a> ');
+		            		// actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="accessAudit(\'' + row.id + '\')"><i class="fa fa-edit"></i>通过审核</a> ');
+							actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>审核</a> ');
 		            	}
                         actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
 						return actions.join('');

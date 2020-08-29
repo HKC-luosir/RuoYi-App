@@ -98,25 +98,16 @@ public class FrontController {
     @GetMapping("/detail/{id}.html")
     public String detail(Model model, @PathVariable("id") String id) {
         ProjectSource projectSource = null;
-        List<Comment> selectCommentList = null;
         //先判断缓存有没有数据
 		Map<Object, Object> hmget = redisUtil.hmget("projects:"+id);
         if (hmget != null && hmget.size() > 0) {
             projectSource = JSON.parseObject(hmget.get("entity").toString(), ProjectSource.class);
-            selectCommentList = JSON.parseArray(hmget.get("commonts").toString(), Comment.class);
         } else {
             projectSource = projectSourceService.selectProjectSourceById(id);
             if (projectSource!=null){
                 //查出所有审核通过的评论
-                Comment queryComment = new Comment();
-                queryComment.setAuditType("1");
-                queryComment.setTableName("cms_project_source");
-                queryComment.setTableId(id);
-                selectCommentList = commentService.selectCommentList(queryComment);
-
                 Map<String, Object> map = new HashMap<String, Object>();
                 map.put("entity", JSON.toJSONString(projectSource));
-                map.put("commonts", JSON.toJSONString(selectCommentList));
                 //将记录缓存2小时
                 redisUtil.hmset("projects:" + id, map, 60 * 60 * 2);
             }else {
@@ -136,8 +127,6 @@ public class FrontController {
         projectSource.setLookNum(lookNums + 1);
         //响应数据到前台显示
         model.addAttribute("projectSource", projectSource);
-        model.addAttribute("commentList", selectCommentList);
-        model.addAttribute("totalComments", selectCommentList.size());
         return prefix + "/detail";
     }
 

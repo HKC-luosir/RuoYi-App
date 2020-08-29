@@ -1,175 +1,237 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-	<th:block th:include="front_include :: fheader(${notice.noticeTitle}+'java毕业设计-源码-javaweb毕业设计-javaweb项目-ssm项目设计-springboot程序设计-DEMO程序园')" />
-	<meta name="keywords" content="${notice.noticeTitle}+'-javaweb毕业设计视频教程下载资料面试宝典-DEMO程序园'">
-	<meta name="description" content="DEMO程序园-专业定做javaweb毕业设计-课程设计-学生设计-管理系统-h5开发等程序-专注于分享DEMO程序-传播java技术。 ">
-	<div th:replace="front_include::web_show_js"></div><!-- 引入百度自动推广js -->
+    <th:block
+            th:include="front_include :: fheader(${notice.noticeTitle}+'java毕业设计-源码-javaweb毕业设计-javaweb项目-ssm项目设计-springboot程序设计-DEMO程序园')"/>
+    <meta name="keywords" content="${notice.noticeTitle}+'-javaweb毕业设计视频教程下载资料面试宝典-DEMO程序园'">
+    <meta name="description" content="DEMO程序园-专业定做javaweb毕业设计-课程设计-学生设计-管理系统-h5开发等程序-专注于分享DEMO程序-传播java技术。 ">
+    <div th:replace="front_include::web_show_js"></div><!-- 引入百度自动推广js -->
 </head>
 <body>
 
-	<th:block th:include="front_include :: front_header" />
-	<input type="hidden" id="noticeId" th:value="${notice.noticeId}"> 
-	<br>
-	<div class="layui-container">
-		<div class="layui-row layui-col-space15">
-			<div class="layui-col-md8 content detail">
-				<div class="fly-panel detail-box">
-					<h1 th:text="${notice.noticeTitle}">标题</h1>
-					<div class="fly-detail-info">
-						<!-- <span class="layui-badge layui-bg-black"
-							th:if="${notice.noticeType=='1'}">资讯</span> --> <span
-							class="layui-badge layui-bg-red" th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">DEMO程序</span> 
-						<div class="fly-admin-box" data-id="123">
-						</div>
-						<span class="fly-list-nums"> <a href="#comment"><i
-								class="iconfont" title="回答">&#xe60c;</i> <em th:text="${#lists.size(commentList)}">0</em></a> <i class="iconfont"
-							title="人气">&#xe60b;</i> <span th:text="${notice.lookNum}"></span>
+<th:block th:include="front_include :: front_header"/>
+<input type="hidden" id="noticeId" th:value="${notice.noticeId}">
+<br>
+<div class="layui-container">
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-md8 content detail">
+            <div class="fly-panel detail-box">
+                <h1 th:text="${notice.noticeTitle}">标题</h1>
+                <div class="fly-detail-info">
+                    <!-- <span class="layui-badge layui-bg-black"
+                        th:if="${notice.noticeType=='1'}">资讯</span> --> <span
+                        class="layui-badge layui-bg-red"
+                        th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">DEMO程序</span>
+                    <div class="fly-admin-box" data-id="123">
+                    </div>
+                    <span class="fly-list-nums"> <a href="#comment"><i
+                            class="iconfont" title="回答">&#xe60c;</i> <em
+                            th:text="${#lists.size(commentList)}">0</em></a> <i class="iconfont"
+                                                                                title="人气">&#xe60b;</i> <span
+                            th:text="${notice.lookNum}"></span>
 						</span>
-					</div>
-					<div class="detail-body photos">
-						<hr>
-						<p th:utext="${notice.noticeContent}"></p>
-					</div>
-				</div>
+                </div>
+                <div class="detail-body photos">
+                    <hr>
+                    <p th:utext="${notice.noticeContent}"></p>
+                </div>
+            </div>
 
-				<div class="fly-panel detail-box" id="flyReply"  th:if="${@config.getKey('siteOpenComment') == 'Y'}">
-					<fieldset class="layui-elem-field layui-field-title"
-						style="text-align: center;">
-						<legend>评论</legend>
-					</fieldset>
+            <div class="fly-panel detail-box" id="flyReply" th:if="${@config.getKey('siteOpenComment') == 'Y'}">
+                <fieldset class="layui-elem-field layui-field-title"
+                          style="text-align: center;">
+                    <legend>评论</legend>
+                </fieldset>
 
-					<ul class="jieda" id="jieda">
-						<li data-id="111" class="jieda-daan" th:each = "comment:${commentList}">
-				            <a name="item-1111111111"></a>
-				            <div class="detail-about detail-about-reply">
-				              <a class="fly-avatar" href="">
-				                <img src="https://tva1.sinaimg.cn/crop.0.0.118.118.180/5db11ff4gw1e77d3nqrv8j203b03cweg.jpg" th:src="${comment.createUserPic}" alt=" ">
-				              </a>
-				              <div class="fly-detail-user">
-				                <a href="" class="fly-link">
-				                  <cite th:text="${comment.createUser}">DEMO程序园</cite>
-				                  <i class="iconfont icon-renzheng" title="认证信息：DEMO程序园"></i>
-				                  <i class="layui-badge fly-badge-vip">VIP</i>              
-				                </a>
-				              <span type="reply">
+                <ul class="jieda" id="jieda">
+                    <li data-id="111" class="jieda-daan" v-for="(comment, index)  in comments">
+                        <div class="detail-about detail-about-reply">
+                            <a class="fly-avatar" href="">
+                                <img :src="comment.createUserPic">
+                            </a>
+                            <div class="fly-detail-user">
+                                <a href="javascript:void(0)" class="fly-link">
+                                    <cite v-text="comment.createUser">DEMO程序园</cite>
+                                    <i class="iconfont icon-renzheng" :title="comment.createUser"></i>
+                                    <!--<i class="layui-badge fly-badge-vip">VIP</i>-->
+                                </a>
+                                <!-- <span>(楼主)</span>
+                                <span style="color:#5FB878">(管理员)</span>
+                                <span style="color:#FF9E3F">（社区之光）</span>
+                                <span style="color:#999">（该号已被封）</span> -->
+                                <span type="reply">
 				                <i class="iconfont icon-svgmoban53"></i> 回复
 				              </span>
-				              </div>
-				
-				              <div class="detail-hits">
-				                <span  th:text="${#dates.format(comment.createDate, 'yyyy-MM-dd')}">2017-11-30</span>
-				              </div>
-				              <!-- <i class="iconfont icon-caina" title="最佳答案"></i> -->
-				            </div>
-				            <div class="detail-body jieda-body photos"  th:utext="${comment.content}">
-				              <p></p>
-				            </div>
-				          </li>
-						<!-- 无数据时 -->
-						<li class="fly-none">暂无更多评论信息</li>
-					</ul>
+                            </div>
 
-					<div class="layui-form layui-form-pane">
-						<form>
-							<div class="layui-form-item layui-form-text">
-								<a name="comment"></a>
-								<div class="layui-input-block">
+                            <div class="detail-hits">
+                                <span v-text="comment.createDate">2017-11-30</span>
+                            </div>
+                            <!-- <i class="iconfont icon-caina" title="最佳答案"></i> -->
+                        </div>
+                        <div class="detail-body jieda-body photos" v-html="comment.content"></div>
+                        <ul class="jieda" id="jieda" style="margin-left: 50px;">
+                            <li data-id="111" class="jieda-daan">
+                                <div class="detail-about detail-about-reply">
+                                    <a class="fly-avatar" href="">
+                                        <img src="/img/100.png">
+                                    </a>
+                                    <div class="fly-detail-user">
+                                        <a href="javascript:void(0)" class="fly-link">
+                                            <cite>DEMO程序园</cite>
+                                            <i class="iconfont icon-renzheng" :title="comment.createUser"></i>
+                                            <!--<i class="layui-badge fly-badge-vip">VIP</i>-->
+                                        </a>
+										<span style="color:#5FB878">(管理员)</span>
+                                    </div>
+
+                                    <div class="detail-hits">
+                                        <span v-html="comment.auditRemark">2017-11-30</span>
+                                    </div>
+                                </div>
+                                <!-- <div class="detail-body jieda-body photos" v-html="comment.auditRemark"></div>-->
+
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- 无数据时 -->
+                    <li class="fly-none" onclick="getComments(1);">加载更多评论</li>
+                </ul>
+
+                <div class="layui-form layui-form-pane">
+                    <form>
+                        <div class="layui-form-item layui-form-text">
+                            <a name="comment"></a>
+                            <div class="layui-input-block">
 									<textarea id="content" name="content" required
-										lay-verify="required" placeholder="请输入内容"
-										class="layui-textarea " style="height: 150px;"></textarea>
-								</div>
-							</div>
-							<div class="layui-form-item">
-								<input type="hidden" name="tableId" id="tableId" th:value="${notice.noticeId}">
-								<input type="hidden" name="tableName" id="tableName" th:value="sys_notice">
-								<button class="layui-btn" lay-filter="formDemo" lay-submit>提交回复</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-			<div class="layui-col-md4">
-				<dl class="fly-panel fly-list-one">
-					<dt class="fly-panel-title">相关文章</dt>
-					<dd th:each="notice:${@noticeService.getNotices(10,notice.noticeType,'create_time desc')}">
-			          <a th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}"  rel="tag" th:text="${notice.noticeTitle}" th:title="${notice.noticeTitle}+'-【DEMO程序园】'"></a>
-			          <span><i th:text="${#dates.format(notice.createTime, 'yyyy-MM-dd')}">15</i></span>
-			        </dd>
-				</dl>
+                                              lay-verify="required" placeholder="请输入内容"
+                                              class="layui-textarea " style="height: 150px;"></textarea>
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <input type="hidden" name="tableId" id="tableId" th:value="${notice.noticeId}">
+                            <input type="hidden" name="tableName" id="tableName" th:value="sys_notice">
+                            <button class="layui-btn" lay-filter="formDemo" lay-submit>提交回复</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md4">
+            <dl class="fly-panel fly-list-one">
+                <dt class="fly-panel-title">相关文章</dt>
+                <dd th:each="notice:${@noticeService.getNotices(10,notice.noticeType,'create_time desc')}">
+                    <a th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}" rel="tag"
+                       th:text="${notice.noticeTitle}" th:title="${notice.noticeTitle}+'-【DEMO程序园】'"></a>
+                    <span><i th:text="${#dates.format(notice.createTime, 'yyyy-MM-dd')}">15</i></span>
+                </dd>
+            </dl>
 
-				<div class="fly-panel" style="padding: 20px 0; text-align: center;">
-					<img src="../../res/images/weixin.jpg"
-						th:src="${@config.getKey('siteWxLogoUrl')}" style="max-width: 100%;"
-						alt="layui">
-					<p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
-				</div>
-				
-				<div class="fly-panel">
-					<h3 class="fly-panel-title">推荐阅读</h3>
-					<ul class="fly-panel-main fly-list-static">
-						<li th:each="adhref:${@adHref.getAdHrefs('3',5)}"><a th:href="${adhref.href}"  target="_blank" th:text="${adhref.name}" th:title="${adhref.name}"></a></li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</div>
+            <div class="fly-panel" style="padding: 20px 0; text-align: center;">
+                <img src="../../res/images/weixin.jpg"
+                     th:src="${@config.getKey('siteWxLogoUrl')}" style="max-width: 100%;"
+                     alt="layui">
+                <p style="position: relative; color: #666;">微信扫码关注DEMO程序园公众号</p>
+            </div>
 
-	<th:block th:include="front_include :: front_footer" />
+            <div class="fly-panel">
+                <h3 class="fly-panel-title">推荐阅读</h3>
+                <ul class="fly-panel-main fly-list-static">
+                    <li th:each="adhref:${@adHref.getAdHrefs('3',5)}"><a th:href="${adhref.href}" target="_blank"
+                                                                         th:text="${adhref.name}"
+                                                                         th:title="${adhref.name}"></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
 
-	<div th:include="front_include::ffooter"></div>
-	<script>
-//Demo
-layui.use(["layer","form"], function(){
-  var form = layui.form;
-  var layer = layui.layer;
-  
+<th:block th:include="front_include :: front_footer"/>
+
+<div th:include="front_include::ffooter"></div>
+<script th:src="@{/front/js/vue.js}"></script>
+<script>
+    //Demo
+    layui.use(["layer", "form"], function () {
+        var form = layui.form;
+        var layer = layui.layer;
+
 //监听提交
-  form.on('submit(formDemo)', function(data){
-    $.ajax({
-		type : 'post',
-		async : false,
-		url : "/f/public/saveComment",
-		data : JSON.stringify(data.field),
-		dataType : "json",
-		contentType : "application/json",
-		success : function(data) {
-			if (data.code == 1) {
-				$("#content").val(" ");
-				layer.msg("提交回复成功，后台审核后方可展示!");
-			} else {
-				layer.msg(data.msg);
-			}
-		}
-	});
-    return false;
-  });
-  
-});
+        form.on('submit(formDemo)', function (data) {
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: "/f/public/saveComment",
+                data: JSON.stringify(data.field),
+                dataType: "json",
+                contentType: "application/json",
+                success: function (data) {
+                    if (data.code == 1) {
+                        $("#content").val(" ");
+                        layer.msg("提交回复成功，后台审核后方可展示!");
+                    } else {
+                        layer.msg(data.msg);
+                    }
+                }
+            });
+            return false;
+        });
 
-function downloadPro(){
-	  var id = $("#proId").val();
-	  $.ajax({
-			type : 'post',
-			async : false,
-			url : "/f/projects/downloadProject?id="+id,
-			/* data : {"id":id}, */
-			/* dataType : "json", */
-			contentType : "application/json",
-			success : function(data) {
-				if (data.code == 1) {
-					
-					layer.msg("已成功下载，请前往个人中心我的下载列表查看！");
-					
-					
-					
-					
-				} else {
-					layer.msg(data.msg);
+    });
+</script>
+<script>
+    var vm = new Vue({
+        el: '#flyReply',
+        data: {
+            page: {},
+            comments: [],
+            hasNextPage: true,
+            pageNum: 0,
+            pageSize: 5
+
+        }
+    })
+
+    function getComments(type) {
+        if (vm.$data.hasNextPage) {
+            vm.$data.pageNum++;
+            var query = {
+                "tableName": "sys_notice",
+                "tableId": $("#noticeId").val(),
+                "pageNum": vm.$data.pageNum,
+                "pageSize": vm.$data.pageSize
+            }
+			$.ajax({
+				type: 'post',
+				async: false,
+				url: "/f/public/getComments",
+				data: query,
+				dataType: "json",
+				success: function (data) {
+					if (data.code == 1) {
+						if (type == 1){
+							layer.msg("加载评论成功！");
+						}
+						var list = data.dataMap.page.list;
+						list.forEach(comment=>{
+							vm.$data.comments.push( comment)
+						})
+						vm.$data.hasNextPage = data.dataMap.page.hasNextPage
+					} else {
+						layer.msg(data.msg);
+					}
 				}
-			}
-		});
-}
+			});
+        } else {
+            if (type == 1) {
+                layer.msg("无更多评论信息");
+            }
+        }
+    }
+
+    $().ready(function () {
+        getComments(0);
+    })
 </script>
 </body>
 </html>

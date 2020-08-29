@@ -116,16 +116,9 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
 			}*/
             articleIndex.updateIndex(projectSource);
 		}
-        //查出所有审核通过的评论
-        Comment queryComment = new Comment();
-        queryComment.setAuditType("1");
-        queryComment.setTableName("cms_project_source");
-        queryComment.setTableId(projectSource.getId());
-        List<Comment> comments = commentMapper.selectCommentList(queryComment);
         //将记录缓存2小时
         Map<String, Object> map = new HashMap<String, Object>();
         map.put("entity", JSON.toJSONString(projectSource));
-        map.put("commonts", JSON.toJSONString(comments));
         redisUtil.hmset("projects:" + projectSource.getId(), map, 60 * 60 * 2);
         return result;
     }

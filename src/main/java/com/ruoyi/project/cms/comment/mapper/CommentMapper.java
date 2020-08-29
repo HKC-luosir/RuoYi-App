@@ -27,6 +27,12 @@ public interface CommentMapper
      * @return 评论集合
      */
 	public List<Comment> selectCommentList(Comment comment);
+
+	/**
+	 * 获取待审核评论
+	 * @return
+	 */
+	int getAuditsNeeds();
 	
 	/**
      * 新增评论
