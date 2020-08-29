@@ -104,6 +104,10 @@ public class ProjectSourceController extends BaseController
 			ProjectSource projectSource = new ProjectSource();
 			projectSource.setLookNum(0);
 			projectSource.setDownloads(0);
+			projectSource.setMemberId("1");
+			projectSource.setIsRecommend("N");
+			projectSource.setIsSys("N");
+			projectSource.setAuditType("1");
 			model.addAttribute("projectSource", projectSource);
 		}else {
 			model.addAttribute("projectSource",projectSourceService.downloadPro(id));
@@ -124,7 +128,7 @@ public class ProjectSourceController extends BaseController
 		try {
 			this.setDefaultValue(projectSource);
 			if (StringUtils.isEmpty(projectSource.getId())){
-				if ("N".equals(projectSource.getIsSys())){
+				if ("1".equals(projectSource.getMemberId())){
 					List<Member> members = memberService.selectMemberForNotBind(new Member());
 					if (members != null && members.size() >0){
 						String memberId = members.get(IdGenUtil.getRandomInt(members.size())).getId();
