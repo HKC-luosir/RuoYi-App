@@ -117,8 +117,7 @@
                     <li data-id="111" class="jieda-daan" v-for="(comment, index)  in comments">
                         <div class="detail-about detail-about-reply">
                             <a class="fly-avatar" href="">
-                                <img :src="comment.createUserPic"
-                                     th:alt="${projectSource.title}">
+                                <img :src="comment.createUserPic" >
                             </a>
                             <div class="fly-detail-user">
                                 <a href="javascript:void(0)" class="fly-link">
@@ -141,11 +140,11 @@
                             <!-- <i class="iconfont icon-caina" title="最佳答案"></i> -->
                         </div>
                         <div class="detail-body jieda-body photos" v-html="comment.content"></div>
-                        <ul class="jieda" id="jieda" style="margin-left: 50px;">
+                        <ul class="jieda" id="jieda" style="margin-left: 50px;" v-if="comment.auditRemark!= null &&  comment.auditRemark!= ''">
                             <li data-id="111" class="jieda-daan">
                                 <div class="detail-about detail-about-reply">
                                     <a class="fly-avatar" href="">
-                                        <img src="/img/100.png" th:alt="${projectSource.title}">
+                                        <img src="/img/100.png">
                                     </a>
                                     <div class="fly-detail-user">
                                         <a href="javascript:void(0)" class="fly-link">
