@@ -50,6 +50,8 @@ public class LookNumUpdateTask {
     IMemberService memberService;
 	@Autowired
 	IConfigService configService;
+	@Autowired
+	HttpUtils httpUtils;
 
 	// 推送链接到百度
 	public void pushUrls(){
@@ -115,7 +117,7 @@ public class LookNumUpdateTask {
 				mapParm.put("appId",  configService.selectConfigByKey("siteImgAppId"));
 				mapParm.put("appKey", configService.selectConfigByKey("siteImgAppKey"));
 				mapParm.put("folderName", "pic"); //上传到爬虫同步专有目录
-				String doPost = HttpUtils.doPost(url, mapParm);
+				String doPost = httpUtils.doPost(url, mapParm);
 
 				JSONObject jsonObject = JSONObject.parseObject(doPost);
 				if ("200".equals(jsonObject.get("code"))){

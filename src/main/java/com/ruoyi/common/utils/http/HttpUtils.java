@@ -22,9 +22,12 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.ruoyi.common.constant.Constants;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClientException;
@@ -35,10 +38,13 @@ import org.springframework.web.client.RestTemplate;
  * 
  * @author ruoyi
  */
+@Component
 public class HttpUtils
 {
     private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
 
+    @Autowired
+    RestTemplate restTemplate;
     /**
      * 向指定 URL 发送GET方法的请求
      *
@@ -249,17 +255,16 @@ public class HttpUtils
      * @param paramMap
      * @return
      */
-    public static String doPost(String url, Map<String, Object> paramMap) {
+    public String doPost(String url, Map<String, Object> paramMap) {
         try {
             MultiValueMap<String, Object> params = new LinkedMultiValueMap<String, Object>();
             for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
                 params.add(entry.getKey(), entry.getValue());
             }
-            RestTemplate rst = new RestTemplate();
             HttpHeaders headers = new HttpHeaders();
             HttpEntity<MultiValueMap<String, Object>> httpEntity = new HttpEntity<MultiValueMap<String, Object>>(params,
                     headers);
-            ResponseEntity<String> response2 = rst.postForEntity(url, httpEntity, String.class);
+            ResponseEntity<String> response2 = restTemplate.postForEntity(url, httpEntity, String.class);
             JSONObject repJson = JSONObject.parseObject(response2.getBody());
             log.info(repJson.toString());
             return repJson.toString();

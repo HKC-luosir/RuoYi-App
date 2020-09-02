@@ -27,6 +27,9 @@ public class UploadController {
 	private Logger logger = LoggerFactory.getLogger(UploadController.class);
 
 	@Autowired
+	HttpUtils httpUtils;
+
+	@Autowired
 	IConfigService configService;
 //	private String baseUrl = "F:/projectFiles";// 拿到配置文件配置的路径
 
@@ -47,7 +50,7 @@ public class UploadController {
 		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
 		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
 		mapParm.put("folderName", "mainpic");
-		String doPost = HttpUtils.doPost(url, mapParm);
+		String doPost = httpUtils.doPost(url, mapParm);
 		logger.info(doPost);
 
 		Map<String,Object> resultMap = new HashMap<String,Object>();

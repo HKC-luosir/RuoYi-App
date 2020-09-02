@@ -33,6 +33,8 @@ public class UeUploadController {
     RuoYiConfig ruoYiConfig;
 	@Autowired
 	IConfigService configService;
+	@Autowired
+	HttpUtils httpUtils;
  
 	/**
 	 * 获取json字符串 代替jsp文件配置
@@ -72,7 +74,7 @@ public class UeUploadController {
 		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
 		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
 		mapParm.put("folderName", "images");
-		String doPost = HttpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload", mapParm);
+		String doPost = httpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload", mapParm);
 		logger.info(doPost);
 		Map<String,Object> map = new HashMap<String,Object>();
 		JSONObject jsonObject = JSONObject.parseObject(doPost);
