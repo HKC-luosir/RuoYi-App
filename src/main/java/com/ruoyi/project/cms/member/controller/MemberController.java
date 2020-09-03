@@ -148,6 +148,7 @@ public class MemberController extends BaseController
 		}
 		update.setGrade(member.getGrade());
 		update.setStatus(member.getStatus());
+		update.setFreeDowns(update.getFreeDowns()+member.getFreeDowns());
 		if ("1".equals(member.getGrade())) {
 			Date arriveTime = update.getArriveTime();
 			if (arriveTime != null) {

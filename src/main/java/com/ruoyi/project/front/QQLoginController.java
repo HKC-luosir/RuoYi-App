@@ -375,6 +375,7 @@ public class QQLoginController {
 						member.setSources(0);
 						member.setRegitTime(new Date());
 						member.setStatus("1");
+						member.setActiveGrade("L0");
 						memberService.insertMember(member);
 						map.put("code","200");
 						map.put("msg","注册成功！");
@@ -404,6 +405,10 @@ public class QQLoginController {
 				Member member = memberService.selectMemberByEamil(email);
 				if (member!=null){
 					if (member.getPassword().equals(SecureUtil.md5(email+password))){
+						member.setLaterLoginTime(new Date());
+						Integer activeValue = member.getActiveValue() == null ? 0 : member.getActiveValue();
+						member.setActiveValue(activeValue +1);
+						memberService.updateMember(member);
 						//登录成功
 						request.getSession().setAttribute("member", member);
 						map.put("code","200");
