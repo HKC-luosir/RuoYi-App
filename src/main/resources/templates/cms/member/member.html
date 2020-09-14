@@ -108,11 +108,11 @@
 					title : '联系电话',
 					sortable: true
 				}, */
-				{
+				/*{
 					field : 'sex', 
 					title : '性别',
 					sortable: true
-				},
+				},*/
 				{
 					field : 'picture', 
 					title : '头像',
@@ -142,6 +142,11 @@
 					sortable: true
 				},
 				{
+					field : 'laterLoginTime',
+					title : '上次登录时间',
+					sortable: true
+				},
+				{
 					field : 'activeValue', 
 					title : '活跃度',
 					sortable: true
@@ -158,6 +163,11 @@
 					formatter: function(value, row, index) {
 					    return $.table.selectDictLabel(member_grade, value);
 					}
+				},
+				{
+					field : 'arriveTime',
+					title : '会员到期时间',
+					sortable: true
 				},
 				/* {
 					field : 'arriveTime', 
@@ -177,11 +187,6 @@
 					title : '激活码',
 					sortable: true
 				}, */
-				{
-					field : 'laterLoginTime', 
-					title : '上次登录时间',
-					sortable: true
-				},
 		        {
 		            title: '操作',
 		            align: 'center',

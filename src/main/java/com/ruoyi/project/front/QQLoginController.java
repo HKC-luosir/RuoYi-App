@@ -376,6 +376,7 @@ public class QQLoginController {
 						member.setRegitTime(new Date());
 						member.setStatus("1");
 						member.setActiveGrade("L0");
+						member.setGrade("0");
 						memberService.insertMember(member);
 						map.put("code","200");
 						map.put("msg","注册成功！");

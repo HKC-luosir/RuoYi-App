@@ -31,10 +31,11 @@
 				<div class="layui-tab-content" style="padding: 20px 0;">
 					<div class="layui-row">
 						<div class="layui-col-md12" style="padding-left:20px;">
-							<p style="font-size:20px;"><input type="radio" value="1" name="subjectId">100积分（<em style="color: red">￥：4.99</em>&nbsp;&nbsp;元）</p><hr>
-							<p style="font-size:20px;"><input type="radio" value="2" name="subjectId">200积分（<em style="color: red">￥：9.99</em>&nbsp;&nbsp;元）</p><hr>
+							<!--<p style="font-size:20px;"><input type="radio" value="1" name="subjectId">100积分（<em style="color: red">￥：4.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="2" name="subjectId">200积分（<em style="color: red">￥：9.99</em>&nbsp;&nbsp;元）</p><hr>-->
 							<p style="font-size:20px;"><input type="radio" value="3" name="subjectId">800积分（<em style="color: red">￥：19.99</em>&nbsp;&nbsp;元）</p><hr>
-							<p style="font-size:20px;"><input type="radio" value="4" name="subjectId" checked><em style="color: red">VIP一年（限时促销）</em>（<em style="color: red">￥：49.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="4" name="subjectId" checked><em style="color: red">VIP一月</em>（<em style="color: red">￥：49.99</em>&nbsp;&nbsp;元）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="5" name="subjectId" checked><em style="color: red">永久VIP（限时促销）</em>（<em style="color: red">￥：99.99</em>&nbsp;&nbsp;元）</p><hr>
 							<p style="font-size:20px;"><input type="radio" value="44" name="payWay" checked>微信&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="43" name="payWay">支付宝</p><hr>
 							<p><button class="layui-btn  fly-case-active" id="demoBtn1">支付</button></p>
 							<input type="hidden" id="memberId" th:value="${session.member.id}">
@@ -49,7 +50,7 @@
 							<br>
 							<p style="font-size:20px;color: black;">充值说明：</p><br>
 							<p style="font-size:16px;color: grey;">1. 充值实时生效，如未生效，请重新登录（若重新登录还未生效，请联系客服人员）；</p><br>
-							<p style="font-size:16px;color: grey;">2. 充值VIP，可以每日免费下载网站上所有资料，为避免搜藏档，每日限制仅可VIP下载一次；</p><br>
+							<p style="font-size:16px;color: grey;">2. 充值VIP，可以每日免费下载网站上所有VIP资料，为避免搜藏档，每日限制仅可VIP下载一次；</p><br>
 							<p style="font-size:16px;color: grey;">3. 如有其他任何疑问，请联系网站下方QQ客服。</p><br>
 						</div>
 					</div>

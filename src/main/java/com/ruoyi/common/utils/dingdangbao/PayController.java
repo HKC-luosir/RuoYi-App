@@ -65,6 +65,9 @@ public class PayController {
 		if ("4".equals(subject)){
 			money = 49.99;
 		}
+		if ("5".equals(subject)){
+			money = 99.99;
+		}
 		Map<String, Object> resultMap = new HashMap<String, Object>();
 		Map<String, Object> remoteMap = new HashMap<String, Object>();
 		remoteMap.put("money", money);
@@ -128,10 +131,15 @@ public class PayController {
 						member.setGrade("1");
 						Date arriveTime = member.getArriveTime();
 						if (arriveTime == null){
-							member.setArriveTime(DateUtils.addMonths(new Date(),12));
+							member.setArriveTime(DateUtils.addMonths(new Date(),1));
 						}else{
-							member.setArriveTime(DateUtils.addMonths(arriveTime,12));
+							member.setArriveTime(DateUtils.addMonths(arriveTime,1));
 						}
+					}
+					if ("5".equals(subject)){
+						//设置会员为永久
+						member.setGrade("1");
+						member.setArriveTime(null);
 					}
 					memberService.updateMember(member);//保存数据库
 					request.getSession().setAttribute("member", member);//直接更新缓存，不需要重新登录

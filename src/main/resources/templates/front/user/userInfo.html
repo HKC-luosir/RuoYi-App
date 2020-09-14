@@ -38,7 +38,7 @@
 							<div class="layui-form-item" style="">
 								<label for="L_email" class="layui-form-label">邮箱</label>
 								<div class="layui-input-inline">
-									<input type="text" th:value="${session.member.email}"  readonly class="layui-input">
+									<input type="text" id="L_email" th:value="${session.member.email}"  readonly class="layui-input">
 								</div>
 							</div>
 							<div class="layui-form-item">
@@ -152,6 +152,7 @@
 									th:text="${session.member.activeValue}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
 									活跃等级：<span th:text="${session.member.activeGrade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
 									会员级别：<span th:text="'VIP'+${session.member.grade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									到期时间：<span th:text="${#dates.format(session.member.arriveTime, 'yyyy-MM-dd')}"></span>
 							</span></li>
 						</ul>
 					</div>
