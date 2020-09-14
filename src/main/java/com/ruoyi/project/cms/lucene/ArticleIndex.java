@@ -60,9 +60,7 @@ public class ArticleIndex {
      * @param
      */
     public synchronized void addIndex(ProjectSource projectSource){
-        ReentrantLock lock = new ReentrantLock();
         IndexWriter writer = null;
-        lock.lock();
         try{
             writer=getWriter();
             Document doc=new Document();
@@ -82,14 +80,11 @@ public class ArticleIndex {
                     logger.error("write close error :",e);
                 }
             }
-            lock.unlock();
         }
     }
 
     public synchronized void addIndexAll(List<ProjectSource> list){
-        ReentrantLock lock = new ReentrantLock();
         IndexWriter writer = null;
-        lock.lock();
         try{
             writer=getWriter();
             for (ProjectSource projectSource : list) {
@@ -111,7 +106,6 @@ public class ArticleIndex {
                     logger.error("write close error :",e);
                 }
             }
-            lock.unlock();
         }
     }
 
@@ -121,9 +115,7 @@ public class ArticleIndex {
      * @throws Exception
      */
     public synchronized void updateIndex(ProjectSource projectSource){
-        ReentrantLock lock = new ReentrantLock();
         IndexWriter writer = null;
-        lock.lock();
         try{
             writer = getWriter();
             Document doc=new Document();
@@ -142,7 +134,6 @@ public class ArticleIndex {
                     logger.error("write close error :",e);
                 }
             }
-            lock.unlock();
         }
     }
 
@@ -152,9 +143,7 @@ public class ArticleIndex {
      * @throws Exception
      */
     public synchronized void deleteIndex(String id){
-        ReentrantLock lock = new ReentrantLock();
         IndexWriter writer = null;
-        lock.lock();
         try{
             writer=getWriter();
             writer.deleteDocuments(new Term("id",id));
@@ -170,7 +159,6 @@ public class ArticleIndex {
                     logger.error("write close error :",e);
                 }
             }
-            lock.unlock();
         }
     }
 
