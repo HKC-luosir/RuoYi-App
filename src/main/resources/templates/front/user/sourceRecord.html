@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:include="include :: fheader('个人中心')"/>
+</head>
+<body>
+
+<th:block th:include="front_include :: front_header"/>
+
+<div class="layui-container fly-marginTop fly-user-main">
+    <!-- 引入用户菜单 -->
+    <th:block th:include="front_include :: user_menu"/>
+
+    <div class="site-tree-mobile layui-hide">
+        <i class="layui-icon">&#xe602;</i>
+    </div>
+    <div class="site-mobile-shade"></div>
+
+    <div class="site-tree-mobile layui-hide">
+        <i class="layui-icon">&#xe602;</i>
+    </div>
+    <div class="site-mobile-shade"></div>
+
+
+    <div class="fly-panel fly-panel-user" pad20>
+        <div class="layui-tab layui-tab-brief" lay-filter="user">
+            <ul class="layui-tab-title" id="LAY_mine">
+                <li lay-id="index" class="layui-this">积分明细</li>
+            </ul>
+
+			<form id="searchForm" th:action="@{/f/user/sourceRecord}" method="post">
+				<input id="pageNum" name="pageNum" type="hidden" th:value="${page.pageNum}" />
+				<input id="pageSize" name="pageSize" type="hidden" th:value="5" />
+			</form>
+
+            <div class="layui-tab-content" style="padding: 20px 0;">
+                <div class="layui-tab-item  layui-show">
+                    <table class="layui-table">
+                        <thead>
+                        <tr>
+                            <th width="50px;">变更前</th>
+                            <th width="50px;">变更</th>
+                            <th width="50px;">变更后</th>
+							<th>变更备注</th>
+                            <th>变更时间</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr  th:each="entity:${page.list}">
+                            <td width="50px;" th:text="${entity.oldSources}"></td>
+                            <td width="50px;" th:text="${entity.changeSources}"></td>
+                            <td width="50px;" th:text="${entity.laterSources}"></td>
+							<td th:text="${entity.remark}"></td>
+                            <td th:text="${#dates.format(entity.changeTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+					<div id="LAY_page">
+						<div class="laypage-main">
+
+							<a href="javascript:void(0);" class="laypage-first" title="首页"
+							   th:onclick="'javascript:page(1)'">首页</a> <a
+								href="javascript:void(0);" class="laypage-prev"
+								th:if="${page.hasPreviousPage }"
+								th:onclick="'javascript:page('+${page.pageNum-1}+')'">上一页</a> <a
+								href="javascript:void(0);"
+								th:each="page_Num:${page.navigatepageNums }"
+								th:class="${page_Num == page.pageNum ? 'laypage-curr':''}"
+								th:text="${page_Num }" th:id="${page_Num }" onclick="page(this.id)">1</a>
+							<a href="javascript:void(0);" class="laypage-last" title="尾页"
+							   th:onclick="'javascript:page('+${page.pages}+')'">尾页</a> <a
+								href="javascript:void(0);" class="laypage-next"
+								th:if="${page.hasNextPage }"
+								th:onclick="'javascript:page('+${page.pageNum+1}+')'">下一页</a>
+						</div>
+					</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+<th:block th:include="front_include :: front_footer"/>
+
+<div th:include="include::ffooter"></div>
+
+<script>
+
+    layui.use('element', function () {
+        var element = layui.element;
+        var layer = layui.layer;
+        //…
+    });
+
+	function page(n) {
+		$("#pageNum").val(n);
+		$("#searchForm").submit();
+		return false;
+	}
+
+</script>
+
+</body>
+</html>

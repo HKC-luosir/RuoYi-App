@@ -62,6 +62,7 @@ public class UserInfoController {
 	private IProjectSourceService projectSourceService;
 	@Autowired
 	private IMemberMsgInfoService memberMsgInfoService;
+
 	@Autowired
 	private IConfigService configService;
 	@Autowired
@@ -154,6 +155,20 @@ public class UserInfoController {
 		model.addAttribute("page", page);
 		return prefix + "/myCollects";
 	}
+
+    @RequestMapping("/sourceRecord")
+    public String sourceRecord(Model model, Integer pageNum, Integer pageSize, MemberSorcesChange memberSorcesChange, HttpServletRequest request) {
+        model.addAttribute("user_method", "source_record");
+        Member currentMember = MemberUtils.currentMember(request);
+        memberSorcesChange.setMemberId(currentMember.getId());
+        pageNum = (pageNum!=null?pageNum:1);
+        pageSize = (pageSize!=null?pageSize:5);
+        PageHelper.startPage(pageNum, pageSize,"change_time desc");
+        List<MemberSorcesChange> memberSorcesChanges = memberSorcesChangeService.selectMemberSorcesChangeList(memberSorcesChange);
+        PageInfo<MemberSorcesChange> page = new PageInfo<MemberSorcesChange>(memberSorcesChanges);
+        model.addAttribute("page", page);
+        return prefix + "/sourceRecord";
+    }
 
 
 	/**
