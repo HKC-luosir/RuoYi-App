@@ -1,5 +1,6 @@
-package com.ruoyi.project.cms.memberMsgInfo.service;
+package com.ruoyi.project.front.api.service;
 
+import com.ruoyi.project.cms.memberMsgInfo.service.IMemberMsgInfoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Service;
 public class MemberMsgInfoService
 {
 	@Autowired
-    IMemberMsgInfoService memberMsgInfoService;
+	IMemberMsgInfoService memberMsgInfoService;
 
 
 	public Integer getCount(String memberId){

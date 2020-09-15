@@ -1,9 +1,10 @@
-package com.ruoyi.project.cms.member.service;
+package com.ruoyi.project.front.api.service;
 
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

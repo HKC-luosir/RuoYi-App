@@ -1,4 +1,4 @@
-package com.ruoyi.project.cms.projectSource.service;
+package com.ruoyi.project.front.api.service;
 
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
@@ -7,6 +7,8 @@ import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.mapper.CommentMapper;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
+import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
+import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,4 +1,4 @@
-package com.ruoyi.project.front.service;
+package com.ruoyi.project.front.api.service;
 
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
