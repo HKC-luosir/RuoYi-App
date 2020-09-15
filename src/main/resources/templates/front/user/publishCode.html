@@ -33,6 +33,42 @@
                 <div class="layui-form layui-form-pane layui-tab-item layui-show">
                     <form action="/f/user/saveCode" method="post">
                         <input type="hidden" name="memberId" th:value="${session.member.id}">
+                        <input type="hidden" name="isBlog" th:value="N">
+                        <!--<div class="layui-form-item" pane="">
+                            <label class="layui-form-label">运行环境</label>
+                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_runtime')}">
+                                <input type="checkbox" name="runtimeEnvironment" lay-skin="primary"  lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
+                            </div>
+                        </div>
+
+                        <div class="layui-form-item" pane="">
+                            <label class="layui-form-label">项目技术</label>
+                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_project_skill')}">
+                                <input type="checkbox" name="projectSkill" lay-skin="primary" required lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
+                            </div>
+                        </div>-->
+
+
+                        <div class="layui-form-item layui-form-text">
+                            <!--<label for="fuctionContent" class="layui-form-label">简介</label>-->
+                            <div class="layui-input-block">
+									<!--<textarea placeholder="请简单描述一下资源介绍" id="fuctionContent"
+                                              name="fuctionContent" required lay-verify="required"
+                                              autocomplete="off" class="layui-textarea"
+                                              style="height: 80px;"></textarea>-->
+                                <textarea rows="" cols="" id="fuctionContent" name="fuctionContent" th:utext="${initContent}"></textarea>
+                            </div>
+                        </div>
+
+
+                        <div class="layui-form-item">
+                            <label for="skyDrivePath" class="layui-form-label">网盘地址</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="skyDrivePath" name="skyDrivePath" required lay-verify="required"
+                                       autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+
                         <div class="layui-form-item" style="">
                             <label for="title" class="layui-form-label">资源名称</label>
                             <div class="layui-input-block">
@@ -49,41 +85,10 @@
                             </div>
                         </div>
 
-                        <!--<div class="layui-form-item" pane="">
-                            <label class="layui-form-label">运行环境</label>
-                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_runtime')}">
-                                <input type="checkbox" name="runtimeEnvironment" lay-skin="primary"  lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
-                            </div>
-                        </div>
-
-                        <div class="layui-form-item" pane="">
-                            <label class="layui-form-label">项目技术</label>
-                            <div class="layui-input-block"  th:with="type=${@dict.getType('cms_project_skill')}">
-                                <input type="checkbox" name="projectSkill" lay-skin="primary" required lay-verify="required" th:each="dict : ${type}" th:title="${dict.dictLabel}" th:value="${dict.dictLabel}" >
-                            </div>
-                        </div>-->
-
-                        <div class="layui-form-item">
-                            <label for="skyDrivePath" class="layui-form-label">网盘地址</label>
-                            <div class="layui-input-block">
-                                <input type="text" id="skyDrivePath" name="skyDrivePath" required lay-verify="required"
-                                       autocomplete="off" class="layui-input">
-                            </div>
-                        </div>
-                        <div class="layui-form-item layui-form-text">
-                            <label for="projectContent" class="layui-form-label">简介</label>
-                            <div class="layui-input-block">
-									<textarea placeholder="请简单描述一下资源介绍" id="projectContent"
-                                              name="projectContent" required lay-verify="required"
-                                              autocomplete="off" class="layui-textarea"
-                                              style="height: 80px;"></textarea>
-                            </div>
-                        </div>
                         <div class="layui-form-item">
                             <button type="button" class="layui-btn" key="set-mine" lay-filter="formDemo"
                                     lay-submit>确认提交
                             </button>
-                            <!-- <button class="layui-btn" type="submit">确认修改</button> -->
                         </div>
                     </form>
                 </div>
@@ -123,6 +128,7 @@
 <th:block th:include="front_include :: front_footer"/>
 
 <div th:include="include::ffooter"></div>
+<th:block th:include="include :: ueditor-js"/>
 <script th:src="@{/front/tagsinput/jquery.tagsinput.js}"></script>
 <script>
     $("#projectLable").tagsInput();
@@ -163,6 +169,54 @@
 
 
     });
+
+    var ue = UE.getEditor('fuctionContent', {
+        toolbars: [
+            [
+                'undo', //撤销
+                'redo', //重做
+                'bold', //加粗
+                'indent', //首行缩进
+                'italic', //斜体
+                'pasteplain', //纯文本粘贴模式
+                'horizontal', //分隔线
+                'removeformat', //清除格式
+                'insertcode', //代码语言
+                'fontfamily', //字体
+                'fontsize', //字号
+                'simpleupload', //单图上传
+                /*'insertimage', //多图上传*/
+                'link', //超链接
+                'justifyleft', //居左对齐
+                'justifyright', //居右对齐
+                'justifycenter', //居中对齐
+                'justifyjustify', //两端对齐
+                'forecolor', //字体颜色
+                /*'fullscreen', //全屏*/
+                'template', // 模板
+            ]
+        ],
+        autoHeightEnabled: false,
+        autoFloatEnabled: true,
+        initialFrameHeight: 400,
+        initialFrameWeight: null,
+
+    });
+
+    UE.Editor.prototype._bkGetActionUrl = UE.Editor.prototype.getActionUrl;
+    UE.Editor.prototype.getActionUrl = function (action) {
+        if (action == 'uploadimage' || action == 'uploadscrawl' || action == 'listimage') {
+            return '/f/user/upload?type=image';
+        }
+        if (action == 'uploadvideo') {
+            return '/f/user/upload?type=video';
+        }
+        if (action == 'uploadfile') {
+            return '/f/user/upload?type=video';
+        } else {
+            return this._bkGetActionUrl.call(this, action);
+        }
+    }
 
 
 </script>
