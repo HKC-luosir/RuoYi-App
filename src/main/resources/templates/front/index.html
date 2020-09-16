@@ -35,33 +35,6 @@
 
 				<div class="fly-panel">
 					<div class="fly-panel-title fly-filter">
-						<a>通知公告</a> <a href="#signin"
-							class="layui-hide-sm layui-show-xs-block fly-right"
-							id="LAY_goSignin" style="color: #FF5722;">通知公告</a>
-					</div>
-					<ul class="fly-list">
-						<li th:each="notice:${page.list}"><a href="javascript:void(0)"
-							class="fly-avatar"> <img src="" th:src=@{/img/100.png}
-								alt="DEMO程序园">
-						</a>
-							<h2>
-								<a class="layui-badge"
-									th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">资讯</a>
-								<a th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}"
-									th:text="${notice.noticeTitle}"
-									th:title="${notice.noticeTitle}">基于 layui 的极简社区页面模版</a>
-							</h2>
-							<div class="fly-list-info">
-								<a href="javascript:void(0)" link> <cite>DEMO程序园</cite></a> <span
-									th:text="${#dates.format(notice.createTime, 'yyyy-MM-dd')}">刚刚</span>
-							</div>
-							<div class="fly-list-badge"></div></li>
-
-					</ul>
-				</div>
-				
-				<div class="fly-panel">
-					<div class="fly-panel-title fly-filter">
 						<a>最新发布</a> <a href="#signin"
 							class="layui-hide-sm layui-show-xs-block fly-right"
 							id="LAY_goSignin" style="color: #FF5722;"></a>
@@ -120,11 +93,11 @@
 				</div>
 
 				<div class="fly-panel">
-					<h3 class="fly-panel-title">推荐阅读</h3>
+					<h3 class="fly-panel-title">通知公告</h3>
 					<ul class="fly-panel-main fly-list-static">
-						<li th:each="adhref:${@adHref.getAdHrefs('3',5)}"><a
-							th:href="${adhref.href}" target="_blank" th:text="${adhref.name}"
-							th:title="${adhref.name}"></a></li>
+						<li th:each="notice:${page.list}"><a
+							th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}" target="_blank" th:text="${notice.noticeTitle}"
+							th:title="${notice.noticeTitle}"></a></li>
 					</ul>
 				</div>
 
