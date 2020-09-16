@@ -76,7 +76,7 @@ public class LookNumUpdateTask {
 			ProjectSource projectSource = new ProjectSource();
 			projectSource.setId(key);
 			projectSource.setLookNum(Integer.valueOf(value));
-			projectSourceService.updateProjectSource(projectSource);
+			projectSourceService.updateLookNum(projectSource);
 		}
 		
 		Map<Object, Object> noticeMap = redisUtil.hmget("lookNum:notice");

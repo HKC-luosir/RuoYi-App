@@ -123,6 +123,11 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
         return result;
     }
 
+    @Override
+    public int updateLookNum(ProjectSource projectSource){
+        return projectSourceMapper.updateProjectSource(projectSource);
+    }
+
     /**
      * 删除项目源码对象
      *

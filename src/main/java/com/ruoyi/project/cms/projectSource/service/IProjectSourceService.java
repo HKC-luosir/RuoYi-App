@@ -49,6 +49,8 @@ public interface IProjectSourceService
      * @return 结果
      */
 	public int updateProjectSource(ProjectSource projectSource);
+
+	int updateLookNum(ProjectSource projectSource);
 		
 	/**
      * 删除项目源码信息
