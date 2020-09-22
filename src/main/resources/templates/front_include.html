@@ -186,7 +186,7 @@
 				<a th:href="@{/f/user/myDownLoads}"> <i class="layui-icon">&#xe601;</i> 我的下载 </a>
 			</li>
 			<li th:if="${@config.getKey('siteOpenPay') == 'Y'}" class="layui-nav-item" th:classappend="${user_method=='user_pay'?' layui-this':''}">
-				<a th:href="@{/f/user/userPay}"> <i class="layui-icon">&#xe609;</i> 积分充值 </a>
+				<a th:href="@{/f/user/userPay}"> <i class="layui-icon">&#xe609;</i> 积分获取 </a>
 			</li>
 			<li class="layui-nav-item" th:classappend="${user_method=='source_record'?' layui-this':''}">
 				<a th:href="@{/f/user/sourceRecord}"> <i class="layui-icon">&#xe60e;</i> 积分明细 </a>

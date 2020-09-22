@@ -25,17 +25,26 @@
 		<div class="fly-panel fly-panel-user" pad20>
 			<div class="layui-tab layui-tab-brief" lay-filter="user">
 				<ul class="layui-tab-title" id="LAY_mine">
-					<li lay-id="index" class="layui-this">积分充值</li>
+					<li lay-id="index" class="layui-this">积分获取</li>
 				</ul>
 
 				<div class="layui-tab-content" style="padding: 20px 0;">
 					<div class="layui-tab-item  layui-show">
-						<div class="layui-col-md12" style="padding-left:20px;">
-							<p style="font-size:20px;"><input type="radio" value="3" name="subjectId">800积分（<em style="color: red">￥：19.99</em>&nbsp;&nbsp;元）</p><hr>
-							<p style="font-size:20px;"><input type="radio" value="4" name="subjectId" checked><em style="color: red">VIP一月</em>（<em style="color: red">￥：49.99</em>&nbsp;&nbsp;元）</p><hr>
-							<p style="font-size:20px;"><input type="radio" value="5" name="subjectId" checked><em style="color: red">永久VIP（限时促销）</em>（<em style="color: red">￥：99.99</em>&nbsp;&nbsp;元）</p><hr>
+						<div class="layui-col-md6" style="padding-left:20px;">
+							<br>
+							<p style="font-size:16px;">积分主要用于下载资料源码，您可以通过如下形式获取：</p><br>
+							<p style="font-size:16px;">1.每日进行签到，每天可以获取5积分；</p><br>
+							<p style="font-size:16px;">2.上传资料、源码，后台审核通过后，他人下载您可以获取等额积分；</p><br>
+							<p style="font-size:16px;color: grey;">3.分享博客、笔记，他人点赞，可获取1积分（/人/赞/1积分）（模块规划开发中...）；</p><br>
+							<p style="font-size:16px;">4.赞助网站发展，获取相应积分或会员；</p><br>
+						</div>
+
+						<div class="layui-col-md6" style="padding-left:20px;">
+							<p style="font-size:20px;"><input type="radio" value="3" name="subjectId">￥:19.99元（<em style="color: red">800积分</em>）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="4" name="subjectId" checked><em style="color: red">￥:49.99元</em>（<em style="color: red">VIP一月</em>）</p><hr>
+							<p style="font-size:20px;"><input type="radio" value="5" name="subjectId" checked><em style="color: red">￥:99.99元</em>（<em style="color: red">永久VIP</em>）</p><hr>
 							<p style="font-size:20px;"><input type="radio" value="44" name="payWay" checked>微信&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" value="43" name="payWay">支付宝</p><hr>
-							<p><button class="layui-btn  fly-case-active" id="demoBtn1">支付</button></p>
+							<p><button class="layui-btn  fly-case-active" id="demoBtn1">赞助</button></p>
 							<input type="hidden" id="memberId" th:value="${session.member.id}">
 						</div>
 						<div class="layui-col-md12" style="padding-left:20px;">
@@ -45,10 +54,17 @@
 
 						<div class="layui-col-md12" style="padding-left:20px;">
 							<br>
-							<p style="font-size:20px;color: black;">充值说明：</p><br>
-							<p style="font-size:16px;color: grey;">1. 充值实时生效，如未生效，请重新登录（若重新登录还未生效，请联系客服人员）；</p><br>
-							<p style="font-size:16px;color: grey;">2. 充值VIP，可以每日免费下载网站上所有VIP资料，为避免搜藏档，每日限制仅可VIP下载一次；</p><br>
-							<p style="font-size:16px;color: grey;">3. 如有其他任何疑问，请联系网站下方QQ客服。</p><br>
+							<p style="font-size:20px;">赞助说明：</p><br>
+							<p style="font-size:16px;">本站主要是园长利用业余时间结合自己所学的技术练手而创办的，DEMO程序园的创办初衷是分享各种JAVA相关学习例子，营造一个
+							初级程序员的学习圈子，方便园长及圈内人员快速成长。因为网站的发展需要高额的服务器费用、域名费用、流量费用，同时为了保证网站内容的质量，也需要大量的人工审核
+							时间成本，精力等；因而希望大家可以赞助本站成长，同时园长也建立了交流群（QQ群1：543742451），希望大家加群交流或对本站发展提供宝贵的意见，谢谢！
+							</p><br>
+							<p style="font-size:20px;">备注：</p>
+							<p style="font-size:16px;">
+								1. 赞助实时生效，如未生效，请重新登录（若重新登录还未生效，请联系客服人员）；<br>
+								2. VIP可以免费下载网站上所有VIP资料，但为避免搜藏党，每日限制仅可VIP下载一次；<br>
+								3. 如有其他任何疑问，请联系网站下方QQ客服。
+							</p>
 						</div>
 					</div>
 				</div>

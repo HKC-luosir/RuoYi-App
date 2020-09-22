@@ -405,7 +405,12 @@ public class QQLoginController {
 			if (loginCode.toString().equals(code)){
 				Member member = memberService.selectMemberByEamil(email);
 				if (member!=null){
-					if (member.getPassword().equals(SecureUtil.md5(email+password))){
+					String status = member.getStatus();
+					if(StringUtils.isNotEmpty(status) && "0".equals(status)){
+						//封号了
+						map.put("code","500");
+						map.put("msg","服务异常！请稍后再试！");
+					}else if (member.getPassword().equals(SecureUtil.md5(email+password))){
 						member.setLaterLoginTime(new Date());
 						Integer activeValue = member.getActiveValue() == null ? 0 : member.getActiveValue();
 						member.setActiveValue(activeValue +1);
