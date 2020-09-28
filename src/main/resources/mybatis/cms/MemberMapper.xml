@@ -150,7 +150,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="activeValue != null  ">#{activeValue},</if>
 			<if test="activeGrade != null  and activeGrade != ''  ">#{activeGrade},</if>
 			<if test="grade != null  and grade != ''  ">#{grade},</if>
-			<if test="arriveTime != null  ">#{arriveTime},</if>
+			#{arriveTime},
 			<if test="status != null  and status != ''  ">#{status},</if>
 			<if test="actCode != null  and actCode != ''  ">#{actCode},</if>
 			<if test="laterLoginTime != null">#{laterLoginTime},</if>
@@ -174,7 +174,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="activeValue != null  ">active_value = #{activeValue},</if>
             <if test="activeGrade != null  and activeGrade != ''  ">active_grade = #{activeGrade},</if>
             <if test="grade != null  and grade != ''  ">grade = #{grade},</if>
-            <if test="arriveTime != null  ">arrive_time = #{arriveTime},</if>
+            arrive_time = #{arriveTime},
             <if test="status != null  and status != ''  ">status = #{status},</if>
             <if test="actCode != null  and actCode != ''  ">act_code = #{actCode},</if>
             <if test="laterLoginTime != null  ">later_login_time = #{laterLoginTime},</if>

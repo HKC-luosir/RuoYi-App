@@ -128,13 +128,17 @@ public class PayController {
 					}
 					if ("4".equals(subject)){
 						//设置会员一年
-						member.setGrade("1");
-						Date arriveTime = member.getArriveTime();
-						if (arriveTime == null){
-							member.setArriveTime(DateUtils.addMonths(new Date(),1));
-						}else{
-							member.setArriveTime(DateUtils.addMonths(arriveTime,1));
+						String grade = member.getGrade();
+						if (StringUtils.isNotEmpty(grade)){
+							Date arriveTime = member.getArriveTime();
+							if (!("1".equals(grade)) || arriveTime == null){
+								member.setArriveTime(DateUtils.addMonths(new Date(),1));
+							}else{
+								member.setArriveTime(DateUtils.addMonths(arriveTime,1));
+							}
 						}
+
+						member.setGrade("1");
 					}
 					if ("5".equals(subject)){
 						//设置会员为永久

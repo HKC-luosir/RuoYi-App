@@ -149,13 +149,8 @@ public class MemberController extends BaseController
 		update.setGrade(member.getGrade());
 		update.setStatus(member.getStatus());
 		update.setFreeDowns(update.getFreeDowns()+member.getFreeDowns());
-		if ("1".equals(member.getGrade())) {
-			Date arriveTime = update.getArriveTime();
-			if (arriveTime != null) {
-				update.setArriveTime(DateUtils.addDays(arriveTime, 30));//
-			}else {
-				update.setArriveTime(DateUtils.addDays(new Date(), 30));//
-			}
+		if ("0".equals(member.getGrade())) {
+			update.setArriveTime(null);
 		}
 		return toAjax(memberService.updateMember(update));
 	}
