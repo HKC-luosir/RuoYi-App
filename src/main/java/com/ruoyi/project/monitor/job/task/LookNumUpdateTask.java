@@ -183,7 +183,25 @@ public class LookNumUpdateTask {
 
 	}
 
+	// 同步VIP用户信息是否过期
+	public void suncMemberVIP(){
+		long currentTime = new Date().getTime();
+		Member queryMember = new Member();
+		queryMember.setGrade("1");
+		List<Member> members = memberService.selectMemberList(queryMember);
+		members.forEach(member -> {
+			Date arriveTime = member.getArriveTime();
+			if (arriveTime!=null){
+				long time = arriveTime.getTime();
+				if (currentTime > time){
+					member.setArriveTime(null);
+					member.setGrade("0");
+					memberService.updateMember(member);
+				}
+			}
 
+		});
+	}
 
 
 	private void setDefaultValue(ProjectSource projectSource){
