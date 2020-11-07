@@ -35,7 +35,6 @@ public class ApplicationInitData implements ApplicationRunner {
             BufferedReader br = new BufferedReader(isr);
             String data = null;
             while((data = br.readLine()) != null) {
-                System.out.println(data);
                 set.add(data);
             }
 
@@ -46,6 +45,5 @@ public class ApplicationInitData implements ApplicationRunner {
             e.printStackTrace();
         }
         SensitiveWordUtil.init(set);
-        System.out.println("垃圾词初始化成功；总共加入"+set.size()+"个垃圾词！");
     }
 }
