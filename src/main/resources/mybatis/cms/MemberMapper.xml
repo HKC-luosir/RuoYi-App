@@ -128,7 +128,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="activeValue != null  ">active_value,</if>
 			<if test="activeGrade != null  and activeGrade != ''  ">active_grade,</if>
 			<if test="grade != null  and grade != ''  ">grade,</if>
-			<if test="arriveTime != null  ">arrive_time,</if>
+			arrive_time,
 			<if test="status != null  and status != ''  ">status,</if>
 			<if test="actCode != null  and actCode != ''  ">act_code,</if>
 			<if test="laterLoginTime != null  ">later_login_time,</if>

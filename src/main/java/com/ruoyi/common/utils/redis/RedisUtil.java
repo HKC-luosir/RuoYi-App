@@ -405,6 +405,87 @@ public final class RedisUtil {
 		}
 	}
 
+
+	// ===============================zSet start=================================
+
+	/**
+	 * 新增zset数据
+	 * @param key
+	 * @param value
+	 * @param score
+	 */
+	public void zSetAdd(String key, String value, double score) {
+		redisTemplate.opsForZSet().add(key, value, score);
+	}
+
+	/**
+	 * 修改source 没有会新增value
+	 * @param key
+	 * @param value
+	 * @param score
+	 * @return
+	 */
+	public Double zSetIncrScore(String key, String value, double score) {
+		return redisTemplate.opsForZSet().incrementScore(key, value, score);
+	}
+
+
+	/**
+	 * 返回zSet数据 从大到小
+	 * @param key
+	 * @param start
+	 * @param end
+	 * @return
+	 */
+	public Set<Object> zSetRevRange(String key, int start, int end) {
+		return redisTemplate.opsForZSet().reverseRange(key, start, end);
+	}
+
+	/**
+	 * 返回zSet数据 从小到大
+	 * @param key
+	 * @param start
+	 * @param end
+	 * @return
+	 */
+	public Set<Object> zSetRange(String key, int start, int end) {
+		return redisTemplate.opsForZSet().range(key, start, end);
+	}
+
+	/**
+	 * 根据source来获取满足条件的集合
+	 * @param key
+	 * @param min
+	 * @param max
+	 * @return
+	 */
+	public Set<Object> zSetSortRange(String key, int min, int max) {
+		return redisTemplate.opsForZSet().rangeByScore(key, min, max);
+	}
+
+	/**
+	 * 获取value的排名
+	 * @param key
+	 * @param value
+	 * @return
+	 */
+	public Long zSetRank(String key, String value) {
+		return redisTemplate.opsForZSet().rank(key, value);
+	}
+
+	/**
+	 * 获取value对应的source
+	 * @param key
+	 * @param value
+	 * @return
+	 */
+	public Double zSetScore(String key, String value) {
+		return redisTemplate.opsForZSet().score(key, value);
+	}
+
+
+
+	// ===============================zSet end=================================
 	// ===============================list=================================
 	/**
 	 * 获取list缓存的内容

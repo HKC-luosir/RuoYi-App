@@ -18,6 +18,7 @@ import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.service.DownloadDoService;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.Patterns;
+import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -179,6 +180,8 @@ public class FrontController {
         model.addAttribute("method","search");
         int total = 0;
         if (StringUtils.isNotEmpty(q)){
+            // 记录搜索词
+            redisUtil.hincr(RedisKeyUtil.SEARCH,q,1);
             try {
                 if (Objects.isNull(pageNo)) pageNo = 1;
                 model.addAttribute("pageNo",pageNo);
