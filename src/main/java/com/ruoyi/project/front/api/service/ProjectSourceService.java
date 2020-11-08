@@ -9,6 +9,7 @@ import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
+import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -86,5 +87,34 @@ public class ProjectSourceService{
 		ProjectType projectType = projectTypeService.selectProjectTypeById(id);
 		String name = projectTypeService.selectProjectTypeById(projectType.getParentId()).getName();
 		return name;
+	}
+
+	/**
+	 * 获取推荐文章
+	 * @param pageSize
+	 * @param orderBy
+	 * @return
+	 */
+	public List<ProjectSource> getRecommend(long projectType,Integer pageSize,String orderBy){
+		String key = RedisKeyUtil.PRO_PREFIX+"recommend_"+projectType+":" +orderBy;
+		//定义接收返回的数据集合
+		List<ProjectSource> reList = new ArrayList<ProjectSource>();
+		//先从缓存获取数据，缓存没有再从数据库获取数据
+		Object object = redisUtil.get(key);
+		if (object!=null) {
+			reList = JSON.parseArray(object.toString(), ProjectSource.class);
+		}else {
+			ProjectSource querProjectSource = new ProjectSource();
+			querProjectSource.setProjectType(projectType);
+			querProjectSource.setAuditType("1");
+			querProjectSource.setIsRecommend("Y"); //只查询推荐的
+			PageHelper.startPage(1, pageSize,orderBy);
+			List<ProjectSource> selectProjectSourceList = projectSourceService.selectProjectSourceList(querProjectSource);
+			PageInfo<ProjectSource> pageInfo = new PageInfo<ProjectSource>(selectProjectSourceList);
+			reList = pageInfo.getList();
+			//将数据缓存2小时
+			redisUtil.set(key, JSON.toJSONString(reList), 60*60*2);
+		}
+		return reList;
 	}
 }

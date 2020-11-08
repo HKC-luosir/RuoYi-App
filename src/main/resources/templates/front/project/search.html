@@ -75,7 +75,7 @@
 						</li>
 
 						<!--没有查询到结果，推荐相关数据-->
-						<li th:if="${total==0}" th:each="projectScorce:${@projectSource.getProjectSources(10,'downloads desc')}">
+						<li th:if="${total==0}" th:each="projectScorce:${@projectSource.getRecommend(1,10,'look_num')}">
 							<h2>
 								<!--<a class="layui-badge"
 									th:text="${@dict.getLabel('sys_notice_type',notice.noticeType)}">资讯</a>-->
