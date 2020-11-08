@@ -34,16 +34,21 @@ public class ProjectSourceService{
 
 	@Autowired
 	RedisUtil redisUtil;
-	
+
 	/**
-	 * 
+	 * key
+	 * @param redisKey
+	 * @param pageSize
+	 * @param orderBy
 	 * @return
 	 */
-	public List<ProjectSource> getProjectSources(Integer pageSize,String orderBy){
+	public List<ProjectSource> getProjectSources(String redisKey,Integer pageSize,String orderBy){
+		String key = RedisKeyUtil.PRO_PREFIX+orderBy+":"+redisKey;
+
 		//定义接收返回的数据集合
 		List<ProjectSource> reList = new ArrayList<ProjectSource>();
 		//先从缓存获取数据，缓存没有再从数据库获取数据
-		Object object = redisUtil.get("adproright:"+orderBy);
+		Object object = redisUtil.get(key);
 		if (object!=null) {
 			reList = JSON.parseArray(object.toString(), ProjectSource.class);
 		}else {
@@ -54,7 +59,7 @@ public class ProjectSourceService{
 			PageInfo<ProjectSource> pageInfo = new PageInfo<ProjectSource>(selectProjectSourceList);
 			reList = pageInfo.getList();
 			//将数据缓存2小时
-			redisUtil.set("adproright:"+orderBy, JSON.toJSONString(reList), 60*60*2);
+			redisUtil.set(key, JSON.toJSONString(reList), 60*60*2);
 		}
 		return reList;
 	}
@@ -96,7 +101,7 @@ public class ProjectSourceService{
 	 * @return
 	 */
 	public List<ProjectSource> getRecommend(long projectType,Integer pageSize,String orderBy){
-		String key = RedisKeyUtil.PRO_PREFIX+"recommend_"+projectType+":" +orderBy;
+		String key = RedisKeyUtil.PRO_PREFIX+"recommend_"+projectType+pageSize+":" +orderBy;
 		//定义接收返回的数据集合
 		List<ProjectSource> reList = new ArrayList<ProjectSource>();
 		//先从缓存获取数据，缓存没有再从数据库获取数据

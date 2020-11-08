@@ -7,11 +7,11 @@ public class RedisKeyUtil {
 
     public static final String PREFIX = "webCount";
 
-    public static final String SEARCH = "search";
+    public static final String SEARCH = PREFIX+":search";
 
     public static final String RANK_SEARCH_Z_SET = "z_set:search";
 
-    public static final String PRO_PREFIX = "pro:";
+    public static final String PRO_PREFIX = "pro";
 
     public static final int CACHE_TIME = 60*60*24*7;
 

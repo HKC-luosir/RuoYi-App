@@ -19,7 +19,7 @@
     </div>
 
     <div class="middle-box text-center animated fadeInDown">
-        <p th:each="projectScorce:${@projectSource.getProjectSources(10,'downloads desc')}">
+        <p th:each="projectScorce:${@projectSource.getProjectSources('detail',10,'downloads desc')}">
             <a th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
                th:utext="${projectScorce.title}"
                th:title="${projectScorce.title}">基于 layui 的极简社区页面模版</a>

@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Method;
 
 /**
@@ -58,20 +59,22 @@ public class WebCountAspect {
     protected void handleLog(final JoinPoint joinPoint, final Exception e)
     {
         try{
+            String curDayKey = RedisKeyUtil.getCurDayKey();
             // 获得注解
             WebCount webCount = getAnnotationLog(joinPoint);
             if (webCount == null)
             {
                 return;
             }
-
+            HttpServletRequest request = ServletUtils.getRequest();
             // 请求的地址
             String ip = ShiroUtils.getIp();
-            log.info("ip:"+ip);
-            String requestURI = ServletUtils.getRequest().getRequestURI();
+            redisUtil.hincr(curDayKey,ip,1); // 记录IP访问次数
+            redisUtil.expire(curDayKey, RedisKeyUtil.CACHE_TIME);//保留7天
+            String requestURI = request.getRequestURI();
             log.info("访问地址："+requestURI);
-            redisUtil.hincr(RedisKeyUtil.getCurDayKey() +":"+ip,requestURI,1);
-            redisUtil.expire(RedisKeyUtil.getCurDayKey() +":"+ip, RedisKeyUtil.CACHE_TIME);//保留7天
+            redisUtil.hincr(curDayKey +":"+ip,requestURI,1); // 记录IP访问的具体链接
+            redisUtil.expire(curDayKey +":"+ip, RedisKeyUtil.CACHE_TIME);//保留7天
             redisUtil.hincr(RedisKeyUtil.PREFIX,"total",1);
             redisUtil.hincr(RedisKeyUtil.PREFIX,DateUtils.dateTime(),1);
 

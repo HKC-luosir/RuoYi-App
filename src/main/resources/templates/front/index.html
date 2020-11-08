@@ -15,16 +15,15 @@
 	<div class="layui-container">
 		<div class="layui-row layui-col-space15">
 			<div class="layui-col-md8">
-
 				<div class="fly-panel">
 					<div class="layui-carousel fly-topline" id="FLY_topline"
-						style="width: 100%; height: auto;" lay-anim="fade"
-						lay-indicator="inside" lay-arrow="hover">
+						 style="width: 100%; height: auto;" lay-anim="fade"
+						 lay-indicator="inside" lay-arrow="hover">
 						<div carousel-item="" style="text-align: center;">
 							<div  th:each="adhref:${@adHref.getAdHrefs('1',5)}">
 								<a th:href="${adhref.href}" target="_blank" th:title="${adhref.name}"
-									rel="nofollow"> <img src="static/images/fly.jpg" th:src="${adhref.pic}" style="width:100%;height: 100%;"
-									th:alt="${adhref.name}">
+								   rel="nofollow"> <img src="static/images/fly.jpg" th:src="${adhref.pic}" style="width:100%;height: 100%;"
+														th:alt="${adhref.name}">
 								</a>
 							</div>
 						</div>
@@ -32,15 +31,89 @@
 						<button class="layui-icon layui-carousel-arrow" lay-type="add"></button>
 					</div>
 				</div>
+			</div>
+			<div class="layui-col-md4">
+				<div class="fly-panel fly-signin" th:if="${@config.getKey('siteOpenLogin') == 'Y'}">
+					<div class="fly-panel-title">
+						签到 <i class="fly-mid"></i> <!-- <a href="javascript:;" class="fly-link"
+							id="LAY_signinHelp">说明</a> <i class="fly-mid"></i>
+							<span class="fly-signin-days">已连续签到<cite>16</cite>天
+						</span> -->
+					</div>
+					<div class="fly-panel-main fly-signin-main">
+						<button th:if="${!haveRegit}"  class="layui-btn layui-btn-danger" th:onclick="regitLgoin();" id="buttonMsg">今日签到</button>
+						<span  th:if="${!haveRegit}" >可获得<cite>5</cite>积分 </span>
+
+						<!-- 已签到状态 -->
+
+						<button th:if="${haveRegit}" class="layui-btn layui-btn-disabled">今日已签到</button>
+
+					</div>
+				</div>
+				<div class="fly-panel">
+					<h3 class="fly-panel-title">通知公告</h3>
+					<ul class="fly-panel-main fly-list-static">
+						<li th:each="adhref:${@adHref.getAdHrefs('3',2)}">
+							<a th:href="${adhref.href}" target="_blank"
+							 th:text="${adhref.name}"
+							 th:title="${adhref.name}"></a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="layui-row layui-col-space15">
+			<div class="layui-col-md3">
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">热门下载</dt>
+					<dd th:each="project:${@projectSource.getRecommend(1,8,'downloads desc')}">
+						<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}" rel="tag" target="_blank"
+						   th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+					</dd>
+				</dl>
+			</div>
+			<div class="layui-col-md3">
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">推荐源码</dt>
+					<dd th:each="project:${@projectSource.getRecommend(1,8,'look_num desc')}">
+						<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}" rel="tag" target="_blank"
+						   th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+					</dd>
+				</dl>
+			</div>
+			<div class="layui-col-md3">
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">推荐博文</dt>
+
+					<dd th:each="project:${@projectSource.getRecommend(8,8,'look_num desc')}">
+						<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}" rel="tag" target="_blank"
+						   th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+					</dd>
+				</dl>
+			</div>
+			<div class="layui-col-md3">
+				<dl class="fly-panel fly-list-one">
+					<dt class="fly-panel-title">最新发布</dt>
+
+					<dd th:each="project:${@projectSource.getProjectSources('index',8,'create_date desc')}">
+						<a th:href="@{'/f/projects/detail/'+${project.id}+'.html'}" rel="tag" target="_blank"
+						   th:text="${project.title}" th:title="${project.title}+'【javaweb毕业设计】'"></a>
+					</dd>
+				</dl>
+			</div>
+		</div>
+
+		<div class="layui-row layui-col-space15">
+			<div class="layui-col-md8">
 
 				<div class="fly-panel">
 					<div class="fly-panel-title fly-filter">
-						<a>最新发布</a> <a href="#signin"
+						<a>猜你喜欢</a> <a href="#signin"
 							class="layui-hide-sm layui-show-xs-block fly-right"
 							id="LAY_goSignin" style="color: #FF5722;"></a>
 					</div>
 					<ul class="fly-list">
-						<li th:each="project:${@projectSource.getProjectSources(10,'create_date desc')}"><a href="javascript:void(0)"
+						<li th:each="project:${@projectSource.getRecommend(1,12,'look_num desc,downloads desc')}"><a href="javascript:void(0)"
 							class="fly-avatar"> <img src="" th:src="${@memberService.getById(project.memberId).picture}"
 								alt="DEMO程序园">
 						</a>
@@ -73,33 +146,6 @@
 
 			</div>
 			<div class="layui-col-md4">
-			
-				<div class="fly-panel fly-signin" th:if="${@config.getKey('siteOpenLogin') == 'Y'}">
-					<div class="fly-panel-title">
-						签到 <i class="fly-mid"></i> <!-- <a href="javascript:;" class="fly-link"
-							id="LAY_signinHelp">说明</a> <i class="fly-mid"></i>
-							<span class="fly-signin-days">已连续签到<cite>16</cite>天
-						</span> -->
-					</div>
-					<div class="fly-panel-main fly-signin-main">
-						<button th:if="${!haveRegit}"  class="layui-btn layui-btn-danger" th:onclick="regitLgoin();" id="buttonMsg">今日签到</button>
-						<span  th:if="${!haveRegit}" >可获得<cite>5</cite>积分 </span>
-
-						<!-- 已签到状态 -->
-						
-        				<button th:if="${haveRegit}" class="layui-btn layui-btn-disabled">今日已签到</button>
-         
-					</div>
-				</div>
-
-				<div class="fly-panel">
-					<h3 class="fly-panel-title">通知公告</h3>
-					<ul class="fly-panel-main fly-list-static">
-						<li th:each="notice:${page.list}"><a
-							th:href="@{'/f/notice/detail/'+${notice.noticeId}+'.html'}" target="_blank" th:text="${notice.noticeTitle}"
-							th:title="${notice.noticeTitle}"></a></li>
-					</ul>
-				</div>
 
 				<div class="fly-panel fly-rank fly-rank-reply" id="LAY_replyRank">
 					<h3 class="fly-panel-title">广告栏位</h3>
