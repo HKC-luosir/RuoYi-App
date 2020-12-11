@@ -18,16 +18,16 @@
 }
 
 .tips-head {
-    background-color: #FA4169;
-    color: white;
-    width: 27px;
-    padding: 1px 25px;
-    font-size: 12px;
-    transform:rotate(-45deg);
-    position: absolute;
-    left: -19px;
-    top:20px;
-    z-index: 1;
+	background-color: #FA4169;
+	color: white;
+	width: 50px;
+	padding: 6px 25px;
+	font-size: 13px;
+	transform: rotate(-45deg);
+	position: absolute;
+	left: -35px;
+	top: 2px;
+	z-index: 1;
 }
 
 .content-hidden{
@@ -96,11 +96,13 @@
   </div> -->
 
 		<ul class="fly-case-list">
-			<li data-id="123" th:each="projectScorce:${page.list}"><a
+			<li data-id="123" th:each="projectScorce:${page.list}" style="overflow: hidden"><a
 				class="fly-case-img"
 				th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
 				target="_blank" th:title="${projectScorce.title}+'【javaweb毕业设计】'"
-				rel="tag"> <img src="static/images/fly.jpg"
+				rel="tag">
+				<div class="tips-head" th:if="${projectScorce.isVipFree == 'Y'}">VIP免费</div>
+				<img src="static/images/fly.jpg"
 					th:src="${projectScorce.mainPic}"
 					th:alt="${projectScorce.title}+'【javaweb毕业设计】'"> <cite
 					class="layui-btn layui-btn-primary layui-btn-small">查看详情</cite>
@@ -115,7 +117,6 @@
 					运行环境：<span th:text="${projectScorce.runtimeEnvironment}"></span>-->
 				</p>
 				<div class="fly-case-info content-hidden">
-					<div class="tips-head" th:if="${projectScorce.isVipFree == 'Y'}">VIP免费</div>
 					<a href="javascript:void(0);" class="fly-case-user" target="_blank"
 						rel="tag" th:title="${projectScorce.title}+'【javaweb毕业设计】'">
 						<img th:src="${@memberService.getById(projectScorce.memberId).picture}" th:alt="${projectScorce.title}+'【javaweb毕业设计】'">
@@ -136,7 +137,6 @@
 		</ul>
 		<div style="text-align: center;">
 			<div class="laypage-main">
-
 				<a href="javascript:void(0);" class="laypage-first" title="首页"
 					th:onclick="'javascript:page(1)'">首页</a> <a
 					href="javascript:void(0);" class="laypage-prev"

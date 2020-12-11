@@ -13,7 +13,7 @@
     .tips-head {
         background-color: #FA4169;
         color: white;
-        width: 27px;
+        width: 44px;
         padding: 1px 25px;
         font-size: 12px;
         transform: rotate(-45deg);
@@ -37,7 +37,8 @@
 <div class="layui-container">
     <input type="hidden" id="proId" th:value="${projectSource.id}">
     <div class="layui-row layui-col-space15">
-        <div class="layui-col-md8 content detail">
+        <div class="layui-col-md8 content detail" style="overflow: hidden">
+            <div class="tips-head" th:if="${projectSource.isVipFree == 'Y'}">VIP免费</div>
             <div class="fly-panel detail-box">
                 <h1 th:text="${projectSource.title}">标题</h1>
                 <div class="fly-detail-info">
@@ -60,7 +61,6 @@
                 </div>
 
                 <div class="detail-about content-hidden">
-                    <div class="tips-head" th:if="${projectSource.isVipFree == 'Y'}">VIP免费</div>
                     <a class="fly-avatar" href="javascript:void(0)">
                         <img th:src="${@memberService.getById(projectSource.memberId).picture}" alt="DEMO程序园">
                     </a>
