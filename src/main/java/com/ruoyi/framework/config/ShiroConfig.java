@@ -268,6 +268,9 @@ public class ShiroConfig
         filterChainDefinitionMap.put("/front/**", "anon");
         filterChainDefinitionMap.put("/f/**", "anon");
 
+        filterChainDefinitionMap.put("/wx/**", "anon"); // 微信连接放行
+
+
         Map<String, Filter> filters = new LinkedHashMap<String, Filter>();
         filters.put("onlineSession", onlineSessionFilter());
         filters.put("syncOnlineSession", syncOnlineSessionFilter());

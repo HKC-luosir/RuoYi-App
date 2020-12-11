@@ -392,6 +392,15 @@
 
 
         <!--引入hutool验证码工具包end-->
+        <dependency>
+
+            <groupId>dom4j</groupId>
+
+            <artifactId>dom4j</artifactId>
+
+            <version>1.6.1</version>
+
+        </dependency>
 
     </dependencies>
 
