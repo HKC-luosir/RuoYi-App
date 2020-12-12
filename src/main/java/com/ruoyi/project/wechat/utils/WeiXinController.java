@@ -1,11 +1,9 @@
-package com.ruoyi.common.utils.wechat;
+package com.ruoyi.project.wechat.utils;
 
 import com.alibaba.fastjson.JSON;
 import com.ruoyi.framework.config.RuoYiConfig;
-import org.dom4j.Document;
-import org.dom4j.DocumentException;
-import org.dom4j.Element;
-import org.dom4j.io.SAXReader;
+import com.ruoyi.project.wechat.followinfo.domain.FollowInfo;
+import com.ruoyi.project.wechat.followinfo.service.IFollowInfoService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,9 +13,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.servlet.http.HttpServletRequest;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +26,8 @@ public class WeiXinController {
 
     @Autowired
     RuoYiConfig ruoYiConfig;
+    @Autowired
+    IFollowInfoService followInfoService;
 
     /**
      * 微信接入配置
@@ -63,7 +61,46 @@ public class WeiXinController {
             System.out.println(JSON.toJSONString(map));
             String msgType = map.get("MsgType");
             Map<String, Object> respMap = new HashMap<>();
-            if ("text".equals(msgType)){
+            if ("event".equals(msgType)){
+                FollowInfo followInfo = new FollowInfo();
+                String status = map.get("Event");
+                String openid = map.get("FromUserName");
+                Date time = new Date();
+                followInfo.setOpenid(openid);
+                List<FollowInfo> followInfos = followInfoService.selectFollowInfoList(followInfo);
+                if (followInfos!=null && followInfos.size()>0){
+                    FollowInfo update = followInfos.get(0);
+                    update.setStatus(status);
+                    // 关注过
+                    if ("subscribe".equals(status)){
+                        // 再次关注
+                        update.setLaterFollowTime(time);
+                    }else if("unsubscribe".equals(status)){
+                        // 取消关注
+                        update.setHasCancle("Y");
+                        update.setCancleTime(time);
+                    }
+                    followInfoService.updateFollowInfo(update);
+                }else {
+                    // 没有关注 或者之前没记录数据
+                    followInfo.setStatus(status);
+                    if ("subscribe".equals(status)){
+                        // 首次订阅
+                        followInfo.setFirstFollowTime(time);
+                        followInfo.setLaterFollowTime(time);
+                        followInfo.setHasCancle("N");
+                        followInfoService.insertFollowInfo(followInfo);
+                    }else {
+                        // 之前没有数据 但是取消关注了
+                        followInfo.setFirstFollowTime(time);
+                        followInfo.setLaterFollowTime(time);
+                        followInfo.setHasCancle("Y");
+                        followInfo.setCancleTime(time);
+                        followInfo.setRemark("接入订阅号前的用户取消订阅！");
+                        followInfoService.insertFollowInfo(followInfo);
+                    }
+                }
+            }else if ("text".equals(msgType)){
                 respMap.put("ToUserName",map.get("FromUserName"));
                 respMap.put("FromUserName",map.get("ToUserName"));
                 String content = map.get("Content");

@@ -1,4 +1,4 @@
-package com.ruoyi.common.utils.wechat;
+package com.ruoyi.project.wechat.utils;
 
 /**
  * 微信相关参数配置类

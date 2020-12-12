@@ -1,4 +1,4 @@
-package com.ruoyi.common.utils.wechat;
+package com.ruoyi.project.wechat.utils;
 
 /**
  * 网页授权登录实体类

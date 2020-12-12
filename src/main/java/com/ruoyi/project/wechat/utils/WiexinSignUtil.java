@@ -1,4 +1,4 @@
-package com.ruoyi.common.utils.wechat;
+package com.ruoyi.project.wechat.utils;
 
 import org.apache.commons.lang3.StringUtils;
 

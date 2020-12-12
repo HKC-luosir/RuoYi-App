@@ -1,4 +1,4 @@
-package com.ruoyi.common.utils.wechat;
+package com.ruoyi.project.wechat.utils;
 
 import com.alibaba.fastjson.JSONObject;
 import org.slf4j.Logger;
