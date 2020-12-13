@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class WiexinSignUtil {
 
 	// 与接口配置信息中的Token要一致  
-    private static String token = "demo-website";
+    private static String token = "demowebsite";
   
     /** 
      * 验证签名 
