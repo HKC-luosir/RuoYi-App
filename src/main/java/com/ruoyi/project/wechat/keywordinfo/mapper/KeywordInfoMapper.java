@@ -19,6 +19,8 @@ public interface KeywordInfoMapper
      */
     public KeywordInfo selectKeywordInfoById(Long id);
 
+    KeywordInfo selectKeywordInfoByKeyword(String keyword);
+
     /**
      * 查询关键词回复列表
      * 

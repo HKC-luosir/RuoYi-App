@@ -1,6 +1,9 @@
 package com.ruoyi.project.wechat.followinfo.service.impl;
 
 import java.util.List;
+
+import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.project.wechat.followinfo.mapper.FollowInfoMapper;
@@ -19,6 +22,8 @@ public class FollowInfoServiceImpl implements IFollowInfoService
 {
     @Autowired
     private FollowInfoMapper followInfoMapper;
+    @Autowired
+    RedisUtil redisUtil;
 
     /**
      * 查询关注详情
@@ -65,6 +70,9 @@ public class FollowInfoServiceImpl implements IFollowInfoService
     @Override
     public int updateFollowInfo(FollowInfo followInfo)
     {
+        if ("N".equals(followInfo.getHasCancle())){
+            redisUtil.hdel(RedisKeyUtil.WX_PREFIX,followInfo.getOpenid());
+        }
         return followInfoMapper.updateFollowInfo(followInfo);
     }
 

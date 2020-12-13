@@ -32,7 +32,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectKeywordInfoVo"/>
         where id = #{id}
     </select>
-        
+
+    <select id="selectKeywordInfoByKeyword" parameterType="String" resultMap="KeywordInfoResult">
+        <include refid="selectKeywordInfoVo"/>
+        where keyword = #{keyword}
+    </select>
+
     <insert id="insertKeywordInfo" parameterType="KeywordInfo" useGeneratedKeys="true" keyProperty="id">
         insert into wechat_keyword_info
         <trim prefix="(" suffix=")" suffixOverrides=",">

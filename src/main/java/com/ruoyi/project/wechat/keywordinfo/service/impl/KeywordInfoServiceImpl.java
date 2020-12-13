@@ -1,7 +1,11 @@
 package com.ruoyi.project.wechat.keywordinfo.service.impl;
 
 import java.util.List;
+
+import com.alibaba.fastjson.JSON;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.project.wechat.keywordinfo.mapper.KeywordInfoMapper;
@@ -19,6 +23,9 @@ import com.ruoyi.common.utils.text.Convert;
 public class KeywordInfoServiceImpl implements IKeywordInfoService 
 {
     @Autowired
+    RedisUtil redisUtil;
+
+    @Autowired
     private KeywordInfoMapper keywordInfoMapper;
 
     /**
@@ -31,6 +38,18 @@ public class KeywordInfoServiceImpl implements IKeywordInfoService
     public KeywordInfo selectKeywordInfoById(Long id)
     {
         return keywordInfoMapper.selectKeywordInfoById(id);
+    }
+
+    @Override
+    public  KeywordInfo selectKeywordInfoByKeyword(String keyword){
+        Object hget = redisUtil.hget(RedisKeyUtil.WX_PREFIX, keyword);
+        if (hget!=null){
+            return JSON.parseObject(hget.toString(),KeywordInfo.class);
+        }else {
+            KeywordInfo keywordInfo = keywordInfoMapper.selectKeywordInfoByKeyword(keyword);
+            redisUtil.hset(RedisKeyUtil.WX_PREFIX,keyword, JSON.toJSONString(keywordInfo),60*15);
+            return keywordInfo;
+        }
     }
 
     /**
