@@ -11,7 +11,6 @@
 
 <style>
     .tips-head {
-        background-color: #FA4169;
         color: white;
         width: 44px;
         padding: 1px 25px;
@@ -21,6 +20,13 @@
         left: -19px;
         top: 20px;
         z-index: 1;
+    }
+
+    .back-blue{
+        background-color: #FF00FF;
+    }
+    .back-red{
+        background-color: #FA4169;
     }
 
     .content-hidden {
@@ -38,7 +44,8 @@
     <input type="hidden" id="proId" th:value="${projectSource.id}">
     <div class="layui-row layui-col-space15">
         <div class="layui-col-md8 content detail" style="overflow: hidden">
-            <div class="tips-head" th:if="${projectSource.isVipFree == 'Y'}">VIP免费</div>
+            <div class="tips-head back-red" th:if="${projectSource.isVipFree == '1'}">VIP免费</div>
+            <div class="tips-head back-blue" th:if="${projectSource.isVipFree == '2'}">VIP半价</div>
             <div class="fly-panel detail-box">
                 <h1 th:text="${projectSource.title}">标题</h1>
                 <div class="fly-detail-info">

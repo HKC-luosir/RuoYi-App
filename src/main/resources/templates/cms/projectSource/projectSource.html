@@ -53,8 +53,8 @@
                                 </select>
                             </li>
                             <li>
-                                VIP免费：
-                                <select name="isVipFree" th:with="type=${@dict.getType('sys_yes_no')}">
+                                下载规则：
+                                <select name="isVipFree" th:with="type=${@dict.getType('down_rules')}">
                                     <option value="">所有</option>
                                     <option th:each="dict : ${type}" th:text="${dict.dictLabel}"
                                             th:value="${dict.dictValue}">

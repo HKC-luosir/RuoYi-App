@@ -149,12 +149,11 @@ public class FrontController {
                 String date = DateUtils.dateTime();
                 String redisKey = "VIPDOUW:" + date + ":" + currentMember.getId();
                 Object object = redisUtil.get(redisKey);
-                boolean flag = "1".equals(currentMember.getGrade()) && object == null && "Y".equals(projectSource.getIsVipFree());
-                if (flag || currentMember.getFreeDowns() > 0 || projectSource.getDownloadIntegral() <= currentMember.getSources()) {
-                    downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,flag,redisKey,request);
+                boolean flag = downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,redisKey,request);
+                if (flag) {
                     map.put("code", "1");
                     map.put("msg", "已成功下载，请前往个人中心我的下载处查看！");
-                } else {
+                }else {
                     map.put("code", "0");
                     String string = "";
                     if (object != null) {

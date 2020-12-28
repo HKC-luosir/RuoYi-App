@@ -18,7 +18,6 @@
 }
 
 .tips-head {
-	background-color: #FA4169;
 	color: white;
 	width: 50px;
 	padding: 6px 25px;
@@ -28,6 +27,13 @@
 	left: -35px;
 	top: 2px;
 	z-index: 1;
+}
+
+.back-blue{
+	background-color: #FF00FF;
+}
+.back-red{
+	background-color: #FA4169;
 }
 
 .content-hidden{
@@ -101,7 +107,8 @@
 				th:href="@{'/f/projects/detail/'+${projectScorce.id}+'.html'}"
 				target="_blank" th:title="${projectScorce.title}+'【javaweb毕业设计】'"
 				rel="tag">
-				<div class="tips-head" th:if="${projectScorce.isVipFree == 'Y'}">VIP免费</div>
+				<div class="tips-head back-red" th:if="${projectScorce.isVipFree == '1'}">VIP免费</div>
+				<div class="tips-head back-blue" th:if="${projectScorce.isVipFree == '2'}">VIP半价</div>
 				<img src="static/images/fly.jpg"
 					th:src="${projectScorce.mainPic}"
 					th:alt="${projectScorce.title}+'【javaweb毕业设计】'"> <cite
