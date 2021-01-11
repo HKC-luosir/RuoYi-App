@@ -4,6 +4,7 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.CpuUtils;
 import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
@@ -98,6 +99,38 @@ public class UserInfoController {
 		return map;
 	}
 
+	//bindCPU
+	@RequestMapping("/bindCPU")
+	@ResponseBody
+	public Map<String, Object> bindCPU(String cpuNo, HttpServletRequest request) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		try {
+			Member member = MemberUtils.currentMember(request);
+			if (member != null && !"Y".equals(member.getIsBindCpu())){
+				if (StringUtils.isNotEmpty(cpuNo) && cpuNo.length() == 32){
+					String accept = CpuUtils.uEncrypt(cpuNo);
+					member.setIsBindCpu("Y");
+					member.setCpuNo(cpuNo);
+					member.setAccept(accept);
+					memberService.bindCpu(member);
+					map.put("code", 200);
+					map.put("msg", accept);
+					request.getSession().setAttribute("member",member);
+				}else {
+					map.put("code", 202);
+					map.put("msg", "请正确输入您的机器码！");
+				}
+			}else {
+				map.put("code", 403);
+				map.put("msg", "绑定失败！原因：未登录或者已绑定过机器！");
+			}
+		} catch (Exception e) {
+			map.put("code", 500);
+			map.put("msg", "服务异常");
+		}
+
+		return map;
+	}
 	/**
 	 * 我的下载
 	 * 

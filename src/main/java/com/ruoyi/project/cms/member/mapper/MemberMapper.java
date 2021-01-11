@@ -60,6 +60,8 @@ public interface MemberMapper
      * @return 结果
      */
 	public int updateMember(Member member);
+
+	public int bindCpu(Member member);
 	
 	/**
      * 删除会员

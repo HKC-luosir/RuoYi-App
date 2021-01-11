@@ -24,11 +24,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="actCode"    column="act_code"    />
         <result property="laterLoginTime"    column="later_login_time"    />
         <result property="freeDowns"    column="free_downs"    />
+        <result property="isBindCpu"    column="is_bind_cpu"    />
+        <result property="cpuNo"    column="cpu_no"    />
+        <result property="accept"    column="accept"    />
 
     </resultMap>
 	
 	<sql id="selectMemberVo">
-        select id, email, username, password, tel, sex, picture, birthday, sources, signature, regit_time, active_value, active_grade, grade, arrive_time, status, act_code, later_login_time,free_downs from cms_member
+        select id, email, username, password, tel, sex, picture, birthday, sources, signature, regit_time, active_value, active_grade, grade, arrive_time,
+        status, act_code, later_login_time,free_downs,is_bind_cpu,cpu_no,accept from cms_member
     </sql>
 	
     <select id="selectMemberList" parameterType="Member" resultMap="MemberResult">
@@ -133,7 +137,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="actCode != null  and actCode != ''  ">act_code,</if>
 			<if test="laterLoginTime != null  ">later_login_time,</if>
             <if test="freeDowns != null">free_downs,</if>
-
+            is_bind_cpu
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
 			<if test="id != null  and id != ''  ">#{id},</if>
@@ -155,6 +159,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="actCode != null  and actCode != ''  ">#{actCode},</if>
 			<if test="laterLoginTime != null">#{laterLoginTime},</if>
             <if test="freeDowns != null">#{freeDowns},</if>
+            'N'
          </trim>
     </insert>
 	 
@@ -181,6 +186,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="freeDowns != null">free_downs = #{freeDowns},</if>
         </trim>
         where id = #{id}
+    </update>
+
+    <update id="bindCpu" parameterType="Member">
+        update cms_member set is_bind_cpu = #{isBindCpu},cpu_no = #{cpuNo},accept = #{accept}  where id = #{id}
     </update>
 
 	<delete id="deleteMemberById" parameterType="String">

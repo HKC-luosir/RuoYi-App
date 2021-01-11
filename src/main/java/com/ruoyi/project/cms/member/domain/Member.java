@@ -55,6 +55,12 @@ public class Member extends BaseEntity
 
 	private Integer freeDowns;
 
+	private String isBindCpu; // 是否绑定机器
+
+	private String cpuNo; //绑定的机器码
+
+	private String accept; //生成的授权码
+
 	public void setId(String id) 
 	{
 		this.id = id;
@@ -226,6 +232,30 @@ public class Member extends BaseEntity
 		this.freeDowns = freeDowns;
 	}
 
+	public String getIsBindCpu() {
+		return isBindCpu;
+	}
+
+	public void setIsBindCpu(String isBindCpu) {
+		this.isBindCpu = isBindCpu;
+	}
+
+	public String getCpuNo() {
+		return cpuNo;
+	}
+
+	public void setCpuNo(String cpuNo) {
+		this.cpuNo = cpuNo;
+	}
+
+	public String getAccept() {
+		return accept;
+	}
+
+	public void setAccept(String accept) {
+		this.accept = accept;
+	}
+
 	public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
@@ -248,4 +278,6 @@ public class Member extends BaseEntity
             .append("laterLoginTime", getLaterLoginTime())
             .toString();
     }
+
+
 }
