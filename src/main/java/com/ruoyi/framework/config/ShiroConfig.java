@@ -267,8 +267,10 @@ public class ShiroConfig
         //前端访问 不需要后台拦截处理
         filterChainDefinitionMap.put("/front/**", "anon");
         filterChainDefinitionMap.put("/f/**", "anon");
-
-        filterChainDefinitionMap.put("/wx/**", "anon"); // 微信连接放行
+        // 微信连接放行
+        filterChainDefinitionMap.put("/wx/**", "anon");
+        //        放行API接口
+        filterChainDefinitionMap.put("/api/**", "anon");
 
 
         Map<String, Filter> filters = new LinkedHashMap<String, Filter>();
