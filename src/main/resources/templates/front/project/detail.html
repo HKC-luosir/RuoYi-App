@@ -73,11 +73,11 @@
                     </a>
                     <div style="float: right;" class="layui-hide-xs">
                         <button class="layui-btn layui-btn-radius layui-btn-warm" onclick="downloadPro()"
-                                th:if="${projectSource.isBlog== 'N'}">&nbsp;&nbsp;立即下载&nbsp;&nbsp;
+                                th:if="${projectSource.isBlog== 'N'}">&nbsp;&nbsp;下载&nbsp;&nbsp;
                         </button>
                         <button class="layui-btn layui-btn-radius"
                                 th:onclick="collect([[${projectSource.id}]],[[${projectSource.title}]])"
-                                style="background-color: red">&nbsp;&nbsp;立即搜藏&nbsp;&nbsp;
+                                style="background-color: red">&nbsp;&nbsp;搜藏&nbsp;&nbsp;
                         </button>
                     </div>
                     <div class="fly-detail-user">
@@ -104,11 +104,11 @@
 
                 <div class="fly-detail" style="text-align: center;">
                     <button th:if="${projectSource.isBlog== 'N'}" class="layui-btn layui-btn-radius layui-btn-warm"
-                            onclick="downloadPro()">&nbsp;&nbsp;立即下载&nbsp;&nbsp;
+                            onclick="downloadPro()">&nbsp;&nbsp;下载&nbsp;&nbsp;
                     </button>
                     <button class="layui-btn layui-btn-radius"
                             th:onclick="collect([[${projectSource.id}]],[[${projectSource.title}]])"
-                            style="background-color: red">&nbsp;&nbsp;立即搜藏&nbsp;&nbsp;
+                            style="background-color: red">&nbsp;&nbsp;搜藏&nbsp;&nbsp;
                     </button>
                 </div>
 
