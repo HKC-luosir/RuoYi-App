@@ -3,6 +3,7 @@ package com.ruoyi.project.front;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.AliyunOssUtil;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
@@ -28,6 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.util.*;
 import java.util.regex.Matcher;
 
@@ -57,6 +59,11 @@ public class FrontController {
     @Autowired
     ArticleIndex articleIndex;
 
+    @RequestMapping("/down")
+    public void test(HttpServletResponse response){
+        AliyunOssUtil.testDownload(response);
+    }
+
     /**
      * 跳转到项目主页
      *
@@ -66,6 +73,7 @@ public class FrontController {
     @WebCount
     @RequestMapping("/index.html")
     public String index(Integer pageNum, ProjectSource poProjectSource, Integer pageSize, Model model) {
+        AliyunOssUtil.uploadTest();
         model.addAttribute("method","pro_"+poProjectSource.getProjectType());
         poProjectSource.setAuditType("1");
         ProjectType projectType = projectTypeService.selectProjectTypeById(Long.parseLong(poProjectSource.getProjectType() + ""));
