@@ -98,21 +98,24 @@ public class ProjectSourceController extends BaseController
 	}
 
 	@GetMapping("/publish")
-	public String publish(Model model,String id)
+	public String publish(Model model)
 	{
-		if (StringUtils.isEmpty(id)){
-			ProjectSource projectSource = new ProjectSource();
-			projectSource.setLookNum(0);
-			projectSource.setDownloads(0);
-			projectSource.setMemberId("1");
-			projectSource.setIsRecommend("N");
-			projectSource.setIsSys("N");
-			projectSource.setAuditType("1");
-			model.addAttribute("projectSource", projectSource);
-		}else {
-			model.addAttribute("projectSource",projectSourceService.downloadPro(id));
-		}
+		ProjectSource projectSource = new ProjectSource();
+		projectSource.setLookNum(0);
+		projectSource.setDownloads(0);
+		projectSource.setMemberId("1");
+		projectSource.setIsRecommend("N");
+		projectSource.setIsSys("N");
+		projectSource.setAuditType("1");
+		model.addAttribute("projectSource", projectSource);
 		return prefix + "/articlePublish";
+	}
+
+	@GetMapping("/publish/{id}")
+	public String edit(Model model,@PathVariable("id") String id)
+	{
+		model.addAttribute("projectSource",projectSourceService.downloadPro(id));
+		return prefix + "/articleEdit";
 	}
 
 	/**
