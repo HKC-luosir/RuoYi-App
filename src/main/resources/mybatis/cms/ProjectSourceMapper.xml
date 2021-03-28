@@ -40,7 +40,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </sql>
 	
     <select id="selectProjectSourceList" parameterType="ProjectSource" resultMap="ProjectSourceResult">
-        select id, title,project_type, main_pic, project_lable, runtime_environment, project_skill, file_url, project_content,look_num, download_integral, downloads, create_date, is_check, is_recommend, audit_type, is_sys, remarks,is_vip_free,member_id,is_blog  from cms_project_source
+        select id, title,project_type, main_pic, project_lable, runtime_environment, project_skill,
+        file_url, project_content,look_num, download_integral, downloads,
+        create_date, is_check, is_recommend, audit_type, is_sys, remarks,
+        is_vip_free,member_id,is_blog  from cms_project_source
         <where>  
             <if test="id != null  and id != '' "> and id = #{id}</if>
              <if test="title != null  and title != '' "> AND title like concat('%', #{title}, '%')</if>
@@ -69,6 +72,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
             <if test="isBlog != null  and isBlog != '' "> and is_blog = #{isBlog}</if>
          </where>
+         order by create_date desc
     </select>
     
     <select id="selectProjectSourceById" parameterType="String" resultMap="ProjectSourceResult">

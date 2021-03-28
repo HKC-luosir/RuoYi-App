@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('项目源码列表')"/>
+    <th:block th:include="include :: layout-latest-css"/>
+    <th:block th:include="include :: ztree-css"/>
+    <th:block th:include="include :: select2-css"/>
+    <th:block th:include="include :: bootstrap-fileinput-css"/>
+    <th:block th:include="include :: tagsinput-css"/>
+    <th:block th:include="include :: summernote-css" />
+</head>
+<style>
+    #fuctionContent {
+        height: 80%;
+    }
+
+</style>
+<body class="gray-bg" style="height: 100%;width: 100%;">
+<div class="row" style="height: 100%;">
+    <div class="col-xs-3 pr5" style="height: 100%;">
+        <div class="ui-layout-west" style="height: 100%;">
+            <div class="main-content" style="height: 100%;">
+                <div class="box box-main" style="height: 100%;">
+                    <div class="box-header">
+                        <div class="box-title">
+                            <i class="fa icon-grid"></i> 文章类型
+                        </div>
+                        <div class="box-tools pull-right">
+                            <a type="button" class="btn btn-box-tool menuItem" href="#" onclick="typeList()" title="管理类型"><i
+                                    class="fa fa-edit"></i></a>
+                            <button type="button" class="btn btn-box-tool" id="btnExpand" title="展开" style="display:none;"><i
+                                    class="fa fa-chevron-up"></i></button>
+                            <button type="button" class="btn btn-box-tool" id="btnCollapse" title="折叠"><i
+                                    class="fa fa-chevron-down"></i></button>
+                            <button type="button" class="btn btn-box-tool" id="btnRefresh" title="刷新部门"><i
+                                    class="fa fa-refresh"></i></button>
+                        </div>
+                    </div>
+                    <div class="ui-layout-content"  style="height: 100%;">
+                        <div id="tree" class="ztree"  style="height: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-9" style="padding-left: 0px;height: 100%;">
+        <div class="ibox float-e-margins">
+            <!--<div class="ibox-title ibox-title-gray dashboard-header">
+                <h5>文章内容</h5>
+            </div>-->
+            <div class="ibox-content">
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#user_info" data-toggle="tab" aria-expanded="true">内容详情<b style="color: red">*</b></a></li>
+                        <li><a href="#base_info" data-toggle="tab" aria-expanded="false">基本信息</a></li>
+                        <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">文章设置</a></li>
+                        <li><a href="#video" data-toggle="tab" aria-expanded="false">演示视频</a></li>
+                    </ul>
+                    <form class="form-horizontal m" id="form-projectSource-add">
+                        <input class="form-control" id="id" type="hidden" name="id" th:value="${projectSource.id}">
+                        <input id="deptId" name="projectType" type="hidden" value="0" th:value="${projectSource.projectType}"/>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="user_info">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <textarea rows="" cols="" id="fuctionContent" name="fuctionContent">[[${projectSource.fuctionContent}]]</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="base_info">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">标题<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-9">
+                                        <input id="title" name="title" class="form-control" type="text" th:value="${projectSource.title}">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">简介：</label>
+                                    <div class="col-sm-9">
+                                        <textarea  id="projectContent" name="projectContent" rows="5" cols=""  class="form-control">[[${projectSource.projectContent}]]</textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">文章标签：</label>
+                                    <div class="col-sm-9">
+                                        <input id="projectLable" name="projectLable" type="text" th:value="${projectSource.projectLable}" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">主图：</label>
+                                    <div class="col-sm-9">
+                                        <!--<input id="mainPic" name="mainPic" class="form-control" type="text">-->
+                                        <input type="file" id="uploadfile" class="file-loading" multiple="multiple">
+                                        <input id="urlLink" name="mainPic" class="form-control" type="text" th:value="${projectSource.mainPic}" placeholder="请上传图片或直接输入访问地址">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">备注：</label>
+                                    <div class="col-sm-9">
+                                        <input id="remarks" name="remarks" class="form-control" type="text"  th:value="${projectSource.remarks}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="modify_password">
+                                <div class="form-group" id="belongType">
+                                    <label class="col-sm-2 control-label">归属栏目<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-9">
+                                        <input class="form-control" id="parentId" type="text" readonly="true" th:value="${projectSource.projectTypeName}" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">是否博文：</label>
+                                    <div class="col-sm-5">
+                                        <select th:onchange="isBlogChange()"  id="isBlog" name="isBlog" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
+                                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:selected="${projectSource.isBlog == dict.dictValue}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="sky-div">
+                                    <label class="col-sm-2 control-label">网盘路径<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-9">
+                                        <input id="skyDrivePath" name="skyDrivePath" class="form-control" type="text" th:value="${projectSource.skyDrivePath}">
+                                    </div>
+                                </div>
+                                <div class="form-group" id="file-div">
+                                    <label class="col-sm-2 control-label">备用地址：</label>
+                                    <div class="col-sm-9">
+                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text" th:value="${projectSource.fileUrl}">
+                                    </div>
+                                </div>
+                                <!--<div class="form-group">
+                                    <label class="col-sm-2 control-label">短视频链接：</label>
+                                    <div class="col-sm-9">
+                                        <input id="videoUrl" name="videoUrl" class="form-control" type="hidden">
+                                        <div class="summernote"></div>
+                                    </div>
+                                </div>-->
+                                <div class="form-group" id="sourse-div">
+                                    <label class="col-sm-2 control-label">下载积分<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-9">
+                                        <input id="downloadIntegral" name="downloadIntegral" class="form-control" type="text"
+                                               th:value="${projectSource.downloadIntegral}">
+                                    </div>
+                                </div>
+                                <div class="form-group"  style="display: none;">
+                                    <label class="col-sm-2 control-label">浏览量：</label>
+                                    <div class="col-sm-9">
+                                        <input id="lookNum" name="lookNum" class="form-control" type="text" th:value="${projectSource.lookNum}">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label class="col-sm-2 control-label">下载次数：</label>
+                                    <div class="col-sm-9">
+                                        <input id="downloads" name="downloads" class="form-control" type="text" th:value="${projectSource.downloads}">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="display: none;">
+                                    <label class="col-sm-2 control-label">创建时间：</label>
+                                    <div class="col-sm-9">
+                                        <input id="createDate" name="createDate" class="form-control" type="text">
+                                    </div>
+                                </div>
+                                <div class="form-group" id="vip-div">
+                                    <label class="col-sm-2 control-label">下载规则<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('down_rules')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isVipFree" th:value="${dict.dictValue}" th:checked="${projectSource.isVipFree == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="check-div">
+                                    <label class="col-sm-2 control-label">是否验证<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isCheck" th:value="${dict.dictValue}" th:checked="${projectSource.isCheck == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">是否推荐<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isRecommend" th:value="${dict.dictValue}" th:checked="${projectSource.isRecommend == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">审核状态<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('sys_audit_type')}">
+                                            <input type="radio" th:id="${dict.dictCode}"  name="auditType" th:value="${dict.dictValue}" th:checked="${projectSource.auditType == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">是否原创<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('sys_yes_no')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="isSys" th:value="${dict.dictValue}" th:checked="${projectSource.isSys == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">上传会员ID：</label>
+                                    <div class="col-sm-8">
+                                        <input th:if="${projectSource.memberId !='1'}" readonly id="memberId" name="memberId" class="form-control" type="text"
+                                               th:value="${projectSource.memberId}">
+                                        <input th:if="${projectSource.memberId =='1'}" id="memberId" name="memberId" class="form-control" type="text"
+                                               th:value="${projectSource.memberId}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="video">
+                                <div class="form-group">
+                                    <div class="col-sm-10">
+                                        <input id="videoUrl" name="videoUrl" th:value="${projectSource.videoUrl}" type="hidden">
+                                        <div id="editor" class="summernote"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+                <!--<div style="width: 100%;text-align: center;">
+                    <input value="发布" class="btn btn-success" type="button" th:onclick="submitHandler()">
+                    <a th:href="@{/cms/projectSource}" class="btn btn-default" >取消</a>
+                </div>-->
+
+            </div>
+        </div>
+
+    </div>
+
+    <div th:include="include :: footer"></div>
+    <th:block th:include="include :: layout-latest-js"/>
+    <th:block th:include="include :: ztree-js"/>
+    <th:block th:include="include :: select2-js"/>
+    <th:block th:include="include :: bootstrap-fileinput-js"/>
+    <th:block th:include="include :: ueditor-js"/>
+    <th:block th:include="include :: tagsinput-js"/>
+    <th:block th:include="include :: summernote-js" />
+    <script th:inline="javascript">
+        $('#projectLable').tagsInput();
+
+        $(function () {
+            var panehHidden = false;
+            if ($(this).width() < 769) {
+                panehHidden = true;
+            }
+            //$('body').layout({initClosed: panehHidden, west__size: 185});
+            queryDeptTree();
+            isBlogChange();
+
+            $('.summernote').summernote({
+                placeholder: '请输入公告内容',
+                height : 300,
+                lang : 'zh-CN',
+                followingToolbar: false,
+                callbacks: {
+                    onImageUpload: function (files) {
+                        sendFile(files[0], this);
+                    }
+                }
+            });
+            var content = $("#videoUrl").val();
+            $('#editor').summernote('code', content);
+        });
+
+        function queryDeptTree() {
+            var url = ctx + "cms/cms/treeData";
+            var options = {
+                url: url,
+                expandLevel: 1,
+                onClick: zOnClick
+            };
+            $.tree.init(options);
+
+            function zOnClick(event, treeId, treeNode) {
+                $("#deptId").val(treeNode.id);
+                $("#parentId").val(treeNode.name);
+            }
+        }
+
+        $('#btnExpand').click(function () {
+            $._tree.expandAll(true);
+            $(this).hide();
+            $('#btnCollapse').show();
+        });
+
+        $('#btnCollapse').click(function () {
+            $._tree.expandAll(false);
+            $(this).hide();
+            $('#btnExpand').show();
+        });
+
+        $('#btnRefresh').click(function () {
+            queryDeptTree();
+            queryProjectList();
+        });
+
+        /* 用户管理-部门 */
+        function typeList() {
+            var url = ctx + "cms/cms";
+            $.modal.openTab("类型管理", url);
+        }
+
+
+        // 上传文件
+        function sendFile(file, obj) {
+            var data = new FormData();
+            data.append("file", file);
+            $.ajax({
+                type: "POST",
+                url: ctx + "common/upload",
+                data: data,
+                cache: false,
+                contentType: false,
+                processData: false,
+                dataType: 'json',
+                success: function (result) {
+                    if (result.code == web_status.SUCCESS) {
+                        $(obj).summernote('editor.insertImage', result.url, result.fileName);
+                    } else {
+                        $.modal.alertError(result.msg);
+                    }
+                },
+                error: function (error) {
+                    $.modal.alertWarning("图片上传失败。");
+                }
+            });
+        }
+
+        var ue = UE.getEditor('fuctionContent', {
+            toolbars: [
+                [
+                    'undo', //撤销
+                    'redo', //重做
+                    'bold', //加粗
+                    'indent', //首行缩进
+                    'snapscreen', //截图
+                    'italic', //斜体
+                    'underline', //下划线
+                    'strikethrough', //删除线
+                    'subscript', //下标
+                    'fontborder', //字符边框
+                    'superscript', //上标
+                    'formatmatch', //格式刷
+                    'source', //源代码
+                    'blockquote', //引用
+                    'pasteplain', //纯文本粘贴模式
+                    'horizontal', //分隔线
+                    'removeformat', //清除格式
+                    'cleardoc', //清空文档
+                    'insertcode', //代码语言
+                    'fontfamily', //字体
+                    'fontsize', //字号
+                    'paragraph', //段落格式
+                    'simpleupload', //单图上传
+                    'insertimage', //多图上传
+                    'link', //超链接
+                    'emotion', //表情
+                    'spechars', //特殊字符
+                    'searchreplace', //查询替换
+                    'justifyleft', //居左对齐
+                    'justifyright', //居右对齐
+                    'justifycenter', //居中对齐
+                    'justifyjustify', //两端对齐
+                    'forecolor', //字体颜色
+                    'backcolor', //背景色
+                    'insertorderedlist', //有序列表
+                    'insertunorderedlist', //无序列表
+                    'fullscreen', //全屏
+                    'rowspacingtop', //段前距
+                    'rowspacingbottom', //段后距
+                    'pagebreak', //分页
+                    'imageleft', //左浮动
+                    'imageright', //右浮动
+                    'imagecenter', //居中
+                    'lineheight', //行间距
+                    'autotypeset', //自动排版
+                    'attachment', //附件
+                    'template', // 模板
+                    'preview', //预览
+                ]
+            ],
+            autoHeightEnabled: false,
+            autoFloatEnabled: true,
+            initialFrameHeight: 400,
+            initialFrameWeight: null,
+
+        });
+
+        UE.Editor.prototype._bkGetActionUrl = UE.Editor.prototype.getActionUrl;
+        UE.Editor.prototype.getActionUrl = function (action) {
+            if (action == 'uploadimage' || action == 'uploadscrawl' || action == 'listimage') {
+                return '/ueUploadController/upload?type=image';
+            }
+            if (action == 'uploadvideo') {
+                return '/ueUploadController/upload?type=video';
+            }
+            if (action == 'uploadfile') {
+                return '/ueUploadController/upload?type=video';
+            } else {
+                return this._bkGetActionUrl.call(this, action);
+            }
+        }
+
+        var prefix = ctx + "cms/projectSource"
+        $("#form-projectSource-add").validate({
+            rules: {
+                title: {
+                    required: true,
+                },
+                projectLable: {
+                    required: true,
+                },
+                downloadIntegral: {
+                    required: true,
+                    number: true
+                },
+                isCheck: {
+                    required: true,
+                },
+                isRecommend: {
+                    required: true,
+                },
+                auditType: {
+                    required: true,
+                },
+                isSys: {
+                    required: true,
+                },
+
+
+            },
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            var deptId = $("#deptId").val();
+            if (deptId == '0'){
+                $.modal.msgError("请选择文章类型");
+                return;
+            }
+            if ($.validate.form()) {
+                var sHTML = $('.summernote').summernote('code');
+                $("#videoUrl").val(sHTML);
+                $.operate.save(prefix + "/publish", $('#form-projectSource-add').serialize());
+
+            }
+        }
+
+        $("#uploadfile").fileinput({
+            language: 'zh', //设置语言
+            uploadUrl: "/ajaxUpload/pic", //上传的地址，改成自己的
+            allowedFileExtensions: ['jpg', 'gif', 'png'],//接收的文件后缀
+            initialPreviewAsData: true,
+            initialPreview: $("#urlLink").val(),//vm.cmsVideoProduct.tcpPic这是avalon定义好，在getById里面已经赋值，取回显路径，不要直接复制
+            /* initialCaption: row.fileName, */
+            uploadAsync: true, //默认异步上传
+            showUpload: true, //是否显示上传按钮
+            showRemove: true, //显示移除按钮
+            showPreview: true, //是否显示预览
+            showCaption: false,//是否显示标题
+            browseClass: "btn btn-primary", //按钮样式
+            dropZoneEnabled: false,//是否显示拖拽区域
+            maxFileCount: 5, //表示允许同时上传的最大文件个数
+            maxFileSize: 2 * 1024 * 1024,
+            messages: {maxFileSize: '文件上传的最大大小为 2MB', acceptFileTypes: '此文件是不支持的图片格式'},
+            enctype: 'multipart/form-data',
+            validateInitialCount: true
+        });
+
+        //导入文件上传完成之后的事件
+        $("#uploadfile").on("fileuploaded", function (event, data, previewId, index) {
+            var response = data.response;
+            $("#fileMd5").val(response.fileMd5);
+            $("#version").val(response.newVersionName);
+            $("#url").val(response.filePath);
+            var imgPath = $("#urlLink").val();
+            // if(imgPath!=null && imgPath !=''){
+            // 	$("#urlLink").val(imgPath+"|"+response.filePath);
+            // }else{
+            // 	$("#urlLink").val(response.filePath);
+            // }
+            $("#urlLink").val(response.filePath);
+        });
+
+        $('#uploadfile').on('filepreupload', function (event, data, previewId, index) {
+            var form = data.form, files = data.files, extra = data.extra,
+                response = data.response, reader = data.reader;
+        });
+
+
+        function isBlogChange() {
+            var val = $("#isBlog").val();
+            if ('N' == val) {
+                $("#sourse-div").show();
+                $("#sky-div").show();
+                $("#file-div").show();
+                $("#vip-div").show();
+                $("#check-div").show();
+            } else {
+                $("#sourse-div").hide();
+                $("#sky-div").hide();
+                $("#file-div").hide();
+                $("#vip-div").hide();
+                $("#check-div").hide();
+            }
+        }
+    </script>
+</body>
+</html>

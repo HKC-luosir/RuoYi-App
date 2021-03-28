@@ -7,6 +7,7 @@
     <th:block th:include="include :: select2-css"/>
     <th:block th:include="include :: bootstrap-fileinput-css"/>
     <th:block th:include="include :: tagsinput-css"/>
+    <th:block th:include="include :: summernote-css" />
 </head>
 <style>
     #fuctionContent {
@@ -54,6 +55,7 @@
                         <li class="active"><a href="#user_info" data-toggle="tab" aria-expanded="true">内容详情<b style="color: red">*</b></a></li>
                         <li><a href="#base_info" data-toggle="tab" aria-expanded="false">基本信息</a></li>
                         <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">文章设置</a></li>
+                        <li><a href="#video" data-toggle="tab" aria-expanded="false">演示视频</a></li>
                     </ul>
                     <form class="form-horizontal m" id="form-projectSource-add">
                         <input class="form-control" id="id" type="hidden" name="id" th:value="${projectSource.id}">
@@ -218,6 +220,15 @@
                                 </div>
                             </div>
 
+                            <div class="tab-pane" id="video">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">公告内容：</label>
+                                    <div class="col-sm-10">
+                                        <input id="videoUrl" name="videoUrl" type="hidden">
+                                        <div class="summernote"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </form>
 
@@ -239,6 +250,7 @@
     <th:block th:include="include :: bootstrap-fileinput-js"/>
     <th:block th:include="include :: ueditor-js"/>
     <th:block th:include="include :: tagsinput-js"/>
+    <th:block th:include="include :: summernote-js" />
     <script th:inline="javascript">
         $('#projectLable').tagsInput();
 
@@ -250,6 +262,18 @@
             //$('body').layout({initClosed: panehHidden, west__size: 185});
             queryDeptTree();
             isBlogChange();
+        });
+
+        $('.summernote').summernote({
+            placeholder: '',
+            height : 400,
+            lang : 'zh-CN',
+            followingToolbar: false,
+            callbacks: {
+                onImageUpload: function (files) {
+                    sendFile(files[0], this);
+                }
+            }
         });
 
         function queryDeptTree() {
@@ -429,7 +453,8 @@
                 return;
             }
             if ($.validate.form()) {
-
+                var sHTML = $('.summernote').summernote('code');
+                $("#videoUrl").val(sHTML);
                 var config = {
                     url: prefix + "/publish",
                     type: "post",

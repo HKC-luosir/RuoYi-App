@@ -100,6 +100,10 @@
                     <div th:text="${projectSource.projectContent}"></div>
                     <hr>
                     <p th:utext="${projectSource.fuctionContent}"></p>
+
+                    <div th:if="${projectSource.videoUrl}" th:utext="${projectSource.videoUrl}">
+
+                    </div>
                 </div>
 
                 <div class="fly-detail" style="text-align: center;">
