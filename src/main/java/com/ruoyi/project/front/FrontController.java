@@ -116,6 +116,10 @@ public class FrontController {
                 return "redirect:/f/projects/search.html";
             }
         }
+        if (!"1".equals(projectSource.getAuditType())) {
+            // 如果不是审核通过的文章 直接跳转到搜索界面
+            return "redirect:/f/projects/search.html";
+        }
         //缓存浏览量
         Integer lookNums = 0;
         Object hget = redisUtil.hget("lookNum:projects", projectSource.getId());
