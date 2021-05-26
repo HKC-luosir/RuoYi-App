@@ -59,11 +59,6 @@ public class FrontController {
     @Autowired
     ArticleIndex articleIndex;
 
-    @RequestMapping("/down")
-    public void test(HttpServletResponse response){
-        AliyunOssUtil.testDownload(response);
-    }
-
     /**
      * 跳转到项目主页
      *
@@ -73,7 +68,6 @@ public class FrontController {
     @WebCount
     @RequestMapping("/index.html")
     public String index(Integer pageNum, ProjectSource poProjectSource, Integer pageSize, Model model) {
-        AliyunOssUtil.uploadTest();
         model.addAttribute("method","pro_"+poProjectSource.getProjectType());
         poProjectSource.setAuditType("1");
         ProjectType projectType = projectTypeService.selectProjectTypeById(Long.parseLong(poProjectSource.getProjectType() + ""));

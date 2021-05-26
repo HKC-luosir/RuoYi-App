@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.resources.mapper.FileResourcesMapper">
+    
+    <resultMap type="FileResources" id="FileResourcesResult">
+        <result property="id"    column="id"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="originalName"    column="original_name"    />
+        <result property="filePath"    column="file_path"    />
+        <result property="storeModel"    column="store_model"    />
+        <result property="fileSize"    column="file_size"    />
+        <result property="fileType"    column="file_type"    />
+        <result property="fileSuffix"    column="file_suffix"    />
+        <result property="tableName"    column="table_name"    />
+        <result property="tableId"    column="table_id"    />
+        <result property="downloads"    column="downloads"    />
+        <result property="uploadUser"    column="upload_user"    />
+        <result property="uploadId"    column="upload_id"    />
+        <result property="uploadTime"    column="upload_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectFileResourcesVo">
+        select id, file_name, original_name, file_path, store_model, file_size, file_type, file_suffix, table_name, table_id, downloads, upload_user, upload_id, upload_time, del_flag from cms_file_resources
+    </sql>
+
+    <select id="selectFileResourcesList" parameterType="FileResources" resultMap="FileResourcesResult">
+        <include refid="selectFileResourcesVo"/>
+        <where>  
+            <if test="fileName != null  and fileName != ''"> and file_name like concat('%', #{fileName}, '%')</if>
+            <if test="originalName != null  and originalName != ''"> and original_name like concat('%', #{originalName}, '%')</if>
+            <if test="storeModel != null  and storeModel != ''"> and store_model = #{storeModel}</if>
+            <if test="fileSuffix != null  and fileSuffix != ''"> and file_suffix = #{fileSuffix}</if>
+            <if test="tableName != null  and tableName != ''"> and table_name = #{tableName}</if>
+            <if test="tableId != null  and tableId != ''"> and table_id = #{tableId}</if>
+            <if test="uploadId != null  and uploadId != ''"> and upload_id = #{uploadId}</if>
+        </where>
+    </select>
+    
+    <select id="selectFileResourcesById" parameterType="Long" resultMap="FileResourcesResult">
+        <include refid="selectFileResourcesVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertFileResources" parameterType="FileResources">
+        insert into cms_file_resources
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="fileName != null">file_name,</if>
+            <if test="originalName != null">original_name,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="storeModel != null">store_model,</if>
+            <if test="fileSize != null">file_size,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="fileSuffix != null">file_suffix,</if>
+            <if test="tableName != null">table_name,</if>
+            <if test="tableId != null">table_id,</if>
+            <if test="downloads != null">downloads,</if>
+            <if test="uploadUser != null">upload_user,</if>
+            <if test="uploadId != null">upload_id,</if>
+            <if test="uploadTime != null">upload_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="fileName != null">#{fileName},</if>
+            <if test="originalName != null">#{originalName},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="storeModel != null">#{storeModel},</if>
+            <if test="fileSize != null">#{fileSize},</if>
+            <if test="fileType != null">#{fileType},</if>
+            <if test="fileSuffix != null">#{fileSuffix},</if>
+            <if test="tableName != null">#{tableName},</if>
+            <if test="tableId != null">#{tableId},</if>
+            <if test="downloads != null">#{downloads},</if>
+            <if test="uploadUser != null">#{uploadUser},</if>
+            <if test="uploadId != null">#{uploadId},</if>
+            <if test="uploadTime != null">#{uploadTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFileResources" parameterType="FileResources">
+        update cms_file_resources
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="originalName != null">original_name = #{originalName},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="storeModel != null">store_model = #{storeModel},</if>
+            <if test="fileSize != null">file_size = #{fileSize},</if>
+            <if test="fileType != null">file_type = #{fileType},</if>
+            <if test="fileSuffix != null">file_suffix = #{fileSuffix},</if>
+            <if test="tableName != null">table_name = #{tableName},</if>
+            <if test="tableId != null">table_id = #{tableId},</if>
+            <if test="downloads != null">downloads = #{downloads},</if>
+            <if test="uploadUser != null">upload_user = #{uploadUser},</if>
+            <if test="uploadId != null">upload_id = #{uploadId},</if>
+            <if test="uploadTime != null">upload_time = #{uploadTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFileResourcesById" parameterType="Long">
+        delete from cms_file_resources where id = #{id}
+    </delete>
+
+    <delete id="deleteFileResourcesByIds" parameterType="String">
+        delete from cms_file_resources where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
