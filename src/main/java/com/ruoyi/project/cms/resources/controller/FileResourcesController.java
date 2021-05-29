@@ -8,6 +8,7 @@ import java.util.Map;
 
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.AliyunOssUtil;
+import com.ruoyi.common.utils.IdGenUtil;
 import com.sun.org.apache.regexp.internal.RE;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -148,6 +149,7 @@ public class FileResourcesController extends BaseController
                 multipartFile = (MultipartFile) map.get(obj);
                 String upload = AliyunOssUtil.upload(multipartFile);
                 FileResources fileResources = JSONObject.parseObject(upload, FileResources.class);
+                fileResources.setId(IdGenUtil.getRandomNumr());
                 fileResourcesService.insertFileResources(fileResources);
                 System.out.println(fileResources.getId());
                 resultMap.put("status", true);

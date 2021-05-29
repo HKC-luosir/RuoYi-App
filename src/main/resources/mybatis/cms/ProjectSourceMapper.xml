@@ -30,12 +30,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="memberId" column="member_id"/>
         <result property="isBlog" column="is_blog"/>
         <result property="projectTypeName" column="type_name"/>
+        <result property="downloadType" column="download_type"/>
     </resultMap>
 	
 	<sql id="selectProjectSourceVo">
         select a.id, a.title,a.project_type, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.file_url,
         a.project_content, a.fuction_content, a.video_url, a.look_num, a.download_integral, a.downloads, a.create_date,
-        a.is_check, a.is_recommend, a.audit_type, a.is_sys, a.remarks,a.is_vip_free,a.member_id,a.is_blog,b.name type_name from cms_project_source a
+        a.is_check, a.is_recommend, a.audit_type, a.is_sys, a.remarks,a.is_vip_free,a.member_id,a.is_blog,a.download_type,b.name type_name from cms_project_source a
         left join cms_project_type b on b.id = a.project_type
     </sql>
 	
@@ -43,7 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select id, title,project_type, main_pic, project_lable, runtime_environment, project_skill,
         file_url, project_content,look_num, download_integral, downloads,
         create_date, is_check, is_recommend, audit_type, is_sys, remarks,
-        is_vip_free,member_id,is_blog  from cms_project_source
+        is_vip_free,member_id,is_blog,download_type  from cms_project_source
         <where>  
             <if test="id != null  and id != '' "> and id = #{id}</if>
              <if test="title != null  and title != '' "> AND title like concat('%', #{title}, '%')</if>
@@ -83,7 +84,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="downloadPro" parameterType="String" resultMap="ProjectSourceResult">
         select a.id, a.title, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.sky_drive_path, a.file_url,
         a.project_content, a.fuction_content, a.video_url, a.look_num, a.download_integral, a.downloads, a.create_date, a.is_check,
-        a.is_recommend, a.audit_type, a.is_sys, a.remarks, a.is_vip_free,a.member_id,a.is_blog,b.name type_name from cms_project_source a
+        a.is_recommend, a.audit_type, a.is_sys, a.remarks, a.is_vip_free,a.member_id,a.is_blog,a.download_type,b.name type_name from cms_project_source a
         left join cms_project_type b on b.id = a.project_type
         where a.id = #{id}
     </select>
@@ -130,6 +131,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="isVipFree != null  and isVipFree != '' ">is_vip_free,</if>
             <if test="memberId != null  and memberId != '' ">member_id,</if>
             <if test="isBlog != null  and isBlog != '' ">is_blog,</if>
+            <if test="downloadType !=null  and downloadType != ''">download_type,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
 			<if test="id != null  and id != ''  ">#{id},</if>
@@ -156,6 +158,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="isVipFree != null  and isVipFree != '' ">#{isVipFree},</if>
             <if test="memberId != null  and memberId != '' ">#{memberId},</if>
             <if test="isBlog != null  and isBlog != '' ">#{isBlog},</if>
+            <if test="downloadType !=null  and downloadType != ''">#{downloadType},</if>
          </trim>
     </insert>
 	 
@@ -185,6 +188,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="isVipFree != null  and isVipFree != '' ">is_vip_free = #{isVipFree},</if>
             <if test="memberId != null  and memberId != '' ">member_id = #{memberId},</if>
             <if test="isBlog != null  and isBlog != '' ">is_blog = #{isBlog},</if>
+            <if test="downloadType !=null  and downloadType != ''">download_type = #{downloadType},</if>
         </trim>
         where id = #{id}
     </update>

@@ -1,5 +1,7 @@
 package com.ruoyi.common.utils;
 
+import com.ruoyi.project.monitor.server.domain.Sys;
+
 import java.util.Date;
 import java.util.Random;
 import java.util.UUID;
@@ -36,7 +38,7 @@ public class IdGenUtil {
 	
 	
 	public static String getRandomNumr(){
-		return new Date().getTime()+""+(int)((Math.random()*9+1)*1000);
+		return System.currentTimeMillis() +""+(int)((Math.random()*9+1)*1000);
 	}
 	
 	public static String getRandomCode(int length) {
