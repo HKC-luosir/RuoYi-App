@@ -39,7 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
     
-    <select id="selectFileResourcesById" parameterType="Long" resultMap="FileResourcesResult">
+    <select id="selectFileResourcesById" parameterType="String" resultMap="FileResourcesResult">
         <include refid="selectFileResourcesVo"/>
         where id = #{id}
     </select>
@@ -103,7 +103,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <delete id="deleteFileResourcesById" parameterType="Long">
+    <delete id="deleteFileResourcesById" parameterType="String">
         delete from cms_file_resources where id = #{id}
     </delete>
 

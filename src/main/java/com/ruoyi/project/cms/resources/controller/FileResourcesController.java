@@ -104,7 +104,7 @@ public class FileResourcesController extends BaseController
      */
     @GetMapping("/edit/{id}")
     @ResponseBody
-    public void edit(@PathVariable("id") Long id, ModelMap mmap)
+    public void edit(@PathVariable("id") String id, ModelMap mmap)
     {
         FileResources fileResources = fileResourcesService.selectFileResourcesById(id);
         AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());

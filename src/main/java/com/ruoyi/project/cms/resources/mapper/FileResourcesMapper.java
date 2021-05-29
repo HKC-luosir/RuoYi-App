@@ -17,7 +17,7 @@ public interface FileResourcesMapper
      * @param id 资源管理ID
      * @return 资源管理
      */
-    public FileResources selectFileResourcesById(Long id);
+    public FileResources selectFileResourcesById(String id);
 
     /**
      * 查询资源管理列表
@@ -49,7 +49,7 @@ public interface FileResourcesMapper
      * @param id 资源管理ID
      * @return 结果
      */
-    public int deleteFileResourcesById(Long id);
+    public int deleteFileResourcesById(String id);
 
     /**
      * 批量删除资源管理

@@ -30,7 +30,7 @@ public class FileResourcesServiceImpl implements IFileResourcesService
      * @return 资源管理
      */
     @Override
-    public FileResources selectFileResourcesById(Long id)
+    public FileResources selectFileResourcesById(String id)
     {
         return fileResourcesMapper.selectFileResourcesById(id);
     }
@@ -83,7 +83,7 @@ public class FileResourcesServiceImpl implements IFileResourcesService
     {
         String[] strings = Convert.toStrArray(ids);
         for (int i = 0; i < strings.length; i++) {
-            deleteFileResourcesById(Long.parseLong(strings[i]));
+            deleteFileResourcesById(strings[i]);
         }
         return strings.length;
     }
@@ -95,7 +95,7 @@ public class FileResourcesServiceImpl implements IFileResourcesService
      * @return 结果
      */
     @Override
-    public int deleteFileResourcesById(Long id)
+    public int deleteFileResourcesById(String id)
     {
         FileResources fileResources = fileResourcesMapper.selectFileResourcesById(id);
         AliyunOssUtil.delete(fileResources.getFilePath());

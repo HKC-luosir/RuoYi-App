@@ -90,6 +90,35 @@
 			$("#searchForm").submit();
 			return false;
 		}
+
+		function loadDown(id) {
+			$.get("/f/user/check/" + id, function (data) {
+				if (data) {
+					var url = "/f/user/download/"+id;
+					var xhr = new XMLHttpRequest();
+					xhr.open('GET', url, true);    // 也可以使用POST方式，根据接口
+					xhr.responseType = "blob";
+					xhr.onload = function () {
+						if (this.status === 200) {
+							// $('#loadingModal').modal('hide');
+							var content = this.response;
+							var aTag = document.createElement('a');
+							var blob = new Blob([content]);
+							var headerName = xhr.getResponseHeader("Content-disposition");
+							var fileName = decodeURIComponent(headerName).substring(20);
+							aTag.download = fileName;
+							aTag.href = URL.createObjectURL(blob);
+							aTag.click();
+							URL.revokeObjectURL(blob);
+						}
+					};
+					xhr.send()
+				} else {
+					alert("链接已经失效！无法下载。")
+				}
+			})
+
+		}
 	</script>
 </body>
 </html>

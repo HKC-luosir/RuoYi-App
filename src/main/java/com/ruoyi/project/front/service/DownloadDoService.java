@@ -36,7 +36,7 @@ public class DownloadDoService {
     /**
      * 下载业务逻辑处理
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public boolean downloadDo(Member currentMember, ProjectSource projectSource, String skyDrivePath, String redisKey, HttpServletRequest request) {
         boolean downResult = false;
         DownloadRecords downloadRecords = new DownloadRecords();
@@ -162,7 +162,9 @@ public class DownloadDoService {
                     downResult = true;
                 }
             }
-            if (downResult) downloadRecordsMapper.insertDownloadRecords(downloadRecords);
+            if (downResult) {
+                downloadRecordsMapper.insertDownloadRecords(downloadRecords);
+            }
         }
         return downResult;
     }

@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.AliyunOssUtil;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.domain.Comment;
@@ -142,12 +143,21 @@ public class FrontController {
         Map<String, String> map = new HashMap<String, String>();
         try {
             if (currentMember != null) {
-                String skyDrivePath = projectSource.getSkyDrivePath();
-                Matcher matcher = Patterns.WEB_URL.matcher(skyDrivePath);
-                if (matcher.find()) {
-                    skyDrivePath += "<p><a href='" + matcher.group()
-                            + "' target='_blank'>直接下载</a></p>";
+                String skyDrivePath = "";
+                if ("2".equals(projectSource.getDownloadType())) {
+                    // 文件下载
+                    String uuid = IdGenUtil.UUID();
+                    redisUtil.set("DOWNLOAD:" +uuid, projectSource.getFileUrl());
+                    skyDrivePath += "<p><a href='javascript:void(0)' onclick='loadDown(\"" +uuid+ "\")' >下载</a>（链接一次有效）</p>";
+                } else {
+                    skyDrivePath = projectSource.getSkyDrivePath();
+                    Matcher matcher = Patterns.WEB_URL.matcher(skyDrivePath);
+                    if (matcher.find()) {
+                        skyDrivePath += "<p><a href='" + matcher.group()
+                                + "' target='_blank'>直接下载</a></p>";
+                    }
                 }
+
                 String date = DateUtils.dateTime();
                 String redisKey = "VIPDOUW:" + date + ":" + currentMember.getId();
                 Object object = redisUtil.get(redisKey);
