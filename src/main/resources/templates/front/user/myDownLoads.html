@@ -95,7 +95,7 @@
 			$.get("/f/user/check/" + id, function (data) {
 				if (data) {
 					var url = "/f/user/download/"+id;
-					var xhr = new XMLHttpRequest();
+					/*var xhr = new XMLHttpRequest();
 					xhr.open('GET', url, true);    // 也可以使用POST方式，根据接口
 					xhr.responseType = "blob";
 					xhr.onload = function () {
@@ -112,9 +112,10 @@
 							URL.revokeObjectURL(blob);
 						}
 					};
-					xhr.send()
+					xhr.send()*/
+					window.location.href = url
 				} else {
-					alert("链接已经失效！无法下载。")
+					layer.msg("链接已经失效！无法下载。")
 				}
 			})
 
