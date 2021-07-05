@@ -4,7 +4,6 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.ruoyi.common.exception.BusinessException;
 import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.email.EmailConfig;
 import com.ruoyi.common.utils.redis.RedisUtil;
@@ -25,10 +24,8 @@ import com.ruoyi.project.cms.resources.service.IFileResourcesService;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.system.config.service.IConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -64,8 +61,6 @@ public class UserInfoController {
 	private IMemberMsgInfoService memberMsgInfoService;
 	@Autowired
 	private IFileResourcesService fileResourcesService;
-	@Autowired
-	ThreadPoolTaskScheduler taskScheduler;
 
 	@Autowired
 	private IConfigService configService;
