@@ -4,10 +4,7 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.ruoyi.common.utils.CpuUtils;
-import com.ruoyi.common.utils.EmailUtil;
-import com.ruoyi.common.utils.IdGenUtil;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.email.EmailConfig;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
@@ -22,15 +19,14 @@ import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
 import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
+import com.ruoyi.project.cms.resources.domain.FileResources;
+import com.ruoyi.project.cms.resources.service.IFileResourcesService;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.system.config.service.IConfigService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
@@ -63,6 +59,8 @@ public class UserInfoController {
 	private IProjectSourceService projectSourceService;
 	@Autowired
 	private IMemberMsgInfoService memberMsgInfoService;
+	@Autowired
+	private IFileResourcesService fileResourcesService;
 
 	@Autowired
 	private IConfigService configService;
@@ -402,5 +400,29 @@ public class UserInfoController {
 		return "redirect:/f/user/myMsgs";
 	}
 
+	@GetMapping("/download/{id}")
+	@ResponseBody
+	public void edit(@PathVariable("id") String id)
+	{
+		String key = "DOWNLOAD:" + id;
+		Object o = redisUtil.get(key);
+		if (o != null) {
+			redisUtil.del(key);
+			FileResources fileResources = fileResourcesService.selectFileResourcesById(o.toString());
+			AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());
+		}
+	}
+
+	@GetMapping("/check/{id}")
+	@ResponseBody
+	public boolean checkId(@PathVariable("id") String id)
+	{
+		String key = "DOWNLOAD:" + id;
+		Object o = redisUtil.get(key);
+		if (o != null) {
+			return true;
+		}
+		return false;
+	}
 
 }

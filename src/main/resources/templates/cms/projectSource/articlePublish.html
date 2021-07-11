@@ -127,9 +127,10 @@
                                     </div>
                                 </div>
                                 <div class="form-group" id="file-div">
-                                    <label class="col-sm-2 control-label">备用地址：</label>
+                                    <label class="col-sm-2 control-label">上传附件：</label>
                                     <div class="col-sm-9">
-                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text" th:value="${projectSource.fileUrl}">
+                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text">
+                                        <input type="file" id="upload-file" class="file-loading" multiple="multiple">
                                     </div>
                                 </div>
                                 <!--<div class="form-group">
@@ -139,6 +140,19 @@
                                         <div class="summernote"></div>
                                     </div>
                                 </div>-->
+                                <div class="form-group" id="download-type-div">
+                                    <label class="col-sm-2 control-label">下载方式<b style="color: red">*</b>：</label>
+                                    <div class="col-sm-8">
+                                        <div class="radio-box">
+                                            <input type="radio" value="1" name="downloadType" checked>
+                                            <label>网盘</label>
+                                        </div>
+                                        <div class="radio-box">
+                                            <input type="radio" value="2" name="downloadType">
+                                            <label>文件</label>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="form-group" id="sourse-div">
                                     <label class="col-sm-2 control-label">下载积分<b style="color: red">*</b>：</label>
                                     <div class="col-sm-9">
@@ -222,7 +236,7 @@
 
                             <div class="tab-pane" id="video">
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">公告内容：</label>
+                                    <label class="col-sm-2 control-label">演示视频：</label>
                                     <div class="col-sm-10">
                                         <input id="videoUrl" name="videoUrl" type="hidden">
                                         <div class="summernote"></div>
@@ -528,6 +542,34 @@
                 response = data.response, reader = data.reader;
         });
 
+        $("#upload-file").fileinput({
+            language: 'zh', //设置语言
+            uploadUrl: "/cms/resources/upload", //上传的地址，改成自己的
+            allowedFileExtensions: ['rar', 'zip'],//接收的文件后缀
+            initialPreviewAsData:true,
+            initialPreview: $("#fileUrl").val(),//vm.cmsVideoProduct.tcpPic这是avalon定义好，在getById里面已经赋值，取回显路径，不要直接复制
+            /* initialCaption: row.fileName, */
+            uploadAsync: true, //默认异步上传
+            showUpload: true, //是否显示上传按钮
+            showRemove : true, //显示移除按钮
+            showPreview : true, //是否显示预览
+            showCaption: false,//是否显示标题
+            browseClass: "btn btn-primary", //按钮样式
+            dropZoneEnabled: false,//是否显示拖拽区域
+            maxFileCount: 5, //表示允许同时上传的最大文件个数
+            maxFileSize:2 *1024 *1024,
+            messages: {maxFileSize:'文件上传的最大大小为 2MB',acceptFileTypes:'此文件是不支持的图片格式'    },
+            enctype: 'multipart/form-data',
+            validateInitialCount:true
+        });
+
+        //导入文件上传完成之后的事件
+        $("#upload-file").on("fileuploaded", function (event, data, previewId, index) {
+            var response = data.response;
+            $("#fileUrl").val(response.filePath);
+
+        });
+
 
         function isBlogChange() {
             var val = $("#isBlog").val();
@@ -537,12 +579,14 @@
                 $("#file-div").show();
                 $("#vip-div").show();
                 $("#check-div").show();
+                $("#download-type-div").show();
             } else {
                 $("#sourse-div").hide();
                 $("#sky-div").hide();
                 $("#file-div").hide();
                 $("#vip-div").hide();
                 $("#check-div").hide();
+                $("#download-type-div").hide()
             }
         }
     </script>

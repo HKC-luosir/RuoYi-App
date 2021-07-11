@@ -59,12 +59,16 @@ public class ProjectSource extends BaseEntity
 	private String isSys;
 	/** 备注 */
 	private String remarks;
-	
-	private String isVipFree; //会员是否免费
+	/** //会员是否免费 */
+	private String isVipFree;
+	/** 会员ID */
+	private String memberId;
 
-	private String memberId; //会员ID
+	/** 是否博客文章 */
+	private String isBlog;
 
-	private String isBlog; //是否博客文章
+	/** 下载方式 */
+	private String downloadType;
 
 	public void setId(String id) 
 	{
@@ -321,5 +325,12 @@ public class ProjectSource extends BaseEntity
 	public void setDelUrls(String delUrls) {
 		this.delUrls = delUrls;
 	}
-    
+
+	public String getDownloadType() {
+		return downloadType;
+	}
+
+	public void setDownloadType(String downloadType) {
+		this.downloadType = downloadType;
+	}
 }
