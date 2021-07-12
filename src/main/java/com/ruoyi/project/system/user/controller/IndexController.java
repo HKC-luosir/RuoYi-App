@@ -97,6 +97,26 @@ public class IndexController extends BaseController
             logins.add(member.getFreeDowns());
         }
         mmap.put("logins", logins.toArray());
+        // 查出最近30天的访问量
+        Map<Object, Object> webCount = redisUtil.hmget("webCount");
+        webCount.remove("total");
+        TreeMap<Object, Object> treeMap = new TreeMap<Object, Object>(new Comparator<Object>() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                return String.valueOf(o2).compareTo(String.valueOf(o1));
+            }
+        });
+        treeMap.putAll(webCount);
+        int length = 31;
+        Integer webLooks[] = new Integer[length];
+        for (Map.Entry<Object, Object> entry : treeMap.entrySet()) {
+            length --;
+            if (length < 0) {
+                break;
+            }
+            webLooks[length] = Integer.valueOf(String.valueOf(entry.getValue()));
+        }
+        mmap.put("webLooks", webLooks);
 
         //查出最近n天下载数据
         List<ProjectSource> projectSources = projectSourceService.countDownloads(30);

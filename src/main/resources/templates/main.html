@@ -222,7 +222,7 @@
                     trigger: 'axis'
                 },
                 legend: {
-                    data:['注册人数','登录人数']
+                    data:['注册人数','登录人数', '访问次数']
                 },
                 grid:{
                     x:30,
@@ -242,7 +242,13 @@
                 ],
                 yAxis : [
                     {
-                        type : 'value'
+                        type : 'value',
+                        name: '次数',
+                    },
+                    {
+                        position: 'right',
+                        type : 'value',
+                        name: '访问次数',
                     }
                 ],
                 series : [
@@ -266,6 +272,23 @@
                         name:'登录人数',
                         type:'bar',
                         data:[[${logins}]],
+                        markPoint : {
+                            data : [
+                                {type : 'max', name: '最大值'},
+                                {type : 'min', name: '最小值'}
+                            ]
+                        },
+                        /*markLine : {
+                            data : [
+                                {type : 'average', name: '平均值'}
+                            ]
+                        }*/
+                    },
+                    {
+                        name:'访问次数',
+                        type:'line',
+                        yAxisIndex: 1,
+                        data:[[${webLooks}]],
                         markPoint : {
                             data : [
                                 {type : 'max', name: '最大值'},
