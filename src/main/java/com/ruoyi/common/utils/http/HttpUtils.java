@@ -274,6 +274,26 @@ public class HttpUtils
         return null;
     }
 
+    public String doPost(String url, Map<String, Object> paramMap, String token) {
+        try {
+            MultiValueMap<String, Object> params = new LinkedMultiValueMap<String, Object>();
+            for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
+                params.add(entry.getKey(), entry.getValue());
+            }
+            HttpHeaders headers = new HttpHeaders();
+            headers.add("Authorization", token);
+            HttpEntity<MultiValueMap<String, Object>> httpEntity = new HttpEntity<MultiValueMap<String, Object>>(params,
+                    headers);
+            ResponseEntity<String> response2 = restTemplate.postForEntity(url, httpEntity, String.class);
+            JSONObject repJson = JSONObject.parseObject(response2.getBody());
+            log.info(repJson.toString());
+            return repJson.toString();
+        } catch (RestClientException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     /**
      * 爬虫同步指定方法 不需要爬虫数据同步了可以删除
      * @param url

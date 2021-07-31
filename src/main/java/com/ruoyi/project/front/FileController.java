@@ -47,7 +47,8 @@ public class FileController {
     public String ueditor(HttpServletRequest request) {
 
 //        return PublicMsg.UEDITOR_CONFIG;
-        return PublicMsg.getUEDITOR_CONFIG(configService.selectConfigByKey("siteImgServer"));
+        String siteImgServer = RuoYiConfig.getImgServer();
+        return PublicMsg.getUEDITOR_CONFIG(siteImgServer);
     }
 
 

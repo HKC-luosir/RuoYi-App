@@ -46,7 +46,8 @@ public class UeUploadController {
     public String ueditor(HttpServletRequest request) {
  
 //        return PublicMsg.UEDITOR_CONFIG;
-		return PublicMsg.getUEDITOR_CONFIG(configService.selectConfigByKey("siteImgServer"));
+		String siteImgServer = configService.selectConfigByKey("siteImgServer");
+		return PublicMsg.getUEDITOR_CONFIG(siteImgServer);
     }
 	
 	/**
@@ -72,17 +73,17 @@ public class UeUploadController {
 		Map<String, Object> mapParm = new HashMap<String, Object>();
 		mapParm.put("file", pic.getResource());
 		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
-		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
 		mapParm.put("folderName", "images");
-		String doPost = httpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload", mapParm);
+		String doPost = httpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/file/upload", mapParm, configService.selectConfigByKey("siteImgAppKey"));
 		logger.info(doPost);
 		Map<String,Object> map = new HashMap<String,Object>();
 		JSONObject jsonObject = JSONObject.parseObject(doPost);
-		if ("200".equals(jsonObject.get("code"))){
+		if (200 == jsonObject.getInteger("code")){
 			JSONObject data = JSONObject.parseObject(jsonObject.get("data").toString());
 			map.put("state", "SUCCESS");
 			map.put("title", data.get("fileOldName"));
-			map.put("url", data.get("filePath"));// 图片访问 相对路径
+			// 图片访问 相对路径
+			map.put("url", data.get("filePath"));
 			map.put("original", data.get("fileNewName"));
 			map.put("fileType", data.get("fileType"));
 		}else {
