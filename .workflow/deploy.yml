@@ -50,7 +50,7 @@ stages:                                    # 构建阶段配置
               ls
               tar -zxf democxy-jar.tar.gz
               cd /
-              docker restart 285b03823871
+              docker restart 8d97f004da71
               echo "Deploy Success"
               sleep 10
-              curl 127.0.0.1:8003
+              curl 127.0.0.1:8005
