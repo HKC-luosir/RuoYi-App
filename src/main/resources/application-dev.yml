@@ -12,8 +12,8 @@ ruoyi:
   profile: D:/profile/
   # 获取ip地址开关
   addressEnabled: true
-  # 图片服务器地址
-  imgServer: http://127.0.0.1:8888
+  # 图片服务器地址 文件服务已经返回全路径 不需要设置
+  imgServer:
   # 文件上传路径
   filePath: D:/profile/
 
