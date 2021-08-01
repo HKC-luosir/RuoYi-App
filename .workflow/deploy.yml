@@ -2,8 +2,8 @@
 # 基于 Maven 构建部署 SpringBoot 流水线示例
 # 功能：通过 Maven 编译构建 SpringBoot 项目并部署到主机
 # ========================================================
-name: ruoyi-cms                 # 定义一个唯一 ID 标识为 RuoYi-CMS  ，名称为「RuoYi-CMS 」的流水线
-displayName: 'ruoyi-cms'
+name: democxy                  # 定义一个唯一 ID 标识为 easy-boot-admin ，名称为「easy-boot-admin」的流水线
+displayName: 'democxy'
 triggers:                                  # 流水线触发器配置
   push:                                    # 设置 master 分支 在产生代码 push 时精确触发（PRECISE）构建
     - matchType: PRECISE
@@ -11,12 +11,12 @@ triggers:                                  # 流水线触发器配置
 commitMessage: ''                          # 通过匹配当前提交的 CommitMessage 决定是否执行流水线
 stages:                                    # 构建阶段配置
   - stage:                                 # 定义一个 ID 标识为 spring-boot-build-stage ,名为「Build Stage」的阶段
-      name: democxy-stage
+      name: spring-boot-stage
       displayName: 'Spring Boot Stage'
       failFast: false                      # 允许快速失败，即当 Stage 中有任务失败时，直接结束整个 Stage
       steps:                               # 构建步骤配置
         - step: mavenbuild@1               # 采用 Maven 编译环境
-          name: democxy-build-step     # 定义一个 ID 标识为 democxy-build-step ,名为「编译构建」的阶段
+          name: spring-boot-build-step     # 定义一个 ID 标识为 spring-boot-build-step ,名为「编译构建」的阶段
           displayName: '编译构建'
           inputs:                          # 构建输入参数设定
             jdkVersion: 8                  # 指定 JDK 环境版本为 1.8
@@ -32,7 +32,7 @@ stages:                                    # 构建阶段配置
               artifactName: 'democxy-jar'        # 构建物打包后的制品名
         - step: agent-deploy@1                                # 定义通过 SA 部署插件
           name: deploy                                        # Step 唯一标识
-          dependsOn: democxy-build-step
+          dependsOn: spring-boot-build-step
           displayName: '部署发布'                              # Step 显示名称
           inputs:                                             # Step 入参
             hostGroupID: 'democxy'                       # 指定部署主机组ID
@@ -40,7 +40,7 @@ stages:                                    # 构建阶段配置
             maxComplicating: 2                                # 允许的最大并发部署数量
             deployArtifact:                                   # 上传的制品项
               - name: 'compiled-artifact'                     # 上传部署的制品名（仅作为显示，无具体作用，允许重复）
-                source: build@democxy-stage/democxy-build-step   # 部署制品文件引用自上游流水线 Stage/Step 的制品
+                source: build@spring-boot-stage/spring-boot-build-step   # 部署制品文件引用自上游流水线 Stage/Step 的制品
                 artifactRepository: 'compiled-artifact'       # 当制品引用自流水线，此参数可忽略
                 artifactName: 'server'                        # 当制品引用自流水线，此参数可忽略
                 target: /root/appjar                                 # 目标机器制品上传目录
@@ -50,7 +50,7 @@ stages:                                    # 构建阶段配置
               ls
               tar -zxf democxy-jar.tar.gz
               cd /
-              docker restart 8d97f004da71
+              docker restart 285b03823871
               echo "Deploy Success"
               sleep 10
-              curl 127.0.0.1:8005
+              curl 127.0.0.1:8003
