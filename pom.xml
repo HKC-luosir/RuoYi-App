@@ -411,7 +411,7 @@
     </dependencies>
 
     <build>
-    <finalName>${project.artifactId}</finalName>
+        <finalName>democxy</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
