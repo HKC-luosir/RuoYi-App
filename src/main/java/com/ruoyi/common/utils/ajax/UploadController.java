@@ -44,18 +44,16 @@ public class UploadController {
 			Object obj = i.next();
 			multipartFile = (MultipartFile) map.get(obj);
 		}
-		String url = configService.selectConfigByKey("siteImgServer")+"/upload/fileUpload";
+		String url = configService.selectConfigByKey("siteImgServer")+"/file/upload";
 		Map<String, Object> mapParm = new HashMap<String, Object>();
 		mapParm.put("file", multipartFile.getResource());
-		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
-		mapParm.put("appKey",configService.selectConfigByKey("siteImgAppKey"));
-		mapParm.put("folderName", "mainpic");
-		String doPost = httpUtils.doPost(url, mapParm);
+		mapParm.put("folderName", "images");
+		String doPost = httpUtils.doPost(url, mapParm, configService.selectConfigByKey("siteImgAppKey"));
 		logger.info(doPost);
 
 		Map<String,Object> resultMap = new HashMap<String,Object>();
 		JSONObject jsonObject = JSONObject.parseObject(doPost);
-		if ("200".equals(jsonObject.get("code"))){
+		if (200 == jsonObject.getInteger("code")){
 			JSONObject data = JSONObject.parseObject(jsonObject.get("data").toString());
 			resultMap.put("status", true);
 			resultMap.put("message", "应用上传成功");
@@ -63,7 +61,7 @@ public class UploadController {
 			resultMap.put("newVersionName", data.get("fileNewName"));
 			resultMap.put("fileMd5", "");
 			resultMap.put("fileType", data.get("fileType"));
-			resultMap.put("filePath", configService.selectConfigByKey("siteImgServer")+ data.get("filePath"));
+			resultMap.put("filePath", data.get("filePath"));
 		}else {
 			resultMap.put("state", false);
 		}

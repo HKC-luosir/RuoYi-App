@@ -1,5 +1,6 @@
 package com.ruoyi.project.cms.resources.service.impl;
 
+import java.util.Date;
 import java.util.List;
 
 import com.ruoyi.common.utils.AliyunOssUtil;
@@ -56,6 +57,8 @@ public class FileResourcesServiceImpl implements IFileResourcesService
     @Override
     public int insertFileResources(FileResources fileResources)
     {
+        fileResources.setUploadTime(new Date());
+        fileResources.setDelFlag("0");
         return fileResourcesMapper.insertFileResources(fileResources);
     }
 

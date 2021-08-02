@@ -37,6 +37,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="tableId != null  and tableId != ''"> and table_id = #{tableId}</if>
             <if test="uploadId != null  and uploadId != ''"> and upload_id = #{uploadId}</if>
         </where>
+        order by upload_time desc
     </select>
     
     <select id="selectFileResourcesById" parameterType="String" resultMap="FileResourcesResult">

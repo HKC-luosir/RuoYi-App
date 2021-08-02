@@ -129,8 +129,8 @@
                                 <div class="form-group" id="file-div">
                                     <label class="col-sm-2 control-label">上传附件：</label>
                                     <div class="col-sm-9">
-                                        <input id="fileUrl" name="fileUrl" class="form-control" type="hidden" th:value="${projectSource.fileUrl}">
                                         <input type="file" id="upload-file" class="file-loading" multiple="multiple" accept="application/zip,.rar">
+                                        <input id="fileUrl" name="fileUrl" class="form-control" type="text" th:value="${projectSource.fileUrl}">
                                     </div>
                                 </div>
                                 <!--<div class="form-group">
