@@ -70,12 +70,21 @@ public class AliyunOssUtil {
             String newFileName = fileId +suffixName;
             // 转换成输入流
             InputStream inputStream = new ByteArrayInputStream(file.getBytes());
-            // 创建OSS客户端
-            OSS ossClient = getOssClient();
-            // 填写Bucket名称和Object完整路径。Object完整路径中不能包含Bucket名称。
-            ossClient.putObject(bucketName, foldName + newFileName, inputStream);
-            // 关闭OSSClient。
-            ossClient.shutdown();
+            // 开启一个线程处理上传
+            Thread thread = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    logger.info("异步开启文件上传，上传路径{}....", foldName + newFileName);
+                    // 创建OSS客户端
+                    OSS ossClient = getOssClient();
+                    // 填写Bucket名称和Object完整路径。Object完整路径中不能包含Bucket名称。
+                    ossClient.putObject(bucketName, foldName + newFileName, inputStream);
+                    // 关闭OSSClient。
+                    ossClient.shutdown();
+                    logger.info("异步文件上传完成,上传路径{}", foldName + newFileName);
+                }
+            });
+            thread.start();
             // 设置返回内容
             map.put("fileName", newFileName);
             map.put("originalName", fileName);

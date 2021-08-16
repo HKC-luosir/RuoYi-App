@@ -47,7 +47,7 @@ public class UploadController {
 		String url = configService.selectConfigByKey("siteImgServer")+"/file/upload";
 		Map<String, Object> mapParm = new HashMap<String, Object>();
 		mapParm.put("file", multipartFile.getResource());
-		mapParm.put("folderName", "images");
+		mapParm.put("folderName", "images/mainpic");
 		String doPost = httpUtils.doPost(url, mapParm, configService.selectConfigByKey("siteImgAppKey"));
 		logger.info(doPost);
 
