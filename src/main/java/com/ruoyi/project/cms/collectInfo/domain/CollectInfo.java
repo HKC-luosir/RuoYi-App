@@ -28,6 +28,8 @@ public class CollectInfo extends BaseEntity
 	private String memberId;
 	/** 搜藏时间 */
 	private Date collectTime;
+	/** 类型 0 收藏 1 浏览 */
+	private String type;
 
 	public void setId(String id) 
 	{
@@ -83,7 +85,16 @@ public class CollectInfo extends BaseEntity
 		return collectTime;
 	}
 
-    public String toString() {
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	@Override
+	public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
             .append("tableName", getTableName())

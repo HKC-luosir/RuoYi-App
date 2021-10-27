@@ -11,16 +11,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="tableTitle"    column="table_title"    />
         <result property="memberId"    column="member_id"    />
         <result property="collectTime"    column="collect_time"    />
+        <result property="type" column="type" />
     </resultMap>
 	
 	<sql id="selectCollectInfoVo">
-        select id, table_name, table_id,table_title, member_id, collect_time from cms_collect_info
+        select id, table_name, table_id,table_title, member_id, collect_time,type from cms_collect_info
     </sql>
 	
     <select id="selectCollectInfoList" parameterType="CollectInfo" resultMap="CollectInfoResult">
         <include refid="selectCollectInfoVo"/>
         <where>  
             <if test="id != null  and id != '' "> and id = #{id}</if>
+            <if test="type != null  and type != '' "> and type = #{type}</if>
              <if test="tableName != null  and tableName != '' "> and table_name = #{tableName}</if>
              <if test="tableId != null  and tableId != '' "> and table_id = #{tableId}</if>
              <if test="tableTitle != null  and tableTitle != '' ">AND table_title like concat('%', #{tableTitle}, '%')</if>
@@ -43,6 +45,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="tableTitle != null  and tableTitle != '' ">table_title,</if>
 			<if test="memberId != null  and memberId != ''  ">member_id,</if>
 			<if test="collectTime != null  ">collect_time,</if>
+            <if test="type != null  ">type,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
 			<if test="id != null  and id != ''  ">#{id},</if>
@@ -51,6 +54,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="tableTitle != null  and tableTitle != '' ">#{tableTitle},</if>
 			<if test="memberId != null  and memberId != ''  ">#{memberId},</if>
 			<if test="collectTime != null  ">#{collectTime},</if>
+            <if test="type != null  ">#{type},</if>
          </trim>
     </insert>
 	 

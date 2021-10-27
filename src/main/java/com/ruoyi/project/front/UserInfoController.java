@@ -173,10 +173,11 @@ public class UserInfoController {
 	 * @param request
 	 * @return
 	 */
-	@RequestMapping("/myCollect")
-	public String myCollect(Model model, Integer pageNum, Integer pageSize, CollectInfo collectInfo, HttpServletRequest request) {
-		model.addAttribute("user_method", "my_collect");
+	@RequestMapping("/myCollect/{type}")
+	public String myCollect(@PathVariable("type") String type, Model model, Integer pageNum, Integer pageSize, CollectInfo collectInfo, HttpServletRequest request) {
+		model.addAttribute("user_method", "my_collect" + type);
 		Member currentMember = MemberUtils.currentMember(request);
+		collectInfo.setType(type);
 		collectInfo.setMemberId(currentMember.getId());
 		pageNum = (pageNum!=null?pageNum:1);
 		pageSize = (pageSize!=null?pageSize:10);
@@ -184,6 +185,7 @@ public class UserInfoController {
 		List<CollectInfo> selectCollectInfoList = collectInfoService.selectCollectInfoList(collectInfo);
 		PageInfo<CollectInfo> page = new PageInfo<CollectInfo>(selectCollectInfoList);
 		model.addAttribute("page", page);
+		model.addAttribute("type", type);
 		return prefix + "/myCollects";
 	}
 
