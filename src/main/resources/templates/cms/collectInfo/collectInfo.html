@@ -83,8 +83,8 @@
 					sortable: true
 				},
 				{
-					field : 'tableId', 
-					title : '表编号',
+					field : 'tableTitle',
+					title : '文章标题',
 					sortable: true
 				},
 				{
@@ -96,6 +96,15 @@
 					field : 'collectTime', 
 					title : '搜藏时间',
 					sortable: true
+				},
+				{
+					field : 'type',
+					title : '类型',
+					sortable: true,
+					formatter: function(value, row, index) {
+						var str = value == '0' ? '收藏' : '浏览';
+						return str;
+					}
 				},
 		        {
 		            title: '操作',

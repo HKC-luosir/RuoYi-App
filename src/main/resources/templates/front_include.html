@@ -191,8 +191,11 @@
 			<li class="layui-nav-item" th:classappend="${user_method=='source_record'?' layui-this':''}">
 				<a th:href="@{/f/user/sourceRecord}"> <i class="layui-icon">&#xe60e;</i> 积分明细 </a>
 			</li>
-			<li class="layui-nav-item" th:classappend="${user_method=='my_collect'?' layui-this':''}">
-				<a th:href="@{/f/user/myCollect}"> <i class="layui-icon">&#xe600;</i> 我的搜藏 </a>
+			<li class="layui-nav-item" th:classappend="${user_method=='my_collect0'?' layui-this':''}">
+				<a th:href="@{/f/user/myCollect/0}"> <i class="layui-icon">&#xe600;</i> 我的搜藏 </a>
+			</li>
+			<li class="layui-nav-item" th:classappend="${user_method=='my_collect1'?' layui-this':''}">
+				<a th:href="@{/f/user/myCollect/1}"> <i class="layui-icon">&#xe60e;</i> 我的浏览 </a>
 			</li>
 			 <li class="layui-nav-item" th:classappend="${user_method=='publishCode'?' layui-this':''}">
 				<a th:href="@{/f/user/publishCode}"> <i class="layui-icon">&#xe641;</i> 发布资源 </a>

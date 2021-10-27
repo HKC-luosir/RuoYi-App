@@ -8,6 +8,8 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
+import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.comment.service.ICommentService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
@@ -22,6 +24,7 @@ import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.Patterns;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -59,6 +62,10 @@ public class FrontController {
     RedisUtil redisUtil;
     @Autowired
     ArticleIndex articleIndex;
+    @Autowired
+    ThreadPoolTaskExecutor threadPoolTaskExecutor;
+    @Autowired
+    ICollectInfoService collectInfoService;
 
     /**
      * 跳转到项目主页
@@ -100,7 +107,7 @@ public class FrontController {
      */
     @WebCount
     @GetMapping("/detail/{id}.html")
-    public String detail(Model model, @PathVariable("id") String id) {
+    public String detail(Model model, @PathVariable("id") String id, HttpServletRequest request) {
         ProjectSource projectSource = null;
         //先判断缓存有没有数据
 		Map<Object, Object> hmget = redisUtil.hmget("projects:"+id);
@@ -135,6 +142,31 @@ public class FrontController {
         projectSource.setLookNum(lookNums + 1);
         //响应数据到前台显示
         model.addAttribute("projectSource", projectSource);
+        // 记录浏览记录
+        Member member = MemberUtils.currentMember(request);
+        if (member != null) {
+            ProjectSource finalProjectSource = projectSource;
+            threadPoolTaskExecutor.execute(() -> {
+                CollectInfo collectInfo = new CollectInfo();
+                collectInfo.setMemberId(member.getId());
+                collectInfo.setTableId(finalProjectSource.getId());
+                collectInfo.setType("1");
+                List<CollectInfo> collectInfos = collectInfoService.selectCollectInfoList(collectInfo);
+                collectInfo.setTableName("cms_project_source");
+                collectInfo.setTableTitle(finalProjectSource.getTitle());
+                if (collectInfos != null && collectInfos.size() > 0) {
+                    CollectInfo collectInfo1 = collectInfos.get(0);
+                    collectInfo.setId(collectInfo1.getId());
+                    collectInfo.setCollectTime(new Date());
+                    collectInfoService.updateCollectInfo(collectInfo);
+                } else {
+                    collectInfo.setCollectTime(new Date());
+                    collectInfo.setId(IdGenUtil.UUID());
+                    collectInfoService.insertCollectInfo(collectInfo);
+                }
+            });
+        }
+
         return prefix + "/detail";
     }
 

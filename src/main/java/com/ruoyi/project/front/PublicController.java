@@ -99,6 +99,7 @@ public class PublicController {
 			CollectInfo collectInfo = JSON.parseObject(requString, CollectInfo.class);
 			try {
 				collectInfo.setMemberId(currentMember.getId());
+				collectInfo.setType("0");
 				List<CollectInfo> selectCollectInfoList = collectInfoService.selectCollectInfoList(collectInfo);
 				if (selectCollectInfoList!=null && selectCollectInfoList.size()>0) {
 					//已经搜藏过
@@ -107,6 +108,7 @@ public class PublicController {
 				}else {
 					collectInfo.setId(IdGenUtil.UUID());
 					collectInfo.setCollectTime(new Date());
+					collectInfo.setType("0");
 					collectInfoService.insertCollectInfo(collectInfo);
 					baseRsponse.setCode("1");
 				}
