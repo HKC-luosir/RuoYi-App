@@ -9,7 +9,6 @@ import java.util.Map;
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.AliyunOssUtil;
 import com.ruoyi.common.utils.IdGenUtil;
-import com.sun.org.apache.regexp.internal.RE;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
