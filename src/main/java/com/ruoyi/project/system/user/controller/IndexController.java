@@ -80,7 +80,7 @@ public class IndexController extends BaseController
         Map<String,Object> map = new HashMap();
         //统计注册人数
         map.put("querys","regit_time");
-        /*List<Member> members = memberService.countRegit(map);//later_login_time
+        List<Member> members = memberService.countRegit(map);//later_login_time
         List<String> regitTimeList = new ArrayList<>();
         List<Integer> totalRegits = new ArrayList<>();
         for (Member member : members) {
@@ -96,7 +96,7 @@ public class IndexController extends BaseController
         for (Member member : loginsList) {
             logins.add(member.getFreeDowns());
         }
-        mmap.put("logins", logins.toArray());*/
+        mmap.put("logins", logins.toArray());
         // 查出最近30天的访问量
         Map<Object, Object> webCount = redisUtil.hmget("webCount");
         webCount.remove("total");
