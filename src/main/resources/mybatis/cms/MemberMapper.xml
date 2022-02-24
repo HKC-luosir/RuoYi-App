@@ -90,29 +90,26 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="countRegit" parameterType="java.util.Map" resultMap="MemberResult">
         SELECT
-        tbl._date AS act_code,
-        IFNULL(tbr.totalnum, 0) AS free_downs
+                t.cday act_code,
+                IFNULL( b.total, 0 ) free_downs
         FROM
-        (
-        SELECT
-        @s :=@s + 1 AS _index,
-        DATE(
-        DATE_SUB(CURRENT_DATE, INTERVAL @s DAY)
-        ) AS _date
-        FROM
-        information_schema.tables,
-        # mysql.help_topic,
-        # 关联任意一张系统表; 一定的是系统表;
-        (SELECT @s := - 1) temp
-        WHERE
-        @s &lt; 30
-        ORDER BY
-        _date
-        ) AS tbl
+                (
+                        SELECT
+                                @cdate := DATE_ADD( @cdate, INTERVAL + 1 DAY ) cday
+                        FROM
+                                ( SELECT @cdate := DATE_ADD( CURDATE(), INTERVAL - 30 DAY ) FROM cms_member LIMIT 30 ) t0
+                        WHERE
+                                DATE( @cdate ) &lt;= DATE_ADD( CURDATE(), INTERVAL - 1 DAY )) t
         LEFT JOIN (
-        SELECT   count(*) AS totalnum,  DATE(${querys}) createdate
-        FROM cms_member    GROUP BY  createdate  ) AS tbr ON tbl._date = tbr.createdate
-        GROUP BY    tbl._date ;
+        SELECT
+        date_format( #{querys}, '%Y-%m-%d' ) regit_time,
+        COUNT( 1 ) total
+        FROM
+        cms_member
+        WHERE
+        DATE_SUB( CURDATE(), INTERVAL 30 DAY ) &lt;= date( #{querys} )
+        GROUP BY
+        date_format( #{querys}, '%Y-%m-%d' )) b ON t.cday = b.regit_time
     </select>
         
     <insert id="insertMember" parameterType="Member">
