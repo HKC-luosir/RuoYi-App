@@ -90,8 +90,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="countRegit" parameterType="java.util.Map" resultMap="MemberResult">
         SELECT
-                t.cday act_code,
-                IFNULL( b.total, 0 ) free_downs
+                t.cday AS act_code,
+                IFNULL( b.total, 0 ) AS free_downs
         FROM
                 (
                         SELECT
@@ -102,14 +102,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                                 DATE( @cdate ) &lt;= DATE_ADD( CURDATE(), INTERVAL - 1 DAY )) t
         LEFT JOIN (
         SELECT
-        date_format( #{querys}, '%Y-%m-%d' ) regit_time,
+        date_format( ${querys}, '%Y-%m-%d' ) regit_time,
         COUNT( 1 ) total
         FROM
         cms_member
         WHERE
-        DATE_SUB( CURDATE(), INTERVAL 30 DAY ) &lt;= date( #{querys} )
+        DATE_SUB( CURDATE(), INTERVAL 30 DAY ) &lt;= date( ${querys} )
         GROUP BY
-        date_format( #{querys}, '%Y-%m-%d' )) b ON t.cday = b.regit_time
+        date_format( ${querys}, '%Y-%m-%d' )) b ON t.cday = b.regit_time
     </select>
         
     <insert id="insertMember" parameterType="Member">
