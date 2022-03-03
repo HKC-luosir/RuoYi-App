@@ -462,9 +462,7 @@ public class QQLoginController {
 		// 重新生成code
 		lineCaptcha.createCode();
 		String code = lineCaptcha.getCode();
-		System.out.println(code);
 		request.getSession().setAttribute("loginCode",code);//缓存验证码
 		lineCaptcha.write(response.getOutputStream());
-		System.out.println(lineCaptcha.verify(code));
 	}
 }
