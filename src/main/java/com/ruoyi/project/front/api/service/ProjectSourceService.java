@@ -122,4 +122,20 @@ public class ProjectSourceService{
 		}
 		return reList;
 	}
+
+	public List<ProjectSource> getIndexProjects(){
+		String key = RedisKeyUtil.PRO_PREFIX+"recommend_index";
+		//定义接收返回的数据集合
+		List<ProjectSource> reList = new ArrayList<ProjectSource>();
+		//先从缓存获取数据，缓存没有再从数据库获取数据
+		Object object = redisUtil.get(key);
+		if (object!=null) {
+			reList = JSON.parseArray(object.toString(), ProjectSource.class);
+		}else {
+			reList = projectSourceService.getIndexProjects();
+			//将数据缓存2小时
+			redisUtil.set(key, JSON.toJSONString(reList), 60*60*2);
+		}
+		return reList;
+	}
 }

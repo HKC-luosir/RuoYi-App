@@ -26,6 +26,12 @@ public interface ProjectSourceMapper
 	 * @return
 	 */
 	public ProjectSource downloadPro(String id);
+
+	/**
+	 * 获取首页推荐数据
+	 * @return
+	 */
+	List<ProjectSource> getIndexProjects();
 	
 	/**
      * 查询项目源码列表
