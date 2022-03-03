@@ -55,6 +55,11 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
         return projectSourceMapper.downloadPro(id);
     }
 
+    @Override
+    public List<ProjectSource> getIndexProjects() {
+        return projectSourceMapper.getIndexProjects();
+    }
+
     /**
      * 查询项目源码列表
      *

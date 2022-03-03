@@ -113,7 +113,7 @@
 							id="LAY_goSignin" style="color: #FF5722;"></a>
 					</div>
 					<ul class="fly-list">
-						<li th:each="project:${@projectSource.getRecommend(1,12,'look_num desc,downloads desc')}"><a href="javascript:void(0)"
+						<li th:each="project:${@projectSource.getIndexProjects()}"><a href="javascript:void(0)"
 							class="fly-avatar"> <img src="" th:src="${@memberService.getById(project.memberId).picture}"
 								alt="DEMO程序园">
 						</a>

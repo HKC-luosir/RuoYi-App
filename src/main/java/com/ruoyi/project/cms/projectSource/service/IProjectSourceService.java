@@ -22,6 +22,8 @@ public interface IProjectSourceService
 	
 	
 	public ProjectSource downloadPro(String id);
+
+	List<ProjectSource> getIndexProjects();
 	/**
      * 查询项目源码列表
      * 
