@@ -2,24 +2,30 @@ package com.ruoyi.project.front.api.controller;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
+import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.domain.AdHref;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
+import com.ruoyi.project.front.api.dto.AdsVO;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
+import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.naming.Name;
 import java.util.List;
 
 /**
  * @author 86150
  */
+@Api(tags = "APP首页")
 @RestController
 @CrossOrigin
-@RequestMapping("/api")
+@RequestMapping("/api/index")
 public class ApiController {
 
     @Autowired
@@ -32,12 +38,12 @@ public class ApiController {
     @Autowired
     IProjectTypeService projectTypeService;
 
-    @GetMapping("/get/ads/{type}")
+    @GetMapping("/ads/{type}")
+    @ApiOperation(value = "获取AD数据")
+    @ApiImplicitParam(name = "type", value = "广告类型")
     public BaseRespone<List> getIndexImages(@PathVariable("type") String type){
         try {
-            AdHref adHref = new AdHref();
-            adHref.setType(type);
-            List<AdHref> adHrefs = adHrefService.selectAdHrefList(adHref);
+            List<AdsVO> adHrefs = adHrefService.getAdsByType(type);
             return new BaseRespone().SUCCESS(adHrefs);
         } catch (Exception e) {
             e.printStackTrace();

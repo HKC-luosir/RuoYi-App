@@ -4,6 +4,7 @@ import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.text.Convert;
 import com.ruoyi.project.cms.adHref.domain.AdHref;
 import com.ruoyi.project.cms.adHref.mapper.AdHrefMapper;
+import com.ruoyi.project.front.api.dto.AdsVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -81,5 +82,16 @@ public class AdHrefServiceImpl implements IAdHrefService
 	{
 		return adHrefMapper.deleteAdHrefByIds(Convert.toStrArray(ids));
 	}
-	
+
+
+	/**
+	 * 根据类型获取广告类别
+	 *
+	 * @param type 类型
+	 * @return 广告列表
+	 */
+	@Override
+	public List<AdsVO> getAdsByType(String type) {
+		return adHrefMapper.getAdsByType(type);
+	}
 }

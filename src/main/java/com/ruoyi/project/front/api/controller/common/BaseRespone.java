@@ -1,12 +1,17 @@
 package com.ruoyi.project.front.api.controller.common;
 
+import io.swagger.annotations.ApiModelProperty;
+
 /**
  * @author 86150
  */
 public class BaseRespone<T> {
 
+    @ApiModelProperty(value = "状态码")
     private int code;
+    @ApiModelProperty(value = "提示信息")
     private String msg;
+    @ApiModelProperty(value = "返回数据")
     private T data;
 
     public int getCode() {

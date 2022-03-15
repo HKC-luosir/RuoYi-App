@@ -32,6 +32,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
              <if test="remarks != null  and remarks != '' "> and remarks = #{remarks}</if>
          </where>
     </select>
+
+    <select id="getAdsByType" parameterType="string" resultType="com.ruoyi.project.front.api.dto.AdsVO">
+        <include refid="selectAdHrefVo"/>
+        where  type = #{type}
+    </select>
     
     <select id="selectAdHrefById" parameterType="String" resultMap="AdHrefResult">
         <include refid="selectAdHrefVo"/>

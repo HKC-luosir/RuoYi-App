@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.adHref.mapper;
 
 import com.ruoyi.project.cms.adHref.domain.AdHref;
+import com.ruoyi.project.front.api.dto.AdsVO;
 
 import java.util.List;
 
@@ -59,5 +60,11 @@ public interface AdHrefMapper
      * @return 结果
      */
 	public int deleteAdHrefByIds(String[] ids);
-	
+
+	/**
+	 * 根据广告类型获取广告列表
+	 * @param type
+	 * @return
+	 */
+	List<AdsVO> getAdsByType(String type);
 }
