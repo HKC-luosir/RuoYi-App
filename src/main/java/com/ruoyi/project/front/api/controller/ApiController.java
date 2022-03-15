@@ -1,9 +1,11 @@
 package com.ruoyi.project.front.api.controller;
 
+import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
+import com.google.common.collect.Lists;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
@@ -11,12 +13,17 @@ import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.domain.AdHref;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.AdsVO;
+import com.ruoyi.project.front.api.dto.ProjectDetailVO;
+import com.ruoyi.project.front.api.dto.ProjectVO;
+import com.ruoyi.project.front.api.dto.ProjectsDTO;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
 import io.swagger.annotations.*;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.naming.Name;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -51,38 +58,34 @@ public class ApiController {
         }
     }
 
-    @GetMapping("/get/project/{pageSize}/{orderBy}")
-    public BaseRespone<List> getProjects(@PathVariable("pageSize") Integer pageSize,@PathVariable("orderBy") String orderBy ){
+    @ApiOperation(value = "首页-猜你喜欢")
+    @GetMapping("/project/likes")
+    public BaseRespone<List> yourLikes(){
         try {
-            return new BaseRespone().SUCCESS(projectSourceService.getProjectSources("mobile",pageSize,orderBy));
+            List<ProjectVO> indexProjects = projectSourceService.getIndexProjects();
+            return new BaseRespone().SUCCESS(indexProjects);
         } catch (Exception e) {
             e.printStackTrace();
             return new BaseRespone().ERROR();
         }
     }
 
-
-    @PostMapping("/get/project/{pageNo}/{pageSize}")
-    public BaseRespone<PageInfo> getProjects(@PathVariable("pageNo") Integer pageNo,@PathVariable("pageSize") Integer pageSize,@RequestBody ProjectSource projectSource){
+    @ApiOperation(value = "分页查询")
+    @PostMapping("/project/page")
+    public BaseRespone<List> getProjects(@RequestBody ProjectsDTO projectsDTO){
         try {
-            if (projectSource == null) {
-                projectSource = new ProjectSource();
-            }
-            projectSource.setAuditType("1");
-            PageHelper.startPage(pageNo, pageSize);
-            List<ProjectSource> selectProjectSourceList = projectService.selectProjectSourceList(projectSource);
-            PageInfo<ProjectSource> pageInfo = new PageInfo<ProjectSource>(selectProjectSourceList);
-            return new BaseRespone().SUCCESS(pageInfo);
+            return new BaseRespone().SUCCESS(projectSourceService.getProjectSources(projectsDTO));
         } catch (Exception e) {
             e.printStackTrace();
             return new BaseRespone().ERROR();
         }
     }
 
-    @GetMapping("/get/project/{id}")
-    public BaseRespone<ProjectSource> getProjects(@PathVariable("id") String id){
+    @ApiOperation(value = "文章详情")
+    @GetMapping("/project/detail/{id}")
+    public BaseRespone<ProjectDetailVO> getProjects(@PathVariable("id") String id){
         try {
-            return new BaseRespone<>(projectService.selectProjectSourceById(id));
+            return new BaseRespone<>(projectSourceService.getById(id));
         } catch (Exception e) {
             e.printStackTrace();
             return new BaseRespone().ERROR();

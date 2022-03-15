@@ -1,6 +1,9 @@
 package com.ruoyi.project.cms.projectSource.mapper;
 
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
+import com.ruoyi.project.front.api.dto.ProjectDetailVO;
+import com.ruoyi.project.front.api.dto.ProjectVO;
+import com.ruoyi.project.front.api.dto.ProjectsDTO;
 
 import java.util.List;
 
@@ -31,7 +34,16 @@ public interface ProjectSourceMapper
 	 * 获取首页推荐数据
 	 * @return
 	 */
-	List<ProjectSource> getIndexProjects();
+	List<ProjectVO> getIndexProjects();
+
+	/**
+	 * 前端条件查询
+	 * @param projectsDTO
+	 * @return
+	 */
+	List<ProjectVO> selectFrontDatas(ProjectsDTO projectsDTO);
+
+	ProjectDetailVO getById(String id);
 	
 	/**
      * 查询项目源码列表

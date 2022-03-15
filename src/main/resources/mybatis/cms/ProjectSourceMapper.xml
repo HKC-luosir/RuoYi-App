@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.project.cms.projectSource.mapper.ProjectSourceMapper">
     
-    <resultMap type="ProjectSource" id="ProjectSourceResult">
+    <resultMap type="com.ruoyi.project.cms.projectSource.domain.ProjectSource" id="ProjectSourceResult">
         <result property="id"    column="id"    />
         <result property="title"    column="title"    />
         <result property="projectType"    column="project_type"    />
@@ -32,6 +32,59 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="projectTypeName" column="type_name"/>
         <result property="downloadType" column="download_type"/>
     </resultMap>
+
+    <resultMap type="com.ruoyi.project.front.api.dto.ProjectVO" id="ProjectVOResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="mainPic"    column="main_pic"    />
+        <result property="projectLable"    column="project_lable"    />
+        <result property="runtimeEnvironment"    column="runtime_environment"    />
+        <result property="projectSkill"    column="project_skill"    />
+        <result property="projectContent"    column="project_content"    />
+        <result property="lookNum"    column="look_num"    />
+        <result property="downloadIntegral"    column="download_integral"    />
+        <result property="downloads"    column="downloads"    />
+        <result property="createDate"    column="create_date"    />
+        <result property="isCheck"    column="is_check"    />
+        <result property="isRecommend"    column="is_recommend"    />
+        <result property="isSys"    column="is_sys"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="isVipFree" column="is_vip_free"/>
+        <result property="isBlog" column="is_blog"/>
+        <association property="author" javaType="com.ruoyi.project.front.api.dto.MemberVO">
+            <result property="memberId" column="author_id"/>
+            <result property="memberName" column="username"/>
+            <result property="memberHeader" column="picture"/>
+        </association>
+    </resultMap>
+
+    <resultMap type="com.ruoyi.project.front.api.dto.ProjectDetailVO" id="projectDetail">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="mainPic"    column="main_pic"    />
+        <result property="projectLable"    column="project_lable"    />
+        <result property="runtimeEnvironment"    column="runtime_environment"    />
+        <result property="projectSkill"    column="project_skill"    />
+        <result property="projectContent"    column="project_content"    />
+        <result property="fuctionContent"    column="fuction_content"    />
+        <result property="lookNum"    column="look_num"    />
+        <result property="downloadIntegral"    column="download_integral"    />
+        <result property="downloads"    column="downloads"    />
+        <result property="createDate"    column="create_date"    />
+        <result property="isCheck"    column="is_check"    />
+        <result property="isRecommend"    column="is_recommend"    />
+        <result property="isSys"    column="is_sys"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="isVipFree" column="is_vip_free"/>
+        <result property="isBlog" column="is_blog"/>
+        <association property="author" javaType="com.ruoyi.project.front.api.dto.MemberVO">
+            <result property="memberId" column="author_id"/>
+            <result property="memberName" column="username"/>
+            <result property="memberHeader" column="picture"/>
+        </association>
+    </resultMap>
 	
 	<sql id="selectProjectSourceVo">
         select a.id, a.title,a.project_type, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.file_url,
@@ -40,8 +93,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         left join cms_project_type b on b.id = a.project_type
     </sql>
 
-    <select id="getIndexProjects" resultMap="ProjectSourceResult">
-
+    <select id="getIndexProjects" resultMap="ProjectVOResult">
         SELECT
                 a.id,
                 a.title,
@@ -63,10 +115,90 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
                 a.is_vip_free,
                 a.member_id,
                 a.is_blog,
-                a.download_type
+                a.download_type,
+                m.id AS author_id,
+                m.username,
+                m.picture
         FROM
                 cms_project_source a
+                LEFT JOIN cms_member m on m.id = a.member_id
                         RIGHT JOIN  ( SELECT DISTINCT table_id FROM (SELECT table_id from cms_collect_info ORDER BY collect_time DESC limit 12) pro ) b on a.id = b.table_id
+    </select>
+
+    <select id="selectFrontDatas" parameterType="com.ruoyi.project.front.api.dto.ProjectsDTO" resultMap="ProjectVOResult">
+        SELECT
+                a.id,
+                a.title,
+                a.project_type,
+                a.main_pic,
+                a.project_lable,
+                a.runtime_environment,
+                a.project_skill,
+                a.project_content,
+                a.look_num,
+                a.download_integral,
+                a.downloads,
+                a.create_date,
+                a.is_check,
+                a.is_recommend,
+                a.audit_type,
+                a.is_sys,
+                a.remarks,
+                a.is_vip_free,
+                a.member_id,
+                a.is_blog,
+                a.download_type,
+                m.id AS author_id,
+                m.username,
+                m.picture
+        FROM
+                cms_project_source a
+        LEFT JOIN cms_member m on m.id = a.member_id
+        <where>
+            audit_type = '1'
+            <if test="title != null  and title != '' "> AND title like concat('%', #{title}, '%')</if>
+            <if test="projectType != null and  projectType !=''">
+                and ( project_type in (SELECT id from cms_project_type where parent_id = #{projectType}) OR project_type = #{projectType})
+            </if>
+            <if test="projectLable != null  and projectLable != '' "> and project_lable like concat('%', #{projectLable}, '%')</if>
+            <if test="isVipFree != null  and isVipFree != '' "> and is_vip_free = #{isVipFree}</if>
+            <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
+            <if test="isBlog != null  and isBlog != '' "> and is_blog = #{isBlog}</if>
+        </where>
+    </select>
+
+
+    <select id="getById" parameterType="java.lang.String" resultMap="projectDetail">
+        SELECT
+        a.id,
+        a.title,
+        a.project_type,
+        a.main_pic,
+        a.project_lable,
+        a.runtime_environment,
+        a.project_skill,
+        a.project_content,
+        a.fuction_content,
+        a.look_num,
+        a.download_integral,
+        a.downloads,
+        a.create_date,
+        a.is_check,
+        a.is_recommend,
+        a.audit_type,
+        a.is_sys,
+        a.remarks,
+        a.is_vip_free,
+        a.member_id,
+        a.is_blog,
+        a.download_type,
+        m.id AS author_id,
+        m.username,
+        m.picture
+        FROM
+        cms_project_source a
+        LEFT JOIN cms_member m on m.id = a.member_id
+        where a.id = #{id}
     </select>
 	
     <select id="selectProjectSourceList" parameterType="ProjectSource" resultMap="ProjectSourceResult">

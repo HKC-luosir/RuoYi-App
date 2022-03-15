@@ -7,8 +7,12 @@ import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.mapper.CommentMapper;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
+import com.ruoyi.project.cms.projectSource.mapper.ProjectSourceMapper;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
+import com.ruoyi.project.front.api.dto.ProjectDetailVO;
+import com.ruoyi.project.front.api.dto.ProjectVO;
+import com.ruoyi.project.front.api.dto.ProjectsDTO;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,12 +35,26 @@ public class ProjectSourceService{
 	IProjectTypeService projectTypeService;
 	@Autowired
 	CommentMapper commentMapper;
+	@Autowired
+	ProjectSourceMapper projectSourceMapper;
 
 	@Autowired
 	RedisUtil redisUtil;
 
 	/**
-	 * key
+	 * 分页获取数据
+	 * @param projectsDTO
+	 * @return
+	 */
+	public PageInfo<ProjectVO> getProjectSources(ProjectsDTO projectsDTO){
+		PageHelper.startPage(projectsDTO.getPageNum(), projectsDTO.getPageSize());
+		List<ProjectVO> selectProjectSourceList = projectSourceMapper.selectFrontDatas(projectsDTO);
+		PageInfo<ProjectVO> pageInfo = new PageInfo<>(selectProjectSourceList);
+		return pageInfo;
+	}
+
+	/**
+	 * PC端 标签使用
 	 * @param redisKey
 	 * @param pageSize
 	 * @param orderBy
@@ -62,6 +80,10 @@ public class ProjectSourceService{
 			redisUtil.set(key, JSON.toJSONString(reList), 60*60*2);
 		}
 		return reList;
+	}
+
+	public ProjectDetailVO getById(String id) {
+		return projectSourceMapper.getById(id);
 	}
 
 	public int getCountByAudit(){
@@ -123,14 +145,14 @@ public class ProjectSourceService{
 		return reList;
 	}
 
-	public List<ProjectSource> getIndexProjects(){
+	public List<ProjectVO> getIndexProjects(){
 		String key = RedisKeyUtil.PRO_PREFIX+"recommend_index";
 		//定义接收返回的数据集合
-		List<ProjectSource> reList = new ArrayList<ProjectSource>();
+		List<ProjectVO> reList = new ArrayList<ProjectVO>();
 		//先从缓存获取数据，缓存没有再从数据库获取数据
 		Object object = redisUtil.get(key);
 		if (object!=null) {
-			reList = JSON.parseArray(object.toString(), ProjectSource.class);
+			reList = JSON.parseArray(object.toString(), ProjectVO.class);
 		}else {
 			reList = projectSourceService.getIndexProjects();
 			//将数据缓存2小时

@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.projectSource.service;
 
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
+import com.ruoyi.project.front.api.dto.ProjectVO;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public interface IProjectSourceService
 	
 	public ProjectSource downloadPro(String id);
 
-	List<ProjectSource> getIndexProjects();
+	List<ProjectVO> getIndexProjects();
 	/**
      * 查询项目源码列表
      * 

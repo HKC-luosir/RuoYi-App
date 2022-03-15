@@ -1,5 +1,7 @@
 package com.ruoyi.project.front.api.dto;
 
+import io.swagger.annotations.ApiModelProperty;
+
 import java.util.Date;
 
 /**
@@ -10,50 +12,71 @@ import java.util.Date;
 public class ProjectVO {
 
     /** 系统编号 */
+    @ApiModelProperty(value = "文章ID")
     private String id;
     /** 标题 */
+    @ApiModelProperty(value = "文章标题")
     private String title;
     /** 归属类型ID */
+    @ApiModelProperty(value = "类目ID")
     private Long projectType;
 
     //归属类型名称
+    @ApiModelProperty(value = "归属类目名称")
     private String projectTypeName;
     /** 主图 */
+    @ApiModelProperty(value = "主图地址")
     private String mainPic;
     /** 项目标签 */
+    @ApiModelProperty(value = "项目标签")
     private String projectLable;
     /** 运行环境 */
+    @ApiModelProperty(value = "运行环境")
     private String runtimeEnvironment;
     /** 项目技术 */
+    @ApiModelProperty(value = "项目技术")
     private String projectSkill;
     /** 附件地址 */
+    @ApiModelProperty(value = "附件地址")
     private String fileUrl;
     /** 项目描述 */
+    @ApiModelProperty(value = "简介")
     private String projectContent;
     /** 短视频链接 */
+    @ApiModelProperty(value = "短视频URL")
     private String videoUrl;
     /** 浏览量 */
+    @ApiModelProperty(value = "浏览量")
     private Integer lookNum;
     /** 下载积分 */
+    @ApiModelProperty(value = "下载需要积分")
     private Integer downloadIntegral;
     /** 下载次数 */
+    @ApiModelProperty(value = "下载次数")
     private Integer downloads;
     /** 创建时间 */
+    @ApiModelProperty(value = "发布时间")
     private Date createDate;
     /** 是否验证 */
+    @ApiModelProperty(value = "是否验证")
     private String isCheck;
     /** 是否推荐 */
+    @ApiModelProperty(value = "是否推荐")
     private String isRecommend;
     /** 是否系统文章 */
+    @ApiModelProperty(value = "是否系统文章")
     private String isSys;
     /** 备注 */
+    @ApiModelProperty(value = "备注")
     private String remarks;
     /** //会员是否免费 */
+    @ApiModelProperty(value = "是否VIP免费资源")
     private String isVipFree;
-    /** 会员ID */
-    private String memberId;
     /** 是否博客文章 */
+    @ApiModelProperty(value = "是否博客文章")
     private String isBlog;
+    @ApiModelProperty(value = "作者信息")
+    private MemberVO author;
 
     public String getId() {
         return id;
@@ -215,19 +238,19 @@ public class ProjectVO {
         this.isVipFree = isVipFree;
     }
 
-    public String getMemberId() {
-        return memberId;
-    }
-
-    public void setMemberId(String memberId) {
-        this.memberId = memberId;
-    }
-
     public String getIsBlog() {
         return isBlog;
     }
 
     public void setIsBlog(String isBlog) {
         this.isBlog = isBlog;
+    }
+
+    public MemberVO getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(MemberVO author) {
+        this.author = author;
     }
 }

@@ -13,6 +13,7 @@ import com.ruoyi.project.cms.member.mapper.MemberMapper;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.mapper.PaChongMapper;
 import com.ruoyi.project.cms.projectSource.mapper.ProjectSourceMapper;
+import com.ruoyi.project.front.api.dto.ProjectVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -56,7 +57,7 @@ public class ProjectSourceServiceImpl implements IProjectSourceService {
     }
 
     @Override
-    public List<ProjectSource> getIndexProjects() {
+    public List<ProjectVO> getIndexProjects() {
         return projectSourceMapper.getIndexProjects();
     }
 
