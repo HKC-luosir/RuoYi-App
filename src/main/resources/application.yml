@@ -109,7 +109,7 @@ swagger:
     enableOpenApi: false
 
 knife4j:
-  enable=true:
+  enable：true
 
 # 代码生成
 gen: 
