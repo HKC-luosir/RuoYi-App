@@ -1,11 +1,18 @@
 package com.ruoyi.framework.web.exception;
 
 import javax.servlet.http.HttpServletRequest;
+
+import com.alibaba.fastjson.JSON;
+import com.ruoyi.project.front.api.controller.common.BaseRespone;
+import com.sun.org.apache.xalan.internal.xsltc.compiler.util.ErrorMsg;
 import org.apache.shiro.authz.AuthorizationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.validation.BindException;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.ModelAndView;
@@ -14,6 +21,9 @@ import com.ruoyi.common.exception.DemoModeException;
 import com.ruoyi.common.utils.ServletUtils;
 import com.ruoyi.common.utils.security.PermissionUtils;
 import com.ruoyi.framework.web.domain.AjaxResult;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 全局异常处理器
@@ -24,6 +34,7 @@ import com.ruoyi.framework.web.domain.AjaxResult;
 public class GlobalExceptionHandler
 {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private Object allError;
 
     /**
      * 权限校验失败 如果请求为ajax返回json，普通请求跳转页面
@@ -74,6 +85,20 @@ public class GlobalExceptionHandler
         return AjaxResult.error("服务器错误，请联系管理员");
     }
 
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public BaseRespone handleMethodArgumentNotValidException(MethodArgumentNotValidException e)
+    {
+        log.error(e.getMessage(), e);
+        BindingResult bindingResult = e.getBindingResult();
+        List allErrors = bindingResult.getAllErrors();
+        List<String> errorstr = new ArrayList<>();
+        allErrors.forEach(allError -> {
+            FieldError fieldError = (FieldError) allError;
+            errorstr.add(fieldError.getField() + "：" + fieldError.getDefaultMessage());
+        });
+        return new BaseRespone(500, "参数校验失败", errorstr);
+    }
     /**
      * 业务异常
      */

@@ -60,4 +60,8 @@ public class BaseRespone<T> {
     public BaseRespone<T> ERROR(){
         return new BaseRespone<T>(500,"服务异常！",null);
     }
+
+    public BaseRespone<T> EXPRESS(){
+        return new BaseRespone<T>(4001,"用户身份过期，请重新登录！",null);
+    }
 }
