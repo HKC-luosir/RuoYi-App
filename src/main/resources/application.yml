@@ -105,6 +105,11 @@ xss:
 swagger:
   # 是否开启swagger
   enabled: true
+  setting:
+    enableOpenApi: false
+
+knife4j:
+  enable=true:
 
 # 代码生成
 gen: 
