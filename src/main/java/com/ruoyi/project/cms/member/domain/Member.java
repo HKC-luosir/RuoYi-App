@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.member.domain;
 
 import com.ruoyi.framework.web.domain.BaseEntity;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
@@ -17,49 +18,71 @@ public class Member extends BaseEntity
 	private static final long serialVersionUID = 1L;
 	
 	/** 编号 */
+	@ApiModelProperty(value = "会员ID")
 	private String id;
 	/** 邮箱 */
+	@ApiModelProperty(value = "注册邮箱")
 	private String email;
 	/** 昵称 */
+	@ApiModelProperty(value = "会员名称")
 	private String username;
 	/** 密码 */
+	@ApiModelProperty(value = "会员密码")
 	private String password;
 	/** 联系电话 */
+	@ApiModelProperty(value = "联系电话")
 	private String tel;
 	/** 性别 */
+	@ApiModelProperty(value = "性别")
 	private String sex;
 	/** 头像 */
+	@ApiModelProperty(value = "头像")
 	private String picture;
 	/** 生日 */
+	@ApiModelProperty(value = "生日")
 	private Date birthday;
 	/** 积分 */
+	@ApiModelProperty(value = "积分")
 	private Integer sources;
 	/** 个性签名 */
+	@ApiModelProperty(value = "个性签名")
 	private String signature;
 	/** 注册时间 */
+	@ApiModelProperty(value = "注册时间")
 	private Date regitTime;
 	/** 活跃度 */
+	@ApiModelProperty(value = "活跃度")
 	private Integer activeValue;
 	/** 活跃等级 */
+	@ApiModelProperty(value = "活跃等级")
 	private String activeGrade;
 	/** 会员级别 */
+	@ApiModelProperty(value = "会员级别")
 	private String grade;
 	/** 会员过期时间 */
+	@ApiModelProperty(value = "会员过期时间")
 	private Date arriveTime;
 	/** 账号状态 */
+	@ApiModelProperty(value = "账号状态")
 	private String status;
 	/** 激活码 */
+	@ApiModelProperty(value = "邀请码")
 	private String actCode;
 	/**  */
+	@ApiModelProperty(value = "最近登录时间")
 	private Date laterLoginTime;
 
+	@ApiModelProperty(value = "剩余免费下载次数")
 	private Integer freeDowns;
 
+	@ApiModelProperty(value = "是否绑定机器码")
 	private String isBindCpu; // 是否绑定机器
 
+	@ApiModelProperty(value = "绑定的机器码")
 	private String cpuNo; //绑定的机器码
 
-	private String accept; //生成的授权码
+	@ApiModelProperty(value = "生成的授权码")
+	private String accept; //
 
 	public void setId(String id) 
 	{
