@@ -6,7 +6,11 @@ import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
+import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
+import com.ruoyi.project.cms.downloadRecords.service.IDownloadRecordsService;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
+import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.AuthAppServiceImpl;
@@ -35,6 +39,12 @@ public class AuthAppController {
 
     @Autowired
     private ICollectInfoService collectInfoService;
+
+    @Autowired
+    private IMemberSorcesChangeService memberSorcesChangeService;
+
+    @Autowired
+    private IDownloadRecordsService downloadRecordsService;
 
     @PostMapping("login")
     @ApiOperation(value = "用户登录")
@@ -69,6 +79,32 @@ public class AuthAppController {
         List<CollectInfo> collectInfos = collectInfoService.selectCollectInfoList(collectInfo);
         PageInfo<CollectInfo> pageInfo = new PageInfo<>(collectInfos);
         PageResponseVO<FootMarkVO> pageResponseVO = new PageResponseVO<>();
+        BeanUtils.copyProperties(pageInfo, pageResponseVO);
+        return new BaseRespone().SUCCESS(pageResponseVO);
+    }
+
+    @PostMapping("myScoreRecord")
+    @ApiOperation(value = "我的积分明细")
+    public BaseRespone<PageResponseVO<MemberSorcesChange>> myScoreRecord(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
+        MemberSorcesChange queryMemberScore = new MemberSorcesChange();
+        queryMemberScore.setMemberId(CurrentMemberUtil.currentMember(accessToken).getId());
+        PageHelper.startPage(queryDTO.getPageNum(), queryDTO.getPageSize(), "change_time desc");
+        List<MemberSorcesChange> memberSorcesChanges = memberSorcesChangeService.selectMemberSorcesChangeList(queryMemberScore);
+        PageInfo<MemberSorcesChange> pageInfo = new PageInfo<>(memberSorcesChanges);
+        PageResponseVO<MemberSorcesChange> pageResponseVO = new PageResponseVO<>();
+        BeanUtils.copyProperties(pageInfo, pageResponseVO);
+        return new BaseRespone().SUCCESS(pageResponseVO);
+    }
+
+    @PostMapping("myDownload")
+    @ApiOperation(value = "我的下载")
+    public BaseRespone<PageResponseVO<DownloadRecords>> myDownload(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
+        DownloadRecords downloadRecords = new DownloadRecords();
+        downloadRecords.setMemberId(CurrentMemberUtil.currentMember(accessToken).getId());
+        PageHelper.startPage(queryDTO.getPageNum(), queryDTO.getPageSize(), "down_time desc");
+        List<DownloadRecords> downloadRecordsList = downloadRecordsService.selectDownloadRecordsList(downloadRecords);
+        PageInfo<DownloadRecords> pageInfo = new PageInfo<>(downloadRecordsList);
+        PageResponseVO<DownloadRecords> pageResponseVO = new PageResponseVO<>();
         BeanUtils.copyProperties(pageInfo, pageResponseVO);
         return new BaseRespone().SUCCESS(pageResponseVO);
     }
