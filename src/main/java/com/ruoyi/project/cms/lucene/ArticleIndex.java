@@ -93,6 +93,11 @@ public class ArticleIndex {
                 doc.add(new TextField("name",projectSource.getTitle(),Field.Store.YES));
                 doc.add(new StringField("publishDate", DateUtils.parseDateToStr("yyyy-MM-dd",new Date()),Field.Store.YES));
                 doc.add(new TextField("content",projectSource.getFuctionContent(),Field.Store.YES));
+                if (StringUtils.isNotEmpty(projectSource.getProjectLable())) {
+                    doc.add(new StringField("projectLable", projectSource.getProjectLable(), Field.Store.YES));
+                }
+                doc.add(new StringField("isCheck",projectSource.getIsCheck(), Field.Store.YES));
+                doc.add(new StringField("isRecommend",projectSource.getIsRecommend(), Field.Store.YES));
                 writer.addDocument(doc);
             }
             logger.info("create all article index success");
@@ -123,6 +128,11 @@ public class ArticleIndex {
             doc.add(new TextField("name",projectSource.getTitle(),Field.Store.YES));
             doc.add(new StringField("publishDate", DateUtils.parseDateToStr( "yyyy-MM-dd",new Date()),Field.Store.YES));
             doc.add(new TextField("content",projectSource.getFuctionContent(),Field.Store.YES));
+            if (StringUtils.isNotEmpty(projectSource.getProjectLable())) {
+                doc.add(new StringField("projectLable", projectSource.getProjectLable(), Field.Store.YES));
+            }
+            doc.add(new StringField("isCheck",projectSource.getIsCheck(), Field.Store.YES));
+            doc.add(new StringField("isRecommend",projectSource.getIsRecommend(), Field.Store.YES));
             writer.updateDocument(new Term("id", String.valueOf(projectSource.getId())), doc);
         }catch(Exception e){
             logger.error("update all article index error :",e);
@@ -223,6 +233,9 @@ public class ArticleIndex {
             ProjectSource article=new ProjectSource();
             article.setId(doc.get("id"));
             article.setCreateDate(DateUtils.parseDate(doc.get("publishDate")));
+            article.setProjectLable(doc.get("projectLable"));
+            article.setIsRecommend(doc.get("isRecommend"));
+            article.setIsCheck(doc.get("isCheck"));
             String name=doc.get("name");
             String content= HtmlStrUtil.stripHtml(doc.get("content"));
             if(name!=null){
