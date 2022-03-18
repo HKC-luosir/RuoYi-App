@@ -1,11 +1,16 @@
 package com.ruoyi.project.front.api.controller;
 
+import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
+import com.ruoyi.common.utils.EmailUtil;
+import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
+import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
@@ -14,15 +19,19 @@ import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
+import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
+import com.ruoyi.project.system.config.service.IConfigService;
 import io.swagger.annotations.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import javax.servlet.http.HttpServletRequest;
+import javax.validation.Valid;
+import java.util.*;
 
 /**
  * @author 86150
@@ -32,6 +41,8 @@ import java.util.Objects;
 @CrossOrigin
 @RequestMapping("/api/index")
 public class ApiController {
+
+    Logger logger = LoggerFactory.getLogger(ApiController.class);
 
     @Autowired
     IAdHrefService adHrefService;
@@ -45,6 +56,10 @@ public class ApiController {
     ArticleIndex articleIndex;
     @Autowired
     RedisUtil redisUtil;
+    @Autowired
+    IConfigService configService;
+    @Autowired
+    IMemberService memberService;
 
     @GetMapping("/ads/{type}")
     @ApiOperation(value = "获取AD数据")
@@ -140,5 +155,71 @@ public class ApiController {
         }
     }
 
+    @PostMapping("/sendCode")
+    @ApiImplicitParam(name = "email", value = "邮箱地址")
+    @ApiOperation("发送验证码")
+    public BaseRespone<CheckCodeVO> sendCode(String email) {
+        try {
+            //生成4位随机验证码
+            String randomCode = IdGenUtil.getRandomCode(4);
+            //发送验证码到绑定的邮箱
+            String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+            String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
+            boolean sendResult = new EmailUtil(siteQQEmail,siteQQEmailPass).sendRegitCode(randomCode, email);// 将验证码保存到redis中 120秒有效
+            redisUtil.hset("email_code_cache", email, randomCode, 300);
+            if (sendResult){
+                CheckCodeVO checkCodeVO = new CheckCodeVO();
+                checkCodeVO.setCodeKey(email);
+                checkCodeVO.setCodeValue(randomCode);
+                return new BaseRespone().SUCCESS(checkCodeVO);
+            }else{
+                return new BaseRespone(4003, "发送邮件失败，请确保输入的是合法且可用的邮箱地址。", "");
+            }
+
+        } catch (Exception e) {
+            logger.error("服务异常：邮件发送失败", e);
+            return new BaseRespone().ERROR();
+
+        }
+    }
+
+
+    @ApiOperation(value = "用户注册")
+    @PostMapping(value = "register")
+    public BaseRespone<String> register(@Valid @RequestBody RegitDTO regitDTO){
+        try {
+            Object emailCodeCahe = redisUtil.hget("email_code_cache", regitDTO.getCheckCodeVO().getCodeKey());
+            if (emailCodeCahe!=null){
+                if (regitDTO.getCheckCodeVO().getCodeValue().equals(emailCodeCahe.toString())){
+                    Member checkMember = memberService.selectMemberByEamil(regitDTO.getEamil());
+                    if (Objects.nonNull(checkMember)){
+                        return new BaseRespone(4004, "注册失败，该邮箱已经注册过！", "");
+                    }else {
+                        //验证码验证通过
+                        Member member = new Member();
+                        member.setId(IdGenUtil.getRandomNumr());
+                        member.setEmail(regitDTO.getEamil());
+                        member.setPicture("/front/images/header/header01.jpg");//设置默认头像
+                        member.setUsername(regitDTO.getUsername());
+                        member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
+                        member.setSources(0);
+                        member.setRegitTime(new Date());
+                        member.setStatus("1");
+                        member.setActiveGrade("L0");
+                        member.setGrade("0");
+                        memberService.insertMember(member);
+                        redisUtil.hdel("email_code_cache", regitDTO.getEamil());
+                        return new BaseRespone().SUCCESS("注册成功！");
+                    }
+                } else {
+                    return new BaseRespone(4005, "验证码不匹配！注册失败！", "");
+                }
+            }else {
+                return new BaseRespone(4005, "验证码无效或已过期，请重新获取验证码！", "");
+            }
+        } catch (Exception e) {
+            return new BaseRespone().ERROR();
+        }
+    }
 
 }
