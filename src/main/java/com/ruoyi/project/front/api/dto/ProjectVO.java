@@ -1,8 +1,11 @@
 package com.ruoyi.project.front.api.dto;
 
+import com.ruoyi.common.utils.StringUtils;
 import io.swagger.annotations.ApiModelProperty;
 
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 文章视图
@@ -30,6 +33,8 @@ public class ProjectVO {
     /** 项目标签 */
     @ApiModelProperty(value = "项目标签")
     private String projectLable;
+    @ApiModelProperty(value = "项目标签，数组形式")
+    private List<String> lebelArray;
     /** 运行环境 */
     @ApiModelProperty(value = "运行环境")
     private String runtimeEnvironment;
@@ -77,6 +82,8 @@ public class ProjectVO {
     private String isBlog;
     @ApiModelProperty(value = "作者信息")
     private MemberVO author;
+    @ApiModelProperty(value = "文章所有的图片链接")
+    private List<String> urls;
 
     public String getId() {
         return id;
@@ -124,6 +131,13 @@ public class ProjectVO {
 
     public void setProjectLable(String projectLable) {
         this.projectLable = projectLable;
+        if (StringUtils.isNotBlank(projectLable)) {
+            this.lebelArray = Arrays.asList(projectLable.split(","));
+        }
+    }
+
+    public List<String> getLebelArray() {
+        return lebelArray;
     }
 
     public String getRuntimeEnvironment() {
@@ -252,5 +266,13 @@ public class ProjectVO {
 
     public void setAuthor(MemberVO author) {
         this.author = author;
+    }
+
+    public List<String> getUrls() {
+        return urls;
+    }
+
+    public void setUrls(List<String> urls) {
+        this.urls = urls;
     }
 }
