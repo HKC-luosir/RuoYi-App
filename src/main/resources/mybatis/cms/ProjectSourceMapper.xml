@@ -79,6 +79,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remarks"    column="remarks"    />
         <result property="isVipFree" column="is_vip_free"/>
         <result property="isBlog" column="is_blog"/>
+        <result property="videoUrl" column="video_url" />
         <association property="author" javaType="com.ruoyi.project.front.api.dto.MemberVO">
             <result property="memberId" column="author_id"/>
             <result property="memberName" column="username"/>
@@ -192,6 +193,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         a.member_id,
         a.is_blog,
         a.download_type,
+        a.video_url,
         m.id AS author_id,
         m.username,
         m.picture
