@@ -1,10 +1,13 @@
 package com.ruoyi.project.cms.projectSource.domain;
 
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.framework.web.domain.BaseEntity;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 项目源码表 cms_project_source
@@ -27,6 +30,7 @@ public class ProjectSource extends BaseEntity
 	private String mainPic;
 	/** 项目标签 */
 	private String projectLable;
+	private List<String> lebelArray;
 	/** 运行环境 */
 	private String runtimeEnvironment;
 	/** 项目技术 */
@@ -116,13 +120,21 @@ public class ProjectSource extends BaseEntity
 	public void setProjectLable(String projectLable) 
 	{
 		this.projectLable = projectLable;
+		if (StringUtils.isNotBlank(projectLable)) {
+			this.lebelArray = Arrays.asList(projectLable.split(","));
+		}
 	}
 
 	public String getProjectLable() 
 	{
 		return projectLable;
 	}
-	public void setRuntimeEnvironment(String runtimeEnvironment) 
+
+	public List<String> getLebelArray() {
+		return lebelArray;
+	}
+
+	public void setRuntimeEnvironment(String runtimeEnvironment)
 	{
 		this.runtimeEnvironment = runtimeEnvironment;
 	}
