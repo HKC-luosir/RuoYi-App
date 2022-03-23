@@ -25,8 +25,8 @@ public class RegitDTO {
     @NotBlank(message = "密码必填")
     @Size(min = 6, max = 12)
     private String password;
-    @ApiModelProperty(value = "验证码信息")
-    private CheckCodeVO checkCodeVO;
+    @ApiModelProperty(value = "邮箱验证码信息")
+    private CheckCodeVO emailCodeInfo;
 
     public String getEamil() {
         return eamil;
@@ -52,11 +52,11 @@ public class RegitDTO {
         this.password = password;
     }
 
-    public CheckCodeVO getCheckCodeVO() {
-        return checkCodeVO;
+    public CheckCodeVO getEmailCodeInfo() {
+        return emailCodeInfo;
     }
 
-    public void setCheckCodeVO(CheckCodeVO checkCodeVO) {
-        this.checkCodeVO = checkCodeVO;
+    public void setEmailCodeInfo(CheckCodeVO emailCodeInfo) {
+        this.emailCodeInfo = emailCodeInfo;
     }
 }

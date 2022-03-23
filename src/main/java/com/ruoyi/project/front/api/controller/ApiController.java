@@ -170,7 +170,6 @@ public class ApiController {
             if (sendResult){
                 CheckCodeVO checkCodeVO = new CheckCodeVO();
                 checkCodeVO.setCodeKey(email);
-                checkCodeVO.setCodeValue(randomCode);
                 return new BaseRespone().SUCCESS(checkCodeVO);
             }else{
                 return new BaseRespone(4003, "发送邮件失败，请确保输入的是合法且可用的邮箱地址。", "");
@@ -188,9 +187,9 @@ public class ApiController {
     @PostMapping(value = "register")
     public BaseRespone<String> register(@Valid @RequestBody RegitDTO regitDTO){
         try {
-            Object emailCodeCahe = redisUtil.hget("email_code_cache", regitDTO.getCheckCodeVO().getCodeKey());
+            Object emailCodeCahe = redisUtil.hget("email_code_cache", regitDTO.getEmailCodeInfo().getCodeKey());
             if (emailCodeCahe!=null){
-                if (regitDTO.getCheckCodeVO().getCodeValue().equals(emailCodeCahe.toString())){
+                if (regitDTO.getEmailCodeInfo().getCodeValue().equals(emailCodeCahe.toString())){
                     Member checkMember = memberService.selectMemberByEamil(regitDTO.getEamil());
                     if (Objects.nonNull(checkMember)){
                         return new BaseRespone(4004, "注册失败，该邮箱已经注册过！", "");
