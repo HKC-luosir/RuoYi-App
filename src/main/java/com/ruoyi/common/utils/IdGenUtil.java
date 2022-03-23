@@ -1,5 +1,6 @@
 package com.ruoyi.common.utils;
 
+import cn.hutool.core.util.IdUtil;
 import com.ruoyi.project.monitor.server.domain.Sys;
 
 import java.util.Date;
@@ -12,6 +13,10 @@ import java.util.UUID;
  *
  */
 public class IdGenUtil {
+
+	public static String snowflakeId() {
+		return IdUtil.getSnowflake(1,10).nextIdStr();
+	}
 
 	/**
 	 * 获取UUID

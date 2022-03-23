@@ -1,19 +1,11 @@
 package com.ruoyi.project.front.aspectj;
 
-import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.ServletUtils;
-import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.common.utils.security.ShiroUtils;
-import com.ruoyi.framework.aspectj.lang.annotation.Log;
-import com.ruoyi.framework.aspectj.lang.enums.BusinessStatus;
-import com.ruoyi.framework.manager.AsyncManager;
-import com.ruoyi.framework.manager.factory.AsyncFactory;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
-import com.ruoyi.project.monitor.operlog.domain.OperLog;
-import com.ruoyi.project.system.user.domain.User;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -81,8 +73,7 @@ public class WebCountAspect {
         } catch (Exception exp) {
             // 记录本地异常日志
             log.error("==前置通知异常==");
-            log.error("异常信息:{}", exp.getMessage());
-            exp.printStackTrace();
+            log.error("异常信息:{}", exp);
         }
     }
 

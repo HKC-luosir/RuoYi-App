@@ -1,6 +1,9 @@
 package com.ruoyi.project.front.utils;
 
+import com.alibaba.fastjson.JSON;
+import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.front.api.dto.MemberInfoVO;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -16,5 +19,14 @@ public class MemberUtils {
 			return (Member)attribute;
 		}
 		return null;
+	}
+
+	/**
+	 * 根据token获取当前用户
+	 * @param accessToken
+	 * @return
+	 */
+	public static MemberInfoVO currentMember(String accessToken) {
+		return JSON.parseObject(JwtUtil.parseToken(accessToken).getSubject(), MemberInfoVO.class);
 	}
 }

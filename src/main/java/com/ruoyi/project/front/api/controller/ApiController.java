@@ -19,6 +19,7 @@ import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
+import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import com.ruoyi.project.system.config.service.IConfigService;
@@ -101,9 +102,10 @@ public class ApiController {
     @ApiOperation(value = "文章详情")
     @GetMapping("/project/detail/{id}")
     @ApiOperationSupport(order = 30)
-    public BaseRespone<ProjectDetailVO> getProjects(@PathVariable("id") String id){
+    @WebCount
+    public BaseRespone<ProjectDetailVO> getProjects(@RequestHeader(value = "accessToken") String accessToken, @PathVariable("id") String id){
         try {
-            return new BaseRespone<>(projectSourceService.getById(id));
+            return new BaseRespone<>(projectSourceService.getById(id, accessToken));
         } catch (Exception e) {
             return new BaseRespone().ERROR();
         }

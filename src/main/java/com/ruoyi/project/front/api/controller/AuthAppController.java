@@ -19,7 +19,6 @@ import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.AuthAppServiceImpl;
-import com.ruoyi.project.front.api.utils.CurrentMemberUtil;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.base.BaseRsponse;
 import com.ruoyi.project.front.service.DownloadDoService;
@@ -90,7 +89,7 @@ public class AuthAppController {
     public BaseRespone<PageResponseVO<FootMarkVO>> myCollect(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO<FootMarkQueryDTO> query) {
         CollectInfo collectInfo = new CollectInfo();
         collectInfo.setType(query.getQueryParam().getType());
-        collectInfo.setMemberId(CurrentMemberUtil.currentMember(accessToken).getId());
+        collectInfo.setMemberId(MemberUtils.currentMember(accessToken).getId());
         PageHelper.startPage(query.getPageNum(), query.getPageSize(), "collect_time desc");
         List<CollectInfo> collectInfos = collectInfoService.selectCollectInfoList(collectInfo);
         PageInfo<CollectInfo> pageInfo = new PageInfo<>(collectInfos);
@@ -103,7 +102,7 @@ public class AuthAppController {
     @ApiOperation(value = "我的积分明细")
     public BaseRespone<PageResponseVO<MemberSorcesChange>> myScoreRecord(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
         MemberSorcesChange queryMemberScore = new MemberSorcesChange();
-        queryMemberScore.setMemberId(CurrentMemberUtil.currentMember(accessToken).getId());
+        queryMemberScore.setMemberId(MemberUtils.currentMember(accessToken).getId());
         PageHelper.startPage(queryDTO.getPageNum(), queryDTO.getPageSize(), "change_time desc");
         List<MemberSorcesChange> memberSorcesChanges = memberSorcesChangeService.selectMemberSorcesChangeList(queryMemberScore);
         PageInfo<MemberSorcesChange> pageInfo = new PageInfo<>(memberSorcesChanges);
@@ -116,7 +115,7 @@ public class AuthAppController {
     @ApiOperation(value = "我的下载")
     public BaseRespone<PageResponseVO<DownloadRecords>> myDownload(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
         DownloadRecords downloadRecords = new DownloadRecords();
-        downloadRecords.setMemberId(CurrentMemberUtil.currentMember(accessToken).getId());
+        downloadRecords.setMemberId(MemberUtils.currentMember(accessToken).getId());
         PageHelper.startPage(queryDTO.getPageNum(), queryDTO.getPageSize(), "down_time desc");
         List<DownloadRecords> downloadRecordsList = downloadRecordsService.selectDownloadRecordsList(downloadRecords);
         PageInfo<DownloadRecords> pageInfo = new PageInfo<>(downloadRecordsList);
@@ -128,7 +127,7 @@ public class AuthAppController {
     @PostMapping("/saveCollect")
     @ApiOperation(value = "收藏")
     public BaseRespone<String> saveCollect(@RequestHeader(value = "accessToken") String accessToken, @RequestBody FootMarkVO footMarkVO) {
-        MemberInfoVO memberInfoVO = CurrentMemberUtil.currentMember(accessToken);
+        MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         if (memberInfoVO!=null) {
             CollectInfo collectInfo = new CollectInfo();
             BeanUtils.copyProperties(footMarkVO, collectInfo);

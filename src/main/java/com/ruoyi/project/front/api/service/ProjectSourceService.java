@@ -3,6 +3,7 @@ package com.ruoyi.project.front.api.service;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.mapper.CommentMapper;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
@@ -10,16 +11,19 @@ import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.mapper.ProjectSourceMapper;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
+import com.ruoyi.project.front.api.dto.MemberInfoVO;
 import com.ruoyi.project.front.api.dto.ProjectDetailVO;
 import com.ruoyi.project.front.api.dto.ProjectVO;
 import com.ruoyi.project.front.api.dto.ProjectsDTO;
 import com.ruoyi.project.front.utils.CacheUtil;
+import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 项目源码 服务层
@@ -86,10 +90,16 @@ public class ProjectSourceService{
 		return reList;
 	}
 
-	public ProjectDetailVO getById(String id) {
-		ProjectDetailVO byId = projectSourceMapper.getById(id);
-		byId.setLookNum(cacheUtil.cacheLooks(id));
-		return byId;
+	public ProjectDetailVO getById(String id, String accessToken) {
+		ProjectDetailVO projectDetailVO = projectSourceMapper.getById(id);
+		projectDetailVO.setLookNum(cacheUtil.cacheLooks(id));
+		if (StringUtils.isNotBlank(accessToken)) {
+			MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
+			if (Objects.nonNull(memberInfoVO)) {
+				cacheUtil.cacheLooks(projectDetailVO.getId(), projectDetailVO.getTitle(), memberInfoVO.getId());
+			}
+		}
+		return projectDetailVO;
 	}
 
 	public int getCountByAudit(){

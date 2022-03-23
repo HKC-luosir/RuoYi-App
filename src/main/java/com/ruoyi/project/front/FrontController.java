@@ -140,26 +140,7 @@ public class FrontController {
         // 记录浏览记录
         Member member = MemberUtils.currentMember(request);
         if (member != null) {
-            ProjectSource finalProjectSource = projectSource;
-            threadPoolTaskExecutor.execute(() -> {
-                CollectInfo collectInfo = new CollectInfo();
-                collectInfo.setMemberId(member.getId());
-                collectInfo.setTableId(finalProjectSource.getId());
-                collectInfo.setType("1");
-                List<CollectInfo> collectInfos = collectInfoService.selectCollectInfoList(collectInfo);
-                collectInfo.setTableName("cms_project_source");
-                collectInfo.setTableTitle(finalProjectSource.getTitle());
-                if (collectInfos != null && collectInfos.size() > 0) {
-                    CollectInfo collectInfo1 = collectInfos.get(0);
-                    collectInfo.setId(collectInfo1.getId());
-                    collectInfo.setCollectTime(new Date());
-                    collectInfoService.updateCollectInfo(collectInfo);
-                } else {
-                    collectInfo.setCollectTime(new Date());
-                    collectInfo.setId(IdGenUtil.UUID());
-                    collectInfoService.insertCollectInfo(collectInfo);
-                }
-            });
+            cacheUtil.cacheLooks(projectSource.getId(), projectSource.getTitle(), member.getId());
         }
 
         return prefix + "/detail";
