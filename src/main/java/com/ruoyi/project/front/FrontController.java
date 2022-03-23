@@ -20,6 +20,7 @@ import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.service.DownloadDoService;
+import com.ruoyi.project.front.utils.CacheUtil;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.Patterns;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
@@ -66,6 +67,8 @@ public class FrontController {
     ThreadPoolTaskExecutor threadPoolTaskExecutor;
     @Autowired
     ICollectInfoService collectInfoService;
+    @Autowired
+    CacheUtil cacheUtil;
 
     /**
      * 跳转到项目主页
@@ -131,15 +134,7 @@ public class FrontController {
             return "redirect:/f/projects/search.html";
         }
         //缓存浏览量
-        Integer lookNums = 0;
-        Object hget = redisUtil.hget("lookNum:projects", projectSource.getId());
-        if (hget != null) {
-            lookNums = Integer.parseInt(hget.toString());
-        } else {
-            lookNums = projectSource.getLookNum();
-        }
-        redisUtil.hset("lookNum:projects", projectSource.getId(), lookNums + 1);
-        projectSource.setLookNum(lookNums + 1);
+        projectSource.setLookNum(cacheUtil.cacheLooks(projectSource.getId()));
         //响应数据到前台显示
         model.addAttribute("projectSource", projectSource);
         // 记录浏览记录

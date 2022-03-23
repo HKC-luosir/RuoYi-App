@@ -13,6 +13,7 @@ import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import com.ruoyi.project.front.api.dto.ProjectDetailVO;
 import com.ruoyi.project.front.api.dto.ProjectVO;
 import com.ruoyi.project.front.api.dto.ProjectsDTO;
+import com.ruoyi.project.front.utils.CacheUtil;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -40,6 +41,9 @@ public class ProjectSourceService{
 
 	@Autowired
 	RedisUtil redisUtil;
+
+	@Autowired
+	CacheUtil cacheUtil;
 
 	/**
 	 * 分页获取数据
@@ -83,7 +87,9 @@ public class ProjectSourceService{
 	}
 
 	public ProjectDetailVO getById(String id) {
-		return projectSourceMapper.getById(id);
+		ProjectDetailVO byId = projectSourceMapper.getById(id);
+		byId.setLookNum(cacheUtil.cacheLooks(id));
+		return byId;
 	}
 
 	public int getCountByAudit(){

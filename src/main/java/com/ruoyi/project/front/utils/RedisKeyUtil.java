@@ -17,6 +17,9 @@ public class RedisKeyUtil {
 
     public static final int CACHE_TIME = 60*60*24*7;
 
+    /** 文章浏览量缓存key前缀 */
+    public static final String LOOK_PREFIX = "lookNum:projects";
+
     public static String getCurDayKey(){
         return PREFIX+":"+ DateUtils.dateTime();
     }
