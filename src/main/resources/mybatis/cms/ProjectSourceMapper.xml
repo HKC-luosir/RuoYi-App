@@ -31,6 +31,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="isBlog" column="is_blog"/>
         <result property="projectTypeName" column="type_name"/>
         <result property="downloadType" column="download_type"/>
+        <result property="pubClient" column="pub_client"/>
+        <result property="pubType" column="pub_type"/>
     </resultMap>
 
     <resultMap type="com.ruoyi.project.front.api.dto.ProjectVO" id="ProjectVOResult">
@@ -235,6 +237,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
              <if test="isVipFree != null  and isVipFree != '' "> and is_vip_free = #{isVipFree}</if>
             <if test="memberId != null  and memberId != '' "> and member_id = #{memberId}</if>
             <if test="isBlog != null  and isBlog != '' "> and is_blog = #{isBlog}</if>
+            <if test="queryClient != null">
+                and pub_client in
+                <foreach collection="queryClient" item="pubClient" index="index" open="(" close=")" separator=",">
+                    #{pubClient}
+                </foreach>
+             </if>
          </where>
          order by create_date desc
     </select>
@@ -247,7 +255,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="downloadPro" parameterType="String" resultMap="ProjectSourceResult">
         select a.id, a.title, a.main_pic, a.project_lable, a.runtime_environment, a.project_skill, a.sky_drive_path, a.file_url,
         a.project_content, a.fuction_content, a.video_url, a.look_num, a.download_integral, a.downloads, a.create_date, a.is_check,
-        a.is_recommend, a.audit_type, a.is_sys, a.remarks, a.is_vip_free,a.member_id,a.is_blog,a.download_type,b.name type_name from cms_project_source a
+        a.is_recommend, a.audit_type, a.is_sys, a.remarks, a.is_vip_free,a.member_id,a.is_blog,a.download_type, a.pub_client, a.pub_type, b.name type_name from cms_project_source a
         left join cms_project_type b on b.id = a.project_type
         where a.id = #{id}
     </select>
@@ -295,6 +303,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="memberId != null  and memberId != '' ">member_id,</if>
             <if test="isBlog != null  and isBlog != '' ">is_blog,</if>
             <if test="downloadType !=null  and downloadType != ''">download_type,</if>
+            <if test="pubClient !=null  and pubClient != ''">pub_client,</if>
+            <if test="pubType !=null  and pubType != ''">pub_type,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
 			<if test="id != null  and id != ''  ">#{id},</if>
@@ -322,6 +332,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="memberId != null  and memberId != '' ">#{memberId},</if>
             <if test="isBlog != null  and isBlog != '' ">#{isBlog},</if>
             <if test="downloadType !=null  and downloadType != ''">#{downloadType},</if>
+            <if test="pubClient !=null  and pubClient != ''">#{pubClient},</if>
+            <if test="pubType !=null  and pubType != ''">#{pubType},</if>
          </trim>
     </insert>
 	 
@@ -352,6 +364,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="memberId != null  and memberId != '' ">member_id = #{memberId},</if>
             <if test="isBlog != null  and isBlog != '' ">is_blog = #{isBlog},</if>
             <if test="downloadType !=null  and downloadType != ''">download_type = #{downloadType},</if>
+            <if test="pubClient !=null  and pubClient != ''">pub_client = #{pubClient},</if>
+            <if test="pubType !=null  and pubType != ''">pub_type = #{pubType},</if>
         </trim>
         where id = #{id}
     </update>

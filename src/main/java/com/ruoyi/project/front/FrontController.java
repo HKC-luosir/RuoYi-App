@@ -94,6 +94,8 @@ public class FrontController {
             pageSize = 8;
         // 查出所有的项目数据
         PageHelper.startPage(pageNum, pageSize,"create_date desc");
+        // 只查询PC端的
+        // poProjectSource.setQueryClient(Arrays.asList("1"));
         List<ProjectSource> projectSourceList = projectSourceService.selectProjectSourceList(poProjectSource);
         PageInfo<ProjectSource> page = new PageInfo<ProjectSource>(projectSourceList);
         model.addAttribute("page", page);
