@@ -74,6 +74,16 @@ public class ProjectSource extends BaseEntity
 	/** 下载方式 */
 	private String downloadType;
 
+	/**
+	 * 发布客户端 PC, H5, APP, WX,
+	 */
+	private String pubClient;
+
+	/**
+	 * 发布类型 1 图文， 2 视频
+	 */
+	private String pubType;
+
 	public void setId(String id) 
 	{
 		this.id = id;
@@ -344,5 +354,34 @@ public class ProjectSource extends BaseEntity
 
 	public void setDownloadType(String downloadType) {
 		this.downloadType = downloadType;
+	}
+
+	public String getPubClient() {
+		return pubClient;
+	}
+
+	public void setPubClient(String pubClient) {
+		this.pubClient = pubClient;
+	}
+
+	public String getPubType() {
+		return pubType;
+	}
+
+	public void setPubType(String pubType) {
+		this.pubType = pubType;
+	}
+
+	/**
+	 * 查询平台列表
+	 */
+	private List<String> queryClient;
+
+	public List<String> getQueryClient() {
+		return queryClient;
+	}
+
+	public void setQueryClient(List<String> queryClient) {
+		this.queryClient = queryClient;
 	}
 }

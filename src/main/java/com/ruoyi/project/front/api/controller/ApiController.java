@@ -4,10 +4,13 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
+import com.ruoyi.common.utils.AliyunOssUtil;
 import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.app.domain.AppInfo;
+import com.ruoyi.project.cms.app.service.IAppInfoService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
@@ -15,6 +18,8 @@ import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
+import com.ruoyi.project.cms.resources.domain.FileResources;
+import com.ruoyi.project.cms.resources.service.IFileResourcesService;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.*;
@@ -61,6 +66,11 @@ public class ApiController {
     IConfigService configService;
     @Autowired
     IMemberService memberService;
+    @Autowired
+    IAppInfoService appInfoService;
+
+    @Autowired
+    IFileResourcesService fileResourcesService;
 
     @GetMapping("/ads/{type}")
     @ApiOperation(value = "获取AD数据")
@@ -221,6 +231,32 @@ public class ApiController {
         } catch (Exception e) {
             return new BaseRespone().ERROR();
         }
+    }
+
+    @ApiOperation(value = "获取App当前版本之后的最新版本")
+    @PostMapping(value = "appVersion")
+    public BaseRespone<AppUpdateVO> appVersion(@RequestBody AppUpdateDTO appUpdateDTO) {
+        AppInfo lastVersion = appInfoService.getLastVersion(appUpdateDTO);
+        AppUpdateVO appUpdateVO = new AppUpdateVO();
+        if (Objects.nonNull(lastVersion)) {
+            appUpdateVO.setCurrentVersion(lastVersion.getAppVersion());
+            appUpdateVO.setUpdate(true);
+            appUpdateVO.setDownloadUrl(String.valueOf(lastVersion.getId()));
+        } else {
+            appUpdateVO.setUpdate(false);
+        }
+        return new BaseRespone().SUCCESS(appUpdateVO);
+    }
+
+    @ApiOperation(value = "下载")
+    @GetMapping(value = "downloadApp/{id}")
+    public void downloadApp(@PathVariable("id") long id) {
+        AppInfo appInfo = appInfoService.selectAppInfoById(id);
+        FileResources fileResources = fileResourcesService.selectFileResourcesById(appInfo.getFileUrl());
+        // 更新下载次数
+        appInfo.setDowns(appInfo.getDowns() + 1);
+        appInfoService.updateAppInfo(appInfo);
+        AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());
     }
 
 }

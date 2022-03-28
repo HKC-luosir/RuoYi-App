@@ -112,6 +112,24 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
+                                    <label class="col-sm-2 control-label">发布平台：</label>
+                                    <div class="col-sm-5">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('cms_pub_client')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="pubClient" th:value="${dict.dictValue}" th:checked="${projectSource.pubClient == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">发布类型：</label>
+                                    <div class="col-sm-5">
+                                        <div class="radio-box" th:each="dict : ${@dict.getType('cms_pub_type')}">
+                                            <input type="radio" th:id="${dict.dictCode}" name="pubType" th:value="${dict.dictValue}" th:checked="${projectSource.pubType == dict.dictValue}">
+                                            <label th:for="${dict.dictCode}" th:text="${dict.dictLabel}"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
                                     <label class="col-sm-2 control-label">是否博文：</label>
                                     <div class="col-sm-5">
                                         <select th:onchange="isBlogChange()"  id="isBlog" name="isBlog" th:with="type=${@dict.getType('sys_yes_no')}"  class="form-control">
