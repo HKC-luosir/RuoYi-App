@@ -18,6 +18,10 @@ public class IdGenUtil {
 		return IdUtil.getSnowflake(1,10).nextIdStr();
 	}
 
+	public static Long snowflakeIdLong() {
+		return IdUtil.getSnowflake(1,10).nextId();
+	}
+
 	/**
 	 * 获取UUID
 	 * @return

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.cms.app.mapper.AppInfoMapper">
+    
+    <resultMap type="AppInfo" id="AppInfoResult">
+        <result property="id"    column="id"    />
+        <result property="appVersion"    column="app_version"    />
+        <result property="appClient"    column="app_client"    />
+        <result property="uploadTime"    column="upload_time"    />
+        <result property="downs"    column="downs"    />
+        <result property="fileUrl"    column="file_url"    />
+    </resultMap>
+
+    <sql id="selectAppInfoVo">
+        select id, app_version, app_client, upload_time, downs, file_url from cms_app_info
+    </sql>
+
+    <select id="selectAppInfoList" parameterType="AppInfo" resultMap="AppInfoResult">
+        <include refid="selectAppInfoVo"/>
+        <where>  
+            <if test="appVersion != null  and appVersion != ''"> and app_version = #{appVersion}</if>
+            <if test="appClient != null  and appClient != ''"> and app_client = #{appClient}</if>
+        </where>
+    </select>
+    
+    <select id="selectAppInfoById" parameterType="Long" resultMap="AppInfoResult">
+        <include refid="selectAppInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getLastVersion" parameterType="com.ruoyi.project.front.api.dto.AppUpdateDTO" resultMap="AppInfoResult">
+        SELECT id, app_version, app_client, file_url FROM cms_app_info
+        where id > (SELECT id from cms_app_info where app_version = #{version} and app_client = #{platform}) LIMIT 1
+    </select>
+        
+    <insert id="insertAppInfo" parameterType="AppInfo">
+        insert into cms_app_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="appVersion != null and appVersion != ''">app_version,</if>
+            <if test="appClient != null and appClient != ''">app_client,</if>
+            <if test="uploadTime != null">upload_time,</if>
+            <if test="downs != null">downs,</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="appVersion != null and appVersion != ''">#{appVersion},</if>
+            <if test="appClient != null and appClient != ''">#{appClient},</if>
+            <if test="uploadTime != null">#{uploadTime},</if>
+            <if test="downs != null">#{downs},</if>
+            <if test="fileUrl != null and fileUrl != ''">#{fileUrl},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAppInfo" parameterType="AppInfo">
+        update cms_app_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="appVersion != null and appVersion != ''">app_version = #{appVersion},</if>
+            <if test="appClient != null and appClient != ''">app_client = #{appClient},</if>
+            <if test="uploadTime != null">upload_time = #{uploadTime},</if>
+            <if test="downs != null">downs = #{downs},</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url = #{fileUrl},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAppInfoById" parameterType="Long">
+        delete from cms_app_info where id = #{id}
+    </delete>
+
+    <delete id="deleteAppInfoByIds" parameterType="String">
+        delete from cms_app_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
