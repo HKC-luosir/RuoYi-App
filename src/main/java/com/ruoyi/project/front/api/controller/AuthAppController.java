@@ -78,7 +78,7 @@ public class AuthAppController {
 
     @GetMapping("info")
     @ApiOperation(value = "登录用户信息")
-    public BaseRespone<MemberInfoVO> info(String accessToken) {
+    public BaseRespone<MemberInfoVO> info(@RequestHeader(value = "accessToken") String accessToken) {
         MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         Member member = memberService.selectMemberById(memberInfoVO.getId());
         BeanUtils.copyProperties(member, memberInfoVO);
