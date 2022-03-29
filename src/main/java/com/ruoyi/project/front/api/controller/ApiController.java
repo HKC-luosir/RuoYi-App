@@ -4,16 +4,15 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
-import com.ruoyi.common.utils.AliyunOssUtil;
-import com.ruoyi.common.utils.EmailUtil;
-import com.ruoyi.common.utils.IdGenUtil;
-import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.app.domain.AppInfo;
 import com.ruoyi.project.cms.app.service.IAppInfoService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
+import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
+import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
@@ -25,6 +24,7 @@ import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
+import com.ruoyi.project.front.base.BaseRsponse;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import com.ruoyi.project.system.config.service.IConfigService;
@@ -71,6 +71,9 @@ public class ApiController {
 
     @Autowired
     IFileResourcesService fileResourcesService;
+
+    @Autowired
+    IMemberSorcesChangeService memberSorcesChangeService;
 
     @GetMapping("/ads/{type}")
     @ApiOperation(value = "获取AD数据")
@@ -257,6 +260,47 @@ public class ApiController {
         appInfo.setDowns(appInfo.getDowns() + 1);
         appInfoService.updateAppInfo(appInfo);
         AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());
+    }
+
+    /**
+     * 签到
+     * @param accessToken
+     * @return
+     */
+    @GetMapping("/signIn")
+    @ApiOperation(value = "签到")
+    public BaseRespone signIn(@RequestHeader(value = "accessToken") String accessToken) {
+        MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
+        if (memberInfoVO != null) {
+            String date = DateUtils.dateTime();
+            String redisKey = date+":"+ memberInfoVO.getId();
+            Object object = redisUtil.get(redisKey);
+            if (object!=null) {
+                return new BaseRespone(4002, "签到失败", "今日已签到");
+            }else {
+                //一天时间
+                redisUtil.set(redisKey, 1, 60*60*24);
+                // 下发通知
+                MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
+                memberSorcesChange.setMemberId(memberInfoVO.getId());
+                memberSorcesChange.setOldSources(memberInfoVO.getSources());
+                memberSorcesChange.setChangeSources(5);
+                memberSorcesChange.setLaterSources(memberInfoVO.getSources() + 5);
+                memberSorcesChange.setChangeTime(new Date());
+                memberSorcesChange.setRemark("app签到积分奖励。");
+                memberSorcesChange.setId(IdGenUtil.UUID());
+                memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
+                //添加签到积分奖励
+                memberInfoVO.setSources(memberInfoVO.getSources()+5);
+                Member member = new Member();
+                BeanUtils.copyProperties(memberInfoVO, member);
+                memberService.updateMember(member);
+                //更新缓存
+                return new BaseRespone().SUCCESS("签到成功！");
+            }
+        }else {
+            return new BaseRespone().EXPRESS();
+        }
     }
 
 }
