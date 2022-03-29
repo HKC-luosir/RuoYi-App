@@ -12,6 +12,7 @@ import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
 import com.ruoyi.project.cms.downloadRecords.service.IDownloadRecordsService;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
 import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
@@ -60,6 +61,8 @@ public class AuthAppController {
     private IMemberSorcesChangeService memberSorcesChangeService;
     @Autowired
     private IDownloadRecordsService downloadRecordsService;
+    @Autowired
+    private IMemberService memberService;
 
     @PostMapping("login")
     @ApiOperation(value = "用户登录")
@@ -70,16 +73,14 @@ public class AuthAppController {
     @GetMapping("logout")
     @ApiOperation(value = "安全退出")
     public BaseRespone logout() {
-
         return new BaseRespone().SUCCESS("安全退出");
     }
 
     @GetMapping("info")
     @ApiOperation(value = "登录用户信息")
     public BaseRespone<MemberInfoVO> info(String accessToken) {
-        String subject = JwtUtil.parseToken(accessToken).getSubject();
-        Member member = JSON.parseObject(subject, Member.class);
-        MemberInfoVO memberInfoVO = new MemberInfoVO();
+        MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
+        Member member = memberService.selectMemberById(memberInfoVO.getId());
         BeanUtils.copyProperties(member, memberInfoVO);
         return new BaseRespone().SUCCESS(memberInfoVO);
     }
