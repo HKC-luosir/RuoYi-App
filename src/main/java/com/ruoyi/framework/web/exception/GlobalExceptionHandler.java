@@ -3,6 +3,8 @@ package com.ruoyi.framework.web.exception;
 import javax.servlet.http.HttpServletRequest;
 
 import com.alibaba.fastjson.JSON;
+import com.ruoyi.common.exception.AppAuthException;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.sun.org.apache.xalan.internal.xsltc.compiler.util.ErrorMsg;
 import org.apache.shiro.authz.AuthorizationException;
@@ -137,5 +139,16 @@ public class GlobalExceptionHandler
     public AjaxResult demoModeException(DemoModeException e)
     {
         return AjaxResult.error("演示模式，不允许操作");
+    }
+
+    /**
+     * 自定义验证异常
+     */
+    @ExceptionHandler(AppAuthException.class)
+    public AjaxResult appAuthException(AppAuthException e)
+    {
+        log.error(e.getMessage(), e);
+        String message = e.getMessage();
+        return AjaxResult.authError("认证失败！", message);
     }
 }

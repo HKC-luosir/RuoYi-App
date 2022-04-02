@@ -28,7 +28,9 @@ public class AjaxResult extends HashMap<String, Object>
         /** 警告 */
         WARN(301),
         /** 错误 */
-        ERROR(500);
+        ERROR(500),
+        /** 授权失败 */
+        AUTH_ERROR(4001);
         private final int value;
 
         Type(int value)
@@ -175,5 +177,16 @@ public class AjaxResult extends HashMap<String, Object>
     public static AjaxResult error(String msg, Object data)
     {
         return new AjaxResult(Type.ERROR, msg, data);
+    }
+
+    /**
+     * 授权失败，登录过期
+     * @param msg
+     * @param data
+     * @return
+     */
+    public static AjaxResult authError(String msg, Object data)
+    {
+        return new AjaxResult(Type.AUTH_ERROR, msg, data);
     }
 }

@@ -1,12 +1,8 @@
 package com.ruoyi.project.front.api.controller;
 
-import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.IdGenUtil;
-import com.ruoyi.common.utils.JwtUtil;
-import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
@@ -15,16 +11,11 @@ import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
 import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
-import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
-import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.AuthAppServiceImpl;
-import com.ruoyi.project.front.aspectj.annotation.WebCount;
-import com.ruoyi.project.front.base.BaseRsponse;
-import com.ruoyi.project.front.service.DownloadDoService;
+import com.ruoyi.project.front.aspectj.annotation.AppAuth;
 import com.ruoyi.project.front.utils.MemberUtils;
-import com.ruoyi.project.front.utils.Patterns;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.slf4j.Logger;
@@ -33,13 +24,9 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.regex.Matcher;
 
 /**
  * @author democxy
@@ -78,6 +65,7 @@ public class AuthAppController {
 
     @GetMapping("info")
     @ApiOperation(value = "登录用户信息")
+    @AppAuth
     public BaseRespone<MemberInfoVO> info(@RequestHeader(value = "accessToken") String accessToken) {
         MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         Member member = memberService.selectMemberById(memberInfoVO.getId());
@@ -87,6 +75,7 @@ public class AuthAppController {
 
     @PostMapping("myFootMark")
     @ApiOperation(value = "我的足迹")
+    @AppAuth
     public BaseRespone<PageResponseVO<FootMarkVO>> myCollect(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO<FootMarkQueryDTO> query) {
         CollectInfo collectInfo = new CollectInfo();
         collectInfo.setType(query.getQueryParam().getType());
@@ -101,6 +90,7 @@ public class AuthAppController {
 
     @PostMapping("myScoreRecord")
     @ApiOperation(value = "我的积分明细")
+    @AppAuth
     public BaseRespone<PageResponseVO<MemberSorcesChange>> myScoreRecord(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
         MemberSorcesChange queryMemberScore = new MemberSorcesChange();
         queryMemberScore.setMemberId(MemberUtils.currentMember(accessToken).getId());
@@ -114,6 +104,7 @@ public class AuthAppController {
 
     @PostMapping("myDownload")
     @ApiOperation(value = "我的下载")
+    @AppAuth
     public BaseRespone<PageResponseVO<DownloadRecords>> myDownload(@RequestHeader(value = "accessToken") String accessToken, @RequestBody PageQueryDTO queryDTO) {
         DownloadRecords downloadRecords = new DownloadRecords();
         downloadRecords.setMemberId(MemberUtils.currentMember(accessToken).getId());
@@ -127,6 +118,7 @@ public class AuthAppController {
 
     @PostMapping("/saveCollect")
     @ApiOperation(value = "收藏")
+    @AppAuth
     public BaseRespone<String> saveCollect(@RequestHeader(value = "accessToken") String accessToken, @RequestBody FootMarkVO footMarkVO) {
         MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         if (memberInfoVO!=null) {

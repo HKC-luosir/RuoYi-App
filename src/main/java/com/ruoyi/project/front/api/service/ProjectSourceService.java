@@ -3,6 +3,7 @@ package com.ruoyi.project.front.api.service;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.comment.mapper.CommentMapper;
@@ -94,7 +95,7 @@ public class ProjectSourceService{
 	public ProjectDetailVO getById(String id, String accessToken) {
 		ProjectDetailVO projectDetailVO = projectSourceMapper.getById(id);
 		projectDetailVO.setLookNum(cacheUtil.cacheLooks(id));
-		if (StringUtils.isNotBlank(accessToken)) {
+		if (StringUtils.isNotBlank(accessToken) && JwtUtil.validateToken(accessToken)) {
 			MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
 			if (Objects.nonNull(memberInfoVO)) {
 				cacheUtil.cacheLooks(projectDetailVO.getId(), projectDetailVO.getTitle(), memberInfoVO.getId());

@@ -23,8 +23,8 @@ import com.ruoyi.project.front.api.controller.common.BaseRespone;
 import com.ruoyi.project.cms.adHref.service.IAdHrefService;
 import com.ruoyi.project.front.api.dto.*;
 import com.ruoyi.project.front.api.service.ProjectSourceService;
+import com.ruoyi.project.front.aspectj.annotation.AppAuth;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
-import com.ruoyi.project.front.base.BaseRsponse;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
 import com.ruoyi.project.system.config.service.IConfigService;
@@ -35,7 +35,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import java.util.*;
 
@@ -251,7 +250,7 @@ public class ApiController {
         return new BaseRespone().SUCCESS(appUpdateVO);
     }
 
-    @ApiOperation(value = "下载")
+    @ApiOperation(value = "下载APK")
     @GetMapping(value = "downloadApp/{id}")
     public void downloadApp(@PathVariable("id") long id) {
         AppInfo appInfo = appInfoService.selectAppInfoById(id);
@@ -269,6 +268,7 @@ public class ApiController {
      */
     @GetMapping("/signIn")
     @ApiOperation(value = "签到")
+    @AppAuth
     public BaseRespone signIn(@RequestHeader(value = "accessToken") String accessToken) {
         MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         if (memberInfoVO != null) {
