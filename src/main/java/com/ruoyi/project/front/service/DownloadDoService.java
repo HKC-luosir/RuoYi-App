@@ -25,8 +25,6 @@ public class DownloadDoService {
     @Autowired
     private DownloadRecordsMapper downloadRecordsMapper;
     @Autowired
-    private ProjectSourceMapper projectSourceMapper;
-    @Autowired
     private MemberSorcesChangeMapper memberSorcesChangeMapper;
     @Autowired
     private MemberMapper memberMapper;
@@ -37,7 +35,7 @@ public class DownloadDoService {
      * 下载业务逻辑处理
      */
     @Transactional(rollbackFor = Exception.class)
-    public boolean downloadDo(Member currentMember, ProjectSource projectSource, String skyDrivePath, String redisKey, HttpServletRequest request) {
+    public boolean downloadDo(Member currentMember, ProjectSource projectSource, String skyDrivePath, String redisKey) {
         boolean downResult = false;
         DownloadRecords downloadRecords = new DownloadRecords();
         downloadRecords.setId(IdGenUtil.UUID());
@@ -72,7 +70,6 @@ public class DownloadDoService {
                 // 更新免费次数
                 currentMember.setFreeDowns(currentMember.getFreeDowns() - 1);
                 memberMapper.updateMember(currentMember);
-                request.getSession().setAttribute("member", currentMember);
                 downResult = true;
             } else if ("1".equals(currentMember.getGrade()) && "1".equals(projectSource.getIsVipFree()) && !hasVipDown) {
                 //如果是会员免费并且是会员并且还没有使用过会员下载次数
@@ -103,8 +100,6 @@ public class DownloadDoService {
                     currentMember.setSources(memberSorcesChange.getLaterSources());
                     memberSorcesChangeMapper.insertMemberSorcesChange(memberSorcesChange);
                     memberMapper.updateMember(currentMember);
-                    //更新缓存
-                    request.getSession().setAttribute("member", currentMember);
                     // 更新上传会员积分
                     // 更新被下载用户积分
                     String memberId = projectSource.getMemberId();
@@ -140,8 +135,6 @@ public class DownloadDoService {
                     currentMember.setSources(memberSorcesChange.getLaterSources());
                     memberSorcesChangeMapper.insertMemberSorcesChange(memberSorcesChange);
                     memberMapper.updateMember(currentMember);
-                    //更新缓存
-                    request.getSession().setAttribute("member", currentMember);
                     // 更新上传会员积分
                     // 更新被下载用户积分
                     String memberId = projectSource.getMemberId();

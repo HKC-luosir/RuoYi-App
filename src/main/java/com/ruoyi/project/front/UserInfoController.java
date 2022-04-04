@@ -70,6 +70,8 @@ public class UserInfoController {
 	@GetMapping()
 	public String projectSource(Model model) {
 		model.addAttribute("user_method", "user_info");
+		Member member = memberService.selectMemberById(MemberUtils.currentMember().getId());
+		model.addAttribute("member", member);
 		return prefix + "/userInfo";
 	}
 
@@ -220,8 +222,10 @@ public class UserInfoController {
 				//生成4位随机验证码
 				String randomCode = IdGenUtil.getRandomCode(4);
 				currentMember.setActCode(randomCode);//保存随机验证码
+				String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+				String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
 				//发送验证码到绑定的邮箱
-				boolean type = new EmailUtil().sendEmail("DEMO程序园邮箱绑定操作", "您正在进行DEMO程序园邮箱绑定操作，验证码为："+randomCode+";如不是本人操作，忽略本邮件即可。", email);
+				boolean type = new EmailUtil(siteQQEmail,siteQQEmailPass).sendEmail("DEMO程序园邮箱绑定操作", "您正在进行DEMO程序园邮箱绑定操作，验证码为："+randomCode+";如不是本人操作，忽略本邮件即可。", email);
 				request.getSession().setAttribute("member", currentMember);
 				if (type){
 					map.put("code", 1);

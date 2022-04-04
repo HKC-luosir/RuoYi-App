@@ -14,6 +14,7 @@ import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.comment.service.ICommentService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.domain.ProjectType;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
@@ -69,6 +70,9 @@ public class FrontController {
     ICollectInfoService collectInfoService;
     @Autowired
     CacheUtil cacheUtil;
+
+    @Autowired
+    IMemberService memberService;
 
     /**
      * 跳转到项目主页
@@ -151,9 +155,9 @@ public class FrontController {
     @ResponseBody
     @RequestMapping(value = "downloadProject")
     @WebCount
-    public Map<String, String> downloadProject(String id, HttpServletRequest request) {
+    public Map<String, String> downloadProject(String id) {
         ProjectSource projectSource = projectSourceService.downloadPro(id);
-        Member currentMember = MemberUtils.currentMember(request);
+        Member currentMember = memberService.selectMemberById(MemberUtils.currentMember().getId());
         Map<String, String> map = new HashMap<String, String>();
         try {
             if (currentMember != null) {
@@ -175,7 +179,7 @@ public class FrontController {
                 String date = DateUtils.dateTime();
                 String redisKey = "VIPDOUW:" + date + ":" + currentMember.getId();
                 Object object = redisUtil.get(redisKey);
-                boolean flag = downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,redisKey,request);
+                boolean flag = downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,redisKey);
                 if (flag) {
                     map.put("code", "1");
                     map.put("msg", "已成功下载，请前往个人中心我的下载处查看！");

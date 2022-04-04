@@ -29,33 +29,33 @@
 					<li lay-id="avatar">头像</li>
 					<li lay-id="pass"  style="display: none;">密码</li>
 					<li lay-id="money">积分信息</li>
-					<!--<li lay-id="bind" style="" th:if="${session.member.actCode!='isBind'}">帐号绑定</li>-->
+					<li lay-id="bind" style="" th:if="${member.actCode!='isBind'}">帐号绑定</li>
 					<li lay-id="accept">授权码</li>
 				</ul>
 				<div class="layui-tab-content" style="padding: 20px 0;">
 					<div class="layui-form layui-form-pane layui-tab-item layui-show">
 						<form action="/f/user/updateUserInfo" method="post">
-							<input type="hidden" name="id" th:value="${session.member.id}">
+							<input type="hidden" name="id" th:value="${member.id}">
 							<div class="layui-form-item" style="">
 								<label for="L_email" class="layui-form-label">邮箱</label>
 								<div class="layui-input-inline">
-									<input type="text" id="L_email" th:value="${session.member.email}"  readonly class="layui-input">
+									<input type="text" id="L_email" th:value="${member.email}"  readonly class="layui-input">
 								</div>
 							</div>
 							<div class="layui-form-item">
 								<label for="L_username" class="layui-form-label">昵称</label>
 								<div class="layui-input-inline">
 									<input type="text" id="L_username" name="username"
-										th:value="${session.member.username}" required
+										th:value="${member.username}" required
 										lay-verify="required" autocomplete="off" value=""
 										class="layui-input">
 								</div>
 								<div class="layui-inline">
 									<div class="layui-input-inline">
 										<input type="radio" name="sex" value="男"
-											th:checked="${session.member.sex=='男'}" title="男"> <input
+											th:checked="${member.sex=='男'}" title="男"> <input
 											type="radio" name="sex" value="女" title="女"
-											th:checked="${session.member.sex=='女'}">
+											th:checked="${member.sex=='女'}">
 									</div>
 								</div>
 							</div>
@@ -64,7 +64,7 @@
 								<div class="layui-input-inline">
 									<input type="text" id="L_city" autocomplete="off" value=""
 										class="layui-input"
-										th:value="${#dates.format(session.member.regitTime, 'yyyy-MM-dd HH:mm')}"
+										th:value="${#dates.format(member.regitTime, 'yyyy-MM-dd HH:mm')}"
 										readonly="readonly">
 								</div>
 							</div>
@@ -73,7 +73,7 @@
 								<div class="layui-input-inline">
 									<input type="text" id="L_city" autocomplete="off" value=""
 										class="layui-input"
-										th:value="${#dates.format(session.member.laterLoginTime, 'yyyy-MM-dd HH:mm')}"
+										th:value="${#dates.format(member.laterLoginTime, 'yyyy-MM-dd HH:mm')}"
 										readonly="readonly">
 								</div>
 							</div>
@@ -81,7 +81,7 @@
 								<label for="L_sign" class="layui-form-label">签名</label>
 								<div class="layui-input-block">
 									<textarea placeholder="随便写些什么刷下存在感" id="L_sign"
-										th:text="${session.member.signature}" name="signature"
+										th:text="${member.signature}" name="signature"
 										autocomplete="off" class="layui-textarea"
 										style="height: 80px;"></textarea>
 								</div>
@@ -101,7 +101,7 @@
 								<button type="button" class="layui-btn upload-img">
 									<i class="layui-icon">&#xe67c;</i>上传头像
 								</button> -->
-								<img th:src="${session.member.picture}"
+								<img th:src="${member.picture}"
 									src="https://tva1.sinaimg.cn/crop.0.0.118.118.180/5db11ff4gw1e77d3nqrv8j203b03cweg.jpg">
 								<span class="loading"></span>
 							</div>
@@ -142,29 +142,29 @@
 					<div class="layui-form layui-form-pane layui-tab-item">
 						<ul class="app-bind">
 							<li class="fly-msg app-havebind"><i class="iconfont icon-qq"></i>
-								<span>剩余积分：<span th:text="${session.member.sources}"></span></span>
+								<span>剩余积分：<span th:text="${member.sources}"></span></span>
 								<a th:href="@{/f/user/userPay}" class="acc-unbind" type="qq_id">积分充值</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-								<span>免费下载次数：<span th:text="${session.member.freeDowns}"></span></span>
+								<span>免费下载次数：<span th:text="${member.freeDowns}"></span></span>
 								<a th:href="@{/f/user/publishCode}" class="acc-unbind" type="qq_id">分享源码</a>
 								<!-- <a href="" onclick="layer.msg('正在绑定微博QQ', {icon:16, shade: 0.1, time:0})" class="acc-bind" type="qq_id">立即绑定</a>
                 <span>，即可使用QQ帐号登录Fly社区</span> --></li>
 							<li class="fly-msg"><i class="iconfont icon-qq"></i> <span>活跃度：<span
-									th:text="${session.member.activeValue}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
-									活跃等级：<span th:text="${session.member.activeGrade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
-									会员级别：<span th:text="'VIP'+${session.member.grade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
-									到期时间：<span th:text="${#dates.format(session.member.arriveTime, 'yyyy-MM-dd')}"></span>
+									th:text="${member.activeValue}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									活跃等级：<span th:text="${member.activeGrade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									会员级别：<span th:text="'VIP'+${member.grade}"></span>&nbsp;&nbsp;&nbsp;&nbsp;
+									到期时间：<span th:text="${#dates.format(member.arriveTime, 'yyyy-MM-dd')}"></span>
 							</span></li>
 						</ul>
 					</div>
 
-					<!--<div class="layui-form layui-form-pane layui-tab-item" >
+					<div class="layui-form layui-form-pane layui-tab-item" >
 						<form action="/f/user/updateUserInfo" method="post" >
 							<div class="layui-form-item" style="">
 								<label for="check_email" class="layui-form-label">邮箱</label>
 								<div class="layui-input-inline">
 									<input type="text" id="check_email" name="email"
-										   th:value="${session.member.email}" required lay-verify="email"
+										   th:value="${member.email}" required lay-verify="email"
 										   autocomplete="off" value="" class="layui-input">
 								</div>
 								<div class="layui-form-mid layui-word-aux">
@@ -189,30 +189,30 @@
 
 						<ul class="app-bind" style="display: none">
 							<li class="fly-msg app-havebind"><i class="iconfont icon-qq"></i>
-								<span>已成功绑定邮箱，如需更改请联系客服更改。</span> &lt;!&ndash;<a
-								href="javascript:;" class="acc-unbind" type="qq_id">解除绑定</a>&ndash;&gt;
+								<span>已成功绑定邮箱，如需更改请联系客服更改。</span> <!--<a
+								href="javascript:;" class="acc-unbind" type="qq_id">解除绑定</a>-->
 							</li>
 						</ul>
-					</div>-->
+					</div>
 
 					<div class="layui-form layui-form-pane layui-tab-item" >
 						<form action="#" method="post" >
 							<div class="layui-form-item" style="">
 								<label for="cpuNo" class="layui-form-label">机器码</label>
 								<div class="layui-input-inline">
-									<input type="text" id="cpuNo" name="cpuNo" style="width: 400px;" th:value="${session.member.cpuNo}"
+									<input type="text" id="cpuNo" name="cpuNo" style="width: 400px;" th:value="${member.cpuNo}"
 										   required lay-verify="required"
-										   autocomplete="off" class="layui-input" th:disabled="${session.member.isBindCpu == 'Y'}">
+										   autocomplete="off" class="layui-input" th:disabled="${member.isBindCpu == 'Y'}">
 								</div>
 							</div>
 							<div class="layui-form-item" style="">
 								<label for="accept" class="layui-form-label">授权码</label>
 								<div class="layui-input-inline">
 									<input type="text" id="accept" style="width: 400px;" disabled
-										   autocomplete="off" th:value="${session.member.accept}" class="layui-input">
+										   autocomplete="off" th:value="${member.accept}" class="layui-input">
 								</div>
 							</div>
-							<div class="layui-form-item" th:if="${session.member.isBindCpu != 'Y'}">
+							<div class="layui-form-item" th:if="${member.isBindCpu != 'Y'}">
 								<button class="layui-btn" key="set-mine" lay-filter="bindCPU"
 										lay-submit>绑定</button>
 							</div>
