@@ -130,7 +130,7 @@ public class AuthAppController {
                 List<CollectInfo> selectCollectInfoList = collectInfoService.selectCollectInfoList(collectInfo);
                 if (selectCollectInfoList!=null && selectCollectInfoList.size()>0) {
                     //已经搜藏过
-                    return new BaseRespone(4002, "收藏失败！，已经收藏过了！", null);
+                    return new BaseRespone(4002, "收藏失败！", "原因：已经收藏过了!");
                 }else {
                     collectInfo.setId(IdGenUtil.UUID());
                     collectInfo.setCollectTime(new Date());
