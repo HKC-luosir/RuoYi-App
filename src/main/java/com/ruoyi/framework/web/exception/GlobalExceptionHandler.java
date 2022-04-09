@@ -145,10 +145,12 @@ public class GlobalExceptionHandler
      * 自定义验证异常
      */
     @ExceptionHandler(AppAuthException.class)
-    public AjaxResult appAuthException(AppAuthException e)
+    public BaseRespone appAuthException(AppAuthException e)
     {
         log.error(e.getMessage(), e);
         String message = e.getMessage();
-        return AjaxResult.authError("认证失败！", message);
+        int code = e.getCode();
+        return new BaseRespone<>(code, message, StringUtils.EMPTY);
+
     }
 }

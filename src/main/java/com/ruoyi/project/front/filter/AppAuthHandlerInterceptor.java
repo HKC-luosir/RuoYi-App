@@ -2,12 +2,9 @@ package com.ruoyi.project.front.filter;
 
 import com.github.pagehelper.util.StringUtil;
 import com.ruoyi.common.exception.AppAuthException;
-import com.ruoyi.common.exception.base.BaseException;
 import com.ruoyi.common.utils.JwtUtil;
-import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.project.front.aspectj.annotation.AppAuth;
 import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.AsyncHandlerInterceptor;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
@@ -31,7 +28,7 @@ public class AppAuthHandlerInterceptor implements HandlerInterceptor {
             if (annotationPresent) {
                 String accessToken = request.getHeader("accessToken");
                 if (StringUtil.isEmpty(accessToken) || !JwtUtil.validateToken(accessToken)) {
-                    throw new AppAuthException("登录身份过期，请重新登录！");
+                    throw new AppAuthException(4001, "登录身份过期，请重新登录！");
                 }
             }
         }
