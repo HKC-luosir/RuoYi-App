@@ -6,10 +6,16 @@ package com.ruoyi.common.exception;
  */
 public class AppAuthException extends RuntimeException {
 
+    protected final int code;
     protected final String message;
 
-    public AppAuthException(String message) {
+    public AppAuthException(int code, String message) {
+        this.code = code;
         this.message = message;
+    }
+
+    public int getCode() {
+        return code;
     }
 
     /**

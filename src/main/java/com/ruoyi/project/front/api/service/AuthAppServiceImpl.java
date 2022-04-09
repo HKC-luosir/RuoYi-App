@@ -2,6 +2,7 @@ package com.ruoyi.project.front.api.service;
 
 import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
+import com.ruoyi.common.exception.AppAuthException;
 import com.ruoyi.common.exception.BusinessException;
 import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.common.utils.StringUtils;
@@ -38,10 +39,10 @@ public class AuthAppServiceImpl {
     public LoginMemberInfoVO login(LoginDTO loginDTO) {
         Member member = memberService.selectMemberByEamil(loginDTO.getEamil());
         if (Objects.isNull(member)) {
-            throw new BusinessException("邮箱不存在");
+            throw new AppAuthException(4002, "邮箱不存在");
         }
         if (!StringUtils.equals(SecureUtil.md5(loginDTO.getEamil() + loginDTO.getPassword()), member.getPassword())) {
-            throw new BusinessException("密码错误，请重试！");
+            throw new AppAuthException(4003, "密码错误，请重试！");
         }
         String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 *24);
         Claims claims = JwtUtil.parseToken(accessToken);
