@@ -17,6 +17,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.Objects;
 
 /**
@@ -44,6 +45,9 @@ public class AuthAppServiceImpl {
         if (!StringUtils.equals(SecureUtil.md5(loginDTO.getEamil() + loginDTO.getPassword()), member.getPassword())) {
             throw new AppAuthException(4003, "密码错误，请重试！");
         }
+        // 更新最近登录时间
+        member.setLaterLoginTime(new Date());
+        memberService.updateMember(member);
         String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 *24);
         Claims claims = JwtUtil.parseToken(accessToken);
         LoginMemberInfoVO loginMemberInfoVO = new LoginMemberInfoVO();
