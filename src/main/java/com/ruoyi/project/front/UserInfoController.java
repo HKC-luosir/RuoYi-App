@@ -21,18 +21,19 @@ import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.resources.domain.FileResources;
 import com.ruoyi.project.cms.resources.service.IFileResourcesService;
+import com.ruoyi.project.front.api.controller.AuthAppController;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.system.config.service.IConfigService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import javax.servlet.http.HttpSession;
+import java.util.*;
 
 /**
  * 前端源码控制类
@@ -43,6 +44,7 @@ import java.util.Map;
 @Controller
 @RequestMapping("/f/user")
 public class UserInfoController {
+	Logger logger = LoggerFactory.getLogger(UserInfoController.class);
 
 	private String prefix = "front/user";
 
@@ -217,31 +219,25 @@ public class UserInfoController {
 	public Map<String, Object> sendCode(String email, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		try {
-			Member currentMember = MemberUtils.currentMember(request);
-			if (StringUtils.isEmpty(currentMember.getActCode())){
-				//生成4位随机验证码
-				String randomCode = IdGenUtil.getRandomCode(4);
-				currentMember.setActCode(randomCode);//保存随机验证码
-				String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
-				String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
-				//发送验证码到绑定的邮箱
-				boolean type = new EmailUtil(siteQQEmail,siteQQEmailPass).sendEmail("DEMO程序园邮箱绑定操作", "您正在进行DEMO程序园邮箱绑定操作，验证码为："+randomCode+";如不是本人操作，忽略本邮件即可。", email);
-				request.getSession().setAttribute("member", currentMember);
-				if (type){
-					map.put("code", 1);
-					map.put("msg", "验证码发送成功，请注意查收。");
-				}else{
-					map.put("code", 500);
-					map.put("msg", "发送邮件失败，请确保输入的是合法且可用的邮箱地址。");
-				}
-			}else {
+			//生成4位随机验证码
+			String randomCode = IdGenUtil.getRandomCode(4);
+			// 缓存验证码到session中
+			request.getSession().setAttribute("sessionCode", randomCode);
+			String siteQQEmail = configService.selectConfigByKey("siteQQEmail");
+			String siteQQEmailPass = configService.selectConfigByKey("siteQQEmailPass");
+			//发送验证码到绑定的邮箱
+			boolean type = new EmailUtil(siteQQEmail,siteQQEmailPass).sendEmail("DEMO程序园邮箱绑定操作", "您正在进行DEMO程序园邮箱绑定操作，验证码为："+randomCode+";如不是本人操作，忽略本邮件即可。", email);
+			if (type){
 				map.put("code", 1);
-				map.put("msg", "验证码已发送至邮箱，请注意查收。");
+				map.put("msg", "验证码发送成功，请注意查收。");
+			}else{
+				map.put("code", 500);
+				map.put("msg", "发送邮件失败，请确保输入的是合法且可用的邮箱地址。");
 			}
-
 		} catch (Exception e) {
-			e.printStackTrace();
-
+			logger.error("服务异常：发送邮件失败，请确保输入的是合法且可用的邮箱地址");
+			map.put("code", 500);
+			map.put("msg", "发送邮件失败，请确保输入的是合法且可用的邮箱地址。");
 		}
 		return map;
 	}
@@ -255,26 +251,35 @@ public class UserInfoController {
 	 */
 	@RequestMapping("/checkCode")
 	@ResponseBody
-	public Map<String, Object> checkCode(String code,String email, HttpServletRequest request) {
+	public Map<String, Object> checkCode(String code,String email, String password, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		try {
 			Member currentMember = MemberUtils.currentMember(request);
-			if (code.equals(currentMember.getActCode())){
+			HttpSession session = request.getSession();
+			Object sessionCode = session.getAttribute("sessionCode");
+			if (Objects.nonNull(sessionCode) && code.equals(sessionCode.toString())){
+				// 移除sessionCode
+				session.removeAttribute("sessionCode");
 				currentMember.setEmail(email);
-				currentMember.setActCode("isBind");
-				currentMember.setSources(currentMember.getSources()+20);//更新积分
+				// 只有第一次绑定的时候赠送积分
+				if (StringUtils.isEmpty(currentMember.getActCode())) {
+					currentMember.setActCode("isBind");
+					currentMember.setSources(currentMember.getSources()+20);//更新积分
+					//保存积分变更记录
+					MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
+					memberSorcesChange.setMemberId(currentMember.getId());
+					memberSorcesChange.setOldSources(currentMember.getSources()-20);
+					memberSorcesChange.setChangeSources(20);
+					memberSorcesChange.setLaterSources(currentMember.getSources());
+					memberSorcesChange.setChangeTime(new Date());
+					memberSorcesChange.setRemark("绑定邮箱赠送积分。");
+					memberSorcesChange.setId(IdGenUtil.UUID());
+					memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
+				}
+				// 设置登录密码
+				currentMember.setPassword(SecureUtil.md5(email+password));
 				memberService.updateMember(currentMember);
-				request.getSession().setAttribute("member", currentMember);
-				//保存积分变更记录
-				MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
-				memberSorcesChange.setMemberId(currentMember.getId());
-				memberSorcesChange.setOldSources(currentMember.getSources()-20);
-				memberSorcesChange.setChangeSources(20);
-				memberSorcesChange.setLaterSources(currentMember.getSources());
-				memberSorcesChange.setChangeTime(new Date());
-				memberSorcesChange.setRemark("绑定邮箱赠送积分。");
-				memberSorcesChange.setId(IdGenUtil.UUID());
-				memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
+				session.setAttribute("member", currentMember);
 				map.put("code", 1);
 			}else {
 				map.put("code", 500);

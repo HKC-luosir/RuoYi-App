@@ -29,7 +29,7 @@
 					<li lay-id="avatar">头像</li>
 					<li lay-id="pass"  style="display: none;">密码</li>
 					<li lay-id="money">积分信息</li>
-					<li lay-id="bind" style="" th:if="${member.actCode!='isBind'}">帐号绑定</li>
+					<li lay-id="bind" style="">邮箱绑定</li>
 					<li lay-id="accept">授权码</li>
 				</ul>
 				<div class="layui-tab-content" style="padding: 20px 0;">
@@ -143,7 +143,7 @@
 						<ul class="app-bind">
 							<li class="fly-msg app-havebind"><i class="iconfont icon-qq"></i>
 								<span>剩余积分：<span th:text="${member.sources}"></span></span>
-								<a th:href="@{/f/user/userPay}" class="acc-unbind" type="qq_id">积分充值</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<!--<a th:href="@{/f/user/userPay}" class="acc-unbind" type="qq_id">积分充值</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-->
 
 								<span>免费下载次数：<span th:text="${member.freeDowns}"></span></span>
 								<a th:href="@{/f/user/publishCode}" class="acc-unbind" type="qq_id">分享源码</a>
@@ -168,7 +168,7 @@
 										   autocomplete="off" value="" class="layui-input">
 								</div>
 								<div class="layui-form-mid layui-word-aux">
-									绑定邮箱主要用于接收网站重要邮件通知，成功绑定邮箱可获得20积分。
+									绑定邮箱主要用于接收网站重要邮件通知，首次绑定邮箱可获得20积分奖励。
 								</div>
 							</div>
 							<div class="layui-form-item" style="">
@@ -179,6 +179,26 @@
 								</div>
 								<div class="layui-form-mid layui-word-aux" id="code_msg">
 									<a class="layui-btn-sm" onclick="getCode();">获取验证码</a>
+								</div>
+							</div>
+							<div class="layui-form-item" style="">
+								<label for="check_email" class="layui-form-label">登录密码</label>
+								<div class="layui-input-inline">
+									<input type="password" id="check_password" name="password"  required lay-verify="password"
+										   autocomplete="off" value="" class="layui-input">
+								</div>
+								<div class="layui-form-mid layui-word-aux">
+									设置密码之后，可以使用绑定邮箱进行登录。
+								</div>
+							</div>
+							<div class="layui-form-item" style="">
+								<label for="check_email" class="layui-form-label">确认密码</label>
+								<div class="layui-input-inline">
+									<input type="password" id="check_confirm_password" lay-verify="required|confirmPass"
+										   autocomplete="off" value="" class="layui-input">
+								</div>
+								<div class="layui-form-mid layui-word-aux">
+									设置密码之后，可以使用绑定邮箱进行登录。
 								</div>
 							</div>
 							<div class="layui-form-item">
@@ -243,7 +263,18 @@
 	layui.use(["layer","form"], function(){
 	  var form = layui.form;
 	  var layer = layui.layer;
-	  //监听提交
+
+		form.verify({
+			password: [
+				/^[\S]{6,12}$/
+				,'密码必须6到12位，且不能出现空格'
+			],
+			confirmPass:function(value){
+				if($('input[name=password]').val() !== value)
+					return '两次密码输入不一致！';
+			}
+		});
+		//监听提交
 	  form.on('submit(formDemo)', function(data){
 		$.ajax({
 			type : 'post',
