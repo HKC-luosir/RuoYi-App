@@ -6,6 +6,8 @@ import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.app.domain.AppInfo;
 import com.ruoyi.project.cms.app.service.IAppInfoService;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
@@ -78,6 +80,7 @@ public class ApiController {
     @ApiOperation(value = "获取AD数据")
     @ApiImplicitParam(name = "type", value = "广告类型")
     @ApiOperationSupport(order = 10)
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "获取AD数据")
     public BaseRespone<List<AdsVO>> getIndexImages(@PathVariable("type") String type){
         try {
             List<AdsVO> adHrefs = adHrefService.getAdsByType(type);
@@ -91,6 +94,7 @@ public class ApiController {
     @ApiOperation(value = "首页-猜你喜欢")
     @GetMapping("/project/likes")
     @ApiOperationSupport(order = 20)
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "获取推荐数据")
     public BaseRespone<List<ProjectVO>> yourLikes(){
         try {
             List<ProjectVO> indexProjects = projectSourceService.getIndexProjects();
@@ -103,6 +107,7 @@ public class ApiController {
     @ApiOperation(value = "分页查询")
     @PostMapping("/project/page")
     @ApiOperationSupport(order = 40)
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "分页查询")
     public BaseRespone<PageInfo<ProjectVO>> getProjects(@RequestBody ProjectsDTO projectsDTO){
         try {
             return new BaseRespone().SUCCESS(projectSourceService.getProjectSources(projectsDTO));
@@ -115,6 +120,7 @@ public class ApiController {
     @GetMapping("/project/detail/{id}")
     @ApiOperationSupport(order = 30)
     @WebCount
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "文章详情")
     public BaseRespone<ProjectDetailVO> getProjects(@RequestHeader(value = "accessToken") String accessToken, @PathVariable("id") String id){
         try {
             return new BaseRespone<>(projectSourceService.getById(id, accessToken));
@@ -127,6 +133,7 @@ public class ApiController {
     @GetMapping("/getTypes/{parentId}")
     @ApiOperationSupport(order = 50)
     @ApiImplicitParam(name = "parentId", value = "父级类目ID", defaultValue = "0")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "获取类目数据")
     public BaseRespone<List<ProjectTypeVO>> getTypes(@PathVariable("parentId") long parentId) {
         try {
             List<ProjectType> types = projectSourceService.getTypes(parentId);
@@ -139,6 +146,7 @@ public class ApiController {
 
     @PostMapping("search")
     @ApiOperation(value = "全站搜索")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "全局搜索")
     public BaseRespone<PageResponseVO<ProjectSource>> search(PageQueryDTO<String> pageQueryDTO) {
         Integer pageNum = pageQueryDTO.getPageNum();
         int total = 0;
@@ -172,6 +180,7 @@ public class ApiController {
     @PostMapping("/sendCode")
     @ApiImplicitParam(name = "email", value = "邮箱地址")
     @ApiOperation("发送验证码")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "发送验证码")
     public BaseRespone<CheckCodeVO> sendCode(String email) {
         try {
             //生成4位随机验证码
@@ -237,6 +246,7 @@ public class ApiController {
 
     @ApiOperation(value = "获取App当前版本之后的最新版本")
     @PostMapping(value = "appVersion")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "获取APP版本号")
     public BaseRespone<AppUpdateVO> appVersion(@RequestBody AppUpdateDTO appUpdateDTO) {
         AppInfo lastVersion = appInfoService.getLastVersion(appUpdateDTO);
         AppUpdateVO appUpdateVO = new AppUpdateVO();
@@ -252,6 +262,7 @@ public class ApiController {
 
     @ApiOperation(value = "下载APK")
     @GetMapping(value = "downloadApp/{id}")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "下载APK")
     public void downloadApp(@PathVariable("id") long id) {
         AppInfo appInfo = appInfoService.selectAppInfoById(id);
         FileResources fileResources = fileResourcesService.selectFileResourcesById(appInfo.getFileUrl());
@@ -269,6 +280,7 @@ public class ApiController {
     @GetMapping("/signIn")
     @ApiOperation(value = "签到")
     @AppAuth
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "每日签到")
     public BaseRespone signIn(@RequestHeader(value = "accessToken") String accessToken) {
         MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
         if (memberInfoVO != null) {
