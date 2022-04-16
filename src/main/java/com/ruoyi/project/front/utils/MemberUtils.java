@@ -5,6 +5,7 @@ import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.common.utils.ServletUtils;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.front.api.dto.MemberInfoVO;
+import com.ruoyi.project.front.api.dto.MemberVO;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -36,6 +37,11 @@ public class MemberUtils {
 	 * @return
 	 */
 	public static MemberInfoVO currentMember(String accessToken) {
+		return JSON.parseObject(JwtUtil.parseToken(accessToken).getSubject(), MemberInfoVO.class);
+	}
+
+	public static MemberInfoVO appCurrentMember() {
+		String accessToken = ServletUtils.getRequest().getHeader("accessToken");
 		return JSON.parseObject(JwtUtil.parseToken(accessToken).getSubject(), MemberInfoVO.class);
 	}
 }

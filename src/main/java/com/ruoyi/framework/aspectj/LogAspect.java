@@ -2,6 +2,13 @@ package com.ruoyi.framework.aspectj;
 
 import java.lang.reflect.Method;
 import java.util.Map;
+import java.util.Objects;
+
+import cn.hutool.core.util.StrUtil;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
+import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.front.api.dto.MemberInfoVO;
+import com.ruoyi.project.front.utils.MemberUtils;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -74,9 +81,6 @@ public class LogAspect
                 return;
             }
 
-            // 获取当前的用户
-            User currentUser = ShiroUtils.getSysUser();
-
             // *========数据库日志=========*//
             OperLog operLog = new OperLog();
             operLog.setStatus(BusinessStatus.SUCCESS.ordinal());
@@ -87,15 +91,8 @@ public class LogAspect
             operLog.setJsonResult(JSONObject.toJSONString(jsonResult));
 
             operLog.setOperUrl(ServletUtils.getRequest().getRequestURI());
-            if (currentUser != null)
-            {
-                operLog.setOperName(currentUser.getLoginName());
-                if (StringUtils.isNotNull(currentUser.getDept())
-                        && StringUtils.isNotEmpty(currentUser.getDept().getDeptName()))
-                {
-                    operLog.setDeptName(currentUser.getDept().getDeptName());
-                }
-            }
+            // 获取当前的用户
+            this.setOperName(controllerLog, operLog);
 
             if (e != null)
             {
@@ -134,7 +131,7 @@ public class LogAspect
         // 设置action动作
         operLog.setBusinessType(log.businessType().ordinal());
         // 设置标题
-        operLog.setTitle(log.title());
+        operLog.setTitle(StrUtil.format("{}-{}", log.logModule().getModuleName(), log.title()));
         // 设置操作人类别
         operLog.setOperatorType(log.operatorType().ordinal());
         // 是否需要保存request，参数和值
@@ -146,10 +143,41 @@ public class LogAspect
     }
 
     /**
+     * 根据日志类型设置操作用户
+     */
+    private void setOperName(Log log, OperLog operLog) {
+        if (LogModuleEnum.BACK_MANAGER.equals(log.logModule())) {
+            User currentUser = ShiroUtils.getSysUser();
+            if (currentUser != null)
+            {
+                operLog.setOperName(currentUser.getLoginName());
+                if (StringUtils.isNotNull(currentUser.getDept())
+                        && StringUtils.isNotEmpty(currentUser.getDept().getDeptName()))
+                {
+                    operLog.setDeptName(currentUser.getDept().getDeptName());
+                }
+            }
+        }
+        if (LogModuleEnum.PC_WEB.equals(log.logModule())) {
+            Member member = MemberUtils.currentMember();
+            if (Objects.nonNull(member)) {
+                operLog.setOperName(member.getUsername());
+                operLog.setDeptName(LogModuleEnum.PC_WEB.getModuleName());
+            }
+        }
+        if (LogModuleEnum.APP_WEB.equals(log.logModule())) {
+            MemberInfoVO memberInfoVO = MemberUtils.appCurrentMember();
+            if (Objects.nonNull(memberInfoVO)) {
+                operLog.setOperName(memberInfoVO.getUsername());
+                operLog.setDeptName(LogModuleEnum.APP_WEB.getModuleName());
+            }
+        }
+    }
+
+    /**
      * 获取请求的参数，放到log中
      * 
      * @param operLog
-     * @param request
      */
     private void setRequestValue(OperLog operLog)
     {

@@ -8,6 +8,8 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.comment.domain.Comment;
@@ -82,6 +84,7 @@ public class FrontController {
      */
     @WebCount
     @RequestMapping("/index.html")
+    @Log(logModule = LogModuleEnum.PC_WEB)
     public String index(Integer pageNum, ProjectSource poProjectSource, Integer pageSize, Model model) {
         model.addAttribute("method","pro_"+poProjectSource.getProjectType());
         poProjectSource.setAuditType("1");
@@ -116,6 +119,7 @@ public class FrontController {
      */
     @WebCount
     @GetMapping("/detail/{id}.html")
+    @Log(logModule = LogModuleEnum.PC_WEB, title = "内容详情")
     public String detail(Model model, @PathVariable("id") String id, HttpServletRequest request) {
         ProjectSource projectSource = null;
         //先判断缓存有没有数据
@@ -155,6 +159,7 @@ public class FrontController {
     @ResponseBody
     @RequestMapping(value = "downloadProject")
     @WebCount
+    @Log(logModule = LogModuleEnum.PC_WEB, title = "下载资源")
     public Map<String, String> downloadProject(String id) {
         ProjectSource projectSource = projectSourceService.downloadPro(id);
         Member currentMember = memberService.selectMemberById(MemberUtils.currentMember().getId());
@@ -205,6 +210,7 @@ public class FrontController {
     }
 
     @RequestMapping(value = "search.html")
+    @Log(logModule = LogModuleEnum.PC_WEB, title = "全局搜索")
     public String search(String q,Integer pageNo,Model model){
         model.addAttribute("method","search");
         int total = 0;
