@@ -4,6 +4,8 @@ package com.ruoyi.project.front;
 import com.alibaba.fastjson.JSONObject;
 import com.ruoyi.common.utils.http.HttpUtils;
 import com.ruoyi.common.utils.ueditor.PublicMsg;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.framework.config.RuoYiConfig;
 import com.ruoyi.project.system.config.service.IConfigService;
 import org.slf4j.Logger;
@@ -60,6 +62,7 @@ public class FileController {
      */
     @RequestMapping(value = "/user/upload")
     @ResponseBody
+    @Log(logModule = LogModuleEnum.PC_WEB, title = "文件上传")
     public String upPic(@RequestParam(value = "upfile", required = false) MultipartFile pic,
                         String type) throws IOException {
         Map<String, Object> mapParm = new HashMap<String, Object>();

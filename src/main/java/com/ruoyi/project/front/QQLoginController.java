@@ -18,6 +18,8 @@ import com.ruoyi.common.utils.EmailUtil;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.comment.service.ICommentService;
 import com.ruoyi.project.cms.member.domain.Member;
@@ -67,6 +69,7 @@ public class QQLoginController {
 	
 	@WebCount
 	@RequestMapping("/index.html")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "PC首页")
 	public String index(Integer pageNum, Integer pageSize, Notice notice, Model model, HttpServletRequest request) {
 		model.addAttribute("notice", notice);
 		if (pageNum == null)
@@ -103,6 +106,7 @@ public class QQLoginController {
 	
 	@RequestMapping("/notice/index.html")
 	@WebCount
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "通知首页")
 	public String projectSource(Integer pageNum, Integer pageSize, Notice notice, Model model) {
 		model.addAttribute("notice", notice);
 		if (pageNum == null)
@@ -120,6 +124,7 @@ public class QQLoginController {
 	
 	@GetMapping("/notice/detail/{id}.html")
 	@WebCount
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "通知详情")
 	public String detail(Model model, @PathVariable("id") Long id) {
 		Notice selectNoticeById = null;
 		List<Comment> selectCommentList = null;
@@ -288,6 +293,7 @@ public class QQLoginController {
     
     
 	@RequestMapping(value = "flogout")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "安全退出")
 	public String logout(HttpServletRequest request) {
 		request.getSession().removeAttribute("member");
 		String referer = request.getHeader("referer");
@@ -330,6 +336,7 @@ public class QQLoginController {
 
 	@ResponseBody
 	@PostMapping(value = "sendCode")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "获取验证码")
 	public Map<String,String> sendCode(String email){
 		Map<String,String> map = new HashMap<>();
 		try {

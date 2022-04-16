@@ -6,6 +6,8 @@ import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.comment.domain.Comment;
@@ -44,6 +46,7 @@ public class PublicController {
 	
 	@RequestMapping("/saveComment")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "新增评论")
 	public BaseRsponse save(@RequestBody String requString,  HttpServletRequest request) {
 		BaseRsponse baseRsponse = new BaseRsponse();
 		Member currentMember = MemberUtils.currentMember(request);
@@ -73,6 +76,7 @@ public class PublicController {
 
 	@RequestMapping("/getComments")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "获取评论")
 	public BaseRsponse getComments(Comment comment,Integer pageNum, Integer pageSize){
 		BaseRsponse baseRsponse = new BaseRsponse();
 		comment.setAuditType("1");
@@ -92,6 +96,7 @@ public class PublicController {
 	 */
 	@RequestMapping("/saveCollect")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "收藏文章")
 	public BaseRsponse saveCollect(@RequestBody String requString,  HttpServletRequest request) {
 		BaseRsponse baseRsponse = new BaseRsponse();
 		Member currentMember = MemberUtils.currentMember(request);
@@ -132,6 +137,7 @@ public class PublicController {
 	 */
 	@RequestMapping("/regitLogin")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "每日签到")
 	public BaseRsponse regitLogin(HttpServletRequest request) {
 		BaseRsponse baseRsponse = new BaseRsponse();
 		Member currentMember = MemberUtils.currentMember(request);

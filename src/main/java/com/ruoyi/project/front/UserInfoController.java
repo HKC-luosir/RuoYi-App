@@ -7,6 +7,8 @@ import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.email.EmailConfig;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.framework.aspectj.lang.annotation.Log;
+import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
 import com.ruoyi.project.cms.collectInfo.service.ICollectInfoService;
 import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
@@ -70,6 +72,7 @@ public class UserInfoController {
 	private RedisUtil redisUtil;
 
 	@GetMapping()
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "个人中心")
 	public String projectSource(Model model) {
 		model.addAttribute("user_method", "user_info");
 		Member member = memberService.selectMemberById(MemberUtils.currentMember().getId());
@@ -85,6 +88,7 @@ public class UserInfoController {
 	 */
 	@RequestMapping("/updateUserInfo")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "更新基本信息")
 	public Map<String, Object> index(@RequestBody String reqString, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		try {
@@ -104,6 +108,7 @@ public class UserInfoController {
 	//bindCPU
 	@RequestMapping("/bindCPU")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "绑定CPU")
 	public Map<String, Object> bindCPU(String cpuNo, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		try {
@@ -142,6 +147,7 @@ public class UserInfoController {
 	 */
 
 	@RequestMapping("/myDownLoads")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "我的下载")
 	public String myDownLoads(Model model, Integer pageNum, Integer pageSize, DownloadRecords downloadRecords, HttpServletRequest request) {
 		model.addAttribute("user_method", "user_down");
 		Member currentMember = MemberUtils.currentMember(request);
@@ -162,6 +168,7 @@ public class UserInfoController {
 	 * @return
 	 */
 	@GetMapping("/userPay")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "充值页面")
 	public String userPay(Model model) {
 		model.addAttribute("user_method", "user_pay");
 		model.addAttribute("method","user_pay");
@@ -178,6 +185,7 @@ public class UserInfoController {
 	 * @return
 	 */
 	@RequestMapping("/myCollect/{type}")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "我的收藏")
 	public String myCollect(@PathVariable("type") String type, Model model, Integer pageNum, Integer pageSize, CollectInfo collectInfo, HttpServletRequest request) {
 		model.addAttribute("user_method", "my_collect" + type);
 		Member currentMember = MemberUtils.currentMember(request);
@@ -194,7 +202,8 @@ public class UserInfoController {
 	}
 
     @RequestMapping("/sourceRecord")
-    public String sourceRecord(Model model, Integer pageNum, Integer pageSize, MemberSorcesChange memberSorcesChange, HttpServletRequest request) {
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "积分记录")
+	public String sourceRecord(Model model, Integer pageNum, Integer pageSize, MemberSorcesChange memberSorcesChange, HttpServletRequest request) {
         model.addAttribute("user_method", "source_record");
         Member currentMember = MemberUtils.currentMember(request);
         memberSorcesChange.setMemberId(currentMember.getId());
@@ -216,6 +225,7 @@ public class UserInfoController {
 	 */
 	@RequestMapping("/sendCode")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "邮箱绑定-发送验证码")
 	public Map<String, Object> sendCode(String email, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		try {
@@ -318,6 +328,7 @@ public class UserInfoController {
 	 */
 	@RequestMapping("/saveCode")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "提交源码")
 	public Map<String, Object> saveCode(@RequestBody ProjectSource projectSource, HttpServletRequest request) {
 		Map<String, Object> map = new HashMap<String, Object>();
 		String key = projectSource.getTitle() + projectSource.getProjectType() + projectSource.getSkyDrivePath() + projectSource.getProjectContent();
@@ -366,6 +377,7 @@ public class UserInfoController {
 
 
 	@GetMapping("/mianze")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "免责声明")
 	public String mianze(Model model) {
 		model.addAttribute("user_method", "mian_ze");
 		return prefix + "/mianze";
@@ -373,11 +385,12 @@ public class UserInfoController {
 
 
 	/**
-	 * 发布源码界面
+	 * 我的消息
 	 * @param model
 	 * @return
 	 */
 	@RequestMapping("/myMsgs")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "我的消息")
 	public String myMsgs(Model model,HttpServletRequest request,Integer pageNum,Integer pageSize) {
 		MemberMsgInfo memberMsgInfo = new MemberMsgInfo();
 		Member currentMember = MemberUtils.currentMember(request);
@@ -397,6 +410,7 @@ public class UserInfoController {
 	}
 
 	@GetMapping("/delMsgs")
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "删除我的消息")
 	public String delMsgs(Model model, HttpServletRequest request, MemberMsgInfo memberMsgInfo) {
 
 		Member currentMember = MemberUtils.currentMember(request);
@@ -413,6 +427,7 @@ public class UserInfoController {
 
 	@GetMapping("/download/{id}")
 	@ResponseBody
+	@Log(logModule = LogModuleEnum.PC_WEB, title = "下载资源")
 	public void edit(@PathVariable("id") String id)
 	{
 		String key = "DOWNLOAD:" + id;
