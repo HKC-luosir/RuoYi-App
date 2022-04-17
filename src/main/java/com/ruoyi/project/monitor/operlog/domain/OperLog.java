@@ -20,8 +20,14 @@ public class OperLog extends BaseEntity
     @Excel(name = "操作序号", cellType = ColumnType.NUMERIC)
     private Long operId;
 
-    /** 操作模块 */
-    @Excel(name = "操作模块")
+    /**
+     * 日志模块
+     */
+    @Excel(name = "日志模块")
+    private String logModule;
+
+    /** 操作说明 */
+    @Excel(name = "操作说明")
     private String title;
 
     /** 业务类型 */
@@ -91,6 +97,14 @@ public class OperLog extends BaseEntity
     public void setOperId(Long operId)
     {
         this.operId = operId;
+    }
+
+    public String getLogModule() {
+        return logModule;
+    }
+
+    public void setLogModule(String logModule) {
+        this.logModule = logModule;
     }
 
     public String getTitle()
@@ -257,6 +271,7 @@ public class OperLog extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("operId", getOperId())
+            .append("logModule", getLogModule())
             .append("title", getTitle())
             .append("businessType", getBusinessType())
             .append("businessTypes", getBusinessTypes())

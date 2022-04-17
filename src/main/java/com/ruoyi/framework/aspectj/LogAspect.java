@@ -146,6 +146,7 @@ public class LogAspect
      * 根据日志类型设置操作用户
      */
     private void setOperName(Log log, OperLog operLog) {
+        operLog.setLogModule(log.logModule().getModuleType());
         if (LogModuleEnum.BACK_MANAGER.equals(log.logModule())) {
             User currentUser = ShiroUtils.getSysUser();
             if (currentUser != null)

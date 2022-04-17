@@ -12,16 +12,26 @@
 					<div class="select-list">
 						<ul>
 							<li>
-								<label>系统模块： </label><input type="text" name="title"/>
+								<label>日志分类： </label>
+								<select id="logModule" name="logModule" th:with="type=${@dict.getType('sys_oper_log_module')}" data-none-selected-text="请选择">
+									<option value="">所有</option>
+									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+							</select>
+							</li>
+							<li>
+								<label>操作说明： </label><input type="text" name="title"/>
 							</li>
 							<li>
 								<label>操作人员： </label><input type="text" name="operName"/>
 							</li>
-							<li class="select-selectpicker">
+							<li>
+								<label>操作主机： </label><input type="text" name="operIp"/>
+							</li>
+							<!--<li class="select-selectpicker">
 								<label>操作类型： </label><select id="businessTypes" th:with="type=${@dict.getType('sys_oper_type')}" class="selectpicker" data-none-selected-text="请选择" multiple>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>
-							</li>
+							</li>-->
 							<li>
 								<label>操作状态：</label><select name="status" th:with="type=${@dict.getType('sys_common_status')}">
 									<option value="">所有</option>
@@ -42,7 +52,7 @@
 					</div>
 				</form>
 			</div>
-			
+
 			<div class="btn-group-sm" id="toolbar" role="group">
 				<a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="monitor:operlog:remove">
 		            <i class="fa fa-remove"></i> 删除
@@ -54,18 +64,19 @@
 		            <i class="fa fa-download"></i> 导出
 		        </a>
 	        </div>
-	        
+
 			<div class="col-sm-12 select-table table-striped">
 				<table id="bootstrap-table"></table>
 			</div>
 		</div>
 	</div>
-	
+
 	<th:block th:include="include :: footer" />
 	<th:block th:include="include :: bootstrap-select-js" />
 	<script th:inline="javascript">
 		var detailFlag = [[${@permission.hasPermi('monitor:operlog:detail')}]];
 		var datas = [[${@dict.getType('sys_oper_type')}]];
+		var logModules = [[${@dict.getType('sys_oper_log_module')}]];
 		var prefix = ctx + "monitor/operlog";
 
 		$(function() {
@@ -89,9 +100,17 @@
 		            field: 'operId',
 		            title: '日志编号'
 		        },
+				{
+					field: 'logModule',
+					title: '日志分类',
+					formatter: function(value, row, index) {
+						return $.table.selectDictLabel(logModules, value);
+					}
+
+				},
 		        {
 		            field: 'title',
-		            title: '系统模块'
+		            title: '操作说明'
 		        },
 		        {
 		            field: 'businessType',
@@ -147,16 +166,16 @@
 		    };
 		    $.table.init(options);
 		});
-		
+
 		function searchPre() {
 		    var data = {};
-		    data.businessTypes = $.common.join($('#businessTypes').selectpicker('val'));
+		    /*data.businessTypes = $.common.join($('#businessTypes').selectpicker('val'));*/
 		    $.table.search('operlog-form', 'bootstrap-table', data);
 		}
-		
+
 		function resetPre() {
 			$("#operlog-form")[0].reset();
-			$("#businessTypes").selectpicker('refresh');
+			/*$("#businessTypes").selectpicker('refresh');*/
 			$.table.search('operlog-form', 'bootstrap-table');
 		}
 	</script>
