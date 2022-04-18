@@ -173,6 +173,9 @@ public class LogAspect
                 operLog.setDeptName(LogModuleEnum.APP_WEB.getModuleName());
             }
         }
+        if (StringUtils.isEmpty(operLog.getOperName())) {
+            operLog.setOperName("游客");
+        }
     }
 
     /**
