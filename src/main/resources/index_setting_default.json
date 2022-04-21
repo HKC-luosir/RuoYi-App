@@ -1,0 +1,17 @@
+{
+  /*"analysis": {
+    "analyzer": {
+      "default": {
+        "tokenizer": "standard",
+        "filter": "lowercase"
+      }
+    },
+    "tokenizer": {
+      "standard": {
+        "type": "hanlp_index",
+        "enable_stop_dicttionary": true,
+        "enable_custom_config": true
+      }
+    }
+  }*/
+}

@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
+import cn.org.atool.fluent.mybatis.base.RichEntity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
@@ -11,7 +13,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
  * 
  * @author ruoyi
  */
-public class BaseEntity implements Serializable
+public class BaseEntity extends RichEntity implements Serializable
 {
     private static final long serialVersionUID = 1L;
 
