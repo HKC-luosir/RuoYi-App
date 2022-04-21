@@ -1,5 +1,7 @@
 package com.ruoyi.project.jandan.tucao.domain;
 
+import cn.org.atool.fluent.mybatis.annotation.FluentMybatis;
+import cn.org.atool.fluent.mybatis.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.ruoyi.framework.aspectj.lang.annotation.Excel;
 import com.ruoyi.framework.web.domain.BaseEntity;
@@ -14,12 +16,14 @@ import java.util.Date;
  * @author ruoyi
  * @date 2021-07-27
  */
+@FluentMybatis(table = "t_tucao")
 public class TTucao extends BaseEntity {
 	private static final long serialVersionUID = 1L;
 
 	/**
 	 * 评论ID
 	 */
+	@TableId(value = "id")
 	private Long id;
 
 	/**

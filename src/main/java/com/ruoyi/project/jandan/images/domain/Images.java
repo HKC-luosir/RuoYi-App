@@ -1,5 +1,6 @@
 package com.ruoyi.project.jandan.images.domain;
 
+import cn.org.atool.fluent.mybatis.annotation.FluentMybatis;
 import com.ruoyi.framework.aspectj.lang.annotation.Excel;
 import com.ruoyi.framework.web.domain.BaseEntity;
 import org.apache.commons.lang3.builder.ToStringBuilder;

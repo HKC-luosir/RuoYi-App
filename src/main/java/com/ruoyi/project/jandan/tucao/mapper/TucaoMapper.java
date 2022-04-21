@@ -10,7 +10,7 @@ import java.util.List;
  * @author ruoyi
  * @date 2021-07-27
  */
-public interface TTucaoMapper {
+public interface TucaoMapper {
 	/**
 	 * 查询吐槽
 	 *

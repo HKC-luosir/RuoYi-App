@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ruoyi.project.jandan.tucao.mapper.TTucaoMapper">
-    
-    <resultMap type="TTucao" id="TTucaoResult">
+<mapper namespace="com.ruoyi.project.jandan.tucao.mapper.TucaoMapper">
+
+    <resultMap type="com.ruoyi.project.jandan.tucao.domain.TTucao" id="TTucaoResult">
         <result property="id"    column="id"    />
         <result property="postId"    column="post_id"    />
         <result property="author"    column="author"    />
@@ -22,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select id, post_id, author, author_type, date, date_unix, content, user_id, vote_positive, vote_negative, comment_id from t_tucao
     </sql>
 
-    <select id="selectTTucaoList" parameterType="TTucao" resultMap="TTucaoResult">
+    <select id="selectTTucaoList" parameterType="com.ruoyi.project.jandan.tucao.domain.TTucao" resultMap="TTucaoResult">
         <include refid="selectTTucaoVo"/>
         <where>  
             <if test="postId != null "> and post_id = #{postId}</if>
@@ -43,7 +43,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
         
-    <insert id="insertTTucao" parameterType="TTucao">
+    <insert id="insertTTucao" parameterType="com.ruoyi.project.jandan.tucao.domain.TTucao">
         insert into t_tucao
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
@@ -73,7 +73,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateTTucao" parameterType="TTucao">
+    <update id="updateTTucao" parameterType="com.ruoyi.project.jandan.tucao.domain.TTucao">
         update t_tucao
         <trim prefix="SET" suffixOverrides=",">
             <if test="postId != null">post_id = #{postId},</if>

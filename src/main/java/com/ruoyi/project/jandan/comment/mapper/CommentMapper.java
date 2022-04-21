@@ -10,7 +10,7 @@ import java.util.List;
  * @author diaoff
  * @date 2021-07-27
  */
-public interface TCommentMapper {
+public interface CommentMapper {
 	/**
 	 * 查询帖子
 	 *

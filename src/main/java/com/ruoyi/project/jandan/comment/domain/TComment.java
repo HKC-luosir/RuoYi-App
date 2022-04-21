@@ -1,5 +1,7 @@
 package com.ruoyi.project.jandan.comment.domain;
 
+import cn.org.atool.fluent.mybatis.annotation.FluentMybatis;
+import cn.org.atool.fluent.mybatis.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.ruoyi.framework.aspectj.lang.annotation.Excel;
 import com.ruoyi.framework.web.domain.BaseEntity;
@@ -17,12 +19,14 @@ import java.util.List;
  * @author diaoff
  * @date 2021-07-27
  */
+@FluentMybatis(table = "t_comment")
 public class TComment extends BaseEntity {
 	private static final long serialVersionUID = 1L;
 	List<Images> images = new ArrayList();
 	/**
 	 * ID
 	 */
+	@TableId(value = "id")
 	private Long id;
 	/**
 	 * 分区ID

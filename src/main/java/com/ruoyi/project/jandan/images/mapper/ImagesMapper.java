@@ -10,7 +10,7 @@ import java.util.List;
  * @author diaoff
  * @date 2021-07-27
  */
-public interface ImagesMapper {
+public interface ImagesMapper{
 	/**
 	 * 查询图片
 	 *

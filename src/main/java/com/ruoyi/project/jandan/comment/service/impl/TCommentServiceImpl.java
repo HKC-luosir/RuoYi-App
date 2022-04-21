@@ -1,13 +1,18 @@
 package com.ruoyi.project.jandan.comment.service.impl;
 
+import cn.org.atool.fluent.mybatis.If;
 import com.ruoyi.common.utils.text.Convert;
 import com.ruoyi.project.jandan.comment.domain.TComment;
+import com.ruoyi.project.jandan.comment.mapper.CommentMapper;
 import com.ruoyi.project.jandan.comment.mapper.TCommentMapper;
 import com.ruoyi.project.jandan.comment.service.ITCommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 帖子Service业务层处理
@@ -17,6 +22,9 @@ import java.util.List;
  */
 @Service
 public class TCommentServiceImpl implements ITCommentService {
+	@Autowired
+	private CommentMapper commentMapper;
+
 	@Autowired
 	private TCommentMapper tCommentMapper;
 
@@ -28,12 +36,12 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public TComment selectTCommentById(Long id) {
-		return tCommentMapper.selectTCommentById(id);
+		return tCommentMapper.findById(id);
 	}
 
 	@Override
 	public TComment selectTCommentImagesById(Long id) {
-		return tCommentMapper.selectTCommentImagesById(id);
+		return commentMapper.selectTCommentImagesById(id);
 	}
 
 	/**
@@ -44,7 +52,7 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public List<TComment> selectTCommentList(TComment tComment) {
-		return tCommentMapper.selectTCommentList(tComment);
+		return commentMapper.selectTCommentList(tComment);
 	}
 
 	/**
@@ -55,7 +63,7 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public int insertTComment(TComment tComment) {
-		return tCommentMapper.insertTComment(tComment);
+		return tCommentMapper.insert(tComment);
 	}
 
 	/**
@@ -66,7 +74,7 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public int updateTComment(TComment tComment) {
-		return tCommentMapper.updateTComment(tComment);
+		return tCommentMapper.updateById(tComment);
 	}
 
 	/**
@@ -77,7 +85,7 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public int deleteTCommentByIds(String ids) {
-		return tCommentMapper.deleteTCommentByIds(Convert.toStrArray(ids));
+		return tCommentMapper.deleteByIds(Arrays.asList(Convert.toStrArray(ids)));
 	}
 
 	/**
@@ -88,7 +96,7 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public int deleteTCommentById(Long id) {
-		return tCommentMapper.deleteTCommentById(id);
+		return tCommentMapper.deleteById(id);
 	}
 
 	/**
@@ -99,11 +107,13 @@ public class TCommentServiceImpl implements ITCommentService {
 	 */
 	@Override
 	public List<TComment> selectTCommentImagesList(TComment tComment) {
-		return tCommentMapper.selectTCommentImagesList(tComment);
+		return commentMapper.selectTCommentImagesList(tComment);
 	}
 
 	@Override
 	public List<Long> selectTCommentIds(TComment tComment) {
-		return tCommentMapper.selectTCommentIds(tComment);
+		Date date = tComment.getDate();
+		List<TComment> tComments = tCommentMapper.query().select.id().end().where.date().ge(date, If::isNull).end().to().listEntity();
+		return tComments.stream().map(TComment::getId).collect(Collectors.toList());
 	}
 }

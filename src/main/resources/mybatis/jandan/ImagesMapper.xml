@@ -4,7 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.project.jandan.images.mapper.ImagesMapper">
     
-    <resultMap type="Images" id="ImagesResult">
+    <resultMap type="com.ruoyi.project.jandan.images.domain.Images" id="ImagesResult">
         <result property="url"    column="url"    />
         <result property="fullUrl"    column="full_url"    />
         <result property="host"    column="host"    />
@@ -19,7 +19,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select url, full_url, host, thumb_size, ext, file_name, fd_model_id, fd_model_name from images
     </sql>
 
-    <select id="selectImagesList" parameterType="Images" resultMap="ImagesResult">
+    <select id="selectImagesList" parameterType="com.ruoyi.project.jandan.images.domain.Images" resultMap="ImagesResult">
         <include refid="selectImagesVo"/>
         <where>  
             <if test="url != null  and url != ''"> and url = #{url}</if>
@@ -38,7 +38,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where url = #{url}
     </select>
         
-    <insert id="insertImages" parameterType="Images">
+    <insert id="insertImages" parameterType="com.ruoyi.project.jandan.images.domain.Images">
         insert into images
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="url != null">url,</if>
@@ -62,7 +62,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateImages" parameterType="Images">
+    <update id="updateImages" parameterType="com.ruoyi.project.jandan.images.domain.Images">
         update images
         <trim prefix="SET" suffixOverrides=",">
             <if test="fullUrl != null">full_url = #{fullUrl},</if>

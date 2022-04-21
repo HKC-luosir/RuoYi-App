@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ruoyi.project.jandan.comment.mapper.TCommentMapper">
+<mapper namespace="com.ruoyi.project.jandan.comment.mapper.CommentMapper">
 
-    <resultMap type="TComment" id="TCommentResult">
+    <resultMap type="com.ruoyi.project.jandan.comment.domain.TComment" id="TCommentResult">
         <result property="id"    column="id"    />
         <result property="postId"    column="post_id"    />
         <result property="author"    column="author"    />
@@ -18,9 +18,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="voteNegative"    column="vote_negative"    />
     </resultMap>
 
-    <resultMap id="TCommentImagesResult" type="TComment" extends="TCommentResult">
+    <resultMap id="TCommentImagesResult" type="com.ruoyi.project.jandan.comment.domain.TComment" extends="TCommentResult">
         <!-- 配置user对象中accounts集合的映射 -->
-        <collection property="images" ofType="Images" select="com.ruoyi.project.jandan.images.mapper.ImagesMapper.selectImagesByModelId"
+        <collection property="images" ofType="com.ruoyi.project.jandan.images.domain.Images" select="com.ruoyi.project.jandan.images.mapper.ImagesMapper.selectImagesByModelId"
                     column="id"></collection>
     </resultMap>
 
@@ -28,7 +28,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select id, post_id, author, author_type, date, date_unix, post_title, content, user_id, vote_positive, vote_negative from t_comment
     </sql>
 
-    <select id="selectTCommentList" parameterType="TComment" resultMap="TCommentResult">
+    <select id="selectTCommentList" parameterType="com.ruoyi.project.jandan.comment.domain.TComment" resultMap="TCommentResult">
         <include refid="selectTCommentVo"/>
         <where>
             <if test="postId != null "> and post_id = #{postId}</if>
@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
 
 
-    <insert id="insertTComment" parameterType="TComment">
+    <insert id="insertTComment" parameterType="com.ruoyi.project.jandan.comment.domain.TComment">
         insert into t_comment
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
@@ -77,7 +77,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
-    <update id="updateTComment" parameterType="TComment">
+    <update id="updateTComment" parameterType="com.ruoyi.project.jandan.comment.domain.TComment">
         update t_comment
         <trim prefix="SET" suffixOverrides=",">
             <if test="postId != null">post_id = #{postId},</if>
@@ -118,7 +118,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where a.id = #{id}
     </select>
 
-    <select id="selectTCommentImagesList" parameterType="TComment" resultMap="TCommentImagesResult">
+    <select id="selectTCommentImagesList" parameterType="com.ruoyi.project.jandan.comment.domain.TComment" resultMap="TCommentImagesResult">
         <include refid="selectTCommentVo"/>
         <where>
             <if test="postId != null "> and post_id = #{postId}</if>
@@ -134,7 +134,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
         order by id desc
     </select>
-    <select id="selectTCommentIds" parameterType="TComment" resultType="Long">
+    <select id="selectTCommentIds" parameterType="com.ruoyi.project.jandan.comment.domain.TComment" resultType="Long">
         select id from t_comment
         <where>
             <if test="date != null "> and date >= #{date}</if>

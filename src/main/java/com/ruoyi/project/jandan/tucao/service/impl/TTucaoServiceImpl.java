@@ -2,7 +2,7 @@ package com.ruoyi.project.jandan.tucao.service.impl;
 
 import com.ruoyi.common.utils.text.Convert;
 import com.ruoyi.project.jandan.tucao.domain.TTucao;
-import com.ruoyi.project.jandan.tucao.mapper.TTucaoMapper;
+import com.ruoyi.project.jandan.tucao.mapper.TucaoMapper;
 import com.ruoyi.project.jandan.tucao.service.ITTucaoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +18,7 @@ import java.util.List;
 @Service
 public class TTucaoServiceImpl implements ITTucaoService {
 	@Autowired
-	private TTucaoMapper tTucaoMapper;
+	private TucaoMapper tucaoMapper;
 
 	/**
 	 * 查询吐槽
@@ -28,7 +28,7 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public TTucao selectTTucaoById(Long id) {
-		return tTucaoMapper.selectTTucaoById(id);
+		return tucaoMapper.selectTTucaoById(id);
 	}
 
 	/**
@@ -39,7 +39,7 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public List<TTucao> selectTTucaoList(TTucao tTucao) {
-		return tTucaoMapper.selectTTucaoList(tTucao);
+		return tucaoMapper.selectTTucaoList(tTucao);
 	}
 
 	/**
@@ -50,7 +50,7 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public int insertTTucao(TTucao tTucao) {
-		return tTucaoMapper.insertTTucao(tTucao);
+		return tucaoMapper.insertTTucao(tTucao);
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public int updateTTucao(TTucao tTucao) {
-		return tTucaoMapper.updateTTucao(tTucao);
+		return tucaoMapper.updateTTucao(tTucao);
 	}
 
 	/**
@@ -72,7 +72,7 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public int deleteTTucaoByIds(String ids) {
-		return tTucaoMapper.deleteTTucaoByIds(Convert.toStrArray(ids));
+		return tucaoMapper.deleteTTucaoByIds(Convert.toStrArray(ids));
 	}
 
 	/**
@@ -83,6 +83,6 @@ public class TTucaoServiceImpl implements ITTucaoService {
 	 */
 	@Override
 	public int deleteTTucaoById(Long id) {
-		return tTucaoMapper.deleteTTucaoById(id);
+		return tucaoMapper.deleteTTucaoById(id);
 	}
 }
