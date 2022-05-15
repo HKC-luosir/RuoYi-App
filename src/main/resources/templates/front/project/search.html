@@ -57,6 +57,7 @@
 						<p th:if="${q!=null}">关键字<b style="color: red">“[[${q}]]”</b>未查询到相关内容，我们为您推荐了相关内容：</p>
 						<p th:if="${q==null}">请输入关键字查询，以下是我们为您推荐的相关内容：</p>
 					</div>
+					<div th:if="${msg != null}" style="width: 100%;text-align: center"><span style="color:red;">[[${msg}]]</span></div>
 					<ul class="fly-list">
 						<li th:if="${total!=0}" th:each="projectScorce:${list}">
 							<h2>

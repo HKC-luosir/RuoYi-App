@@ -1,5 +1,6 @@
 package com.ruoyi.project.front;
 
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -23,10 +24,7 @@ import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
 import com.ruoyi.project.cms.projectSource.service.IProjectTypeService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.service.DownloadDoService;
-import com.ruoyi.project.front.utils.CacheUtil;
-import com.ruoyi.project.front.utils.MemberUtils;
-import com.ruoyi.project.front.utils.Patterns;
-import com.ruoyi.project.front.utils.RedisKeyUtil;
+import com.ruoyi.project.front.utils.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Controller;
@@ -86,28 +84,28 @@ public class FrontController {
     @RequestMapping("/index.html")
     @Log(logModule = LogModuleEnum.PC_WEB)
     public String index(Integer pageNum, ProjectSource poProjectSource, Integer pageSize, Model model) {
-        model.addAttribute("method","pro_"+poProjectSource.getProjectType());
+        model.addAttribute("method", "pro_" + poProjectSource.getProjectType());
         poProjectSource.setAuditType("1");
         ProjectType projectType = projectTypeService.selectProjectTypeById(Long.parseLong(poProjectSource.getProjectType() + ""));
-		Long parentId = projectType.getParentId();
-		if (parentId == 0){
-			parentId = poProjectSource.getProjectType();
-		}
-		model.addAttribute("parentId", parentId);
+        Long parentId = projectType.getParentId();
+        if (parentId == 0) {
+            parentId = poProjectSource.getProjectType();
+        }
+        model.addAttribute("parentId", parentId);
         model.addAttribute("poProjectSource", poProjectSource);
         if (pageNum == null)
             pageNum = 1;
         if (pageSize == null)
             pageSize = 8;
         // 查出所有的项目数据
-        PageHelper.startPage(pageNum, pageSize,"create_date desc");
+        PageHelper.startPage(pageNum, pageSize, "create_date desc");
         // 只查询PC端的
         // poProjectSource.setQueryClient(Arrays.asList("1"));
         List<ProjectSource> projectSourceList = projectSourceService.selectProjectSourceList(poProjectSource);
         PageInfo<ProjectSource> page = new PageInfo<ProjectSource>(projectSourceList);
         model.addAttribute("page", page);
-		String showModel = projectType.getShowModel();
-		return prefix + "/"+showModel;
+        String showModel = projectType.getShowModel();
+        return prefix + "/" + showModel;
     }
 
     /**
@@ -123,18 +121,18 @@ public class FrontController {
     public String detail(Model model, @PathVariable("id") String id, HttpServletRequest request) {
         ProjectSource projectSource = null;
         //先判断缓存有没有数据
-		Map<Object, Object> hmget = redisUtil.hmget("projects:"+id);
+        Map<Object, Object> hmget = redisUtil.hmget("projects:" + id);
         if (hmget != null && hmget.size() > 0) {
             projectSource = JSON.parseObject(hmget.get("entity").toString(), ProjectSource.class);
         } else {
             projectSource = projectSourceService.selectProjectSourceById(id);
-            if (projectSource!=null){
+            if (projectSource != null) {
                 //查出所有审核通过的评论
                 Map<String, Object> map = new HashMap<String, Object>();
                 map.put("entity", JSON.toJSONString(projectSource));
                 //将记录缓存2小时
                 redisUtil.hmset("projects:" + id, map, 60 * 60 * 2);
-            }else {
+            } else {
                 // 数据库不存在记录 直接跳转到搜索页
                 return "redirect:/f/projects/search.html";
             }
@@ -170,8 +168,8 @@ public class FrontController {
                 if ("2".equals(projectSource.getDownloadType())) {
                     // 文件下载
                     String uuid = IdGenUtil.UUID();
-                    redisUtil.set("DOWNLOAD:" +uuid, projectSource.getFileUrl());
-                    skyDrivePath += "<p><a href='javascript:void(0)' onclick='loadDown(\"" +uuid+ "\")' >下载</a>（链接一次有效）</p>";
+                    redisUtil.set("DOWNLOAD:" + uuid, projectSource.getFileUrl());
+                    skyDrivePath += "<p><a href='javascript:void(0)' onclick='loadDown(\"" + uuid + "\")' >下载</a>（链接一次有效）</p>";
                 } else {
                     skyDrivePath = projectSource.getSkyDrivePath();
                     Matcher matcher = Patterns.WEB_URL.matcher(skyDrivePath);
@@ -184,11 +182,11 @@ public class FrontController {
                 String date = DateUtils.dateTime();
                 String redisKey = "VIPDOUW:" + date + ":" + currentMember.getId();
                 Object object = redisUtil.get(redisKey);
-                boolean flag = downloadDoService.downloadDo(currentMember,projectSource,skyDrivePath,redisKey);
+                boolean flag = downloadDoService.downloadDo(currentMember, projectSource, skyDrivePath, redisKey);
                 if (flag) {
                     map.put("code", "1");
                     map.put("msg", "已成功下载，请前往个人中心我的下载处查看！");
-                }else {
+                } else {
                     map.put("code", "0");
                     String string = "";
                     if (object != null) {
@@ -211,35 +209,43 @@ public class FrontController {
 
     @RequestMapping(value = "search.html")
     @Log(logModule = LogModuleEnum.PC_WEB, title = "全局搜索")
-    public String search(String q,Integer pageNo,Model model){
-        model.addAttribute("method","search");
+    public String search(String q, Integer pageNo, Model model) {
+        model.addAttribute("method", "search");
         int total = 0;
-        if (StringUtils.isNotEmpty(q)){
-            // 记录搜索词
-            redisUtil.hincr(RedisKeyUtil.SEARCH,q,1);
-            try {
-                if (Objects.isNull(pageNo)) pageNo = 1;
-                model.addAttribute("pageNo",pageNo);
-                model.addAttribute("q",q);
-                List<ProjectSource> search = articleIndex.search(q);
+        if (StringUtils.isNotEmpty(q)) {
+            boolean contains = SensitiveWordUtil.contains(q);
+            if (!contains) {
+                // 记录搜索词
+                redisUtil.hincr(RedisKeyUtil.SEARCH, q, 1);
+                try {
+                    if (Objects.isNull(pageNo)) pageNo = 1;
+                    model.addAttribute("pageNo", pageNo);
+                    model.addAttribute("q", q);
+                    List<ProjectSource> search = articleIndex.search(q);
 
-                total = search.size(); //总记录数
+                    total = search.size(); //总记录数
 
-                int totalPage = (total - 1)/10 +1; // 计算总页数
-                model.addAttribute("totalPage",totalPage);
+                    int totalPage = (total - 1) / 10 + 1; // 计算总页数
+                    model.addAttribute("totalPage", totalPage);
 
-                Integer toIndex = total>=pageNo*10 ? pageNo*10 : total;
+                    Integer toIndex = total >= pageNo * 10 ? pageNo * 10 : total;
 
-                List<ProjectSource> projectSources = search.subList((pageNo - 1) * 10, toIndex);
-                model.addAttribute("list",projectSources);
-                model.addAttribute("hasData",true);
-            } catch (Exception e) {
-                e.printStackTrace();
+                    List<ProjectSource> projectSources = search.subList((pageNo - 1) * 10, toIndex);
+                    model.addAttribute("list", projectSources);
+                    model.addAttribute("hasData", true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } else {
+                model.addAttribute("q", q);
+                model.addAttribute("hasData", false);
+                model.addAttribute("msg", StrUtil.format("关键词‘{}’不合法，系统已记录您的行为，请注意您的行为！", q));
             }
-        }else{
-            model.addAttribute("hasData",false);
+
+        } else {
+            model.addAttribute("hasData", false);
         }
-        model.addAttribute("total",total);
+        model.addAttribute("total", total);
         return prefix + "/search";
     }
 

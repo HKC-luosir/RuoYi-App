@@ -50,16 +50,7 @@ public class AuthAppServiceImpl {
             throw new AppAuthException(4003, "密码错误，请重试！");
         }
         // 更新最近登录时间
-        member.setLaterLoginTime(new Date());
-        memberService.updateMember(member);
-        String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 *24);
-        Claims claims = JwtUtil.parseToken(accessToken);
-        LoginMemberInfoVO loginMemberInfoVO = new LoginMemberInfoVO();
-        loginMemberInfoVO.setExpressTime(claims.getExpiration());
-        MemberInfoVO memberInfoVO = new MemberInfoVO();
-        BeanUtils.copyProperties(member, memberInfoVO);
-        loginMemberInfoVO.setMemberInfoVO(memberInfoVO);
-        loginMemberInfoVO.setAccessToken(accessToken);
+        LoginMemberInfoVO loginMemberInfoVO = getLoginMemberInfoVO(member);
         return loginMemberInfoVO;
     }
 
@@ -75,9 +66,19 @@ public class AuthAppServiceImpl {
         }
         Member member = memberService.selectMemberById(memberOpenidRef.getMemberId());
         // 更新最近登录时间
+        LoginMemberInfoVO loginMemberInfoVO = getLoginMemberInfoVO(member);
+        return loginMemberInfoVO;
+    }
+
+    /**
+     * 更新登录时间并返回视图对象
+     * @param member
+     * @return
+     */
+    private LoginMemberInfoVO getLoginMemberInfoVO(Member member) {
         member.setLaterLoginTime(new Date());
         memberService.updateMember(member);
-        String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 *24);
+        String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 * 24);
         Claims claims = JwtUtil.parseToken(accessToken);
         LoginMemberInfoVO loginMemberInfoVO = new LoginMemberInfoVO();
         loginMemberInfoVO.setExpressTime(claims.getExpiration());
