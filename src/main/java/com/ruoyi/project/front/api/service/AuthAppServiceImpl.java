@@ -9,6 +9,8 @@ import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
+import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
+import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
 import com.ruoyi.project.front.api.dto.LoginDTO;
 import com.ruoyi.project.front.api.dto.LoginMemberInfoVO;
 import com.ruoyi.project.front.api.dto.MemberInfoVO;
@@ -31,6 +33,8 @@ public class AuthAppServiceImpl {
     private RedisUtil redisUtil;
     @Autowired
     private IMemberService memberService;
+    @Autowired
+    private IMemberOpenidRefService memberOpenidRefService;
 
     /**
      * 用户登录
@@ -45,6 +49,31 @@ public class AuthAppServiceImpl {
         if (!StringUtils.equals(SecureUtil.md5(loginDTO.getEamil() + loginDTO.getPassword()), member.getPassword())) {
             throw new AppAuthException(4003, "密码错误，请重试！");
         }
+        // 更新最近登录时间
+        member.setLaterLoginTime(new Date());
+        memberService.updateMember(member);
+        String accessToken = JwtUtil.signToken(member.getId(), JSON.toJSONString(member), 60 * 60 *24);
+        Claims claims = JwtUtil.parseToken(accessToken);
+        LoginMemberInfoVO loginMemberInfoVO = new LoginMemberInfoVO();
+        loginMemberInfoVO.setExpressTime(claims.getExpiration());
+        MemberInfoVO memberInfoVO = new MemberInfoVO();
+        BeanUtils.copyProperties(member, memberInfoVO);
+        loginMemberInfoVO.setMemberInfoVO(memberInfoVO);
+        loginMemberInfoVO.setAccessToken(accessToken);
+        return loginMemberInfoVO;
+    }
+
+    /**
+     * 根据openId登录
+     * @param openId
+     * @return
+     */
+    public LoginMemberInfoVO login(String openId) {
+        MemberOpenidRef memberOpenidRef = memberOpenidRefService.selectMemberOpenidRefByOpenId(openId);
+        if (Objects.isNull(memberOpenidRef)) {
+            return null;
+        }
+        Member member = memberService.selectMemberById(memberOpenidRef.getMemberId());
         // 更新最近登录时间
         member.setLaterLoginTime(new Date());
         memberService.updateMember(member);

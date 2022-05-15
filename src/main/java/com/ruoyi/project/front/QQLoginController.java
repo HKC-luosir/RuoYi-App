@@ -27,6 +27,7 @@ import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
 import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
+import com.ruoyi.project.front.emums.OpenIdTypeEnums;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.system.config.service.IConfigService;
 import com.ruoyi.project.system.notice.domain.Notice;
@@ -258,7 +259,7 @@ public class QQLoginController {
 						inserMember.setStatus("1");
 						inserMember.setRegitTime(new Date());
 						inserMember.setGrade("0");
-						inserMember.setId(IdGenUtil.UUID());
+						inserMember.setId(IdGenUtil.snowflakeId());
 						inserMember.setLaterLoginTime(new Date());
 						inserMember.setActiveValue(1);
 						inserMember.setActiveGrade("LV1");
@@ -268,8 +269,8 @@ public class QQLoginController {
 						MemberOpenidRef insertMemberOpenidRef = new MemberOpenidRef();
 						insertMemberOpenidRef.setOpenId(openID);
 						insertMemberOpenidRef.setMemberId(inserMember.getId());
-						insertMemberOpenidRef.setType("1");
-						insertMemberOpenidRef.setId(IdGenUtil.UUID());
+						insertMemberOpenidRef.setType(OpenIdTypeEnums.QQ.getType());
+						insertMemberOpenidRef.setId(IdGenUtil.snowflakeId());
 						memberOpenidRefService.insertMemberOpenidRef(insertMemberOpenidRef);
 						//
 						request.getSession().setAttribute("member", inserMember);
