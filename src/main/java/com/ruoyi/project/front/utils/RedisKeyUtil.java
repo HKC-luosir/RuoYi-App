@@ -7,7 +7,7 @@ public class RedisKeyUtil {
 
     public static final String PREFIX = "webCount";
 
-    public static final String SEARCH = PREFIX+":search";
+    public static final String SEARCH = PREFIX+":keyword";
 
     public static final String RANK_SEARCH_Z_SET = "z_set:search";
 

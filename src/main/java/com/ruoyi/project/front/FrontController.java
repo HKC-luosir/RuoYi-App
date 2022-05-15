@@ -216,7 +216,7 @@ public class FrontController {
             boolean contains = SensitiveWordUtil.contains(q);
             if (!contains) {
                 // 记录搜索词
-                redisUtil.hincr(RedisKeyUtil.SEARCH, q, 1);
+                redisUtil.zSetIncrScore(RedisKeyUtil.SEARCH, q, 1);
                 try {
                     if (Objects.isNull(pageNo)) pageNo = 1;
                     model.addAttribute("pageNo", pageNo);

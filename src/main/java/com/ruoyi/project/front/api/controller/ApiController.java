@@ -29,6 +29,7 @@ import com.ruoyi.project.front.aspectj.annotation.AppAuth;
 import com.ruoyi.project.front.aspectj.annotation.WebCount;
 import com.ruoyi.project.front.utils.MemberUtils;
 import com.ruoyi.project.front.utils.RedisKeyUtil;
+import com.ruoyi.project.front.utils.SensitiveWordUtil;
 import com.ruoyi.project.system.config.service.IConfigService;
 import io.swagger.annotations.*;
 import org.slf4j.Logger;
@@ -151,8 +152,11 @@ public class ApiController {
         Integer pageNum = pageQueryDTO.getPageNum();
         int total = 0;
         if (StringUtils.isNotEmpty(pageQueryDTO.getQueryParam())){
+            if (SensitiveWordUtil.contains(pageQueryDTO.getQueryParam())) {
+                return new BaseRespone(500, "关键词不合法！", "系统已记录您的行为，请规范操作！");
+            }
             // 记录搜索词
-            redisUtil.hincr(RedisKeyUtil.SEARCH, pageQueryDTO.getQueryParam(),1);
+            redisUtil.zSetIncrScore(RedisKeyUtil.SEARCH, pageQueryDTO.getQueryParam(),1);
             try {
                 if (Objects.isNull(pageNum)) pageNum = 1;
                 List<ProjectSource> search = articleIndex.search(pageQueryDTO.getQueryParam());
@@ -175,6 +179,13 @@ public class ApiController {
         }else{
             return new BaseRespone(500, "请输入关键字！！", "");
         }
+    }
+
+    @GetMapping("/getHotQ")
+    @ApiOperation("获取热门搜索")
+    public BaseRespone<Object> getHotQ() {
+        Set<Object> objects = redisUtil.zSetRevRange(RedisKeyUtil.SEARCH, 0, 10);
+        return new BaseRespone<>().SUCCESS(objects);
     }
 
     @PostMapping("/sendCode")
