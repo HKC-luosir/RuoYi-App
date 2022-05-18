@@ -51,8 +51,6 @@ public class AuthAppServiceImpl {
     private MemberOpenidRefMapper memberOpenidRefMapper;
     @Autowired
     private MemberSorcesChangeMapper memberSorcesChangeMapper;
-    @Autowired
-    private MemberMapper memberMapper;
 
     /**
      * 用户登录
@@ -116,7 +114,7 @@ public class AuthAppServiceImpl {
         oldMember.setIsBindCpu(StringUtils.EMPTY);
         oldMember.setCpuNo(StringUtils.EMPTY);
         oldMember.setAccept(StringUtils.EMPTY);
-        memberMapper.resetMember(oldMember);
+        memberService.resetMember(oldMember);
     }
 
     public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {

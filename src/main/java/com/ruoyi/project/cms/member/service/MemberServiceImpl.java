@@ -86,6 +86,11 @@ public class MemberServiceImpl implements IMemberService
 		return memberMapper.bindCpu(member);
 	}
 
+	@Override
+	public int resetMember(Member member) {
+		return memberMapper.resetMember(member);
+	}
+
 	/**
      * 删除会员对象
      * 
