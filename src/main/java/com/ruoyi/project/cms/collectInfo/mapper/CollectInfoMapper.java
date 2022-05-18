@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.collectInfo.mapper;
 
 import com.ruoyi.project.cms.collectInfo.domain.CollectInfo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -43,6 +44,14 @@ public interface CollectInfoMapper
      * @return 结果
      */
 	public int updateCollectInfo(CollectInfo collectInfo);
+
+	/**
+	 * 迁移账号
+	 * @param newMemberId
+	 * @param oldMemberId
+	 * @return
+	 */
+	int removalMember(@Param("oldMemberId") String oldMemberId, @Param("newMemberId") String newMemberId);
 	
 	/**
      * 删除搜藏

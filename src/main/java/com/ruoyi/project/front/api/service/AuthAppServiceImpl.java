@@ -7,17 +7,24 @@ import com.ruoyi.common.exception.BusinessException;
 import com.ruoyi.common.utils.JwtUtil;
 import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
+import com.ruoyi.project.cms.collectInfo.mapper.CollectInfoMapper;
+import com.ruoyi.project.cms.comment.mapper.CommentMapper;
+import com.ruoyi.project.cms.downloadRecords.mapper.DownloadRecordsMapper;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
+import com.ruoyi.project.cms.memberOpenidRef.mapper.MemberOpenidRefMapper;
 import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
+import com.ruoyi.project.cms.memberSorcesChange.mapper.MemberSorcesChangeMapper;
 import com.ruoyi.project.front.api.dto.LoginDTO;
 import com.ruoyi.project.front.api.dto.LoginMemberInfoVO;
 import com.ruoyi.project.front.api.dto.MemberInfoVO;
+import com.ruoyi.project.front.api.dto.RegitDTO;
 import io.jsonwebtoken.Claims;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.Objects;
@@ -30,11 +37,19 @@ import java.util.Objects;
 public class AuthAppServiceImpl {
 
     @Autowired
-    private RedisUtil redisUtil;
-    @Autowired
     private IMemberService memberService;
     @Autowired
     private IMemberOpenidRefService memberOpenidRefService;
+    @Autowired
+    private CollectInfoMapper collectInfoMapper;
+    @Autowired
+    private CommentMapper commentMapper;
+    @Autowired
+    private DownloadRecordsMapper downloadRecordsMapper;
+    @Autowired
+    private MemberOpenidRefMapper memberOpenidRefMapper;
+    @Autowired
+    private MemberSorcesChangeMapper memberSorcesChangeMapper;
 
     /**
      * 用户登录
@@ -68,6 +83,31 @@ public class AuthAppServiceImpl {
         // 更新最近登录时间
         LoginMemberInfoVO loginMemberInfoVO = getLoginMemberInfoVO(member);
         return loginMemberInfoVO;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void removalMember(Member oldMember, MemberInfoVO newMember, RegitDTO regitDTO) {
+        String oldMemberId = oldMember.getId();
+        String newMemberId = newMember.getId();
+        collectInfoMapper.removalMember(oldMemberId, newMemberId);
+        commentMapper.removalMember(oldMemberId, newMemberId);
+        downloadRecordsMapper.removalMember(oldMemberId, newMemberId);
+        memberOpenidRefMapper.removalMember(oldMemberId, newMemberId);
+        memberSorcesChangeMapper.removalMember(oldMemberId, newMemberId);
+        //
+        Member member = memberService.selectMemberById(newMemberId);
+        member.setEmail(regitDTO.getEamil());
+        member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
+        member.setSources(member.getSources() + oldMember.getSources());
+        member.setActiveValue(member.getActiveValue() + oldMember.getActiveValue());
+        memberService.updateMember(member);
+    }
+
+    public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
+        Member member = memberService.selectMemberById(newMember.getId());
+        member.setEmail(regitDTO.getEamil());
+        member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
+        memberService.updateMember(member);
     }
 
     /**

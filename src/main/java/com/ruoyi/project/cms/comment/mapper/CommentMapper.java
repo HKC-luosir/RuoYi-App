@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.comment.mapper;
 
 import com.ruoyi.project.cms.comment.domain.Comment;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -49,6 +50,14 @@ public interface CommentMapper
      * @return 结果
      */
 	public int updateComment(Comment comment);
+
+	/**
+	 * 迁移账号
+	 * @param newMemberId
+	 * @param oldMemberId
+	 * @return
+	 */
+	int removalMember(@Param("oldMemberId") String oldMemberId, @Param("newMemberId") String newMemberId);
 	
 	/**
      * 删除评论

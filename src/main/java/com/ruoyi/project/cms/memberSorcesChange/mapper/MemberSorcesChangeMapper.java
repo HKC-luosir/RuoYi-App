@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.memberSorcesChange.mapper;
 
 import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -54,6 +55,14 @@ ID
      * @return 结果
      */
 	public int updateMemberSorcesChange(MemberSorcesChange memberSorcesChange);
+
+	/**
+	 * 迁移账号
+	 * @param newMemberId
+	 * @param oldMemberId
+	 * @return
+	 */
+	int removalMember(@Param("oldMemberId") String oldMemberId, @Param("newMemberId") String newMemberId);
 	
 	/**
      * 删除积分变更记录

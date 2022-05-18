@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.memberOpenidRef.mapper;
 
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -34,7 +35,15 @@ public interface MemberOpenidRefMapper
      * @return 第三方授权关系集合
      */
 	public List<MemberOpenidRef> selectMemberOpenidRefList(MemberOpenidRef memberOpenidRef);
-	
+
+	/**
+	 * 迁移账号
+	 * @param newMemberId
+	 * @param oldMemberId
+	 * @return
+	 */
+	int removalMember(@Param("oldMemberId") String oldMemberId, @Param("newMemberId") String newMemberId);
+
 	/**
      * 新增第三方授权关系
      * 

@@ -1,6 +1,7 @@
 package com.ruoyi.project.cms.downloadRecords.mapper;
 
 import com.ruoyi.project.cms.downloadRecords.domain.DownloadRecords;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -31,6 +32,14 @@ public interface DownloadRecordsMapper
 	public List<DownloadRecords> selectDownloadRecordsList(DownloadRecords downloadRecords);
 
 	public List<DownloadRecords> getLaterDowns(Integer pageSize);
+
+	/**
+	 * 迁移账号
+	 * @param newMemberId
+	 * @param oldMemberId
+	 * @return
+	 */
+	int removalMember(@Param("oldMemberId") String oldMemberId, @Param("newMemberId") String newMemberId);
 	
 	/**
      * 新增下载记录
