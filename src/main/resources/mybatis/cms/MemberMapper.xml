@@ -189,6 +189,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update cms_member set is_bind_cpu = #{isBindCpu},cpu_no = #{cpuNo},accept = #{accept}  where id = #{id}
     </update>
 
+    <update id="resetMember" parameterType="Member">
+        update cms_member set is_bind_cpu = #{isBindCpu},cpu_no = #{cpuNo}, accept = #{accept}, email = #{email}  where id = #{id}
+    </update>
+
 	<delete id="deleteMemberById" parameterType="String">
         delete from cms_member where id = #{id}
     </delete>

@@ -11,6 +11,7 @@ import com.ruoyi.project.cms.collectInfo.mapper.CollectInfoMapper;
 import com.ruoyi.project.cms.comment.mapper.CommentMapper;
 import com.ruoyi.project.cms.downloadRecords.mapper.DownloadRecordsMapper;
 import com.ruoyi.project.cms.member.domain.Member;
+import com.ruoyi.project.cms.member.mapper.MemberMapper;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
 import com.ruoyi.project.cms.memberOpenidRef.mapper.MemberOpenidRefMapper;
@@ -50,6 +51,8 @@ public class AuthAppServiceImpl {
     private MemberOpenidRefMapper memberOpenidRefMapper;
     @Autowired
     private MemberSorcesChangeMapper memberSorcesChangeMapper;
+    @Autowired
+    private MemberMapper memberMapper;
 
     /**
      * 用户登录
@@ -103,6 +106,7 @@ public class AuthAppServiceImpl {
         member.setRegitTime(oldMember.getRegitTime());
         member.setIsBindCpu(oldMember.getIsBindCpu());
         member.setCpuNo(oldMember.getCpuNo());
+        member.setAccept(oldMember.getAccept());
         if ("1".equals(oldMember.getGrade())) {
             member.setGrade(oldMember.getGrade());
         }
@@ -111,7 +115,8 @@ public class AuthAppServiceImpl {
         oldMember.setEmail(StringUtils.EMPTY);
         oldMember.setIsBindCpu(StringUtils.EMPTY);
         oldMember.setCpuNo(StringUtils.EMPTY);
-        memberService.updateMember(oldMember);
+        oldMember.setAccept(StringUtils.EMPTY);
+        memberMapper.resetMember(oldMember);
     }
 
     public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
