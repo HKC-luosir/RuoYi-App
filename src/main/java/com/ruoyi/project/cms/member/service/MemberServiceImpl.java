@@ -87,8 +87,8 @@ public class MemberServiceImpl implements IMemberService
 	}
 
 	@Override
-	public int resetMember(Member member) {
-		return memberMapper.resetMember(member);
+	public int clearMember(Member member) {
+		return memberMapper.clearMember(member);
 	}
 
 	/**

@@ -54,7 +54,7 @@ public interface IMemberService
 
 	public int bindCpu(Member member);
 
-	int resetMember(Member member);
+	int clearMember(Member member);
 		
 	/**
      * 删除会员信息

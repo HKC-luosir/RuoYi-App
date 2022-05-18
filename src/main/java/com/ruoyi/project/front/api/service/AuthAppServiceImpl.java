@@ -114,7 +114,7 @@ public class AuthAppServiceImpl {
         oldMember.setIsBindCpu(StringUtils.EMPTY);
         oldMember.setCpuNo(StringUtils.EMPTY);
         oldMember.setAccept(StringUtils.EMPTY);
-        memberService.resetMember(oldMember);
+        memberService.clearMember(oldMember);
     }
 
     public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
