@@ -314,9 +314,8 @@ public class ApiController {
                 memberSorcesChange.setId(IdGenUtil.UUID());
                 memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
                 //添加签到积分奖励
-                memberInfoVO.setSources(memberInfoVO.getSources()+5);
-                Member member = new Member();
-                BeanUtils.copyProperties(memberInfoVO, member);
+                Member member = memberService.selectMemberById(memberInfoVO.getId());
+                member.setSources(member.getSources() + 10);
                 memberService.updateMember(member);
                 //更新缓存
                 return new BaseRespone().SUCCESS("签到成功！");
