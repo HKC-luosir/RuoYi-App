@@ -100,7 +100,18 @@ public class AuthAppServiceImpl {
         member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
         member.setSources(member.getSources() + oldMember.getSources());
         member.setActiveValue(member.getActiveValue() + oldMember.getActiveValue());
+        member.setRegitTime(oldMember.getRegitTime());
+        member.setIsBindCpu(oldMember.getIsBindCpu());
+        member.setCpuNo(oldMember.getCpuNo());
+        if ("1".equals(oldMember.getGrade())) {
+            member.setGrade(oldMember.getGrade());
+        }
         memberService.updateMember(member);
+        // 重置旧账号
+        oldMember.setEmail(StringUtils.EMPTY);
+        oldMember.setIsBindCpu(StringUtils.EMPTY);
+        oldMember.setCpuNo(StringUtils.EMPTY);
+        memberService.updateMember(oldMember);
     }
 
     public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
