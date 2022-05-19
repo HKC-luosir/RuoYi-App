@@ -307,8 +307,8 @@ public class ApiController {
                 MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
                 memberSorcesChange.setMemberId(memberInfoVO.getId());
                 memberSorcesChange.setOldSources(memberInfoVO.getSources());
-                memberSorcesChange.setChangeSources(5);
-                memberSorcesChange.setLaterSources(memberInfoVO.getSources() + 5);
+                memberSorcesChange.setChangeSources(10);
+                memberSorcesChange.setLaterSources(memberInfoVO.getSources() + 10);
                 memberSorcesChange.setChangeTime(new Date());
                 memberSorcesChange.setRemark("app签到积分奖励。");
                 memberSorcesChange.setId(IdGenUtil.UUID());
