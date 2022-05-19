@@ -101,7 +101,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <update id="removalMember" parameterType="String" >
-        update cms_comment set create_user_id = #{newMemberId} where create_user_id = #{oldMemberId}
+        update cms_comment set create_user_id = #{oldMemberId} where create_user_id = #{newMemberId}
     </update>
 
 	<delete id="deleteCommentById" parameterType="String">

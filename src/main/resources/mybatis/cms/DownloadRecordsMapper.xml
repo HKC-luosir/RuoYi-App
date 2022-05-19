@@ -83,7 +83,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </update>
 
     <update id="removalMember" parameterType="String" >
-        update cms_download_records set member_id = #{newMemberId} where member_id = #{oldMemberId}
+        update cms_download_records set member_id = #{oldMemberId} where member_id = #{newMemberId}
     </update>
 
 	<delete id="deleteDownloadRecordsById" parameterType="String">

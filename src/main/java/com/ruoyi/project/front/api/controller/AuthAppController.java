@@ -4,6 +4,7 @@ import cn.hutool.crypto.SecureUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ruoyi.common.utils.IdGenUtil;
+import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.framework.aspectj.lang.annotation.Log;
 import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
@@ -162,22 +163,23 @@ public class AuthAppController {
 
     @ApiOperation(value = "APP绑定邮箱")
     @PostMapping(value = "appBindEmail")
-    public BaseRespone<String> appBindEmail(@RequestHeader(value = "accessToken") String accessToken, @Valid @RequestBody RegitDTO regitDTO){
+    public BaseRespone<LoginMemberInfoVO> appBindEmail(@RequestHeader(value = "accessToken") String accessToken, @Valid @RequestBody RegitDTO regitDTO){
         try {
             Object emailCodeCahe = redisUtil.hget("email_code_cache", regitDTO.getEmailCodeInfo().getCodeKey());
             if (emailCodeCahe!=null){
                 if (regitDTO.getEmailCodeInfo().getCodeValue().equals(emailCodeCahe.toString())){
+                    LoginMemberInfoVO loginMemberInfoVO = null;
                     MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
                     Member checkMember = memberService.selectMemberByEamil(regitDTO.getEamil());
                     if (Objects.nonNull(checkMember)){
                         // 绑定邮箱 同时迁移旧账号的信息
-                        authAppService.removalMember(checkMember, memberInfoVO, regitDTO);
+                        loginMemberInfoVO = authAppService.removalMember(checkMember, memberInfoVO, regitDTO);
                     }else {
                         // 绑定邮箱
-                        authAppService.appBindEmail(memberInfoVO, regitDTO);
+                        loginMemberInfoVO = authAppService.appBindEmail(memberInfoVO, regitDTO);
                     }
                     redisUtil.hdel("email_code_cache", regitDTO.getEamil());
-                    return new BaseRespone().SUCCESS("绑定成功！");
+                    return new BaseRespone().SUCCESS(loginMemberInfoVO);
                 } else {
                     return new BaseRespone(4005, "验证码不匹配！绑定失败！", "");
                 }

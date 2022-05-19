@@ -87,7 +87,7 @@ public class AuthAppServiceImpl {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public void removalMember(Member oldMember, MemberInfoVO newMember, RegitDTO regitDTO) {
+    public LoginMemberInfoVO removalMember(Member oldMember, MemberInfoVO newMember, RegitDTO regitDTO) {
         String oldMemberId = oldMember.getId();
         String newMemberId = newMember.getId();
         collectInfoMapper.removalMember(oldMemberId, newMemberId);
@@ -97,31 +97,21 @@ public class AuthAppServiceImpl {
         memberSorcesChangeMapper.removalMember(oldMemberId, newMemberId);
         //
         Member member = memberService.selectMemberById(newMemberId);
-        member.setEmail(regitDTO.getEamil());
-        member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
-        member.setSources(member.getSources() + oldMember.getSources());
-        member.setActiveValue(member.getActiveValue() + oldMember.getActiveValue());
-        member.setRegitTime(oldMember.getRegitTime());
-        member.setIsBindCpu(oldMember.getIsBindCpu());
-        member.setCpuNo(oldMember.getCpuNo());
-        member.setAccept(oldMember.getAccept());
-        if ("1".equals(oldMember.getGrade())) {
-            member.setGrade(oldMember.getGrade());
+        oldMember.setEmail(regitDTO.getEamil());
+        oldMember.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
+        oldMember.setSources(member.getSources() + oldMember.getSources());
+        oldMember.setActiveValue(member.getActiveValue() + oldMember.getActiveValue());
+        if ("1".equals(member.getGrade())) {
+            oldMember.setGrade(member.getGrade());
         }
-        memberService.updateMember(member);
-        // 重置旧账号
-        oldMember.setEmail(StringUtils.EMPTY);
-        oldMember.setIsBindCpu(StringUtils.EMPTY);
-        oldMember.setCpuNo(StringUtils.EMPTY);
-        oldMember.setAccept(StringUtils.EMPTY);
-        memberService.clearMember(oldMember);
+        return getLoginMemberInfoVO(oldMember);
     }
 
-    public void appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
+    public LoginMemberInfoVO appBindEmail(MemberInfoVO newMember, RegitDTO regitDTO) {
         Member member = memberService.selectMemberById(newMember.getId());
         member.setEmail(regitDTO.getEamil());
         member.setPassword(SecureUtil.md5(regitDTO.getEamil()+regitDTO.getPassword()));
-        memberService.updateMember(member);
+        return getLoginMemberInfoVO(member);
     }
 
     /**
