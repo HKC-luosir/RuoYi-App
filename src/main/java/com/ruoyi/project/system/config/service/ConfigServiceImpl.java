@@ -1,10 +1,17 @@
 package com.ruoyi.project.system.config.service;
 
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.annotation.PostConstruct;
 
+import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSONObject;
+import com.ruoyi.project.front.utils.SensitiveWordUtil;
 import com.ruoyi.project.system.config.domain.WebSiteConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -216,5 +223,32 @@ public class ConfigServiceImpl implements IConfigService
             }
         }
         return 0;
+    }
+
+    @Override
+    public void resetSensitiveWords() {
+        String siteShieldWords = selectConfigByKey("siteShieldWords");
+        Set<String> set = new HashSet<>();
+        String[] split = siteShieldWords.split(",");
+        for (String s : split) {
+            set.add(s);
+        }
+        try {
+            ClassPathResource classPathResource = new ClassPathResource("test.txt");
+            InputStream is = classPathResource.getStream();
+            InputStreamReader isr = new InputStreamReader(is);
+            BufferedReader br = new BufferedReader(isr);
+            String data = null;
+            while((data = br.readLine()) != null) {
+                set.add(data);
+            }
+
+            br.close();
+            isr.close();
+            is.close();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+        SensitiveWordUtil.init(set);
     }
 }

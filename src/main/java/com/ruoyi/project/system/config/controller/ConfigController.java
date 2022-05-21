@@ -181,6 +181,7 @@ public class ConfigController extends BaseController
     public AjaxResult saveSiteSet(WebSiteConfig webSiteConfig) {
         System.out.println(JSON.toJSONString(webSiteConfig));
         configService.saveWebSiteConfig(webSiteConfig);
+        configService.resetSensitiveWords();
         return success();
     }
 }

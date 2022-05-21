@@ -4,12 +4,14 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageInfo;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
+import com.ruoyi.common.exception.AppAuthException;
 import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.redis.RedisUtil;
 import com.ruoyi.framework.aspectj.lang.annotation.Log;
 import com.ruoyi.framework.aspectj.lang.enums.LogModuleEnum;
 import com.ruoyi.project.cms.app.domain.AppInfo;
 import com.ruoyi.project.cms.app.service.IAppInfoService;
+import com.ruoyi.project.cms.comment.domain.Comment;
 import com.ruoyi.project.cms.lucene.ArticleIndex;
 import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
@@ -128,6 +130,32 @@ public class ApiController {
         } catch (Exception e) {
             return new BaseRespone().ERROR();
         }
+    }
+
+    @ApiOperation(value = "文章评论信息")
+    @PostMapping("/project/commons")
+    @ApiOperationSupport(order = 40)
+    public BaseRespone<PageResponseVO<CommentVO>> getCommentsByProId(@RequestBody PageQueryDTO<String> pageQueryDTO) {
+        return new BaseRespone(projectSourceService.getCommons(pageQueryDTO));
+    }
+
+    @ApiOperation(value = "新增评论")
+    @PostMapping("/project/commons/add")
+    @Log(logModule = LogModuleEnum.APP_WEB, title = "新增评论")
+    @AppAuth
+    public BaseRespone<CommentVO> addComment(@RequestHeader(value = "accessToken") String accessToken, @RequestBody CommentDTO commentDTO) {
+        if (SensitiveWordUtil.contains(commentDTO.getContent().replace(" ", ""))){
+            throw new AppAuthException(500, "评论失败，内容包含敏感词，系统已记录您的行为！");
+        }
+        Comment comment = new Comment();
+        BeanUtils.copyProperties(commentDTO, comment);
+        MemberInfoVO memberInfoVO = MemberUtils.currentMember(accessToken);
+        comment.setCreateUserId(memberInfoVO.getId());
+        comment.setCreateUser(memberInfoVO.getUsername());
+        comment.setCreateUserPic(memberInfoVO.getPicture());
+        comment.setCreateDate(new Date());
+        comment.setAuditType("0");
+        return new BaseRespone<>(projectSourceService.addComment(comment));
     }
 
     @ApiOperation(value = "根据父级类目ID获取类目列表")

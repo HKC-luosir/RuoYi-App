@@ -74,4 +74,6 @@ public interface IConfigService
     public String checkConfigKeyUnique(Config config);
 
     public int saveWebSiteConfig(WebSiteConfig webSiteConfig);
+
+    void resetSensitiveWords();
 }
