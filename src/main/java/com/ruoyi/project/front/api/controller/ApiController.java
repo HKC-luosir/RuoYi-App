@@ -143,7 +143,7 @@ public class ApiController {
     @PostMapping("/project/commons/add")
     @Log(logModule = LogModuleEnum.APP_WEB, title = "新增评论")
     @AppAuth
-    public BaseRespone<CommentVO> addComment(@RequestHeader(value = "accessToken") String accessToken, @RequestBody CommentDTO commentDTO) {
+    public BaseRespone<CommentVO> addComment(@RequestHeader(value = "accessToken") String accessToken, @RequestBody @Valid CommentDTO commentDTO) {
         if (SensitiveWordUtil.contains(commentDTO.getContent().replace(" ", ""))){
             throw new AppAuthException(500, "评论失败，内容包含敏感词，系统已记录您的行为！");
         }

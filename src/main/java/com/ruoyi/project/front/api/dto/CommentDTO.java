@@ -3,6 +3,8 @@ package com.ruoyi.project.front.api.dto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 
+import javax.validation.constraints.NotEmpty;
+
 /**
  * @author democxy
  * @version 2022/5/21 22:21
@@ -12,8 +14,10 @@ public class CommentDTO {
 
     /** 表ID */
     @ApiModelProperty(value = "文章ID")
+    @NotEmpty
     private String tableId;
     /** 评论内容 */
+    @NotEmpty
     @ApiModelProperty(value = "评论内容")
     private String content;
     /** 被回复评论ID */
