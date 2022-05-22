@@ -73,7 +73,7 @@ public class ProjectSourceService{
 		comment.setTableId("cms_project_source");
 		comment.setTableId(pageQueryDTO.getQueryParam());
 		comment.setAuditType("1");
-		PageHelper.startPage(pageQueryDTO.getPageNum(), pageQueryDTO.getPageSize(), "create_date desc");
+		PageHelper.startPage(pageQueryDTO.getPageNum(), pageQueryDTO.getPageSize(), "create_date");
 		List<Comment> comments = commentMapper.selectCommentList(comment);
 		List<CommentVO> list = Lists.newArrayList();
 		comments.forEach(item -> {

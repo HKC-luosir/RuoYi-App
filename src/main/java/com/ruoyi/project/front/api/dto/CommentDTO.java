@@ -16,6 +16,12 @@ public class CommentDTO {
     /** 评论内容 */
     @ApiModelProperty(value = "评论内容")
     private String content;
+    /** 被回复评论ID */
+    @ApiModelProperty(value = "被回复评论ID")
+    private String parentId;
+    /** @被回复用户昵称 */
+    @ApiModelProperty(value = "被回复用户昵称")
+    private String parentName;
 
     public String getTableId() {
         return tableId;
@@ -31,5 +37,21 @@ public class CommentDTO {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public String getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(String parentId) {
+        this.parentId = parentId;
+    }
+
+    public String getParentName() {
+        return parentName;
+    }
+
+    public void setParentName(String parentName) {
+        this.parentName = parentName;
     }
 }
