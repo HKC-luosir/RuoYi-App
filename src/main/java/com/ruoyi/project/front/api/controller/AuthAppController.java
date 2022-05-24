@@ -138,7 +138,7 @@ public class AuthAppController {
                 // 文件下载
                 String uuid = IdGenUtil.UUID();
                 redisUtil.set("DOWNLOAD:" + uuid, projectSource.getFileUrl());
-                skyDrivePath += "<p><a href='javascript:void(0)' onclick='loadDown(\"" + uuid + "\")' >下载</a>（链接一次有效）</p>";
+                skyDrivePath += "<p><a href='https://www.democxy.com/f/user/download/" + uuid + " >下载</a>（链接一次有效）</p>";
             } else {
                 skyDrivePath = projectSource.getSkyDrivePath();
                 Matcher matcher = Patterns.WEB_URL.matcher(skyDrivePath);
