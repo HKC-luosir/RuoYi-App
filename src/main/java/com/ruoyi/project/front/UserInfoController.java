@@ -4,6 +4,7 @@ import cn.hutool.crypto.SecureUtil;
 import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.ruoyi.common.exception.AppAuthException;
 import com.ruoyi.common.utils.*;
 import com.ruoyi.common.utils.email.EmailConfig;
 import com.ruoyi.common.utils.redis.RedisUtil;
@@ -432,11 +433,12 @@ public class UserInfoController {
 	{
 		String key = "DOWNLOAD:" + id;
 		Object o = redisUtil.get(key);
-		if (o != null) {
-			redisUtil.del(key);
-			FileResources fileResources = fileResourcesService.selectFileResourcesById(o.toString());
-			AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());
+		if (Objects.isNull(o)) {
+			throw new AppAuthException(500, "链接失效！");
 		}
+		redisUtil.del(key);
+		FileResources fileResources = fileResourcesService.selectFileResourcesById(o.toString());
+		AliyunOssUtil.download(fileResources.getFilePath(), fileResources.getOriginalName());
 	}
 
 	@GetMapping("/check/{id}")

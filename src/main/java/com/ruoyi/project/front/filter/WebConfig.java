@@ -15,7 +15,7 @@ public class WebConfig implements WebMvcConfigurer {
         // 注入PC端用户拦截器
         registry.addInterceptor(new LoginHandlerInterceptor())
                 .addPathPatterns("/f/user/**")
-                .excludePathPatterns("/f/user/mianze");
+                .excludePathPatterns("/f/user/mianze", "/f/user/download/*");
         // 注入APPtoken拦截器
         registry.addInterceptor(appAuthHandlerInterceptor());
     }
