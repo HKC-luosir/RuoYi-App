@@ -2,6 +2,8 @@ package com.ruoyi.common.utils.ueditor;
 
 
 import com.alibaba.fastjson.JSONObject;
+import com.ruoyi.common.exception.BusinessException;
+import com.ruoyi.common.utils.IdGenUtil;
 import com.ruoyi.common.utils.http.HttpUtils;
 import com.ruoyi.framework.config.RuoYiConfig;
 import com.ruoyi.project.system.config.service.IConfigService;
@@ -10,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -91,5 +94,27 @@ public class UeUploadController {
 		}
 		return JSONObject.toJSONString(map);
 	}
-	
+
+
+	@ResponseBody
+	@PostMapping("tiny/uploadImage")
+	public JSONObject uploadForTinymce(@RequestParam("file") MultipartFile file)throws Exception{
+		if (file.isEmpty()) {
+			throw new BusinessException("文件不能为空");
+		}
+		Map<String, Object> mapParm = new HashMap<String, Object>();
+		mapParm.put("file", file.getResource());
+		mapParm.put("appId", configService.selectConfigByKey("siteImgAppId"));
+		mapParm.put("folderName", "images");
+		String doPost = httpUtils.doPost(configService.selectConfigByKey("siteImgServer")+"/file/upload", mapParm, configService.selectConfigByKey("siteImgAppKey"));
+		logger.info(doPost);
+		JSONObject jsonObject = JSONObject.parseObject(doPost);
+		if (200 != jsonObject.getInteger("code")){
+			throw new BusinessException("文件不能为空");
+		}
+		JSONObject data = JSONObject.parseObject(jsonObject.get("data").toString());
+		JSONObject result = new JSONObject();
+		result.put("location", data.get("filePath"));
+		return result;
+	}
 }

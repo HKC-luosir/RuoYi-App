@@ -8,6 +8,75 @@
     <th:block th:include="include :: bootstrap-fileinput-css"/>
     <th:block th:include="include :: tagsinput-css"/>
     <th:block th:include="include :: summernote-css" />
+    <script th:src="@{/tinymce/tinymce.min.js}"></script>
+    <script>
+        tinymce.init({
+            selector: '#fuctionContent',
+            language:'zh_CN',
+            height: 550,
+            min_height: 500,
+            max_height: 700,
+            images_upload_url: '/ueUploadController/tiny/uploadImage',
+            content_style: "img {max-width:100%;}",
+            plugins: 'print preview axupimgs searchreplace autolink directionality visualblocks visualchars fullscreen image link media template code codesample table charmap hr pagebreak nonbreaking anchor insertdatetime advlist lists wordcount imagetools textpattern help emoticons autosave bdmap indent2em autoresize formatpainter axupimgs',
+            toolbar: 'undo redo restoredraft image axupimgs | styleselect formatselect fontselect fontsizeselect  | forecolor backcolor bold italic  bullist numlist | ' +
+                'alignleft aligncenter alignright alignjustify outdent indent | ' +
+                'copy paste pastetext underline strikethrough | blockquote subscript superscript removeformat |' +
+                ' table  media charmap emoticons hr pagebreak insertdatetime print preview | fullscreen | bdmap indent2em lineheight formatpainter axupimgs | link anchor code',
+            fontsize_formats: '12px 14px 16px 18px 24px 36px 48px 56px 72px',
+            font_formats: '微软雅黑=Microsoft YaHei,Helvetica Neue,PingFang SC,sans-serif;苹果苹方=PingFang SC,Microsoft YaHei,sans-serif;宋体=simsun,serif;仿宋体=FangSong,serif;黑体=SimHei,sans-serif;Arial=arial,helvetica,sans-serif;Arial Black=arial black,avant garde;Book Antiqua=book antiqua,palatino;',
+            link_list: [
+                { title: '预置链接1', value: 'http://www.tinymce.com' },
+                { title: '预置链接2', value: 'http://tinymce.ax-z.cn' }
+            ],
+            image_list: [
+                { title: '预置图片1', value: 'https://www.tiny.cloud/images/glyph-tinymce@2x.png' },
+                { title: '预置图片2', value: 'https://www.baidu.com/img/bd_logo1.png' }
+            ],
+            image_class_list: [
+                { title: 'None', value: '' },
+                { title: 'Some class', value: 'class-name' }
+            ],
+            importcss_append: true,
+            //自定义文件选择器的回调内容
+            file_picker_callback: function (callback, value, meta) {
+                if (meta.filetype === 'file') {
+                    callback('https://www.baidu.com/img/bd_logo1.png', { text: 'My text' });
+                }
+                if (meta.filetype === 'image') {
+                    callback('https://www.baidu.com/img/bd_logo1.png', { alt: 'My alt text' });
+                }
+                if (meta.filetype === 'media') {
+                    callback('movie.mp4', { source2: 'alt.ogg', poster: 'https://www.baidu.com/img/bd_logo1.png' });
+                }
+            },
+            toolbar_sticky: true,
+            autosave_ask_before_unload: false,
+            images_upload_handler: function (blobInfo, succFun, failFun) {
+                var xhr, formData;
+                var file = blobInfo.blob();//转化为易于理解的file对象
+                xhr = new XMLHttpRequest();
+                xhr.withCredentials = false;
+                xhr.open('POST', '/ueUploadController/tiny/uploadImage');
+                xhr.onload = function() {
+                    var json;
+                    if (xhr.status != 200) {
+                        failFun('HTTP Error: ' + xhr.status);
+                        return;
+                    }
+                    json = JSON.parse(xhr.responseText);
+                    if (!json || typeof json.location != 'string') {
+                        failFun('Invalid JSON: ' + xhr.responseText);
+                        return;
+                    }
+                    succFun(json.location);
+                };
+                formData = new FormData();
+                formData.append('file', file, file.name );
+                xhr.send(formData);
+            }
+        });
+    </script>
 </head>
 <style>
     #fuctionContent {
@@ -374,81 +443,6 @@
             });
         }
 
-        var ue = UE.getEditor('fuctionContent', {
-            toolbars: [
-                [
-                    'undo', //撤销
-                    'redo', //重做
-                    'bold', //加粗
-                    'indent', //首行缩进
-                    'snapscreen', //截图
-                    'italic', //斜体
-                    'underline', //下划线
-                    'strikethrough', //删除线
-                    'subscript', //下标
-                    'fontborder', //字符边框
-                    'superscript', //上标
-                    'formatmatch', //格式刷
-                    'source', //源代码
-                    'blockquote', //引用
-                    'pasteplain', //纯文本粘贴模式
-                    'horizontal', //分隔线
-                    'removeformat', //清除格式
-                    'cleardoc', //清空文档
-                    'insertcode', //代码语言
-                    'fontfamily', //字体
-                    'fontsize', //字号
-                    'paragraph', //段落格式
-                    'simpleupload', //单图上传
-                    'insertimage', //多图上传
-                    'link', //超链接
-                    'emotion', //表情
-                    'spechars', //特殊字符
-                    'searchreplace', //查询替换
-                    'justifyleft', //居左对齐
-                    'justifyright', //居右对齐
-                    'justifycenter', //居中对齐
-                    'justifyjustify', //两端对齐
-                    'forecolor', //字体颜色
-                    'backcolor', //背景色
-                    'insertorderedlist', //有序列表
-                    'insertunorderedlist', //无序列表
-                    'fullscreen', //全屏
-                    'rowspacingtop', //段前距
-                    'rowspacingbottom', //段后距
-                    'pagebreak', //分页
-                    'imageleft', //左浮动
-                    'imageright', //右浮动
-                    'imagecenter', //居中
-                    'lineheight', //行间距
-                    'autotypeset', //自动排版
-                    'attachment', //附件
-                    'template', // 模板
-                    'preview', //预览
-                ]
-            ],
-            autoHeightEnabled: false,
-            autoFloatEnabled: true,
-            initialFrameHeight: 400,
-            initialFrameWeight: null,
-
-        });
-
-        UE.Editor.prototype._bkGetActionUrl = UE.Editor.prototype.getActionUrl;
-        UE.Editor.prototype.getActionUrl = function (action) {
-            if (action == 'uploadimage' || action == 'uploadscrawl' || action == 'listimage') {
-                return '/ueUploadController/upload?type=image';
-            }
-            if (action == 'uploadvideo') {
-                return '/ueUploadController/upload?type=video';
-            }
-            if (action == 'uploadfile') {
-                return '/ueUploadController/upload?type=video';
-            } else {
-                return this._bkGetActionUrl.call(this, action);
-            }
-        }
-
         var prefix = ctx + "cms/projectSource"
         $("#form-projectSource-add").validate({
             rules: {
@@ -486,6 +480,8 @@
                 $.modal.msgError("请选择文章类型");
                 return;
             }
+            var content=tinyMCE.activeEditor.getContent();
+            $("#fuctionContent").val(content);
             if ($.validate.form()) {
                 var sHTML = $('.summernote').summernote('code');
                 $("#videoUrl").val(sHTML);

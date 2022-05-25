@@ -13,6 +13,7 @@ import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.projectSource.domain.ProjectSource;
 import com.ruoyi.project.cms.projectSource.service.IProjectSourceService;
+import com.ruoyi.project.system.config.service.IConfigService;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -39,6 +40,8 @@ public class ProjectSourceController extends BaseController
 	private IProjectSourceService projectSourceService;
 	@Autowired
 	private IMemberService memberService;
+	@Autowired
+	private IConfigService configService;
 	
 	@RequiresPermissions("cms:projectSource:view")
 	@GetMapping()
@@ -131,17 +134,19 @@ public class ProjectSourceController extends BaseController
 		try {
 			this.setDefaultValue(projectSource);
 			if (StringUtils.isEmpty(projectSource.getId())){
-				if ("1".equals(projectSource.getMemberId())){
+				if ("Y".equals(projectSource.getMemberId())){
 					List<Member> members = memberService.selectMemberForNotBind(new Member());
 					if (members != null && members.size() >0){
 						String memberId = members.get(IdGenUtil.getRandomInt(members.size())).getId();
 						projectSource.setMemberId(memberId);
 					}
+				} else {
+					String bindMemberId = configService.selectConfigByKey("bind_memberId");
+					projectSource.setMemberId(bindMemberId);
 				}
 				i = projectSourceService.insertProjectSource(projectSource);
 				return success("添加成功！");
 			}else {
-
 				i = projectSourceService.updateProjectSource(projectSource);
 				return success("更新成功！");
 			}
