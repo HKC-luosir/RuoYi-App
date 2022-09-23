@@ -26,6 +26,8 @@ public class WechatUserInfoDTO {
     private String avatarUrl;
     @ApiModelProperty(value = "登录凭证")
     private String code;
+    @ApiModelProperty(value = "推荐用户ID")
+    private String userId;
 
     public String getNickName() {
         return nickName;
@@ -89,5 +91,13 @@ public class WechatUserInfoDTO {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 }

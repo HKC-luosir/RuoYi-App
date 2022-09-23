@@ -9,6 +9,8 @@ import com.ruoyi.project.cms.member.domain.Member;
 import com.ruoyi.project.cms.member.service.IMemberService;
 import com.ruoyi.project.cms.memberOpenidRef.domain.MemberOpenidRef;
 import com.ruoyi.project.cms.memberOpenidRef.service.IMemberOpenidRefService;
+import com.ruoyi.project.cms.memberSorcesChange.domain.MemberSorcesChange;
+import com.ruoyi.project.cms.memberSorcesChange.service.IMemberSorcesChangeService;
 import com.ruoyi.project.front.api.dto.LoginMemberInfoVO;
 import com.ruoyi.project.front.api.dto.WechatAuthVO;
 import com.ruoyi.project.front.api.dto.WechatUserInfoDTO;
@@ -42,6 +44,8 @@ public class WeChatService {
     IMemberOpenidRefService memberOpenidRefService;
     @Autowired
     AuthAppServiceImpl authAppService;
+    @Autowired
+    IMemberSorcesChangeService memberSorcesChangeService;
 
     @Transactional(rollbackFor = Exception.class)
     public LoginMemberInfoVO login(WechatUserInfoDTO wechatUserInfoDTO) {
@@ -70,6 +74,21 @@ public class WeChatService {
         inserMember.setActiveGrade("LV1");
         inserMember.setFreeDowns(0);//设置默认的免费下载次数为0
         memberService.insertMember(inserMember);
+        if (StringUtils.isNotEmpty(wechatUserInfoDTO.getUserId())) {
+            Member member = memberService.selectMemberById(wechatUserInfoDTO.getUserId());
+            // 下发通知
+            MemberSorcesChange memberSorcesChange = new MemberSorcesChange();
+            memberSorcesChange.setMemberId(member.getId());
+            memberSorcesChange.setOldSources(member.getSources());
+            memberSorcesChange.setChangeSources(200);
+            memberSorcesChange.setLaterSources(member.getSources() + 200);
+            memberSorcesChange.setChangeTime(new Date());
+            memberSorcesChange.setRemark("邀请用户注册奖励积分。");
+            memberSorcesChange.setId(IdGenUtil.snowflakeId());
+            memberSorcesChangeService.insertMemberSorcesChange(memberSorcesChange);
+            member.setSources(member.getSources() + 200);
+            memberService.updateMember(member);
+        }
         //插入关系表
         MemberOpenidRef insertMemberOpenidRef = new MemberOpenidRef();
         insertMemberOpenidRef.setOpenId(wechatAuthVO.getOpenid());
