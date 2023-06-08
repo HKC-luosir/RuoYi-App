@@ -1,15 +1,14 @@
 // 应用全局配置
 module.exports = {
-  baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  // baseUrl: 'http://localhost:8080',
+   baseUrl: 'http://localhost:8081',
   // 应用信息
   appInfo: {
     // 应用名称
-    name: "ruoyi-app",
+    name: "jucher-app",
     // 应用版本
     version: "1.1.0",
     // 应用logo
-    logo: "/static/logo.png",
+    logo: "/static/logo1.png",
     // 官方网站
     site_url: "http://ruoyi.vip",
     // 政策协议

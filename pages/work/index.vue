@@ -10,71 +10,88 @@
         </swiper-item>
       </swiper>
     </uni-swiper-dot>
+	
+	<uni-section title="工单管理" type="line" >
+		<view class="grid-body">
+		  <uni-grid :column="4" :showBorder="false" @change="changeGrid" >
+			  <uni-grid-item v-if="checkPermi(['business:serviceorder:mylist','business:serviceorder:list'])">
+			    <view class="grid-item-box">
+			  	<uni-icons type="flag" size="30"></uni-icons>
+			  	<text class="text">我的工单</text>
+			    </view>
+			  </uni-grid-item>
+		  </uni-grid>
+		</view>
+	</uni-section>
 
     <!-- 宫格组件 -->
-    <uni-section title="系统管理" type="line"></uni-section>
-    <view class="grid-body">
-      <uni-grid :column="4" :showBorder="false" @change="changeGrid">
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="person-filled" size="30"></uni-icons>
-            <text class="text">用户管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="staff-filled" size="30"></uni-icons>
-            <text class="text">角色管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="color" size="30"></uni-icons>
-            <text class="text">菜单管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="settings-filled" size="30"></uni-icons>
-            <text class="text">部门管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="heart-filled" size="30"></uni-icons>
-            <text class="text">岗位管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="bars" size="30"></uni-icons>
-            <text class="text">字典管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="gear-filled" size="30"></uni-icons>
-            <text class="text">参数设置</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="chat-filled" size="30"></uni-icons>
-            <text class="text">通知公告</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="wallet-filled" size="30"></uni-icons>
-            <text class="text">日志管理</text>
-          </view>
-        </uni-grid-item>
-      </uni-grid>
-    </view>
+    <uni-section title="系统管理" type="line" v-if="checkRole(['admin'])">
+		<view class="grid-body">
+		  <uni-grid :column="4" :showBorder="false" @change="changeGrid">
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="person-filled" size="30"></uni-icons>
+				<text class="text">用户管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item :index="1">
+			  <view class="grid-item-box">
+				<uni-icons type="staff-filled" size="30"></uni-icons>
+				<text class="text">角色管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item :index="28">
+			  <view class="grid-item-box">
+				<uni-icons type="color" size="30"></uni-icons>
+				<text class="text">菜单管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="settings-filled" size="30"></uni-icons>
+				<text class="text">部门管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="heart-filled" size="30"></uni-icons>
+				<text class="text">岗位管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="bars" size="30"></uni-icons>
+				<text class="text">字典管理</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="gear-filled" size="30"></uni-icons>
+				<text class="text">参数设置</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="chat-filled" size="30"></uni-icons>
+				<text class="text">通知公告</text>
+			  </view>
+			</uni-grid-item>
+			<uni-grid-item>
+			  <view class="grid-item-box">
+				<uni-icons type="wallet-filled" size="30"></uni-icons>
+				<text class="text">日志管理</text>
+			  </view>
+			</uni-grid-item>
+		  </uni-grid>
+		</view>
+	</uni-section>
+
+	
   </view>
 </template>
 
 <script>
+  import {checkPermi, checkRole} from '@/utils/permission'
   export default {
     data() {
       return {
@@ -93,15 +110,18 @@
       }
     },
     methods: {
-      clickBannerItem(item) {
-        console.info(item)
-      },
-      changeSwiper(e) {
-        this.current = e.detail.current
-      },
-      changeGrid(e) {
-        this.$modal.showToast('模块建设中~')
-      }
+		checkPermi,
+		checkRole,
+		clickBannerItem(item) {
+		console.info(item)
+		},
+		changeSwiper(e) {
+		this.current = e.detail.current
+		},
+		changeGrid(e) {
+		console.log(e)
+		this.$modal.showToast('模块建设中~')
+		}
     }
   }
 </script>
