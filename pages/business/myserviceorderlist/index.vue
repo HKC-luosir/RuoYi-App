@@ -15,29 +15,46 @@
 		<uni-card>
 			<div class="title-text">工单列表</div>
 			<u-divider style="margin: 5px ;" />
-			<u-list :show-scrollbar="true" scroll-into-view="true" style="height: 71vh;" >
-				<u-list-item v-for="(item, index) in 100" :key="index">
-					<u-cell :title="`列表长度-${index + 1}`">
-						<u-avatar shape="square" size="35" :src="item.url"
-							customStyle="margin: -3px 5px -3px 0">
-							</u-avatar>
-					</u-cell>
-				</u-list-item>
-			</u-list>
+			<u-list :show-scrollbar="true" scroll-into-view="true" style="height: 71vh;">
+			        <u-swipe-action >
+						<u-swipe-action-item 
+						:options="options" 
+						:threshold="10"
+						@click="deleteItem"
+						v-for="(item, index) in 100" 
+						:key="index">
+							<u-list-item>
+								<u-cell :title="`列表长度-${index + 1}`">
+									<u-avatar slot="icon" shape="square" size="35" :src="item.url" customStyle="margin: -3px 5px -3px 0"></u-avatar>
+								</u-cell>
+							</u-list-item>
+						</u-swipe-action-item>
+			        </u-swipe-action>
+			      </u-list>
 		</uni-card>
 	</view>
 </template>
 
 <script>
-	import keyboard from '../../../uni_modules/uview-ui/libs/config/props/keyboard';
 	export default {
 		data() {
 			return {
+				show1:true,
 				keyword: '',
 				list: ['待处理', '待评价', '待分配', '待审核', '已分配', '已完成'],
 				// 或者如下，也可以配置keyName参数修改对象键名
 				// list: [{name: '未付款'}, {name: '待评价'}, {name: '已付款'}],
-				curNow: 0
+				curNow: 0,
+				options: [{
+					icon: 'trash-fill',
+					style: {
+						backgroundColor: '#f56c6c',
+						width: '40px',
+						height: '40px',
+						borderRadius: '100px',
+						margin: '0 6px'
+					}
+				}]
 			}
 		},
 		methods: {
@@ -47,7 +64,21 @@
 
 			sectionChange(index) {
 				this.curNow = index;
-			}
+				console.log(this.list[index]);
+			},
+			
+			deleteItem(index) {
+				console.log('click', index);
+				uni.showModal({
+					title: '温馨提示',
+					content: '确定要删除吗？',
+					success: res => {
+						if (res.confirm) {
+							this.show1 = false
+						}
+					}
+				})
+			},
 		}
 	}
 </script>
