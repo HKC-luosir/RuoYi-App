@@ -22,10 +22,14 @@
 						:threshold="10"
 						@click="deleteItem"
 						v-for="(item, index) in 100" 
-						:key="index">
+						:key="index" >
 							<u-list-item>
-								<u-cell :title="`列表长度-${index + 1}`">
-									<u-avatar slot="icon" shape="square" size="35" :src="item.url" customStyle="margin: -3px 5px -3px 0"></u-avatar>
+								<u-cell 
+								:title="`客户-${index + 1}`"
+								:value="`待处理 \n 2023-01-${index + 1}`"
+								label="greshwtssssssssss"
+								>
+									</u-tag>
 								</u-cell>
 							</u-list-item>
 						</u-swipe-action-item>
@@ -45,6 +49,7 @@
 				// 或者如下，也可以配置keyName参数修改对象键名
 				// list: [{name: '未付款'}, {name: '待评价'}, {name: '已付款'}],
 				curNow: 0,
+				// 删除按钮的样式
 				options: [{
 					icon: 'trash-fill',
 					style: {
@@ -57,6 +62,7 @@
 				}]
 			}
 		},
+
 		methods: {
 			printKeyWord() {
 				console.log(this.keyword);
@@ -87,5 +93,11 @@
 	.title-text {
 		font-weight: bold;
 		font-size: 18px;
+	}
+	.u-cell-left {
+		background-color: aqua;
+	}
+	.u-cell-right {
+		background-color: beige;
 	}
 </style>
