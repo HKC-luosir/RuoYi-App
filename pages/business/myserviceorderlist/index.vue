@@ -16,38 +16,49 @@
 			<div class="title-text">工单列表</div>
 			<u-divider style="margin: 5px ;" />
 			<u-list :show-scrollbar="true" scroll-into-view="true" style="height: 71vh;">
-			        <u-swipe-action >
-						<u-swipe-action-item 
-						:options="options" 
-						:threshold="10"
-						@click="deleteItem"
-						v-for="(item, index) in 100" 
-						:key="index" >
-							<u-list-item>
-								<u-cell 
-								:title="`客户-${index + 1}`"
-								:value="`待处理 \n 2023-01-${index + 1}`"
-								label="greshwtssssssssss"
-								>
-									</u-tag>
-								</u-cell>
-							</u-list-item>
-						</u-swipe-action-item>
-			        </u-swipe-action>
-			      </u-list>
+			    <u-swipe-action >
+					<u-swipe-action-item 
+					:options="options" 
+					:threshold="10"
+					@click="deleteItem"
+					v-for="(order, index) in orderList"
+					:key="index" >
+						<u-list-item>
+							<u-cell 
+							:title="order.customerName"
+							:value="`${order.status} \n 2023-01-${index + 1}`"
+							:label="order.requirementDesc"
+							>
+							</u-cell>
+						</u-list-item>
+					</u-swipe-action-item>
+			    </u-swipe-action>
+			</u-list>
 		</uni-card>
 	</view>
 </template>
 
 <script>
+import {
+  myListServiceOrder,
+  getServiceOrder,
+  delServiceOrder,
+  addServiceOrder,
+  claimOrder, acceptOrder, transferOrder, listServiceOrder, assignOrder
+} from "@/api/serviceorder/list";
+
 	export default {
 		data() {
 			return {
+				// 工单数 
+				orderSize: null,
+				// 工单列表
+				orderList: [],
+				// 查询参数
+				queryParams: {},
 				show1:true,
 				keyword: '',
-				list: ['待处理', '待评价', '待分配', '待审核', '已分配', '已完成'],
-				// 或者如下，也可以配置keyName参数修改对象键名
-				// list: [{name: '未付款'}, {name: '待评价'}, {name: '已付款'}],
+				list: ['ASSIGNED', '待评价', '待分配', '待审核', '已分配', '已完成'],
 				curNow: 0,
 				// 删除按钮的样式
 				options: [{
@@ -62,15 +73,22 @@
 				}]
 			}
 		},
+		created() {
+			this.getList();
+		},
 
 		methods: {
 			printKeyWord() {
-				console.log(this.keyword);
+				this.queryParams.keywords = this.keyword;
+				this.getList()
 			},
 
 			sectionChange(index) {
 				this.curNow = index;
-				console.log(this.list[index]);
+				if (index == 0) {
+					this.queryParams.status = this.list[0]
+				}
+				this.getList();
 			},
 			
 			deleteItem(index) {
@@ -85,6 +103,13 @@
 					}
 				})
 			},
+			
+			getList() {
+				myListServiceOrder(this.queryParams).then(res => {
+					this.orderList = res.rows;
+					this.orderSize = res.total;
+				})
+			}
 		}
 	}
 </script>
