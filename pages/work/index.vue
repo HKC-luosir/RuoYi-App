@@ -13,9 +13,9 @@
 	
 	<uni-section title="工单管理" type="line" >
 		<view class="grid-body">
-		  <uni-grid :column="4" :showBorder="false" @change="changeGrid" >
+		  <uni-grid :column="4" :showBorder="false" >
 			  <uni-grid-item v-if="checkPermi(['business:serviceorder:mylist','business:serviceorder:list'])">
-			    <view class="grid-item-box">
+			    <view class="grid-item-box" @click="handleToList">
 			  	<uni-icons type="flag" size="30"></uni-icons>
 			  	<text class="text">我的工单</text>
 			    </view>
@@ -121,6 +121,9 @@
 		changeGrid(e) {
 		console.log(e)
 		this.$modal.showToast('模块建设中~')
+		},
+		handleToList() {
+			this.$tab.navigateTo('/pages/business/myserviceorderlist/index')
 		}
     }
   }

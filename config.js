@@ -1,6 +1,6 @@
 // 应用全局配置
 module.exports = {
-   baseUrl: 'http://localhost:8081',
+   baseUrl: 'http://192.168.137.1:8081',
   // 应用信息
   appInfo: {
     // 应用名称
