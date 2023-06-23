@@ -35,9 +35,8 @@
           <u-list-item>
             <u-cell
               :title="order.customerName"
-              :value="`${getStatusName(order.status)} \n ${getDateTime(
-                order.createTime
-              )}`"
+              :value="`${getStatusName(order.status)}
+			  ${order.createTime}`"
               :label="order.requirementDesc"
             />
           </u-list-item>
