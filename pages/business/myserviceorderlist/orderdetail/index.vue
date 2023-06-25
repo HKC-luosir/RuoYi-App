@@ -40,6 +40,7 @@ import {
 	getServiceOrder
 } from "@/api/serviceorder/list";
 import wRate from '@/pages/common/rate/index.vue'
+import {addServiceEvaluation, getServiceEvaluation} from "@/api/serviceorder/evaluation";
 export default {
 	components: {
 		wRate
@@ -55,6 +56,22 @@ export default {
 			    { rateName: "技术水平", rateKey:"technicalLevel", rateValue: null },
 			    { rateName: "工作效率", rateKey:"workingEfficiency", rateValue: null },
 		    ],
+			rateForm: {
+				// 总体水平
+				overallLevel: null,
+				// 服务水平
+				serviceLevel: null,
+				// 技术水平
+				technicalLevel: null,
+				// 工作效率
+				workingEfficiency: null,
+				// 评价时间
+				evaluationTime: null,
+				// 评价内容
+				evaluationContent: null,
+				// 对应工单ID
+				serviceOrderId:null
+			  },
 			list: [{
 					id: "ASSIGNED",
 					name: "已分配"
@@ -85,6 +102,7 @@ export default {
 	created() {
 		this.getOrderId();
 		this.getOrderDetail();
+		this.getServiceRate();
 	},
 	methods: {
 		// 获取工单详情
@@ -94,7 +112,20 @@ export default {
 				this.showDetail = true;
 			})
 		},
-		
+		// 获取对应工单ID 的评价数据 TODO
+		getServiceRate() {
+			getServiceEvaluation(this.orderId).then(res => {
+				this.rateForm = res.data;
+				this.rateFormToRateDate(res.data);
+			});
+		},
+		// 将rateFrom数据 转为 rateDict数据
+		rateFormToRateDate(rateForm) {
+		  this.rateDict.forEach(dict => {
+			dict.rateValue = rateForm[dict.rateKey];
+			console.log(dict);
+		  })
+		},
 		// 根据status 的id 查 name
 		getStatusName(id) {
 			const status = this.list.find((item) => item.id === id);

@@ -22,6 +22,10 @@
 	export default {
 		name: 'htz-rate',
 		props: {
+			// 评分添加
+			addOrderRate: {
+			  type: Function
+			},
 			// 是否允许半心
 			allowHalf: {
 				type: Boolean,

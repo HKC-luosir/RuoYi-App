@@ -121,6 +121,13 @@
 			this.sectionChange(0);
 		},
 		methods: {
+			// 评价添加 
+			addOrderRate() {
+			  this.rateDateToRateForm();
+			  this.rateForm.serviceOrderId = this.presentServiceOrderId;
+			  addServiceEvaluation(this.rateForm);
+			  this.$tab.refreshPage();
+			},
 			// 清空查询参数
 			clearKeyWord() {
 				this.queryParams.keywords = null;
