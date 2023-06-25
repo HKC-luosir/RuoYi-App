@@ -83,6 +83,21 @@
 		"enablePullDownRefresh": false
 	}
 	
+},{
+	"path" : "pages/business/myserviceorderlist/orderdetail/index",
+	"style" :                                                                                    
+	{
+		"navigationBarTitleText": "工单详情",
+		"enablePullDownRefresh": false
+	}
+	
+},{
+	"path" : "pages/common/rate/index",
+	"style" :                                                                                    
+	{
+		"navigationBarTitleText": ""
+	}
+	
 }
     ],
   "tabBar": {
