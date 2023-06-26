@@ -1,4 +1,8 @@
 {
+  "easycom": {
+  	"^u-(.*)": "@/uni_modules/uview-ui/components/u-$1/u-$1.vue"
+  },
+	
   "pages": [{
     "path": "pages/login",
     "style": {
@@ -7,7 +11,7 @@
   }, {
     "path": "pages/index",
     "style": {
-      "navigationBarTitleText": "若依移动端框架",
+      "navigationBarTitleText": "jucher移动端框架",
       "navigationStyle": "custom"
     }
   }, {
@@ -65,7 +69,37 @@
     "style": {
       "navigationBarTitleText": "浏览文本"
     }
-  }],
+  },{
+	"path" : "pages/business/myserviceorderlist/index",
+	"style" : {
+		"navigationBarTitleText": "我的工单",
+		"enablePullDownRefresh":true
+	}
+  },{
+	"path" : "pages/business/myserviceorderlist/sff",
+	"style" :                                                                                    
+	{
+		"navigationBarTitleText": "",
+		"enablePullDownRefresh": false
+	}
+	
+},{
+	"path" : "pages/business/myserviceorderlist/orderdetail/index",
+	"style" :                                                                                    
+	{
+		"navigationBarTitleText": "工单详情",
+		"enablePullDownRefresh": false
+	}
+	
+},{
+	"path" : "pages/common/rate/index",
+	"style" :                                                                                    
+	{
+		"navigationBarTitleText": ""
+	}
+	
+}
+    ],
   "tabBar": {
     "color": "#000000",
     "selectedColor": "#000000",
@@ -91,7 +125,7 @@
   },
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "RuoYi",
+    "navigationBarTitleText": "Jucher",
     "navigationBarBackgroundColor": "#FFFFFF"
   }
 }
