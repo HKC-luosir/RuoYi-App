@@ -69,6 +69,12 @@
             <text class="text">日志管理</text>
           </view>
         </uni-grid-item>
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="wallet-filled" size="30"></uni-icons>
+		    <text class="text">门锁管理</text>
+		  </view>
+		</uni-grid-item>
       </uni-grid>
     </view>
   </view>
@@ -100,6 +106,7 @@
         this.current = e.detail.current
       },
       changeGrid(e) {
+		console.log(e)
         this.$modal.showToast('模块建设中~')
       }
     }

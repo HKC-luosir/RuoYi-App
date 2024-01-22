@@ -70,6 +70,14 @@
     "style": {
       "navigationBarTitleText": "浏览文本"
     }
+  },
+  {
+  	"path" : "pages/device/lock/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "门锁管理",
+  		"enablePullDownRefresh" : false
+  	}
   }],
   "tabBar": {
     "color": "#000000",
@@ -77,7 +85,7 @@
     "borderStyle": "white",
     "backgroundColor": "#ffffff",
     "list": [{
-        "pagePath": "pages/index",
+        "pagePath": "pages/device/lock/index",
         "iconPath": "static/images/tabbar/home.png",
         "selectedIconPath": "static/images/tabbar/home_.png",
         "text": "首页"

@@ -1,4 +1,4 @@
-{
+	{
     "name" : "若依移动端",
     "appid" : "__UNI__25A9D80",
     "description" : "",
@@ -41,7 +41,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxccd7e2a0911b3397",
+        "appid" : "wxb4a8c525f27d7be8",
         "setting" : {
             "urlCheck" : false,
             "es6" : false,
@@ -51,7 +51,13 @@
         "optimization" : {
             "subPackages" : true
         },
-        "usingComponents" : true
+        "usingComponents" : true,
+        "plugins" : {
+            "myPlugin" : {
+                "version" : "2.8.7",
+                "provider" : "wx43d5971c94455481"
+            }
+        }
     },
     "vueVersion" : "2",
     "h5" : {
