@@ -3,7 +3,7 @@
 		<image class="logo" src="@/static/logo.png"></image>
 		<view class="content-section">
 			<view class="menu-list">
-				<view class="list-cell list-cell-arrow" v-for="(item,i) in noticeList">
+				<view class="list-cell list-cell-arrow" v-for="(item,i) in noticeList" :key="i">
 					<view class="menu-item-box">
 						<view class="iconfont icon-community menu-icon"></view>
 						<view>{{item.noticeTitle}}</view>
@@ -122,4 +122,5 @@ import { listNotice } from '@/api/system/notice'
 		margin-right: auto;
 		margin-bottom: 50rpx;
 	}
+ 
 </style>

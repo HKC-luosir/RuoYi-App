@@ -14,13 +14,7 @@
         <view class="iconfont icon-password icon"></view>
         <input v-model="loginForm.password" type="password" class="input" placeholder="请输入密码" maxlength="20" />
       </view>
-     <!-- <view class="input-item flex align-center" style="width: 60%;margin: 0px;" v-if="captchaEnabled">
-        <view class="iconfont icon-code icon"></view>
-        <input v-model="loginForm.code" type="number" class="input" placeholder="请输入验证码" maxlength="4" />
-        <view class="login-code"> 
-          <image :src="codeUrl" @click="getCode" class="login-code-img"></image>
-        </view>
-      </view> -->
+
       <view class="action-btn">
         <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
       </view>
@@ -58,9 +52,17 @@
       }
     },
     created() {
-      // this.getCode()
+      this.getLogin()
     },
     methods: {
+		//自动登录
+		getLogin(){
+			this.$store.dispatch('GetInfo').then(res => {
+				if(res.code === 200){
+					this.$tab.reLaunch('/pages/index')
+				}
+			})
+		},
       // 用户注册
       handleUserRegister() {
         this.$tab.redirectTo(`/pages/register`)

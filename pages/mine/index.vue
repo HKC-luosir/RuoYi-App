@@ -17,10 +17,7 @@
               用户名：{{ name }}
             </view>
           </view>
-        </view>
-        <view @click="handleToInfo" class="flex align-center">
-          <text>个人信息</text>
-          <view class="iconfont icon-right"></view>
+      
         </view>
       </view>
     </view>
