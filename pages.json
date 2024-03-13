@@ -70,7 +70,17 @@
     "style": {
       "navigationBarTitleText": "浏览文本"
     }
-  }],
+  }   
+        ,{
+            "path" : "pages/work/orderTemp/index",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+    ],
   "tabBar": {
     "color": "#000000",
     "selectedColor": "#000000",

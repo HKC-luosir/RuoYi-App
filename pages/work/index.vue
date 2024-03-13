@@ -11,7 +11,62 @@
       </swiper>
     </uni-swiper-dot>
 
-    <!-- 宫格组件 -->
+  <!-- 宫格组件 -->
+ <uni-section title="工单管理" type="line"></uni-section>
+  <view class="grid-body">
+    <uni-grid :column="4" :showBorder="false">
+      <uni-grid-item>
+        <view @click="handleToNewPage('/pages/work/orderTemp/index')" class="grid-item-box">
+          <uni-icons type="wallet-filled" size="30"></uni-icons>
+          <text class="text">临时任务</text>
+        </view>
+      </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <text class="text">复检工单</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <text class="text">回收工单</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <text class="text">回访工单</text>
+	    </view>
+	  </uni-grid-item>
+	</uni-grid>
+  </view> 
+  <!-- 宫格组件 -->
+  <uni-section title="参数管理" type="line"></uni-section>
+  <view class="grid-body">
+    <uni-grid :column="4" :showBorder="false">
+      <uni-grid-item>
+        <view class="grid-item-box">
+          <uni-icons type="wallet-filled" size="30"></uni-icons>
+          <text class="text">供应商管理</text>
+        </view>
+      </uni-grid-item>
+  	  <uni-grid-item>
+  	    <view class="grid-item-box">
+  	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+  	      <text class="text">回收参数</text>
+  	    </view>
+  	  </uni-grid-item>
+  	  <uni-grid-item>
+  	    <view class="grid-item-box">
+  	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+  	      <text class="text">型号库</text>
+  	    </view>
+  	  </uni-grid-item>
+  	</uni-grid>
+  </view>  
+  
+  <!-- 宫格组件 -->
     <uni-section title="系统管理" type="line"></uni-section>
     <view class="grid-body">
       <uni-grid :column="4" :showBorder="false" @change="changeGrid">
@@ -80,9 +135,7 @@
       return {
         current: 0,
         swiperDotIndex: 0,
-        data: [{
-            image: '/static/images/banner/banner01.jpg'
-          },
+        data: [
           {
             image: '/static/images/banner/banner02.jpg'
           },
@@ -93,6 +146,10 @@
       }
     },
     methods: {
+		// 前往新的页面
+		handleToNewPage(newPage) {
+		  this.$tab.navigateTo(newPage)
+		},
       clickBannerItem(item) {
         console.info(item)
       },

@@ -3,7 +3,7 @@
     <view class="logo-content align-center justify-center flex">
       <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
       </image>
-      <text class="title">若依移动端登录</text>
+      <text class="title">CINO移动端登录</text>
     </view>
     <view class="login-form-content">
       <view class="input-item flex align-center">
@@ -14,13 +14,13 @@
         <view class="iconfont icon-password icon"></view>
         <input v-model="loginForm.password" type="password" class="input" placeholder="请输入密码" maxlength="20" />
       </view>
-      <view class="input-item flex align-center" style="width: 60%;margin: 0px;" v-if="captchaEnabled">
+     <!-- <view class="input-item flex align-center" style="width: 60%;margin: 0px;" v-if="captchaEnabled">
         <view class="iconfont icon-code icon"></view>
         <input v-model="loginForm.code" type="number" class="input" placeholder="请输入验证码" maxlength="4" />
         <view class="login-code"> 
           <image :src="codeUrl" @click="getCode" class="login-code-img"></image>
         </view>
-      </view>
+      </view> -->
       <view class="action-btn">
         <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
       </view>
@@ -39,26 +39,26 @@
 </template>
 
 <script>
-  import { getCodeImg } from '@/api/login'
+  // import { getCodeImg } from '@/api/login'
 
   export default {
     data() {
       return {
         codeUrl: "",
-        captchaEnabled: true,
+        captchaEnabled: false,
         // 用户注册开关
         register: false,
         globalConfig: getApp().globalData.config,
         loginForm: {
           username: "admin",
-          password: "admin123",
+          password: "Cino@1234.",
           code: "",
           uuid: ''
         }
       }
     },
     created() {
-      this.getCode()
+      // this.getCode()
     },
     methods: {
       // 用户注册
@@ -76,24 +76,26 @@
         this.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
       },
       // 获取图形验证码
-      getCode() {
-        getCodeImg().then(res => {
-          this.captchaEnabled = res.captchaEnabled === undefined ? true : res.captchaEnabled
-          if (this.captchaEnabled) {
-            this.codeUrl = 'data:image/gif;base64,' + res.img
-            this.loginForm.uuid = res.uuid
-          }
-        })
-      },
+      // getCode() {
+      //   getCodeImg().then(res => {
+      //     this.captchaEnabled = res.captchaEnabled === undefined ? true : res.captchaEnabled
+      //     if (this.captchaEnabled) {
+      //       this.codeUrl = 'data:image/gif;base64,' + res.img
+      //       this.loginForm.uuid = res.uuid
+      //     }
+      //   })
+      // },
       // 登录方法
       async handleLogin() {
         if (this.loginForm.username === "") {
           this.$modal.msgError("请输入您的账号")
         } else if (this.loginForm.password === "") {
           this.$modal.msgError("请输入您的密码")
-        } else if (this.loginForm.code === "" && this.captchaEnabled) {
-          this.$modal.msgError("请输入验证码")
-        } else {
+        } 
+		// else if (this.loginForm.code === "" && this.captchaEnabled) {
+  //         this.$modal.msgError("请输入验证码")
+  //       }
+		 else {
           this.$modal.loading("登录中，请耐心等待...")
           this.pwdLogin()
         }
@@ -104,9 +106,10 @@
           this.$modal.closeLoading()
           this.loginSuccess()
         }).catch(() => {
-          if (this.captchaEnabled) {
-            this.getCode()
-          }
+			this.$modal.msgError("未知错误，请联系管理员")
+          // if (this.captchaEnabled) {
+          //   this.getCode()
+          // }
         })
       },
       // 登录成功后，处理函数
