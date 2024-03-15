@@ -17,25 +17,25 @@
     <uni-grid :column="4" :showBorder="false">
       <uni-grid-item>
         <view @click="handleToNewPage('/pages/work/orderTemp/index')" class="grid-item-box">
-          <uni-icons type="wallet-filled" size="30"></uni-icons>
+          <uni-icons type="calendar" size="30"></uni-icons>
           <text class="text">临时任务</text>
         </view>
       </uni-grid-item>
 	  <uni-grid-item>
 	    <view class="grid-item-box">
-	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <uni-icons type="checkbox" size="30"></uni-icons>
 	      <text class="text">复检工单</text>
 	    </view>
 	  </uni-grid-item>
 	  <uni-grid-item>
 	    <view class="grid-item-box">
-	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <uni-icons type="loop" size="30"></uni-icons>
 	      <text class="text">回收工单</text>
 	    </view>
 	  </uni-grid-item>
 	  <uni-grid-item>
 	    <view class="grid-item-box">
-	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+	      <uni-icons type="chat" size="30"></uni-icons>
 	      <text class="text">回访工单</text>
 	    </view>
 	  </uni-grid-item>
@@ -47,19 +47,19 @@
     <uni-grid :column="4" :showBorder="false">
       <uni-grid-item>
         <view class="grid-item-box">
-          <uni-icons type="wallet-filled" size="30"></uni-icons>
+          <uni-icons type="shop" size="30"></uni-icons>
           <text class="text">供应商管理</text>
         </view>
       </uni-grid-item>
   	  <uni-grid-item>
   	    <view class="grid-item-box">
-  	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+  	      <uni-icons type="settings" size="30"></uni-icons>
   	      <text class="text">回收参数</text>
   	    </view>
   	  </uni-grid-item>
   	  <uni-grid-item>
   	    <view class="grid-item-box">
-  	      <uni-icons type="wallet-filled" size="30"></uni-icons>
+  	      <uni-icons type="list" size="30"></uni-icons>
   	      <text class="text">型号库</text>
   	    </view>
   	  </uni-grid-item>
