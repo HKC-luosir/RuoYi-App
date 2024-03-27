@@ -1,0 +1,6 @@
+1.java-study
+1)BeanUtil.toBean(a,b.class)
+把a转成b的类型
+2)  StringRedisTemplate redisTemplate;
+    redisTemplate.opsForValue().set(userTokenKey,uuidToken,ttl, TimeUnit.SECONDS);
+    redis的一些方法不能忘了
