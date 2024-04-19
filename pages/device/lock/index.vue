@@ -1,45 +1,62 @@
 <template>
 	<view>
-		<view>
-			<button @click="startScan">扫描智能锁</button>
-			<button @click='stopScan'>停止扫描</button>
-			<button @click='handleStopAllOperations'>停止所有操作</button>
-		</view>
-		<view>{{ state }}</view>
+    <uni-grid :column="3" :showBorder="false" @change="changeGrid">
+      <uni-grid-item>
+        <picker @change="bindPickerChange" :value="groupIndex" :range="groupList">
+          <view class="uni-input">{{groupList[groupIndex]}}</view>
+        </picker>
+      </uni-grid-item>
+      <uni-grid-item>
+        <picker @change="bindPickerChange" :value="groupIndex" :range="groupList">
+          <view class="uni-input">{{groupList[groupIndex]}}</view>
+        </picker>
+      </uni-grid-item>
+      <uni-grid-item>
+        <picker @change="bindPickerChange" :value="groupIndex" :range="groupList">
+          <view class="uni-input">{{groupList[groupIndex]}}</view>
+        </picker>
+      </uni-grid-item>
+    </uni-grid>
+    <view :key="lock.deviceId" v-for="lock in lockList">
+      {{ `设备名称: ${lock.deviceName}; MAC: ${lock.MAC}` }}
+    </view>
+    <uni-fab
+        :pattern="pattern"
+        :horizontal="horizontal"
+        :vertical="vertical"
+        :direction="direction"
+        @fabClick="addLock"
+    ></uni-fab>
 	</view>
 </template>
 
 <script>
-	const plugin = requirePlugin("myPlugin")
-	
+
 	export default {
 		data() {
 			return {
-				state: '',
-				lockList: []
+        groupIndex: 0,
+        groupList: [
+            '分组一'
+        ],
+				lockList: [],
+        directionStr: '垂直',
+        horizontal: 'right',
+        vertical: 'bottom',
+        direction: 'horizontal',
+        pattern: {
+          color: '#7A7E83',
+          backgroundColor: '#fff',
+          selectedColor: '#007AFF',
+          buttonColor: '#007AFF',
+          iconColor: '#fff'
+        },
 			}
 		},
 		methods: {
-			startScan() {
-				this.state = '正在搜索蓝牙设备',
-				this.lockList = []
-				plugin.startScanBleDevice((lockDevice, lockList) => {
-					console.log(lockDevice)
-					console.log(lockList)
-					this.lockList = lockList
-				})
-			},
-			stopScan() {
-				this.state = '正在停止搜索蓝牙设备'
-				plugin.stopScanBleDevice().then(res => {
-				    console.log(res)
-					this.lockList = []
-				    this.state = res.errorCode === 0 ? "蓝牙设备已停止扫描" : res.errorMsg
-				})
-			},
-			handleStopAllOperations() {
-				
-			},
+      addLock() {
+        this.$tab.navigateTo('/pages/device/lock/add-step-first')
+      },
 		}
 	}
 </script>

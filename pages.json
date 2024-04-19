@@ -73,19 +73,33 @@
   },
   {
   	"path" : "pages/device/lock/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "门锁管理",
+  	"style" : {
+  		"navigationBarTitleText" : "锁管理",
   		"enablePullDownRefresh" : false
   	}
-  }],
+  },
+    {
+      "path" : "pages/device/lock/add-step-first",
+      "style" : {
+        "navigationBarTitleText" : "添加智能锁",
+        "enablePullDownRefresh" : false
+      }
+    },
+    {
+      "path" : "pages/device/lock/add-step-second",
+      "style" : {
+        "navigationBarTitleText" : "附近的锁",
+        "enablePullDownRefresh" : false
+      }
+    }
+  ],
   "tabBar": {
     "color": "#000000",
     "selectedColor": "#000000",
     "borderStyle": "white",
     "backgroundColor": "#ffffff",
     "list": [{
-        "pagePath": "pages/device/lock/index",
+        "pagePath": "pages/index",
         "iconPath": "static/images/tabbar/home.png",
         "selectedIconPath": "static/images/tabbar/home_.png",
         "text": "首页"

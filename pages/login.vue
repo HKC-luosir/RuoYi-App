@@ -50,7 +50,7 @@
         register: false,
         globalConfig: getApp().globalData.config,
         loginForm: {
-          username: "admin",
+          username: "1031868928@qq.com",
           password: "admin123",
           code: "",
           uuid: ''
@@ -113,7 +113,7 @@
       loginSuccess(result) {
         // 设置用户信息
         this.$store.dispatch('GetInfo').then(res => {
-          this.$tab.reLaunch('/pages/device/lock/index')
+          this.$tab.reLaunch('/pages/work/index')
         })
       }
     }

@@ -1,15 +1,20 @@
 import request from '@/utils/request'
+import { isEmail } from '@/utils/common'
 
 // 登录方法
 export function login(username, password, code, uuid) {
   const data = {
-    username,
     password,
     code,
     uuid
   }
+  if (isEmail(username)) {
+    data.email = username
+  } else {
+    data.phonenumber = username
+  }
   return request({
-    'url': '/login',
+    'url': '/tai-auth/login',
     headers: {
       isToken: false
     },
@@ -33,7 +38,7 @@ export function register(data) {
 // 获取用户详细信息
 export function getInfo() {
   return request({
-    'url': '/getInfo',
+    'url': '/apartment/member/getInfo',
     'method': 'get'
   })
 }
@@ -49,7 +54,7 @@ export function logout() {
 // 获取验证码
 export function getCodeImg() {
   return request({
-    'url': '/captchaImage',
+    'url': '/code',
     headers: {
       isToken: false
     },
