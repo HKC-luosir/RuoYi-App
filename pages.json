@@ -91,7 +91,14 @@
         "navigationBarTitleText" : "附近的锁",
         "enablePullDownRefresh" : false
       }
-    }
+    },
+	{
+	  "path" : "pages/device/lock/add-success",
+	  "style" : {
+	    "navigationBarTitleText" : "添加成功",
+	    "enablePullDownRefresh" : false
+	  }
+	}
   ],
   "tabBar": {
     "color": "#000000",

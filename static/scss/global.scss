@@ -20,6 +20,18 @@
 .text-grey2 {
 	color: #aaa;
 }
+.fc-base {
+	color: $uni-text-color;
+}
+.fc-grey {
+	color: $uni-text-color-grey;
+}
+.fc-placeholder {
+	color: $uni-text-color-placeholder;
+}
+.fc-disable {
+	color: $uni-text-color-disable;
+}
 
 .list-cell-arrow::before {
     content: ' ';
