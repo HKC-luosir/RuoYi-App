@@ -14,6 +14,8 @@
 </template>
 
 <script>
+  import {getGroupList} from "@/api/base/group";
+
 	export default {
 		data() {
 			return {
@@ -21,19 +23,7 @@
 				group: null,
 				status: null,
 				count: null,
-				groupOptions: [{
-					label: '全部',
-					value: ''
-				}, {
-					label: '县城片区',
-					value: '1'
-				}, {
-					label: '积山片区',
-					value: '2'
-				}, {
-					label: '马洋溪片区',
-					value: '3'
-				}, ],
+				groupOptions: [],
 				statusOptions: [{
 					label: '全部',
 					value: ''
@@ -68,7 +58,20 @@
 			addLock() {
 				this.$tab.navigateTo('/pages/device/lock/add-step-first')
 			},
-		}
+      getGroupList() {
+        getGroupList().then(res => {
+          this.groupOptions = res.rows.map(item => {
+            return {
+              label: item.groupName,
+              value: item.groupId
+            }
+          })
+        })
+      }
+		},
+    mounted() {
+      this.getGroupList()
+    }
 	}
 </script>
 

@@ -20,7 +20,9 @@
 </template>
 
 <script>
-	export default {
+	import {getGroupList} from "@/api/base/group";
+
+  export default {
 		data() {
 			return {
 				show:false,
@@ -54,8 +56,21 @@
 				console.log(option);
 				this.formData.group = option[0].value
 				this.formData.groupName = option[0].label
-			}
-		}
+			},
+      getGroupList() {
+        getGroupList().then(res => {
+          this.groupOptions = res.rows.map(item => {
+            return {
+              label: item.groupName,
+              value: item.groupId
+            }
+          })
+        })
+      }
+		},
+    mounted() {
+      this.getGroupList()
+    }
 	}
 </script>
 
