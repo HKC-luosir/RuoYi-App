@@ -72,6 +72,30 @@
 			//上传图片
 			upload(e) {
 				//todo
+				 uni.uploadFile({
+				        url: 'your_upload_url', // 上传图片的接口地址
+				        filePath: e.tempFilePaths[0], // 选择的图片文件路径
+				        name: 'file', // 服务器接收图片的字段名
+				        formData: {
+				            // 可以附加其他参数
+				        },
+				        success: (uploadRes) => {
+				            // 上传成功，处理返回的数据
+				            console.log(uploadRes);
+				            uni.showToast({
+				                title: '上传成功',
+				                icon: 'success'
+				            });
+				        },
+				        fail: (error) => {
+				            // 上传失败
+				            console.error(error);
+				            uni.showToast({
+				                title: '上传失败，请稍后重试',
+				                icon: 'none'
+				            });
+				        }
+				    });
 			},
 			//格式化时间
 			toFormatTime(date) {

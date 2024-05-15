@@ -25,19 +25,19 @@
     <view class="content-section">
       <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
+          <view class="iconfont icon-friendfill icon"></view>
           <text class="text">今日收益</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
+          <view class="iconfont icon-service icon"></view>
           <text class="text">历史工单</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-community text-mauve icon"></view>
+          <view class="iconfont icon-community icon"></view>
           <text class="text">扣罚明细</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-dianzan text-green icon"></view>
+          <view class="iconfont icon-dianzan icon"></view>
           <text class="text">他人反馈</text>
         </view>
       </view>
@@ -142,7 +142,7 @@
 
     .header-section {
       padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
+      background-color: #0d364b;
       color: white;
 
       .login-tip {
