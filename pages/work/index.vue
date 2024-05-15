@@ -42,6 +42,66 @@
 	</uni-grid>
   </view> 
   <!-- 宫格组件 -->
+  <uni-section title="扫码管理" type="line"></uni-section>
+  <view class="grid-body">
+    <uni-grid :column="4" :showBorder="false">
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="scan" size="30"></uni-icons>
+		    <text class="text">详情</text>
+		  </view>
+		</uni-grid-item>
+      <uni-grid-item>
+        <view class="grid-item-box">
+          <uni-icons type="scan" size="30"></uni-icons>
+          <text class="text">初检</text>
+        </view>
+      </uni-grid-item>
+  	  <uni-grid-item>
+  	    <view class="grid-item-box">
+  	      <uni-icons type="scan" size="30"></uni-icons>
+  	      <text class="text">拆卸</text>
+  	    </view>
+  	  </uni-grid-item>
+  	  <uni-grid-item>
+  	    <view class="grid-item-box">
+  	      <uni-icons type="scan" size="30"></uni-icons>
+  	      <text class="text">销毁</text>
+  	    </view>
+  	  </uni-grid-item>
+  	  <uni-grid-item>
+  	    <view class="grid-item-box">
+  	      <uni-icons type="scan" size="30"></uni-icons>
+  	      <text class="text">入库</text>
+  	    </view>
+  	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="scan" size="30"></uni-icons>
+	      <text class="text">销售</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="scan" size="30"></uni-icons>
+	      <text class="text">复检</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="scan" size="30"></uni-icons>
+	      <text class="text">出库</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="scan" size="30"></uni-icons>
+	      <text class="text">退货</text>
+	    </view>
+	  </uni-grid-item>
+  	</uni-grid>
+  </view>  
+  <!-- 宫格组件 -->
   <uni-section title="参数管理" type="line"></uni-section>
   <view class="grid-body">
     <uni-grid :column="4" :showBorder="false">
