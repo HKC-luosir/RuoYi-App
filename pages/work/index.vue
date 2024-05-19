@@ -52,7 +52,7 @@
 		  </view>
 		</uni-grid-item>
       <uni-grid-item>
-        <view class="grid-item-box">
+        <view @click="handleToNewPage('/pages/work/firstTestScan/index')" class="grid-item-box">
           <uni-icons type="scan" size="30"></uni-icons>
           <text class="text">初检</text>
         </view>
