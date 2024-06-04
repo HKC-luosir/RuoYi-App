@@ -22,6 +22,7 @@ const upload = config => {
   }
   return new Promise((resolve, reject) => {
       uni.uploadFile({
+		method: config.method || 'get',
         timeout: config.timeout || timeout,
         url: baseUrl + config.url,
         filePath: config.filePath,
@@ -38,7 +39,7 @@ const upload = config => {
             showConfirm("登录状态已过期，您可以继续留在该页面，或者重新登录?").then(res => {
               if (res.confirm) {
                 store.dispatch('LogOut').then(res => {
-                  uni.reLaunch({ url: '/pages/login/login' })
+                  uni.reLaunch({ url: '/pages/login' })
                 })
               }
             })

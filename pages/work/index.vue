@@ -28,7 +28,7 @@
 	    </view>
 	  </uni-grid-item>
 	  <uni-grid-item>
-	    <view class="grid-item-box">
+	    <view @click="handleToNewPage('/pages/work/orderRecycle/index')"  class="grid-item-box">
 	      <uni-icons type="loop" size="30"></uni-icons>
 	      <text class="text">回收工单</text>
 	    </view>

@@ -11,14 +11,20 @@
 			<uni-list-item title="备注" :rightText="task.remark" />
 		</uni-list>
 		<uni-section title="派单照片" type="line">
-			<view class="example-body">
-				//todo
-			</view>
+		    <view class="example-body">
+		        <view class="dispatch-photos">
+		            <image v-for="(photo, index) in dispatchPhotos" :src="photo" :key="index" class="dispatch-photo" @click="viewPhoto(photo)" />
+		        </view>
+		    </view>
 		</uni-section>
-
 		<uni-section title="现场照片" type="line">
 			<view class="example-body">
-				<uni-file-picker limit="9" title="最多选择9张图片" @select="upload"></uni-file-picker>
+			    <view class="dispatch-photos">
+			        <image v-for="(photo, index) in nowPhotos" :src="photo" :key="index" class="dispatch-photo" @click="viewPhoto(photo)" />
+			    </view>
+			</view>
+			<view class="example-body">
+				<uni-file-picker limit="9" title="最多选择9张图片" @select="handleFileSelect"></uni-file-picker>
 			</view>
 		</uni-section>
 		<view class="input-section">
@@ -48,6 +54,7 @@
 		parseDate,
 		formatTime
 	} from '@/utils/timeUtils'
+	import upload from '@/utils/upload.js'
 
 	export default {
 		data() {
@@ -55,48 +62,83 @@
 				workOrderId: undefined,
 				task: {
 
-				}
+				},
+				nowImages: { //现场照片
+					workOrderId: '',
+					mediaType: "1005",
+					mediaName: '现场照片',
+					fileUrls: []
+				},
+				dispatchPhotos:[],
+				nowPhotos:[],
+				allPhotos:[]
 			}
 		},
 		onLoad(options) {
 			// 解析参数  
 			this.getOrderTempDetail(options.workOrderId)
+			this.workOrderId = options.workOrderId
 			// 现在可以在页面中使用这些参数了  
 		},
 		created() {},
 		methods: {
+			//查看大图
+			 viewPhoto(photoUrl) {
+			        uni.previewImage({
+			            current: photoUrl,
+			            urls: this.allPhotos
+			        });
+			    },
+			// 前往新的页面
+			handleToNewPage(newPage) {
+			  this.$tab.navigateTo(newPage)
+			},
 			//提交
-			handleSubmit(){
-				
+			handleSubmit() {
+				let d = {}
+				d.workOrderId = this.workOrderId
+				d.method = 'all_end'
+				d.urls = this.nowImages.fileUrls
+				updateOrderTemp(d).then(res =>{
+					this.$modal.msg(res.msg)
+					if (res.code === 200) {
+						 setTimeout(() => {
+						               this.$tab.reLaunch('/pages/work/orderTemp/index')
+						            }, 2000);
+					}
+				})
 			},
-			//上传图片
-			upload(e) {
-				//todo
-				 uni.uploadFile({
-				        url: 'your_upload_url', // 上传图片的接口地址
-				        filePath: e.tempFilePaths[0], // 选择的图片文件路径
-				        name: 'file', // 服务器接收图片的字段名
-				        formData: {
-				            // 可以附加其他参数
-				        },
-				        success: (uploadRes) => {
-				            // 上传成功，处理返回的数据
-				            console.log(uploadRes);
-				            uni.showToast({
-				                title: '上传成功',
-				                icon: 'success'
-				            });
-				        },
-				        fail: (error) => {
-				            // 上传失败
-				            console.error(error);
-				            uni.showToast({
-				                title: '上传失败，请稍后重试',
-				                icon: 'none'
-				            });
-				        }
-				    });
+			// 处理文件选择事件
+			handleFileSelect(event) {
+				console.log('Event:', event)
+				const files = event.tempFiles
+				console.log('Files:', files)
+				// 对每个文件执行上传操作
+				files.forEach(file => {
+					this.uploadFile(file)
+				})
 			},
+			// 上传单个文件
+			uploadFile(file) {
+				// const formData = new FormData()
+				// formData.append('file', file)
+
+				// 调用上传函数
+				upload({
+					url: '/system/oss/upload', // 上传的接口地址
+					filePath: file.path, // 要上传的文件路径
+					formData: {} // 附加的表单数据
+				}).then(response => {
+					// 上传成功的处理逻辑
+					console.log('上传成功', response)
+					this.nowImages.fileUrls.push(response.data.url)
+				}).catch(error => {
+					// 上传失败的处理逻辑
+					console.error('上传失败', error)
+				})
+
+			},
+
 			//格式化时间
 			toFormatTime(date) {
 				if (date === null || date === undefined) {
@@ -109,6 +151,15 @@
 				getOrderTemp(workOrderId).then(res => {
 					if (res.code === 200) {
 						this.task = res.data;
+						let dphotos = res.data.workOrderMediaVos;
+						dphotos.forEach((d) => {
+							this.allPhotos = d.fileUrl;
+							if(d.mediaType ==='1000' ){
+								this.dispatchPhotos.push(d.fileUrl)
+							}else{
+								this.nowPhotos.push(d.fileUrl)
+							}
+						})
 					}
 				})
 			}
@@ -148,4 +199,18 @@
 		padding: 10px;
 		padding-top: 0;
 	}
+	
+.dispatch-photos {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.dispatch-photo {
+    width: 100px; /* Adjust as needed */
+    height: 100px; /* Adjust as needed */
+    margin: 5px; /* Adjust as needed */
+    object-fit: cover;
+    cursor: pointer;
+}
+
 </style>

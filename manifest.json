@@ -1,5 +1,5 @@
 {
-    "name" : "若依移动端",
+    "name" : "暹诺环保",
     "appid" : "__UNI__EE95E9D",
     "description" : "",
     "versionName" : "1.1.0",
@@ -14,7 +14,10 @@
             "autoclose" : true,
             "delay" : 0
         },
-        "modules" : {},
+        "modules" : {
+            "Camera" : {},
+            "Barcode" : {}
+        },
         "distribute" : {
             "android" : {
                 "permissions" : [
@@ -35,8 +38,12 @@
                     "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>"
                 ]
             },
-            "ios" : {},
-            "sdkConfigs" : {}
+            "ios" : {
+                "dSYMs" : false
+            },
+            "sdkConfigs" : {
+                "ad" : {}
+            }
         }
     },
     "quickapp" : {},
