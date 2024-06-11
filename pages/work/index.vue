@@ -27,6 +27,12 @@
 		    <text class="text">AGV入库</text>
 		  </view>
 		</uni-grid-item>
+    <uni-grid-item>
+		  <view class="grid-item-box" @click="handleInventory">
+		    <uni-icons type="flag" size="30"></uni-icons>
+		    <text class="text">手工盘点</text>
+		  </view>
+		</uni-grid-item>
         <uni-grid-item>
           <view class="grid-item-box"  @click="handleShipment">
             <uni-icons type="arrow-up" size="30"></uni-icons>
@@ -126,12 +132,15 @@
       changeGrid(e) {
         // this.$modal.showToast('模块建设中~')
       },
-	  handleReceive(){
-		   this.$tab.navigateTo('/pages/work/receipt')
-	  },
-	  handleShipment(){
-			this.$tab.navigateTo('/pages/work/shipment')
-	  }
+      handleReceive(){
+        this.$tab.navigateTo('/pages/work/receipt/index')
+      },
+      handleShipment(){
+        this.$tab.navigateTo('/pages/work/shipment/index')
+      },
+      handleInventory(){
+        this.$tab.navigateTo('/pages/work/inventory/index')
+      }
 	  
     }
   }

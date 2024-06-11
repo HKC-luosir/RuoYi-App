@@ -1,0 +1,76 @@
+<template>
+    <view class="scan_code">
+            <u--input class="scan_code_input" :placeholder="placeholder"  v-model="coding" @confirm="getDetails"></u--input>
+            <u-icon name="scan" color="#2979ff" :size="size" @click="ScanCode()"></u-icon>
+    </view>
+</template>
+<script>
+    export default{
+        props:{
+            placeholder:{
+                type:String,
+                default:'请扫描入库单号'
+            },
+            size:{
+                type:Number,
+                default:38
+            },
+        },
+        data(){
+            return{
+                EAN:undefined,
+                coding:undefined,
+            }
+        },
+        onLoad(options) {},
+        onShow() {},
+        methods: {
+            // 扫码，扫描之后自动调用查询事件
+            ScanCode() {
+                let that=this;
+                // #ifdef APP-PLUS || MP-WEIXIN
+                uni.scanCode({
+                    onlyFromCamera: true,
+                    scanType: ['barCode', 'qrCode'], //条形码+二维码
+                    success: function (res) {
+                        console.log('条码类型：' + res.scanType);
+                        console.log('条码内容：' + res.result);
+                        that.$emit("scodeData",res)//处理成功结果
+                        if(res.scanType){
+                            
+                            that.vibrateShort() //短震动
+                        }else{
+                            that.vibrateLong() //长震动
+                            uni.showToast({
+                                icon: "none",
+                                title: "请扫描条形码",
+                                duration: 1500
+                            })
+                        }
+                    }
+                });
+                // #endif
+                // #ifdef H5
+                // console.log("....")
+                // #endif
+            },
+            getDetails(){   //手动输入搜索码
+                console.log(this.coding)
+                this.$emit("scodeData",this.coding)
+            }
+        },
+    }
+</script>
+<style scoped lang="scss">
+.scan_code{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    .scan_code_input{
+        box-sizing: border-box;
+        height: 100%;
+        background-color: #fff;
+    }
+}
+</style>
