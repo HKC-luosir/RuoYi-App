@@ -1,6 +1,6 @@
 <template>
   <view class="work-container">
-    <!-- 轮播图 -->
+    <!-- 轮播图 
     <uni-swiper-dot class="uni-swiper-dot-box" :info="data" :current="current" field="content">
       <swiper class="swiper-box" :current="swiperDotIndex" @change="changeSwiper">
         <swiper-item v-for="(item, index) in data" :key="index">
@@ -9,28 +9,52 @@
           </view>
         </swiper-item>
       </swiper>
-    </uni-swiper-dot>
+    </uni-swiper-dot>-->
 
     <!-- 宫格组件 -->
     <uni-section title="系统管理" type="line"></uni-section>
     <view class="grid-body">
-      <uni-grid :column="4" :showBorder="false" @change="changeGrid">
+      <uni-grid :column="4" :showBorder="false" >
         <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="person-filled" size="30"></uni-icons>
-            <text class="text">用户管理</text>
+          <view class="grid-item-box"  @click="handleReceive">
+            <uni-icons type="arrow-down" size="30"></uni-icons>
+            <text class="text">手工入库</text>
           </view>
         </uni-grid-item>
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="cloud-download" size="30"></uni-icons>
+		    <text class="text">AGV入库</text>
+		  </view>
+		</uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="staff-filled" size="30"></uni-icons>
-            <text class="text">角色管理</text>
+          <view class="grid-item-box"  @click="handleShipment">
+            <uni-icons type="arrow-up" size="30"></uni-icons>
+            <text class="text">手工出库</text>
           </view>
         </uni-grid-item>
-        <uni-grid-item>
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="cloud-upload" size="30"></uni-icons>
+		    <text class="text">AGV出库</text>
+		  </view>
+		</uni-grid-item>
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="flag-filled" size="30"></uni-icons>
+		    <text class="text">库内任务</text>
+		  </view>
+		</uni-grid-item>
+		<uni-grid-item>
+		  <view class="grid-item-box">
+		    <uni-icons type="flag" size="30"></uni-icons>
+		    <text class="text">库外任务</text>
+		  </view>
+		</uni-grid-item>
+        <!-- <uni-grid-item>
           <view class="grid-item-box">
             <uni-icons type="color" size="30"></uni-icons>
-            <text class="text">菜单管理</text>
+            <text class="text">调拨</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
@@ -68,7 +92,7 @@
             <uni-icons type="wallet-filled" size="30"></uni-icons>
             <text class="text">日志管理</text>
           </view>
-        </uni-grid-item>
+        </uni-grid-item> -->
       </uni-grid>
     </view>
   </view>
@@ -100,8 +124,15 @@
         this.current = e.detail.current
       },
       changeGrid(e) {
-        this.$modal.showToast('模块建设中~')
-      }
+        // this.$modal.showToast('模块建设中~')
+      },
+	  handleReceive(){
+		   this.$tab.navigateTo('/pages/work/receipt')
+	  },
+	  handleShipment(){
+			this.$tab.navigateTo('/pages/work/shipment')
+	  }
+	  
     }
   }
 </script>

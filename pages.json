@@ -12,7 +12,7 @@
   }, {
     "path": "pages/index",
     "style": {
-      "navigationBarTitleText": "若依移动端框架",
+      "navigationBarTitleText": "移动端框架",
       "navigationStyle": "custom"
     }
   }, {
@@ -69,6 +69,16 @@
     "path": "pages/common/textview/index",
     "style": {
       "navigationBarTitleText": "浏览文本"
+    }
+  },{
+    "path": "pages/work/receipt",
+    "style": {
+      "navigationBarTitleText": "手工入库"
+    }
+  },{
+    "path": "pages/work/shipment",
+    "style": {
+      "navigationBarTitleText": "手工出库"
     }
   }],
   "tabBar": {
