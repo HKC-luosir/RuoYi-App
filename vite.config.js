@@ -9,10 +9,14 @@ const { resolve, WeappTailwindcssDisabled } = require("./shared")
 export default defineConfig({
     build: {
     },
-    plugins: [uni(), uvwt({
-        rem2rpx: true,
-        disabled: WeappTailwindcssDisabled
-    })],
+    plugins: [
+        uni(),
+        uvwt({
+            rem2rpx: true,
+            disabled: WeappTailwindcssDisabled,
+            tailwindcssBasedir: __dirname
+        })
+    ],
     css: {
         postcss: {
             plugins: [
