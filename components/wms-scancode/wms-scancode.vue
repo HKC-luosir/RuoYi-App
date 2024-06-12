@@ -35,9 +35,9 @@
                     success: function (res) {
                         console.log('条码类型：' + res.scanType);
                         console.log('条码内容：' + res.result);
-                        that.$emit("scodeData",res)//处理成功结果
-                        if(res.scanType){
-                            
+                        let code=JSON.stringify(data).result
+                        if(res.scanType=='BAR_Code'||res.scanType=='QR_Code'||res.scanType=='PDF_417'){
+                            that.$emit("scodeData",code)//处理成功结果
                             that.vibrateShort() //短震动
                         }else{
                             that.vibrateLong() //长震动
@@ -55,7 +55,6 @@
                 // #endif
             },
             getDetails(){   //手动输入搜索码
-                console.log(this.coding)
                 this.$emit("scodeData",this.coding)
             }
         },
