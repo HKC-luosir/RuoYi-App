@@ -152,7 +152,7 @@ import Overlay from "./components/overlay.vue"
 			// }
 			 //确认退出
 			confirmModel(){
-				console.log("tuichu")
+				this.show=false
 			}
 
 		},

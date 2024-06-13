@@ -1,5 +1,6 @@
 
 .content {
+    font-family: PingFang SC-Regular;
     width: 100%;
     height: 100vh;
     background-color: #F3F4F6;
@@ -53,6 +54,65 @@
         .stroage_input{
             height: 50rpx;
             flex:.5;
+        }
+    }
+    .table_box{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        .table{
+            width: 100%;
+            border: 1rpx solid #B2B9C0;
+            border-radius: 10rpx;
+            margin-top: 20rpx;
+            .table_th{
+                width: 100%;
+                min-height:64rpx ;
+                display: flex;
+                font-size: 26rpx;
+                .table_td{
+                    padding: 6rpx 4rpx;
+                    box-sizing: border-box;
+                    width: 20%;
+                    display: flex;
+                    align-items: center;
+                    text-align: center;
+                    justify-content: center;
+                    border-right: 1rpx solid #B2B9C0;
+                    border-bottom: 1rpx solid #B2B9C0;
+                }
+                .table_td:last-child{
+                    border-right: none;
+                }
+            }
+            .table_tr{
+                width: 100%;
+                display: flex;
+                .table_td{
+                    padding: 6rpx 6rpx;
+                    box-sizing: border-box;
+                    width: 20%;
+                    display: flex;
+                    align-items: center;
+                    text-align: center;
+                    justify-content: center;
+                    border-right: 1rpx solid #B2B9C0;
+                    border-bottom: 1rpx solid #B2B9C0;
+                }
+                .table_td:last-child{
+                    border-right: none;
+                }
+            }
+            .table_tr:last-child{
+                .table_td{
+                    border-bottom: none;
+                }
+                
+            }
+            .table_tr:nth-child(2n){
+                background-color: #fafafa;
+            }
         }
     }
 }

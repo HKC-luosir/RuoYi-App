@@ -1,6 +1,6 @@
 <template>
     <view class="scan_code">
-            <u--input class="scan_code_input" :placeholder="placeholder"  v-model="coding" @confirm="getDetails"></u--input>
+            <u--input class="scan_code_input" :placeholder="placeholder"  v-model="coding" @blur="getDetails" @confirm="getDetails"></u--input>
             <u-icon name="scan" color="#2979ff" :size="size" @click="ScanCode()"></u-icon>
     </view>
 </template>
@@ -15,6 +15,10 @@
                 type:Number,
                 default:38
             },
+            inputValue:{
+                type:String,
+                default:''
+            }
         },
         data(){
             return{
@@ -22,7 +26,13 @@
                 coding:undefined,
             }
         },
-        onLoad(options) {},
+        onLoad(options) {
+        },
+        watch:{
+            inputValue(val){
+               this.coding=val
+            },
+        },
         onShow() {},
         methods: {
             // 扫码，扫描之后自动调用查询事件
@@ -36,6 +46,7 @@
                         console.log('条码类型：' + res.scanType);
                         console.log('条码内容：' + res.result);
                         let code=JSON.stringify(data).result
+                        that.coding=code;
                         if(res.scanType=='BAR_Code'||res.scanType=='QR_Code'||res.scanType=='PDF_417'){
                             that.$emit("scodeData",code)//处理成功结果
                             that.vibrateShort() //短震动

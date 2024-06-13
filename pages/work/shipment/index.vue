@@ -8,14 +8,33 @@
 				<wms-scancode :placeholder="placeholder2" @scodeData="productCodeData"></wms-scancode>
 			</view>	
 		</view>
+		{{ obj.result }}
 		<scroll-view scroll-y="true" style="flex: 1;overflow: auto;" @scrolltolower='scroll' class="scroll-view">
 			<view class="scroll-box">
 				<u-form >
 					<u-form-item label="出库单信息:" labelPosition="top" labelWidth="150">
-						<u--textarea v-model="obj" placeholder="请输入内容"></u--textarea>
+						<view class="table_box">
+							<view class="table" v-if="tableData.length>0">
+								<view class="table_th">
+									<view class="table_td">物料名</view>
+									<view class="table_td">物料编号</view>
+									<view class="table_td">物料类型</view>
+									<view class="table_td">数目</view>
+									<view class="table_td">状态</view>
+								</view>
+								<view class="table_tr" v-for="(item,index) in tableData" :key="index" @click="changeItem(item)">
+									<view class="table_td">{{ item.itemName }}</view>
+									<view class="table_td">{{ item.itemNo }}</view>
+									<view class="table_td">{{ item.itemTypeName }}</view>
+									<view class="table_td">{{ item.planQuantity }}</view>
+									<view class="table_td">{{ queryTYPE(item.receiptOrderStatus) }}</view>
+								</view>
+							</view>
+							<u-empty  v-else mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png"> </u-empty>
+						</view>
 					</u-form-item>
-					<u-form-item label="产品出库:" labelPosition="left" labelWidth="150" class="stroage_button" >
-						<u-button hairline text="出库完成"></u-button>
+					<!-- <u-form-item label="产品入库:" labelPosition="left" labelWidth="150" class="stroage_button" >
+						<u-button hairline text="入库完成"></u-button>
 					</u-form-item>
 					<u-form-item label="产品编号:" labelWidth="100">
 						*******
@@ -23,13 +42,13 @@
 					<u-form-item label="产品名称:" labelWidth="100">
 						*******
 					</u-form-item>
-					<u-form-item label="产品类别:" labelWidth="100">
+					<u-form-item label="产品类别:" labelWidth="80">
 						*******
 					</u-form-item>
 					<u-form-item label="产品数量:" labelWidth="100">
 						*******
 					</u-form-item>
-					<u-form-item label="本次出库:" labelWidth="100">
+					<u-form-item label="本次入库:" labelWidth="100">
 						<u--input placeholder="请输入入库数量" class="stroage_input"></u--input>
 					</u-form-item>
 					<u-form-item label="容器编码:" labelWidth="100">
@@ -37,126 +56,51 @@
 					</u-form-item>
 					<u-form-item label="仓位编码:" labelWidth="100">
 						<wms-scancode :placeholder="placeholder1" @scodeData="spaceCodeData"></wms-scancode>
-					</u-form-item>
+					</u-form-item> -->
 				</u-form>
 			</view>
 		</scroll-view>
+		<shipMentOverlay v-model="show" :itemData="itemData" @success="confirmModel"></shipMentOverlay>
 	</view>
 </template>
 
 <script>
+import * as workApi from "@/api/work"
+import shipMentOverlay from "./components/shipMentOverlay.vue"
+
 	export default {
+		components :{
+			shipMentOverlay
+    	},
 		data() {
 			return {
-				data: [],
-				isFocus1: '',
-				isFocus2: '',
-				Focus3: '',
-				Focus4: '',
-				Focus5: '',
-				query01: '',
-				query02: '',
-				conditionObj: {},
-				userName: '',
-				placeholder1:"请扫描或输入出库单号",
+				placeholder1:"请扫描或输入入库单号",
 				placeholder2:"请扫描或输入产品编码",
-				obj:''
+				obj:'',
+				tableData:[],
+				DictType:[], //入库状态
+				show:false,
+				itemData:{}
 			}
-		},
-		components:{
-			
 		},
 		onLoad() {
 			
-			
+		},
+		onShow(){
+			this.queryDictType()
 		},
 		methods: {
-			scanQRCode(keyName) {
-			      uni.scanCode({
-			        success: (res) => {
-			          console.log('扫描结果：' + res.result);
-			          // 扫描结果处理逻辑
-			        },
-			        fail: (err) => {
-			          console.error('扫描失败：' + err);
-			        }
-			      });
-			    },
 			scroll(){
 				
 			},
-			getDetails() { // 获取收货列表
-				let params = {
-					username: this.userName,
-					searchstr: this.query01,
-					Searchstr2: this.query02
-				}
-				console.log(params,'-------------');
-				this.$http.get('/xhwms/rest/pdaapi/wvNoticeController/list', {
-					params
-				}).then(res => {
-					this.data = res.data.obj
-					if(!this.data.length) {
-						this.query01 = ''
-						this.query02 = ''
-					}
-				})
-			},
-
-			preserve(item, index) {
-				let data = {
-					createBy: this.userName,
-					imNoticeItem: item.id,
-					proData: item.preprodate,
-					tinId: this.conditionObj[`query03${index}`],
-					// binId: this.conditionObj[`query04${index}`],
-					recDeg: this.conditionObj[`query04${index}`],
-					qmOkQuat: this.conditionObj[`query05${index}`]
-				}
-				if(!data.proData) {
-					return uni.showToast({title:'请选择生产日期'})
-				}	
-				if(!data.tinId) {
-					return uni.showToast({title:'请输入托盘'})
-				}
-				if(!data.qmOkQuat) {
-					return uni.showToast({title:'请输入收货数量'})
-				}
-				let url = `/xhwms/rest/pdaapi/wmInQmIController/save?wmInQmIstr=${JSON.stringify(data)}`
-				let that = this
-				that.goOn(data, url)
-			},
-
-			goOn(data, url) {
-				let that = this
-				for (var key in data) {
-					data[key] = String(data[key]).trim()
-				}
-				this.$http.post(url).then(res => {
-					if (res.data.ok) {
-						uni.showToast({
-							title: '操作成功',
-							icon: 'none'
-						})
-						that.conditionObj = {}
-						that.getDetails()
-					} else {
-						uni.showToast({
-							title: res.data.errorMsg,
-							icon: 'none'
-						})
-					}
-				})
-			},
-			//扫描入库单号
+			//扫描出库单号
 			godownData(data){
-				console.log("扫描入库单号:",data)
-				this.obj=JSON.stringify(data)
-				
+				this.queryReceiptOrder(data)
 			},
 			//扫描产品编码
 			productCodeData(data){
 				console.log("扫描产品编码:",data)
+				this.queryReceiptOrder(data)
 			},
 			//扫描容器
 			vesselData(data){
@@ -167,6 +111,48 @@
 			//扫描仓位编码
 			spaceCodeData(data){
 				console.log("扫描仓位编码:",data)
+			},
+			//查找出库单详细信息
+			queryReceiptOrder(orderId){
+				workApi.getOutboundInfoByCode(orderId).then(res=>{
+					console.log(res)
+					this.tableData=res.data.details
+				})
+			},
+			//获取出库状态码
+			queryDictType(){
+				let data='wms_shipment_status'
+				// let data='wms_receipt_type'
+				workApi.getdictType(data).then(res=>{
+					console.log(res)
+					this.DictType=res.data;
+				})
+			},
+
+			//查询发货状态
+			queryTYPE(TYPE){
+				let label=this.DictType.map(e=>{
+					if(TYPE==e.dictSort){
+						return e.dictLabel
+					}
+				})
+				return label[0]
+			},
+			//
+			changeItem(item){
+				this.show=true
+				this.itemData=item;
+			},
+			// //查找入库单详细信息
+			// queryReceiptOrder(orderId){
+			// 	workApi.getInfoByCode(orderId).then(res=>{
+			// 		console.log(res)
+			// 		this.tableData=res.data.details
+			// 	})
+			// }
+			 //确认退出
+			confirmModel(){
+				this.show=false
 			}
 
 		},

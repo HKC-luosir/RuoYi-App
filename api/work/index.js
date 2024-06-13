@@ -19,12 +19,20 @@ return request({
 }
 
 // 执行入库操作
-export function getupBoxWork(id) {
+export function getupBoxWork(data) {
     return request({
       url: '/wms/receiptOrder/upBoxWork',
       method: 'post',
       data:data
     })
+}
+// 执行入库完成操作
+export function getdetailEndWork(data) {
+  return request({
+    url: '/wms/receiptOrder/detailEndWork',
+    method: 'post',
+    data:data
+  })
 }
 
 // 通过入库单号获取入库单详细信息
@@ -48,5 +56,48 @@ export function getdictType(code) {
       url: '/system/dict/data/type/'+code,
       method: 'get'
     })
+}
+
+// 获取仓库容器明细及所在库位明细和容器内物料明细-APP
+export function getInfoByCodeApp(code) {
+  return request({
+    url: '/wms/box/getInfoByCode/'+code,
+    method: 'get'
+  })
+}
+
+
+
+// 通过出库单号获取出库单详细信息
+export function getOutboundInfoByCode(code) {
+  return request({
+    url: '/wms/shipmentOrder/getInfoByCode/'+code,
+    method: 'get'
+  })
+}
+// 执行出库操作
+export function getOutboundUpBoxWork(data) {
+  return request({
+    url: '/wms/shipmentOrder/downBoxWork',
+    method: 'post',
+    data:data
+  })
+}
+// 执行出库完成操作
+export function getOutboundDetailEndWork(data) {
+  return request({
+    url: '/wms/shipmentOrder/detailEndWork',
+    method: 'post',
+    data:data
+  })
+}
+
+// 执行出库完成操作
+export function getInventoryPage(query) {
+  return request({
+    url: '/wms/item/list',
+    method: 'post',
+    data:query
+  })
 }
 

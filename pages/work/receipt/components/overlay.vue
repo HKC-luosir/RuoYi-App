@@ -2,9 +2,12 @@
   <view class=''>
     <u-overlay :show="show">
 			<view class="master_view">
-				<u-form >
+				<u--form labelPosition="left"
+				:model="formData"
+				:rules="rules"
+				ref="uForm">
 					<u-form-item label="产品入库:" labelPosition="left" labelWidth="150" class="stroage_button" >
-						
+						<u-button  class="button_success" type="primary" @click="EndWork" text="入库完成"></u-button>
 					</u-form-item>
 					<u-form-item label="物料名:" labelWidth="100">
 						{{ itemData.itemName || ''}}
@@ -24,21 +27,21 @@
 					<u-form-item label="入库状态:" labelWidth="100">
 						{{ queryTYPE(itemData.receiptOrderStatus) }}
 					</u-form-item>
-					<u-form-item label="本次入库:" labelWidth="100">
-						<u--input placeholder="请输入入库数量" class="stroage_input"></u--input>
+					<u-form-item label="本次入库:" labelWidth="100" prop="inQuantity">
+						<u--input placeholder="请输入入库数量" class="stroage_input" v-model="formData.inQuantity"></u--input>
 					</u-form-item>
-					<u-form-item label="容器编码:" labelWidth="100">
+					<u-form-item label="容器编码:" labelWidth="100" prop="boxNo">
 						<wms-scancode :placeholder="placeholder1" @scodeData="vesselData"></wms-scancode>
 					</u-form-item>
-					<u-form-item label="仓位编码:" labelWidth="100">
-						<wms-scancode :placeholder="placeholder1" @scodeData="spaceCodeData"></wms-scancode>
+					<u-form-item label="仓位编码:" labelWidth="100" prop="cellNo">
+						<wms-scancode :placeholder="placeholder1" @scodeData="spaceCodeData" :inputValue="value1"></wms-scancode>
 					</u-form-item>
 					<u-form-item  labelWidth="0">
 						<u-button class="buttons" text="取消"  @click="show = false"></u-button>
 						<u-button  class="buttons" type="primary" text="入库" @click="confirm"></u-button>
 					</u-form-item>
 					
-				</u-form>
+				</u--form>
 			</view>
 		</u-overlay>
   </view>
@@ -66,9 +69,46 @@ export default {
   data () {
    return {
     show:false,
-    placeholder1:"请扫描或输入入库单号",
-	placeholder2:"请扫描或输入产品编码",
-    DictType:[]
+    placeholder1:"请扫描或输入入库容器编号",
+	placeholder2:"请扫描或输入库位编号",
+    DictType:[],
+    formData:{
+        inQuantity:'',//入库数量
+        boxNo:'',//入库容器
+        cellNo:'',//入库库位编号
+    },
+    
+    rules:{
+        inQuantity:[
+            {required:true,message:'入库数量不能为空'}
+        ],
+        boxNo:[
+            {
+                asyncValidator: (rule, value, callback) => {
+                    console.log('校验',this.formData.boxNo)
+                    if(this.formData.boxNo==''){
+                        callback(new Error("入库容器编码不能为空"))
+                    }else{
+                        console.log("校验通过")
+                        callback()
+                    }
+                },
+            }
+        ],
+        cellNo:[
+            {
+                asyncValidator: (rule, value, callback) => {
+                    if(this.formData.cellNo==''){
+                        callback(new Error("入库库位不能为空"))
+                    }else{
+                        console.log("校验通过")
+                        callback()
+                    }
+                },
+            }
+        ]
+    },
+    value1:'12'
    }
   },
   watch:{
@@ -83,11 +123,12 @@ export default {
   },
   onLoad(options) {
     this.queryDictType()
+    
   },
-  mounted(){
+  onReady(){
   },
   onShow() {
-    
+    this.$refs.uForm.resetFields()
   },
   methods: {
     //获取状态码
@@ -109,19 +150,48 @@ export default {
         return label[0]
     },
     //扫描容器
-    vesselData(data){
-        console.log("扫描容器:",data)
-        this.obj=JSON.stringify(data)
-        
+    vesselData(data){ 
+        workApi.getInfoByCodeApp(data).then(res=>{
+            this.formData.boxNo=data
+            this.formData.cellNo=res.data.rackCell.cellNo
+            console.log(this.formData.cellNo)
+            this.value1=this.formData.cellNo
+        })
     },
     //扫描仓位编码
     spaceCodeData(data){
-        console.log("扫描仓位编码:",data)
+        this.formData.cellNo=data
     },
      //确定
     confirm(){
-        this.$emit("success",false)
+        this.$refs.uForm.validate().then(res => {
+            let params={
+                boxNo:this.formData.boxNo,
+                cellNo:this.formData.cellNo,
+                id:this.itemData.id,
+                inQuantity:this.formData.inQuantity,
+                receiptOrderId:this.itemData.receiptOrderId
+            }
+            console.log(params)
+            workApi.getupBoxWork(params).then(res=>{
+                uni.$u.toast('入库成功')
+                this.$emit("success",false)
+            })
+        }).catch(errors => {
+            uni.$u.toast('校验失败')
+        })
+        
     },
+    EndWork(){
+        let params={
+            id:this.itemData.id,
+            receiptOrderId:this.itemData.receiptOrderId 
+        }
+        workApi.getdetailEndWork(params).then(res=>{
+            uni.$u.toast('入库完成操作成功')
+            this.$emit("success",false)
+        })
+    }
   },
 }
 </script> 
@@ -139,5 +209,10 @@ export default {
 }
 .buttons{
     margin: 0 20rpx;
+}
+.button_success{
+    height: 50rpx;
+    width: 120rpx;
+    font-size: 12rpx;
 }
 </style>

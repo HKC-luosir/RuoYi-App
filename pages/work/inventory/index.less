@@ -1,3 +1,6 @@
+page{
+    background-color: #fff;
+}
 .inventory{
     padding: 10rpx 30rpx;
     box-sizing: border-box;
@@ -14,6 +17,90 @@
     }
     .inventory_button{
         width: 200rpx;
-        margin-top: 40rpx;
+        margin-top: 20rpx;
+        margin-bottom: 20rpx;
+    }
+    .scroll-Y{
+        height: 600rpx;
+        width: 100%;
+        .table_box{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            .table{
+                width: 100%;
+                border: 1rpx solid #B2B9C0;
+                border-radius: 10rpx;
+                margin-top: 20rpx;
+                .table_th{
+                    width: 100%;
+                    min-height:64rpx ;
+                    display: flex;
+                    font-size: 26rpx;
+                    .table_td{
+                        padding: 6rpx 4rpx;
+                        box-sizing: border-box;
+                        width: 20%;
+                        display: flex;
+                        align-items: center;
+                        text-align: center;
+                        justify-content: center;
+                        border-right: 1rpx solid #B2B9C0;
+                        border-bottom: 1rpx solid #B2B9C0;
+                    }
+                    .table_td:last-child{
+                        border-right: none;
+                    }
+                }
+                .table_tr{
+                    width: 100%;
+                    display: flex;
+                    .table_td{
+                        padding: 6rpx 6rpx;
+                        box-sizing: border-box;
+                        width: 20%;
+                        display: flex;
+                        align-items: center;
+                        text-align: center;
+                        justify-content: center;
+                        border-right: 1rpx solid #B2B9C0;
+                        border-bottom: 1rpx solid #B2B9C0;
+                    }
+                    .table_td:last-child{
+                        border-right: none;
+                    }
+                }
+                .table_tr:last-child{
+                    .table_td{
+                        border-bottom: none;
+                    }
+                    
+                }
+                .table_tr:nth-child(2n){
+                    background-color: #fafafa;
+                }
+            }
+        }
+    }
+    .bottom_buttons{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 20rpx 0;
+        box-sizing: border-box;
+        .buttons{
+            width: 25%;
+        }
+    }
+    .td_buttons{
+        display: flex;
+        button{
+            margin: 0 10rpx;
+        }
+    }
+    .td_input{
+        height: 40rpx;
+        width: 180rpx;
     }
 }
