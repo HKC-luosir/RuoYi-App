@@ -31,6 +31,7 @@
         watch:{
             inputValue(val){
                this.coding=val
+               console.log(val)
             },
         },
         onShow() {},

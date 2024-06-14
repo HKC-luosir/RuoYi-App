@@ -93,11 +93,22 @@ export function getOutboundDetailEndWork(data) {
 }
 
 // 执行出库完成操作
-export function getInventoryPage(query) {
+export function getInventoryPage(query, pageReq) {
   return request({
     url: '/wms/item/list',
     method: 'post',
-    data:query
+    data: query,
+    params: pageReq
+  })
+}
+
+
+//盘库
+export function addOrUpdateWmsInventoryCheck(data) {
+  return request({
+    url: '/wms/inventoryCheck/add-or-update',
+    method: 'post',
+    data: data
   })
 }
 

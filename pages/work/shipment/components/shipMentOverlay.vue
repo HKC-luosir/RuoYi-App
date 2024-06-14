@@ -7,7 +7,7 @@
 				:rules="rules"
 				ref="uForm">
 					<u-form-item label="产品出库:" labelPosition="left" labelWidth="150" class="stroage_button" >
-                        <u-button  class="button_success" type="primary" @click="EndWork" text="出库完成"></u-button>
+                        <u-button  class="button_success" type="primary" @click="EndWork" :disabled="itemData.shipmentOrderStatus==14||itemData.shipmentOrderStatus==13" text="出库完成"></u-button>
 					</u-form-item>
 					<u-form-item label="物料名:" labelWidth="100">
 						{{ itemData.itemName || ''}}
@@ -25,7 +25,7 @@
 						{{ itemData.realQuantity || ''}}
 					</u-form-item>
 					<u-form-item label="出库状态:" labelWidth="100">
-						{{ queryTYPE(itemData.receiptOrderStatus) }}
+						{{ queryTYPE(itemData.shipmentOrderStatus) }}
 					</u-form-item>
 					<u-form-item label="本次出库:" labelWidth="100" prop="inQuantity">
 						<u--input placeholder="请输入出库数量" class="stroage_input" v-model="formData.inQuantity"></u--input>
@@ -38,7 +38,7 @@
 					</u-form-item>
 					<u-form-item  labelWidth="0">
 						<u-button class="buttons" text="取消"  @click="show = false"></u-button>
-						<u-button  class="buttons" type="primary" text="出库" @click="confirm"></u-button>
+						<u-button  class="buttons" type="primary" text="出库" :disabled="itemData.shipmentOrderStatus==14||itemData.shipmentOrderStatus==13" @click="confirm"></u-button>
 					</u-form-item>
 					
 				</u--form>
@@ -122,10 +122,10 @@ export default {
     }
   },
   onLoad(options) {
-    this.queryDictType()
-    
+      
   },
-  onReady(){
+  created(){
+    this.queryDictType()
   },
   onShow() {
     this.$refs.uForm.resetFields()
@@ -142,12 +142,14 @@ export default {
 
     //查询发货状态
     queryTYPE(TYPE){
-        let label=this.DictType.map(e=>{
-            if(TYPE==e.dictSort){
-                return e.dictLabel
+        let label=''
+        this.DictType.map(e=>{
+            if(TYPE == e.dictValue){
+                label=e.dictLabel
             }
         })
-        return label[0]
+        console.log(label)
+        return label
     },
     //扫描容器
     vesselData(data){ 
@@ -168,8 +170,9 @@ export default {
                 boxNo:this.formData.boxNo,
                 cellNo:this.formData.cellNo,
                 id:this.itemData.id,
-                inQuantity:this.formData.inQuantity,
-                receiptOrderId:this.itemData.receiptOrderId
+                outQuantity:this.formData.inQuantity,
+                shipmentOrderId:this.itemData.shipmentOrderId,
+                itemId:this.itemData.itemId
             }
             console.log(params)
             workApi.getOutboundUpBoxWork(params).then(res=>{
@@ -184,7 +187,7 @@ export default {
     EndWork(){
         let params={
             id:this.itemData.id,
-            receiptOrderId:this.itemData.receiptOrderId 
+            shipmentOrderId:this.itemData.shipmentOrderId 
         }
         workApi.getOutboundDetailEndWork(params).then(res=>{
             uni.$u.toast('出库完成操作成功')

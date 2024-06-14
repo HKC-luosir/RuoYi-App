@@ -7,7 +7,7 @@
 				:rules="rules"
 				ref="uForm">
 					<u-form-item label="产品入库:" labelPosition="left" labelWidth="150" class="stroage_button" >
-						<u-button  class="button_success" type="primary" @click="EndWork" text="入库完成"></u-button>
+						<u-button  class="button_success" type="primary" @click="EndWork" text="入库完成" :disabled="itemData.receiptOrderStatus==3||itemData.receiptOrderStatus==4"></u-button>
 					</u-form-item>
 					<u-form-item label="物料名:" labelWidth="100">
 						{{ itemData.itemName || ''}}
@@ -38,7 +38,7 @@
 					</u-form-item>
 					<u-form-item  labelWidth="0">
 						<u-button class="buttons" text="取消"  @click="show = false"></u-button>
-						<u-button  class="buttons" type="primary" text="入库" @click="confirm"></u-button>
+						<u-button  class="buttons" type="primary" text="入库" :disabled="itemData.receiptOrderStatus==3||itemData.receiptOrderStatus==4" @click="confirm"></u-button>
 					</u-form-item>
 					
 				</u--form>
@@ -122,10 +122,10 @@ export default {
     }
   },
   onLoad(options) {
-    this.queryDictType()
     
   },
-  onReady(){
+  mounted(){
+    this.queryDictType()
   },
   onShow() {
     this.$refs.uForm.resetFields()
@@ -142,12 +142,13 @@ export default {
 
     //查询发货状态
     queryTYPE(TYPE){
-        let label=this.DictType.map(e=>{
-            if(TYPE==e.dictSort){
-                return e.dictLabel
+        let label=''
+        this.DictType.map(e=>{
+            if(TYPE == e.dictSort){
+                label=e.dictLabel
             }
         })
-        return label[0]
+        return label
     },
     //扫描容器
     vesselData(data){ 
@@ -170,7 +171,8 @@ export default {
                 cellNo:this.formData.cellNo,
                 id:this.itemData.id,
                 inQuantity:this.formData.inQuantity,
-                receiptOrderId:this.itemData.receiptOrderId
+                receiptOrderId:this.itemData.receiptOrderId,
+                itemId:this.itemData.itemId
             }
             console.log(params)
             workApi.getupBoxWork(params).then(res=>{

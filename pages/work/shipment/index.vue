@@ -4,9 +4,9 @@
 			<view class="saoma_father" >
 				<wms-scancode :placeholder="placeholder1" @scodeData="godownData"></wms-scancode>
 			</view>
-			<view class="saoma_father" >
+			<!-- <view class="saoma_father" >
 				<wms-scancode :placeholder="placeholder2" @scodeData="productCodeData"></wms-scancode>
-			</view>	
+			</view>	 -->
 		</view>
 		{{ obj.result }}
 		<scroll-view scroll-y="true" style="flex: 1;overflow: auto;" @scrolltolower='scroll' class="scroll-view">
@@ -27,7 +27,7 @@
 									<view class="table_td">{{ item.itemNo }}</view>
 									<view class="table_td">{{ item.itemTypeName }}</view>
 									<view class="table_td">{{ item.planQuantity }}</view>
-									<view class="table_td">{{ queryTYPE(item.receiptOrderStatus) }}</view>
+									<view class="table_td">{{ queryTYPE(item.shipmentOrderStatus) }}</view>
 								</view>
 							</view>
 							<u-empty  v-else mode="data" icon="http://cdn.uviewui.com/uview/empty/data.png"> </u-empty>
@@ -74,13 +74,14 @@ import shipMentOverlay from "./components/shipMentOverlay.vue"
     	},
 		data() {
 			return {
-				placeholder1:"请扫描或输入入库单号",
+				placeholder1:"请扫描或输入出库单号",
 				placeholder2:"请扫描或输入产品编码",
 				obj:'',
 				tableData:[],
 				DictType:[], //入库状态
 				show:false,
-				itemData:{}
+				itemData:{},
+				orderId:''
 			}
 		},
 		onLoad() {
@@ -95,6 +96,7 @@ import shipMentOverlay from "./components/shipMentOverlay.vue"
 			},
 			//扫描出库单号
 			godownData(data){
+				this.orderId=data
 				this.queryReceiptOrder(data)
 			},
 			//扫描产品编码
@@ -131,12 +133,13 @@ import shipMentOverlay from "./components/shipMentOverlay.vue"
 
 			//查询发货状态
 			queryTYPE(TYPE){
-				let label=this.DictType.map(e=>{
-					if(TYPE==e.dictSort){
-						return e.dictLabel
+				let label=''
+				this.DictType.map(e=>{
+					if(TYPE == e.dictValue){
+						label=e.dictLabel
 					}
 				})
-				return label[0]
+				return label
 			},
 			//
 			changeItem(item){
@@ -153,6 +156,7 @@ import shipMentOverlay from "./components/shipMentOverlay.vue"
 			 //确认退出
 			confirmModel(){
 				this.show=false
+				this.queryReceiptOrder(this.orderId)
 			}
 
 		},

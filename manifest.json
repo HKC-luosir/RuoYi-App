@@ -1,6 +1,6 @@
 {
     "name" : "星火WMS",
-    "appid" : "__UNI__D687896",
+    "appid" : "__UNI__9979390",
     "description" : "",
     "versionName" : "1.0.0",
     "versionCode" : "100",
@@ -37,8 +37,17 @@
                     "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>"
                 ]
             },
-            "ios" : {},
-            "sdkConfigs" : {}
+            "ios" : {
+                "dSYMs" : false
+            },
+            "sdkConfigs" : {
+                "ad" : {}
+            },
+            "icons" : {
+                "android" : {
+                    "hdpi" : "static/logo200.png"
+                }
+            }
         }
     },
     "quickapp" : {},

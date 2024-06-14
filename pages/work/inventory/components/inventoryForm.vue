@@ -4,6 +4,9 @@
         
         <view class="master_view">
             <view class="header">添加物料</view>
+            <view>
+                <u--input placeholder="请输入筛选条件" border="surround" v-model="seachValue" @blur="getInventoryInit" @confirm="getInventoryInit"></u--input>
+            </view>
             <scroll-view :scroll-top="scrollTop" scroll-y="true" class="scroll-Y" @scrolltoupper="upper" @scrolltolower="lower" @scroll="scroll">
                 <uni-table border stripe emptyText="暂无更多数据" type="selection" @selection-change="selectionChange">
                     <!-- 表头行 -->
@@ -69,7 +72,8 @@ export default {
     // 数据总量
     total: 0,
     emitTableData:[],
-    currentIndexList:[]
+    currentIndexList:[],
+    seachValue:''
    }
   },
   watch:{
@@ -107,11 +111,7 @@ export default {
     //触底
     lower(){
         this.pageCurrent++;
-        let params={
-            size:this.pageSize,
-            page:this.pageCurrent
-        }
-        workApi.getInventoryPage(params).then(res=>{
+        workApi.getInventoryPage({seachValue:this.seachValue}, {page: this.pageCurrent, size: 10}).then(res=>{
             if(res.content.length>0){
                 this.tableData=this.tableData.concat(res.content) ;
             }else{
@@ -126,13 +126,10 @@ export default {
         this.currentIndexList=e.detail.index
     },
     getInventoryInit(){
+        this.pageCurrent=0
         this.emitTableData=[]
         this.tableData=[]
-        let params={
-            size:this.pageSize,
-            page:this.pageCurrent
-        }
-        workApi.getInventoryPage(params).then(res=>{
+        workApi.getInventoryPage({seachValue:this.seachValue}, {page: 0, size: 10}).then(res=>{
             this.tableData=res.content;
         })
     }
@@ -160,7 +157,8 @@ export default {
     margin-bottom: 20rpx;
 }
 .scroll-Y{
-    height: 800rpx;
+    height: 600rpx;
+    margin-top: 20rpx;
 }
 .buttons_box{
     width: 100%;
