@@ -1,4 +1,8 @@
 {
+  "easycom": {
+		"^u-(.*)": "@/uview-ui/components/u-$1/u-$1.vue",
+    "^wms-(.*)": "@/components/wms-$1/wms-$1.vue"
+	},
   "pages": [{
     "path": "pages/login",
     "style": {
@@ -71,14 +75,19 @@
       "navigationBarTitleText": "浏览文本"
     }
   },{
-    "path": "pages/work/receipt",
+    "path": "pages/work/receipt/index",
     "style": {
       "navigationBarTitleText": "手工入库"
     }
   },{
-    "path": "pages/work/shipment",
+    "path": "pages/work/shipment/index",
     "style": {
       "navigationBarTitleText": "手工出库"
+    }
+  },{
+    "path": "pages/work/inventory/index",
+    "style": {
+      "navigationBarTitleText": "手工盘点"
     }
   }],
   "tabBar": {
