@@ -22,21 +22,27 @@
         </view>
       </uni-grid-item>
 	  <uni-grid-item>
-	    <view class="grid-item-box">
-	      <uni-icons type="checkbox" size="30"></uni-icons>
-	      <text class="text">复检工单</text>
-	    </view>
-	  </uni-grid-item>
-	  <uni-grid-item>
 	    <view @click="handleToNewPage('/pages/work/orderRecycle/index')"  class="grid-item-box">
 	      <uni-icons type="loop" size="30"></uni-icons>
 	      <text class="text">回收工单</text>
 	    </view>
 	  </uni-grid-item>
 	  <uni-grid-item>
+	    <view @click="handleToNewPage('/pages/work/sortScan/index')" class="grid-item-box">
+	      <uni-icons type="eye" size="30"></uni-icons>
+	      <text class="text">分拣</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
 	    <view class="grid-item-box">
 	      <uni-icons type="chat" size="30"></uni-icons>
 	      <text class="text">回访工单</text>
+	    </view>
+	  </uni-grid-item>
+	  <uni-grid-item>
+	    <view class="grid-item-box">
+	      <uni-icons type="checkbox" size="30"></uni-icons>
+	      <text class="text">复检工单</text>
 	    </view>
 	  </uni-grid-item>
 	</uni-grid>
@@ -51,6 +57,7 @@
 		    <text class="text">详情</text>
 		  </view>
 		</uni-grid-item>
+    
       <uni-grid-item>
         <view @click="handleToNewPage('/pages/work/firstTestScan/index')" class="grid-item-box">
           <uni-icons type="scan" size="30"></uni-icons>

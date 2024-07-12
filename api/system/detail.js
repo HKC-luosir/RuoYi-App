@@ -58,3 +58,12 @@ export function updateDetailWhSnap(data) {
     data: data,
   });
 }
+
+// 删除设备详细配置
+export function getStatistics(query) {
+  return request({
+    url: "/system/detail/statistics",
+    method: "get",
+	params: query,
+  });
+}

@@ -1,6 +1,12 @@
 <template>
+	<view>
+	<view>
+		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
+			@cancel="cancel" @change="change" @clear="clear">
+		</uni-search-bar>
+	</view>
 	<view class="task-cards-container">
-		<view class="task-card" v-for="(task, index) in tasks" :key="index">
+		<view class="task-card" v-for="(task, index) in searchTasks" :key="index">
 			<view class="card-content">
 				<view class="task-number">{{ task.workOrderId }}</view>
 				<view class="separator"></view>
@@ -16,6 +22,7 @@
 			<button v-if="task.workOrderStatusId === '1'" class="accept-button"
 				@click="handleAcceptTask(task)">接单</button>
 			<button v-else @click="handleAcceptTask(task)" class="accept-button">详情</button>
+		</view>
 		</view>
 	</view>
 </template>
@@ -34,12 +41,31 @@
 		data() {
 			return {
 				tasks: [],
+				searchTasks: [],
+				searchValue: ''
 			}
 		},
 		created() {
 			this.getListOrderTemp()
 		},
 		methods: {
+			search(res) {
+				
+			},
+			input(res) {
+				this.searchTasks = this.tasks.filter(t =>
+					t.workOrderId.includes(res)		
+				);
+			},
+			clear(res) {
+				this.searchTasks = this.tasks;
+			},
+			blur(res) {
+			
+			},
+			cancel(res) {
+				this.searchTasks = this.tasks;
+			},
 			//处理按钮点击
 			handleAcceptTask(task) {
 				if (task.workOrderStatusId === '1') {
@@ -71,6 +97,7 @@
 				listOrderTemp(q).then(res => {
 					if (res.code === 200) {
 						this.tasks = res.rows
+						this.searchTasks = res.rows
 					}
 				})
 			},
