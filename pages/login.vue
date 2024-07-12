@@ -44,8 +44,8 @@
         register: false,
         globalConfig: getApp().globalData.config,
         loginForm: {
-          username: "admin",
-          password: "Cino@1234.",
+          username: "",
+          password: "",
           code: "",
           uuid: ''
         }
