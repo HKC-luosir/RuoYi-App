@@ -17,7 +17,7 @@
 
 <script>
 import { listNotice } from '@/api/system/notice'
-
+import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
   export default {
     data() {
       return {
@@ -25,10 +25,13 @@ import { listNotice } from '@/api/system/notice'
       }
     },
 	created() {
+		this.checkUpgrade()
 		this.getNotices()
 	},
     methods: {
-		
+		checkUpgrade(){
+			checkUpdate();
+		},
 	//获取通知列表
       getNotices() {
 		  let q = {}

@@ -34,7 +34,7 @@
 
 <script>
   // import { getCodeImg } from '@/api/login'
-
+import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
   export default {
     data() {
       return {
@@ -51,17 +51,20 @@
         }
       }
     },
+	onLoad() {
+		checkUpdate()
+	},
     created() {
       this.getLogin()
+	  
     },
     methods: {
+	
 		//自动登录
 		getLogin(){
-			this.$store.dispatch('GetInfo').then(res => {
-				if(res.code === 200){
+			
 					this.$tab.reLaunch('/pages/index')
-				}
-			})
+			
 		},
       // 用户注册
       handleUserRegister() {
