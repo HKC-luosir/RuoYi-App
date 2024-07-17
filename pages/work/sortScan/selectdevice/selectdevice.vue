@@ -16,6 +16,7 @@
 					<text>{{ device.deviceType }}/</text>
 					<text>{{ device.deviceBrand }}/</text>
 					<text>{{ device.deviceModel }}</text>
+					<text>{{ device.deviceFlowDirection }}</text>
 					<!-- 可根据实际情况展示更多设备信息 -->
 				</view>
 			</view>
@@ -77,6 +78,7 @@
 				listModelLibrary(q).then((res) => {
 					if (res.code == 200) {
 						this.deviceList = res.rows.filter(d => d.ffModelId == null);
+				
 					}
 
 				});
@@ -92,6 +94,8 @@
 				}
 				let q = {};
 				q.deviceModel = searchQuery
+				q.pageNum = 0;
+				q.pageSize = 10;
 				this.fetchDevices(q)
 			}
 		}

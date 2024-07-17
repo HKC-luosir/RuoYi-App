@@ -43,26 +43,50 @@
 				tasks: [],
 				searchTasks: [],
 				noStatus: ['17', '21', '23', '25'],
-				searchValue: ''
+				ingStatus: ['17', '21', '23', '25', '31'],
+				endStatus: ['33'],
+				searchStatus: ['17', '21', '23', '25', '31'],
+				searchValue: '',
+				statusList: [{
+					name: '进行中',
+				}, {
+					name: '已完成',
+				}],
+				statusOptions: ['进行中', '已完成'], // 示例状态选项
+				selectedStatus: '进行中',
 			}
 		},
 		created() {
 			this.getListOrder()
 		},
 		methods: {
+			// 完成未完成
+			onStatusChange(item) {
+				uni.showLoading({
+					title: "正在加载中"
+				})
+				if (item.index === 0) {
+					this.searchStatus = this.ingStatus
+				} else {
+					this.searchStatus = this.endStatus
+				}
+				this.getListOrder();
+				uni.hideLoading()
+			},
+			
 			search(res) {
-				
+
 			},
 			input(res) {
 				this.searchTasks = this.tasks.filter(t =>
-					t.workOrderId.includes(res)		
+					t.workOrderId.toUpperCase().includes(res.toUpperCase())
 				);
 			},
 			clear(res) {
 				this.searchTasks = this.tasks;
 			},
 			blur(res) {
-			
+
 			},
 			cancel(res) {
 				this.searchTasks = this.tasks;
@@ -94,7 +118,7 @@
 			getListOrder() {
 				//获取为完成的单子
 				let q = {}
-				q.workOrderStatusIds = ['17', '21', '23', '25', '31']
+				q.workOrderStatusIds = this.searchStatus;
 				listOrder(q).then(res => {
 					if (res.code === 200) {
 						this.tasks = res.rows
@@ -228,4 +252,5 @@
 		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 		/* 添加阴影增强立体感 */
 	}
+	
 </style>
