@@ -46,9 +46,11 @@ const user = {
       const uuid = userInfo.uuid
       return new Promise((resolve, reject) => {
         login(username, password, code, uuid).then(res => {
-          setToken(res.data.token)
-          commit('SET_TOKEN', res.data.token)
-          resolve()
+			// console.log("res", res)
+			uni.setStorageSync('token', "	Bearer " + res.data.token);
+            setToken(res.data.token)
+            commit('SET_TOKEN', res.data.token)
+            resolve()
         }).catch(error => {
           reject(error)
         })

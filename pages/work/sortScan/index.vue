@@ -1,7 +1,8 @@
 <template>
 	<view>
-		<view>
-			<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
+		<view class="header">
+			<u-tabs :list="statusList" @change="onStatusChange"></u-tabs>
+			<uni-search-bar style="width: 100%;" @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
 				@cancel="cancel" @change="change" @clear="clear">
 			</uni-search-bar>
 		</view>
@@ -58,6 +59,7 @@
 		},
 		created() {
 			this.getListOrder()
+			console.log(uni.$u.config.v);
 		},
 		methods: {
 			// 完成未完成
@@ -130,7 +132,26 @@
 	}
 </script>
 
-<style>
+<style lang="scss" scoped>
+	.header {
+		box-sizing: border-box;
+		width: 100%;
+		position: sticky;
+		top: 0;
+		z-index: 999;
+		display: flex;
+		overflow: hidden;
+		justify-content: space-around;
+		background:#f4f9fe;
+		box-shadow:0px 3px 10px rgba(0, 124, 233, 0.16);
+		margin-bottom: 10upx;
+		/deep/ .u-search__content {
+			background-color: #ffffff !important;
+		}
+		/deep/ .u-search__content__input {
+			background-color: #ffffff !important;
+		}
+	}
 	.page {
 		background-color: #f5f6f7;
 	}
