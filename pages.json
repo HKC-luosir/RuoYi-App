@@ -132,6 +132,13 @@
 			}
 
 		},{
+			"path": "pages/work/deviceDetailScan/detail.vue",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},{
 			"path": "uni_modules/uni-upgrade-center-app/pages/upgrade-popup",
 			"style": {
 				"disableScroll": true,

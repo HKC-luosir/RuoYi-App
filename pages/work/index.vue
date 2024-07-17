@@ -1,7 +1,7 @@
 <template>
 	<view class="work-container">
 		<!-- 轮播图 -->
-		<uni-swiper-dot class="uni-swiper-dot-box" :info="data" :current="current" field="content">
+<!-- 		<uni-swiper-dot class="uni-swiper-dot-box" :info="data" :current="current" field="content">
 			<swiper class="swiper-box" :current="swiperDotIndex" @change="changeSwiper">
 				<swiper-item v-for="(item, index) in data" :key="index">
 					<view class="swiper-item" @click="clickBannerItem(item)">
@@ -9,7 +9,7 @@
 					</view>
 				</swiper-item>
 			</swiper>
-		</uni-swiper-dot>
+		</uni-swiper-dot> -->
 
 		<!-- 宫格组件 -->
 		<uni-section title="工单管理" type="line"></uni-section>
@@ -52,7 +52,7 @@
 		<view class="grid-body">
 			<uni-grid :column="4" :showBorder="false">
 				<uni-grid-item>
-					<view class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/deviceDetailScan/detail')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">详情</text>
 					</view>

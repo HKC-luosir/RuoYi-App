@@ -53,8 +53,6 @@
 				}, {
 					name: '已完成',
 				}],
-				statusOptions: ['进行中', '已完成'], // 示例状态选项
-				selectedStatus: '进行中',
 			}
 		},
 		created() {
