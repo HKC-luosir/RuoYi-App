@@ -132,7 +132,7 @@
 			}
 
 		},{
-			"path": "pages/work/deviceDetailScan/detail.vue",
+			"path": "pages/work/deviceDetailScan/detail",
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false

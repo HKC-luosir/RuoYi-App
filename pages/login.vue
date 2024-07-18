@@ -34,7 +34,6 @@
 
 <script>
 	// import { getCodeImg } from '@/api/login'
-	import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
 	export default {
 		data() {
 			return {
@@ -52,10 +51,9 @@
 			}
 		},
 		onLoad() {
-			checkUpdate()
+			this.getLogin()
 		},
 		created() {
-			this.getLogin()
 
 		},
 		methods: {
@@ -63,7 +61,7 @@
 			//自动登录
 			getLogin() {
 				const token = uni.getStorageSync("token");
-				// console.log(token)
+				console.log(token)
 				// console.log(token)
 				if (token) {
 					this.$tab.reLaunch('/pages/index')

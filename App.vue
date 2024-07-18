@@ -22,6 +22,7 @@
       },
       checkLogin() {
         if (!getToken()) {
+			
           this.$tab.reLaunch('/pages/login') 
         }
       }

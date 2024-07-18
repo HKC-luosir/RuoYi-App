@@ -42,6 +42,13 @@ export function delDetail(deviceQr) {
     method: "delete",
   });
 }
+// 查设备全数据设备详细配置
+export function allDetail(deviceQr) {
+  return request({
+    url: "/system/detail/allData?deviceQr=" + deviceQr,
+    method: "get",
+  });
+}
 
 export function listDetailWhSnap(query) {
   return request({

@@ -140,7 +140,7 @@
 		display: flex;
 		overflow: hidden;
 		justify-content: space-around;
-		background:#f4f9fe;
+		background:#fff;
 		box-shadow:0px 3px 10px rgba(0, 124, 233, 0.16);
 		margin-bottom: 10upx;
 		/deep/ .u-search__content {
