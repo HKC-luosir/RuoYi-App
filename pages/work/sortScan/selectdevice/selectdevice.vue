@@ -17,18 +17,10 @@
 						<u-input v-model="addItem.deviceModel" placeholder="请输入设备型号" />
 					</u-form-item>
 					<u-form-item label="临时照片">
-						
-						<view>
-							<u-upload :fileList="fileTemp" @afterRead="handleFileSelect" @delete="deletePic" name="1"
-								:maxCount="1">
-							</u-upload>
-						</view>
-						
+							<uni-file-picker limit="1"
+								@select="handleFileSelect"></uni-file-picker>
 					</u-form-item>
 				</u-form>
-				<view>
-					<u-image v-if='tempImageUrl'  :src="tempImageUrl" @click.native="viewPhoto(tempImageUrl)" ></u-image>
-				</view>
 			</view>
 		</u-modal>
 
@@ -107,13 +99,12 @@
 				this[`fileList${event.name}`].splice(event.index, 1)
 			},
 			
-			// 处理文件选择事件
 			handleFileSelect(event) {
 				console.log('Event:', event)
-				const file = event.file
-				// console.log('Files:', files)
+				const files = event.tempFiles
+				console.log('Files:', files)
 				// 对每个文件执行上传操作
-					this.uploadFile(file)
+					this.uploadFile(files[0])
 			},
 			// 上传单个文件
 			uploadFile(file) {
@@ -219,7 +210,7 @@
 				let q = {};
 				q.deviceModel = searchQuery
 				q.pageNum = 0;
-				q.pageSize = 10;
+				q.pageSize = 30;
 				this.fetchDevices(q)
 			}
 		}
@@ -321,7 +312,7 @@
 		/* 蓝色背景 */
 		color: white;
 		/* 白色文字 */
-		padding: 2px 10px 0px 10px;
+		padding: 4px 10px 0px 10px;
 		/* 内边距，调整以改变按钮大小 */
 		border: none;
 		/* 无边框 */
@@ -329,7 +320,7 @@
 		/* 圆角 */
 		cursor: pointer;
 		/* 鼠标悬停时变为手形图标 */
-		font-size: 12px;
+		font-size: 10px;
 		/* 字体大小，调整以改变按钮大小 */
 		text-align: center;
 		/* 文字居中 */

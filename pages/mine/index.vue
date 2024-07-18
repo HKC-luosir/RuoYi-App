@@ -1,5 +1,5 @@
 <template>
-  <view class="mine-container" :style="{height: `${windowHeight}px`}">
+  <view class="mine-container" >
     <!--顶部个人信息栏-->
     <view class="header-section">
       <view class="flex padding justify-between">
@@ -61,12 +61,12 @@
             <view>关于我们</view>
           </view>
         </view>
-        <view class="list-cell list-cell-arrow" @click="handleToSetting">
+        <!-- <view class="list-cell list-cell-arrow" @click="handleToSetting">
           <view class="menu-item-box">
             <view class="iconfont icon-setting menu-icon"></view>
             <view>应用设置</view>
           </view>
-        </view>
+        </view> -->
       </view>
 
     </view>
@@ -80,13 +80,11 @@
     data() {
       return {
         name: this.$store.state.user.name,
-        version: getApp().globalData.config.appInfo.version
+        version: getApp().globalData.config.appInfo.version,
+		avatar: this.$store.state.user.avatar
       }
     },
     computed: {
-      avatar() {
-        return this.$store.state.user.avatar
-      },
       windowHeight() {
         return uni.getSystemInfoSync().windowHeight - 50
       }
@@ -98,9 +96,9 @@
       handleToEditInfo() {
         this.$tab.navigateTo('/pages/mine/info/edit')
       },
-      handleToSetting() {
-        this.$tab.navigateTo('/pages/mine/setting/index')
-      },
+      // handleToSetting() {
+      //   this.$tab.navigateTo('/pages/mine/setting/index')
+      // },
       handleToLogin() {
         this.$tab.reLaunch('/pages/login')
       },

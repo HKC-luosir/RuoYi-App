@@ -22,7 +22,7 @@
       },
       checkLogin() {
         if (!getToken()) {
-			
+		uni.setStorageSync('token', "");
           this.$tab.reLaunch('/pages/login') 
         }
       }

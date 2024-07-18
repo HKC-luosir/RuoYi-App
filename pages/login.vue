@@ -61,9 +61,9 @@
 			//自动登录
 			getLogin() {
 				const token = uni.getStorageSync("token");
-				console.log(token)
 				// console.log(token)
-				if (token) {
+				// console.log(token)
+				if (token&& token!=='') {
 					this.$tab.reLaunch('/pages/index')
 				}
 			},

@@ -1,16 +1,6 @@
 <template>
 	<view class="work-container">
-		<!-- 轮播图 -->
-<!-- 		<uni-swiper-dot class="uni-swiper-dot-box" :info="data" :current="current" field="content">
-			<swiper class="swiper-box" :current="swiperDotIndex" @change="changeSwiper">
-				<swiper-item v-for="(item, index) in data" :key="index">
-					<view class="swiper-item" @click="clickBannerItem(item)">
-						<image :src="item.image" mode="aspectFill" :draggable="false" />
-					</view>
-				</swiper-item>
-			</swiper>
-		</uni-swiper-dot> -->
-
+	
 		<!-- 宫格组件 -->
 		<uni-section title="工单管理" type="line"></uni-section>
 		<view class="grid-body">
@@ -33,12 +23,12 @@
 						<text class="text">分拣</text>
 					</view>
 				</uni-grid-item>
-				<uni-grid-item>
+		<!-- 		<uni-grid-item>
 					<view class="grid-item-box">
 						<uni-icons type="chat" size="30"></uni-icons>
 						<text class="text">回访工单</text>
 					</view>
-				</uni-grid-item>
+				</uni-grid-item> -->
 				<uni-grid-item>
 					<view class="grid-item-box">
 						<uni-icons type="checkbox" size="30"></uni-icons>
@@ -59,7 +49,7 @@
 				</uni-grid-item>
 
 				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/firstTestScan/index')" class="grid-item-box">
+					<view  class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">初检</text>
 					</view>

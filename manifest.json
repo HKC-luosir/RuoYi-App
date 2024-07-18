@@ -2,8 +2,8 @@
     "name" : "CINO Recycling",
     "appid" : "__UNI__EE95E9D",
     "description" : "",
-    "versionName" : "1.1.3",
-    "versionCode" : "100",
+    "versionName" : "1.1.4",
+    "versionCode" : 101,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
@@ -72,5 +72,6 @@
             "mode" : "hash",
             "base" : "./"
         }
-    }
+    },
+    "locale" : "zh-Hans"
 }

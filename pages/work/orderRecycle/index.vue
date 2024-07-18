@@ -1,27 +1,35 @@
 <template>
-	<view class="task-cards-container">
-		<view class="task-card" v-for="(task, index) in tasks" :key="index">
-			<view class="card-content">
-				<view class="task-number">{{ task.workOrderId }}</view>
-				<view class="separator"></view>
-				<view class="task-title">{{ task.workOrderTitle }}</view>
-				<view class="task-description">{{ task.workOrderContent }}</view>
-				<view class="task-details">
-					<text class="detail-item">{{ toFormatTime(task.preArriveCustomerTime )}}
-						/{{ task.customerCompanyName }}</text>
-					<text class="detail-item">{{ task.workOrderType }}</text>
-					<text
-						class="detail-item">{{ task.customerCompanyConnUsername}}/{{task.customerCompanyConnUserTel}}</text>
-					<text class="detail-item">{{ task.province+task.city+task.district+task.recycleAddress}}</text>
-					<text class="detail-item">{{ task.dispWorkOrderRemark === null?'':task.dispWorkOrderRemark }}</text>
+	<view>
+		<view class="header">
+			<u-tabs :list="statusList" @change="onStatusChange"></u-tabs>
+			<uni-search-bar placeholder="请输入" style="width: 100%;" @confirm="search" :focus="true" v-model="searchValue"
+				@blur="blur" @input="input" @cancel="cancel" @change="change" @clear="clear">
+			</uni-search-bar>
+		</view>
+		<view class="task-cards-container">
+			<view class="task-card" v-for="(task, index) in searchTasks" :key="index">
+				<view class="card-content">
+					<view class="task-number">{{ task.workOrderId }}</view>
+					<view class="separator"></view>
+					<view class="task-title">{{ task.workOrderTitle }}</view>
+					<view class="task-description">{{ task.workOrderContent }}</view>
+					<view class="task-details">
+						<text class="detail-item">{{ toFormatTime(task.preArriveCustomerTime )}}/{{ task.customerCompanyName }}</text>
+						<text class="detail-item">{{ task.workOrderType }}</text>
+						<text
+							class="detail-item">{{ task.customerCompanyConnUsername}}/{{task.customerCompanyConnUserTel}}</text>
+						<text class="detail-item">{{ task.province+task.city+task.district+task.recycleAddress}}</text>
+						<text
+							class="detail-item">{{ task.dispWorkOrderRemark === null?'':task.dispWorkOrderRemark }}</text>
+					</view>
 				</view>
+				<view class="task-status">{{ task.workOrderStatus }}</view>
+				<button v-if="task.workOrderStatusId === '1' || task.workOrderStatusId === '11'" class="accept-button"
+					@click="handleAcceptTask(task)">接单</button>
+				<button v-else-if="task.workOrderStatusId === '13'" class="accept-button"
+					@click="handleAcceptTask(task)">到场</button>
+				<button v-else @click="handleAcceptTask(task)" class="accept-button">详情</button>
 			</view>
-			<view class="task-status">{{ task.workOrderStatus }}</view>
-			<button v-if="task.workOrderStatusId === '1' || task.workOrderStatusId === '11'" class="accept-button"
-				@click="handleAcceptTask(task)">接单</button>
-			<button v-else-if="task.workOrderStatusId === '13'" class="accept-button"
-				@click="handleAcceptTask(task)">到场</button>
-			<button v-else @click="handleAcceptTask(task)" class="accept-button">详情</button>
 		</view>
 	</view>
 </template>
@@ -40,12 +48,58 @@
 		data() {
 			return {
 				tasks: [],
+				searchTasks: [],
+				noStatus: ['1','11'],
+				ingStatus: ['13', '14', '15', '16'],
+				endStatus: ['17', '21', '23', '25'],
+				searchStatus:['1'],
+				searchValue: '',
+				statusList: [{
+					name: '未接单',
+				}, {
+					name: '进行中',
+				}, {
+					name: '已完成',
+				}],
 			}
 		},
 		created() {
 			this.getListOrder()
 		},
 		methods: {
+			// 完成未完成
+			onStatusChange(item) {
+				uni.showLoading({
+					title: "正在加载中"
+				})
+				if (item.index === 0) {
+					this.searchStatus = this.noStatus
+				} else if(item.index===1){
+					this.searchStatus = this.ingStatus
+				}else if(item.index===2){
+					this.searchStatus = this.endStatus
+				}
+				this.getListOrder();
+				uni.hideLoading()
+			},
+			
+			search(res) {
+			
+			},
+			input(res) {
+				this.searchTasks = this.tasks.filter(t =>
+					t.workOrderId.toUpperCase().includes(res.toUpperCase())
+				);
+			},
+			clear(res) {
+				this.searchTasks = this.tasks;
+			},
+			blur(res) {
+			
+			},
+			cancel(res) {
+				this.searchTasks = this.tasks;
+			},
 			//处理按钮点击
 			handleAcceptTask(task) {
 				if (task.workOrderStatusId === '1' || task.workOrderStatusId === '11') {
@@ -84,10 +138,11 @@
 			getListOrder() {
 				//获取为完成的单子
 				let q = {}
-				q.workOrderStatusIds = ['1', '11', '13', '14', '15', '16']
+				q.workOrderStatusIds = this.searchStatus
 				listOrder(q).then(res => {
 					if (res.code === 200) {
 						this.tasks = res.rows
+						this.searchTasks = res.rows;
 					}
 				})
 			},
@@ -148,7 +203,7 @@
 	}
 
 	.task-number {
-		font-size: 16px;
+		font-size: 12px;
 		color: #666;
 		margin-bottom: 5px;
 		/* 调整编号与分隔线之间的间距 */
@@ -216,5 +271,24 @@
 		/* 文字居中 */
 		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 		/* 添加阴影增强立体感 */
+	}
+	.header {
+		box-sizing: border-box;
+		width: 100%;
+		position: sticky;
+		top: 0;
+		z-index: 999;
+		display: flex;
+		overflow: hidden;
+		justify-content: space-around;
+		background:#fff;
+		box-shadow:0px 3px 10px rgba(0, 124, 233, 0.16);
+		margin-bottom: 10upx;
+		/deep/ .u-search__content {
+			background-color: #ffffff !important;
+		}
+		/deep/ .u-search__content__input {
+			background-color: #ffffff !important;
+		}
 	}
 </style>

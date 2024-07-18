@@ -2,7 +2,7 @@
 	<view>
 		<view class="header">
 			<u-tabs :list="statusList" @change="onStatusChange"></u-tabs>
-			<uni-search-bar style="width: 100%;" @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
+			<uni-search-bar placeholder="请输入" style="width: 100%;" @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
 				@cancel="cancel" @change="change" @clear="clear">
 			</uni-search-bar>
 		</view>
@@ -14,6 +14,7 @@
 					<view class="task-title">{{ task.workOrderTitle }}</view>
 					<view class="task-details">
 						<text class="detail-item">{{ task.customerCompanyName }}</text>
+						<text v-if="['31','33'].includes(task.workOrderStatusId)" class="detail-item">{{ task.sortUserName }}</text>
 						<text
 							class="detail-item">{{ task.dispWorkOrderRemark === null?'':task.dispWorkOrderRemark }}</text>
 					</view>
@@ -44,11 +45,13 @@
 				tasks: [],
 				searchTasks: [],
 				noStatus: ['17', '21', '23', '25'],
-				ingStatus: ['17', '21', '23', '25', '31'],
+				ingStatus: ['31'],
 				endStatus: ['33'],
-				searchStatus: ['17', '21', '23', '25', '31'],
+				searchStatus: ['17'],
 				searchValue: '',
 				statusList: [{
+					name: '未接单',
+				}, {
 					name: '进行中',
 				}, {
 					name: '已完成',
@@ -66,8 +69,10 @@
 					title: "正在加载中"
 				})
 				if (item.index === 0) {
+					this.searchStatus = this.noStatus
+				} else if(item.index===1){
 					this.searchStatus = this.ingStatus
-				} else {
+				}else if(item.index===2){
 					this.searchStatus = this.endStatus
 				}
 				this.getListOrder();

@@ -38,6 +38,7 @@
 		handleLogout() {
 		  this.$modal.confirm('确定注销并退出系统吗？').then(() => {
 		    this.$store.dispatch('LogOut').then(() => {
+				uni.setStorageSync('token', "");
 		      this.$tab.reLaunch('/pages/index')
 		    })
 		  })
