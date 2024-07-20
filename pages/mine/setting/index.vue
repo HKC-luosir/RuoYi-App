@@ -59,10 +59,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .page {
-    background-color: #f8f8f8;
-  }
-
   .item-box {
     background-color: #FFFFFF;
     margin: 30rpx;

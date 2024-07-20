@@ -1,47 +1,48 @@
 <template>
-  <view class="mine-container" :style="{height: `${windowHeight}px`}">
+  <view class="h-full w-full" :style="{ height: `${windowHeight}px` }">
     <!--顶部个人信息栏-->
-    <view class="header-section">
+    <view class="px-4 pt-4 pb-12 bg-[#3c96f3] text-white">
       <view class="flex padding justify-between">
-        <view class="flex align-center">
-          <view v-if="!avatar" class="cu-avatar xl round bg-white">
-            <view class="iconfont icon-people text-gray icon"></view>
+        <view class="flex items-center">
+          <view v-if="!avatar" class="border-2 border-solid border-[#eaeaea] rounded-full w-16 h-16 bg-white">
+            <view class="iconfont icon-people text-gray text-[40px]"></view>
           </view>
-          <image v-if="avatar" @click="handleToAvatar" :src="avatar" class="cu-avatar xl round" mode="widthFix">
+          <image v-if="avatar" @click="handleToAvatar" :src="avatar"
+            class="border-2 border-solid border-[#eaeaea] rounded-full w-16 h-16" mode="widthFix">
           </image>
-          <view v-if="!name" @click="handleToLogin" class="login-tip">
+          <view v-if="!name" @click="handleToLogin" class="text-lg ml-2.5">
             点击登录
           </view>
-          <view v-if="name" @click="handleToInfo" class="user-info">
-            <view class="u_title">
+          <view v-if="name" @click="handleToInfo" class="ml-4">
+            <view class="text-lg">
               用户名：{{ name }}
             </view>
           </view>
         </view>
-        <view @click="handleToInfo" class="flex align-center">
+        <view @click="handleToInfo" class="flex items-center">
           <text>个人信息</text>
           <view class="iconfont icon-right"></view>
         </view>
       </view>
     </view>
 
-    <view class="content-section">
-      <view class="mine-actions grid col-4 text-center">
-        <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
+    <view class="content-section relative top-[-50px]">
+      <view class="m-4 py-5 bg-white rounded-md grid grid-cols-4 text-center [&_.icon]:text-[28px]">
+        <view @click="handleJiaoLiuQun">
+          <view class="iconfont icon-friendfill text-pink-600 icon"></view>
+          <view class="my-2 text-xs">交流群</view>
         </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
+        <view @click="handleBuilding">
+          <view class="iconfont icon-service text-blue-600 icon"></view>
+          <view class="my-2 text-xs">在线客服</view>
         </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
+        <view @click="handleBuilding">
+          <view class="iconfont icon-community text-yellow-600 icon"></view>
+          <view class="my-2 text-xs">反馈社区</view>
         </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
+        <view @click="handleBuilding">
+          <view class="iconfont icon-dianzan text-green-600 icon"></view>
+          <view class="my-2 text-xs">点赞我们</view>
         </view>
       </view>
 
@@ -77,122 +78,64 @@
 </template>
 
 <script>
-  import storage from '@/utils/storage'
-  
-  export default {
-    data() {
-      return {
-        name: this.$store.state.user.name,
-        version: getApp().globalData.config.appInfo.version
-      }
+import storage from '@/utils/storage'
+
+export default {
+  data() {
+    return {
+      name: this.$store.state.user.name,
+      version: getApp().globalData.config.appInfo.version
+    }
+  },
+  computed: {
+    avatar() {
+      return this.$store.state.user.avatar
     },
-    computed: {
-      avatar() {
-        return this.$store.state.user.avatar
-      },
-      windowHeight() {
-        return uni.getSystemInfoSync().windowHeight - 50
-      }
+    windowHeight() {
+      return uni.getSystemInfoSync().windowHeight - 50
+    }
+  },
+  methods: {
+    handleToInfo() {
+      this.$tab.navigateTo('/pages/mine/info/index')
     },
-    methods: {
-      handleToInfo() {
-        this.$tab.navigateTo('/pages/mine/info/index')
-      },
-      handleToEditInfo() {
-        this.$tab.navigateTo('/pages/mine/info/edit')
-      },
-      handleToSetting() {
-        this.$tab.navigateTo('/pages/mine/setting/index')
-      },
-      handleToLogin() {
-        this.$tab.reLaunch('/pages/login')
-      },
-      handleToAvatar() {
-        this.$tab.navigateTo('/pages/mine/avatar/index')
-      },
-      handleLogout() {
-        this.$modal.confirm('确定注销并退出系统吗？').then(() => {
-          this.$store.dispatch('LogOut').then(() => {
-            this.$tab.reLaunch('/pages/index')
-          })
+    handleToEditInfo() {
+      this.$tab.navigateTo('/pages/mine/info/edit')
+    },
+    handleToSetting() {
+      this.$tab.navigateTo('/pages/mine/setting/index')
+    },
+    handleToLogin() {
+      this.$tab.reLaunch('/pages/login')
+    },
+    handleToAvatar() {
+      this.$tab.navigateTo('/pages/mine/avatar/index')
+    },
+    handleLogout() {
+      this.$modal.confirm('确定注销并退出系统吗？').then(() => {
+        this.$store.dispatch('LogOut').then(() => {
+          this.$tab.reLaunch('/pages/index')
         })
-      },
-      handleHelp() {
-        this.$tab.navigateTo('/pages/mine/help/index')
-      },
-      handleAbout() {
-        this.$tab.navigateTo('/pages/mine/about/index')
-      },
-      handleJiaoLiuQun() {
-        this.$modal.showToast('QQ群：①133713780、②146013835')
-      },
-      handleBuilding() {
-        this.$modal.showToast('模块建设中~')
-      }
+      })
+    },
+    handleHelp() {
+      this.$tab.navigateTo('/pages/mine/help/index')
+    },
+    handleAbout() {
+      this.$tab.navigateTo('/pages/mine/about/index')
+    },
+    handleJiaoLiuQun() {
+      this.$modal.showToast('QQ群：①133713780、②146013835')
+    },
+    handleBuilding() {
+      this.$modal.showToast('模块建设中~')
     }
   }
+}
 </script>
 
 <style lang="scss">
-  page {
-    background-color: #f5f6f7;
-  }
-
-  .mine-container {
-    width: 100%;
-    height: 100%;
-
-
-    .header-section {
-      padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
-      color: white;
-
-      .login-tip {
-        font-size: 18px;
-        margin-left: 10px;
-      }
-
-      .cu-avatar {
-        border: 2px solid #eaeaea;
-
-        .icon {
-          font-size: 40px;
-        }
-      }
-
-      .user-info {
-        margin-left: 15px;
-
-        .u_title {
-          font-size: 18px;
-          line-height: 30px;
-        }
-      }
-    }
-
-    .content-section {
-      position: relative;
-      top: -50px;
-
-      .mine-actions {
-        margin: 15px 15px;
-        padding: 20px 0px;
-        border-radius: 8px;
-        background-color: white;
-
-        .action-item {
-          .icon {
-            font-size: 28px;
-          }
-
-          .text {
-            display: block;
-            font-size: 13px;
-            margin: 8px 0px;
-          }
-        }
-      }
-    }
-  }
+page {
+  background-color: #f5f6f7;
+}
 </style>
