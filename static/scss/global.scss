@@ -3,15 +3,19 @@
 }
 
 .font-13 {
-	font-size: 13px;
+	font-size: 26rpx;
 }
 
 .font-12 {
-	font-size: 12px;
+	font-size: 24rpx;
 }
 
 .font-11 {
-	font-size: 11px;
+	font-size: 22rpx;
+}
+
+.font-10 {
+	font-size: 20rpx;
 }
 
 .text-grey1 {
@@ -81,6 +85,8 @@
   
   .menu-list {
     margin: 15px 15px;
+	border-radius: 20rpx;
+	overflow: hidden;
   
     .menu-item-box {
       width: 100%;
