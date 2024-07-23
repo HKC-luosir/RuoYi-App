@@ -1,6 +1,6 @@
-	{
+{
     "name" : "若依移动端",
-    "appid" : "__UNI__25A9D80",
+    "appid" : "__UNI__00450F1",
     "description" : "",
     "versionName" : "1.1.0",
     "versionCode" : "100",
@@ -47,29 +47,6 @@
             "es6" : false,
             "minified" : true,
             "postcss" : true
-        },
-        "optimization" : {
-            "subPackages" : true
-        },
-        "usingComponents" : true,
-        "plugins" : {
-            "myPlugin" : {
-                "version" : "2.8.7",
-                "provider" : "wx43d5971c94455481"
-            }
-        }
-    },
-    "vueVersion" : "2",
-    "h5" : {
-        "template" : "static/index.html",
-        "devServer" : {
-            "port" : 9090,
-            "https" : false
-        },
-        "title" : "RuoYi-App",
-        "router" : {
-            "mode" : "hash",
-            "base" : "./"
         }
     }
 }

@@ -1,6 +1,7 @@
 // 应用全局配置
 module.exports = {
-  baseUrl: 'http://crm-pro.yikousushi.shop/prod-api',
+  baseUrl: 'http://36.140.137.233:180/prod-api',
+  // baseUrl: 'http://crm-pro.yikousushi.shop/prod-api',
   // baseUrl: 'http://localhost:8080',
   // 应用信息
   appInfo: {
