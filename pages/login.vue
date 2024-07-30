@@ -1,12 +1,21 @@
 <template>
   <view class="normal-login-container">
-    <view class="logo-content align-center justify-center flex">
-      <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
-      </image>
-      <text class="title">若依移动端登录</text>
+    <view class="logo-content">
+      <view class="logo-wrap">
+      	<image style="width: 120rpx;height: 120rpx;" :src="globalConfig.appInfo.logo" mode="widthFix"></image>
+      </view>
+      <view class="margin-top">泰寓</view>
     </view>
     <view class="login-form-content">
-      <view class="input-item flex align-center">
+		<!-- <view class="mine-info flex-ct-y">
+		    <view class="photo">
+				<image :src="userInfo.avatar" class="pic-cover" mode="aspectFill"></image>
+				<button style="width: 100px;" type="balanced" open-type="chooseAvatar" @chooseavatar="chooseavatar">huoqu</button>
+		    </view>
+		    <input class="nickname" type="nickname" style="font-size:42rpx;" :value="userInfo.name"
+					@input="nameInput" @blur="nameInput" />
+		</view> -->
+      <!-- <view class="input-item flex align-center">
         <view class="iconfont icon-user icon"></view>
         <input v-model="loginForm.username" class="input" type="text" placeholder="请输入账号" maxlength="30" />
       </view>
@@ -27,12 +36,22 @@
       <view class="reg text-center" v-if="register">
         <text class="text-grey1">没有账号？</text>
         <text @click="handleUserRegister" class="text-blue">立即注册</text>
-      </view>
-      <view class="xieyi text-center">
-        <text class="text-grey1">登录即代表同意</text>
-        <text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
-        <text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
-      </view>
+      </view> -->
+	  <view class="login-btn-bar">
+		  <u-button type="primary" shape="circle" size="medium" @click="handleToPhoneLogin">手机号安全登陆</u-button>
+		  <u-button :customStyle="{'margin-top': '60rpx'}" type="success" shape="circle" size="medium">一键登陆</u-button>
+	  </view>
+	  <view class="margin-top">
+	  	<u-checkbox v-model="checked" shape="circle" >
+		  <view class="xieyi text-center">
+			<text class="text-grey1">我已阅读并同意</text>
+			<text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
+			<text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
+		  </view>
+	  	</u-checkbox>
+	  </view>
+	  
+      
     </view>
      
   </view>
@@ -40,12 +59,16 @@
 
 <script>
   import { getCodeImg } from '@/api/login'
+  
+  const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
 
   export default {
     data() {
       return {
+	    avatarUrl: defaultAvatarUrl,
         codeUrl: "",
         captchaEnabled: true,
+		checked: false,
         // 用户注册开关
         register: false,
         globalConfig: getApp().globalData.config,
@@ -54,13 +77,34 @@
           password: "admin123",
           code: "",
           uuid: ''
-        }
+        },
+		userInfo: {
+			avatar: defaultAvatarUrl,
+			name: ''
+		}
       }
     },
     created() {
       this.getCode()
     },
     methods: {
+	  chooseavatar(e) {	
+	      // let avatarUrl = e.detail.avatarUrl
+	      let avatarUrl = 'data:image/jpeg;base64,' +   uni.getFileSystemManager().readFileSync(e.detail.avatarUrl,'base64')
+	  
+	      uni.setStorageSync('avatarUrl', avatarUrl);
+	      this.userInfo.avatar = avatarUrl
+	      let data = {
+	              name: this.userInfo.name,
+	              avatar: avatarUrl
+	      }
+	      // getUserInfo(data).then(res => {}).catch(err => {})
+	  
+	  },
+	  // 去手机号登陆
+	  handleToPhoneLogin() {
+		  this.$tab.navigateTo(`/pages/loginForPhone`)
+	  },
       // 用户注册
       handleUserRegister() {
         this.$tab.redirectTo(`/pages/register`)
@@ -120,9 +164,17 @@
   }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   page {
     background-color: #ffffff;
+  }
+  .login-btn-bar {
+	  /deep/ .u-btn {
+		  height: 90rpx!important;
+		  line-height: 90rpx!important;
+		  font-size: 32rpx!important;
+		  width: 100% !important;
+	  }
   }
 
   .normal-login-container {
@@ -132,21 +184,32 @@
       width: 100%;
       font-size: 21px;
       text-align: center;
-      padding-top: 15%;
-
+      padding-top: 20%;
+		.logo-wrap{
+			width: 160rpx;
+			height: 160rpx;
+			margin: 0 auto;
+			border-radius: 16rpx;
+			background-color: #FFF;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 0 12rpx 0 var(--tai-border-color);
+		}
       image {
         border-radius: 4px;
       }
-
-      .title {
-        margin-left: 10px;
-      }
     }
+	
+	/deep/ .u-checkbox__icon-wrap {
+		height: 32rpx!important;
+		width: 32rpx!important;
+	}
 
     .login-form-content {
       text-align: center;
       margin: 20px auto;
-      margin-top: 15%;
+      margin-top: 20%;
       width: 80%;
 
       .input-item {
@@ -182,7 +245,9 @@
       
       .xieyi {
         color: #333;
-        margin-top: 20px;
+        // margin-top: 20px;
+		font-size: 24rpx;
+		line-height: 24rpx;
       }
       
       .login-code {
