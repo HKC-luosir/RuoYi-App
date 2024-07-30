@@ -8,13 +8,13 @@
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/orderTemp/index')" class="grid-item-box">
 						<uni-icons type="calendar" size="30"></uni-icons>
-						<text class="text">临时任务</text>
+						<text class="text">临时</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/orderRecycle/index')" class="grid-item-box">
 						<uni-icons type="loop" size="30"></uni-icons>
-						<text class="text">回收工单</text>
+						<text class="text">回收</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
@@ -32,7 +32,7 @@
 				<uni-grid-item>
 					<view class="grid-item-box">
 						<uni-icons type="checkbox" size="30"></uni-icons>
-						<text class="text">复检工单</text>
+						<text class="text">复检</text>
 					</view>
 				</uni-grid-item>
 			</uni-grid>
@@ -49,7 +49,7 @@
 				</uni-grid-item>
 
 				<uni-grid-item>
-					<view  class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/firstTestScan/index')"  class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">初检</text>
 					</view>

@@ -7,7 +7,7 @@
 				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
 			</view>
 		</view>
-		
+
 		<uni-list>
 			<!-- 点击展开折叠的按钮 -->
 			<uni-section type="line" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
@@ -27,7 +27,7 @@
 				<view v-for="(item, index) in deviceTypeList" :key="index">
 					<view class="device-item">
 						<span>{{item.deviceType}}</span>
-						<span>{{item.countType || 0}}</span>
+						<span>{{item.countType || 0}}/{{item.sumCountType || 0}}</span>
 					</view>
 				</view>
 			</view>
@@ -51,7 +51,7 @@
 					<uni-icons type="scan" size="20" @click="scanAnCode"></uni-icons>
 				</view>
 			</view>
-			
+
 			<view class="input-section" v-if="!ifOnlyOne">
 				<view class="input-item">
 					<input class="input-now" v-model="containerParams.count" placeholder="请输入数量" />
@@ -80,7 +80,7 @@
 			<view class="action-btn" v-if="ifOnlyOne">
 				<button @click="saveChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
 			</view>
-			<view class="action-btn"  v-if="!ifOnlyOne">
+			<view class="action-btn" v-if="!ifOnlyOne">
 				<button @click="saveContainerChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
 			</view>
 		</view>
@@ -139,14 +139,14 @@
 					deviceAn: "",
 					deviceModelId: ""
 				},
-				containerParams:{}
+				containerParams: {}
 			}
 		},
 		onLoad(options) {
 			// 解析参数  
-			this.getOrderDetail(options.workOrderId);
-			this.workOrderId = options.workOrderId;
-			this.getDeviceList(options.workOrderId)
+			// this.getOrderDetail(options.workOrderId);
+			// this.workOrderId = options.workOrderId;
+			// this.getDeviceList(options.workOrderId)
 		},
 		methods: {
 			// 新增容器码设备
@@ -154,41 +154,40 @@
 				this.containerParams.deviceModelId = this.deviceForm.deviceModelId
 				this.containerParams.unit = this.deviceForm.unit
 				this.containerParams.orderId = this.workOrderId,
-				this.containerParams.operate = "增加"
+					this.containerParams.operate = "增加"
 				this.containerParams.operatePhase = this.task.workOrderStatus
 				this.containerParams.operatePhaseId = this.task.workOrderStatusId
 				addContainerOperate(this.containerParams).then(res => {
 					if (res.code === 200) {
 						uni.showToast({
-							title:res.msg,
-							icon:'none'
+							title: res.msg,
+							icon: 'none'
 						})
 						this.getDeviceList()
 						this.reset()
 					} else {
 						uni.showToast({
 							title: res.msg,
-							icon:'none'
+							icon: 'none'
 						})
 					}
 				})
 			},
-			
+
 			// 二维码确定
 			confirm(e) {
-				this.qrFocus = false
-				if(e.detail.value) {
+				if (e.detail.value) {
 					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
-					this.deviceInfo.deviceQr =deviceQr
-					this.snFocus = true
-					// 判断容器码
-					if (deviceQr.startsWith('CINO-C')) {
-						this.ifOnlyOne = false
-						this.containerParams.containerQr =deviceQr
-					}
+					this.getQrDetail(deviceQr)
+					
+				}else{
+					uni.showToast({
+						title: "请填写正确的二维码",
+						icon: 'none'
+					})
 				}
 			},
-			reset(){
+			reset() {
 				this.deviceInfo = {
 					deviceQr: "",
 					deviceSn: "",
@@ -210,103 +209,16 @@
 				}
 			},
 			getDeviceList(workOrderId) {
-				if(workOrderId===undefined || workOrderId == null ){
+				if (workOrderId === undefined || workOrderId == null) {
 					workOrderId = this.workOrderId
 				}
-				let q ={}
+				let q = {}
 				q.workOrderId = workOrderId
-				q.deviceFlowStatus = "已分拣"
-				q.operatePhase ="分拣中-分拣"
+				q.deviceFlowStatus = "已检测"
 				getStatistics(q).then(res => {
 					this.deviceTypeList = res.rows
 				})
 			},
-			saveChanges() {
-				// 新增设备
-				this.deviceInfo.deviceModelId = this.deviceForm.deviceModelId
-				if (!this.deviceInfo.deviceQr) {
-					uni.showToast({
-						title: "请填写二维码",
-						icon: 'none'
-					})
-					return
-				}
-				if (!this.deviceInfo.deviceModelId) {
-					uni.showToast({
-						title: "请选择设备类型",
-						icon: 'none'
-					});
-					return;
-				}
-				this.deviceInfo.workOrderId = this.workOrderId,
-					this.deviceInfo.deviceFlowStatus = "已分拣",
-				
-				getDetail(this.deviceInfo.deviceQr).then((res) => {
-					if (res.data) {
-						const self = this; // 保存当前对象的引用
-						uni.showModal({
-							title: '该设备已经存在，是否要更改',
-							success: function(res) {
-								if (res.confirm) {
-									// 新增设备
-									addDetail(self.deviceInfo)
-									.then(res => {
-										if (res.code === 200) {
-											uni.showToast({
-												title: res.msg,
-												icon: 'none'
-											})
-											self.getDeviceList()
-											self.reset()
-										} else if (res.msg.trim().toLowerCase() ===
-											"数据库中已存在该记录，请联系管理员确认") {
-											uni.showToast({
-												title: "此设备已经添加过，不允许重复添加",
-												icon: 'none'
-											})
-											self.reset()
-										} else {
-											uni.showToast({
-												title: "请扫描正确的二维码",
-												icon: 'none'
-											})
-											self.reset()
-										}
-									})
-
-								}
-							}
-						})
-					} else {
-						const self = this;
-						// 新增设备
-						addDetail(self.deviceInfo).then(res => {
-							if (res.code === 200) {
-								uni.showToast({
-									title: res.msg,
-									icon: 'none'
-								})
-								self.getDeviceList()
-								self.reset()
-							} else if (res.msg.trim().toLowerCase() === "数据库中已存在该记录，请联系管理员确认") {
-								uni.showToast({
-									title: "此设备已经添加过，不允许重复添加",
-									icon: 'none'
-								})
-								self.reset()
-							} else {
-								uni.showToast({
-									title: "请扫描正确的二维码",
-									icon: 'none'
-								})
-								self.reset()
-							}
-						})
-						
-					}
-				})
-			},
-
 			// 展开和折叠
 			toggleListCollapse() {
 				this.isListCollapsed = !this.isListCollapsed;
@@ -346,16 +258,9 @@
 			handleSubmit() {
 				let d = {};
 				d.workOrderId = this.workOrderId;
-				d.method = 'all_end';
+				d.method = '';
 				d.urls = this.nowImages.fileUrls;
-				updateOrderTemp(d).then(res => {
-					this.$modal.msg(res.msg);
-					if (res.code === 200) {
-						setTimeout(() => {
-							this.$tab.reLaunch('/pages/work/orderRecycle/index');
-						}, 2000);
-					}
-				});
+				
 			},
 			// 格式化时间
 			toFormatTime(date) {
@@ -364,7 +269,7 @@
 				}
 				return formatTime(parseDate(date));
 			},
-			// 获取详情
+			// 获取工单详情
 			getOrderDetail(workOrderId) {
 				getOrder(workOrderId).then(res => {
 					if (res.code === 200) {
@@ -385,6 +290,7 @@
 					success: (res) => {
 						let deviceQr = res.result.trim(); // 去除空格
 						this.deviceInfo.deviceQr = deviceQr
+						this.getQrDetail(deviceQr)
 						this.qrFocus = false;
 						this.snFocus = true;
 					}
@@ -415,6 +321,23 @@
 			handleSelectDevice() {
 				this.$tab.navigateTo(`/pages/work/sortScan/selectdevice/selectdevice`);
 			},
+			getQrDetail(deviceQr) {
+				getDetail(deviceQr).then((res) => {
+					if (res.code === 200 && res.data) {
+						this.deviceInfo = res.data
+						this.deviceForm.deviceModel = res.data.deviceModel
+						this.getOrderDetail(res.data.workOrderId)
+						this.getDeviceList(res.data.workOrderId)
+					} else {
+						uni.showToast({
+							title: "请扫描正确的二维码",
+							icon: 'none'
+						})
+
+					}
+				})
+			}
+
 		}
 	}
 </script>
@@ -492,18 +415,21 @@
 		background-color: #ffffff;
 		box-shadow: 0px -2px 4px rgba(0, 0, 0, 0.1);
 	}
+
 	.device-count {
 		display: flex;
 		margin: 10px 0;
 		flex-flow: row wrap;
 		align-content: flex-start;
 		justify-content: flex-start;
+
 		>view {
 			box-sizing: border-box;
 			flex: 0 0 33%;
 			text-align: center;
 		}
 	}
+
 	.device-item {
 		font-size: 12px;
 		display: flex;
