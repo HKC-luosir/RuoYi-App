@@ -153,6 +153,13 @@
 
 				}
 			}
+		},
+		{
+			"path" : "pages/work/inWarehouseScan/index",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
 		}
 	],
 	"tabBar": {

@@ -67,7 +67,7 @@
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
-					<view class="grid-item-box">
+					<view  @click="handleToNewPage('/pages/work/inWarehouseScan/index')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">入库</text>
 					</view>
