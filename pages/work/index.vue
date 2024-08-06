@@ -96,6 +96,12 @@
 						<text class="text">退货</text>
 					</view>
 				</uni-grid-item>
+				<uni-grid-item>
+					<view class="grid-item-box">
+						<uni-icons @click="handleToNewPage('/pages/work/removehouseScan/index')" type="scan" size="30"></uni-icons>
+						<text class="text">移库</text>
+					</view>
+				</uni-grid-item>
 			</uni-grid>
 		</view>
 		<!-- 宫格组件 -->

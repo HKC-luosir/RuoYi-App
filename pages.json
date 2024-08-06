@@ -138,7 +138,15 @@
 				"enablePullDownRefresh": false
 			}
 
-		},{
+		},
+		{
+			"path": "pages/work/removehouseScan/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
 			"path": "uni_modules/uni-upgrade-center-app/pages/upgrade-popup",
 			"style": {
 				"disableScroll": true,

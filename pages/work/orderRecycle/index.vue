@@ -150,7 +150,7 @@
 	}
 </script>
 
-<style>
+<style lang="scss" scoped>
 	.page {
 		background-color: #f5f6f7;
 	}

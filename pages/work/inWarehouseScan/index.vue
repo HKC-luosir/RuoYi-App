@@ -176,12 +176,11 @@
 					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
 					this.deviceInfo.deviceQr = deviceQr
 					// 判断容器码
-					if (deviceQr.startsWith('CINO-C')) {
-						this.ifOnlyOne = false
-						this.containerParams.containerQr = deviceQr
-					}
-					this.getDeviceDetail(deviceQr)
-					
+					// if (deviceQr.startsWith('CINO-C')) {
+					// 	this.ifOnlyOne = false
+					// 	this.containerParams.containerQr = deviceQr
+					// }
+					this.getDeviceDetail(deviceQr)	
 				}
 			},
 			reset() {
@@ -326,7 +325,7 @@
 		}
 	}
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 	.page {
 		background-color: #f8f8f8;
 	}
