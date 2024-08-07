@@ -14,13 +14,13 @@
 				<uni-icons type="scan" size="20" @click="scanLocation"></uni-icons>
 			</view>
 		</view>
-		
+		<!-- 
 		<view class="input-section">
 			<view class="input-item">
 				<input class="input-now" v-model="device.newContainQr" @blur="confirmContainQr" placeholder="请输入或扫描货位" />
 				<uni-icons type="scan" size="20" @click="scanLocation"></uni-icons>
 			</view>
-		</view>
+		</view> -->
 		<view class="btn-section">
 			<view class="action-btn">
 				<button @click="inWarehouse" class="login-btn cu-btn block bg-blue lg round">入库</button>

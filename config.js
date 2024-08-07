@@ -9,7 +9,7 @@ module.exports = {
     // 应用名称
     name: "cino-app",
     // 应用版本
-    version: "1.1.0",
+    version: "1.1.5",
     // 应用logo
     logo: "/static/logo.png",
     // 官方网站
