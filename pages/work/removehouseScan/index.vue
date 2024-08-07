@@ -18,21 +18,46 @@
 				<button @click="changeLocation" class="login-btn cu-btn block bg-blue lg round">确定移库</button>
 			</view>
 		</view>
-		<uni-section title="设备信息" type="line">
+		<uni-section title="类别" type="line" titleFontSize="16px">
+			<view class="device-count">
+				<view v-for="(item, index) in deviceTypeList" :key="index">
+					<view class="device-item">
+						<span>{{item.deviceType}}</span>
+						<span>{{item.count || 0}}</span>
+					</view>
+				</view>
+			</view>
+		</uni-section>
+		<uni-section title="设备信息" type="line" titleFontSize="16px">
 			<u-collapse>
-			    <u-collapse-item :title="item.deviceQr" v-for="(item, index) in changeDeviceList" :key="index">
-					<uni-list>
-					 	<uni-list-item title="SN" :rightText="item.deviceSn" />
-					  	<uni-list-item title="资产编号" :rightText="item.deviceAn" />
-					  	<uni-list-item title="设备型号"
-					  		:rightText="item.deviceType+'/'+item.deviceBrand +'/'+ item.deviceModel" />
-					  	<uni-list-item title="流向状态" :rightText="item.deviceFlowStatus" />
-					  	<uni-list-item title="设备状态" :rightText="item.deviceStatus" />
-					  	<uni-list-item title="货位" :rightText="item.location" />
-					  	<uni-list-item title="备注" :rightText="item.remark" />
-						<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
-					</uni-list>
-			    </u-collapse-item>
+				<view v-for="(item, index) in changeDeviceList" :key="index">
+					<u-swipe-action>
+						<u-swipe-action-item
+						  :options="optionsDelete"
+						  @click="handleDelDevice(index)"
+						>
+						  <view class="swipe-action u-border-top u-border-bottom">
+							<view class="swipe-action__content">
+								<view class="swipe-action__content__text">
+									<u-collapse-item :title="`${item.deviceQr} / ${item.deviceModel}`">
+										<uni-list>
+											<uni-list-item title="SN" :rightText="item.deviceSn" />
+											<uni-list-item title="资产编号" :rightText="item.deviceAn" />
+											<uni-list-item title="设备型号"
+												:rightText="item.deviceType+'/'+item.deviceBrand +'/'+ item.deviceModel" />
+											<uni-list-item title="流向状态" :rightText="item.deviceFlowStatus" />
+											<uni-list-item title="设备状态" :rightText="item.deviceStatus" />
+											<uni-list-item title="货位" :rightText="item.location" />
+											<uni-list-item title="备注" :rightText="item.remark" />
+											<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
+										</uni-list>
+									</u-collapse-item>
+								</view>
+							</view>
+						  </view>
+						</u-swipe-action-item>
+					  </u-swipe-action>
+				</view>
 			  </u-collapse>
 		</uni-section>
 	</view>
@@ -71,6 +96,13 @@
 	export default {
 		data() {
 			return {
+				optionsDelete: [{
+					text: '删除',
+					style: {
+						backgroundColor: '#f56c6c'
+					}
+				}],
+				deviceTypeList: [], // 类别
 				changeDeviceList: [], // 要更换的设备
 				ifOnlyOne: true,
 				qrFocus: true,
@@ -98,6 +130,29 @@
 
 		},
 		methods: {
+			// 删除移库设备
+			handleDelDevice(index) {
+				this.$modal.confirm('确定删除该设备吗').then(() => {
+				   this.changeDeviceList.splice(index, 1);
+				   this.handleChangeType()
+				})
+			},
+			handleChangeType() {
+				const typeCounts = {};
+				this.changeDeviceList.forEach(item => {
+				  const type = item.deviceType;
+				  if (typeCounts[type]) {
+				    typeCounts[type]++;
+				  } else {
+				    typeCounts[type] = 1;
+				  }
+				});
+				// 构建新的数组来展示结果
+				this.deviceTypeList = Object.keys(typeCounts).map(type => ({
+				  deviceType: type,
+				  count: typeCounts[type]
+				}));
+			},
 			//货位是焦方法
 			confirmLocation(e) {
 				if (e.detail.value) {
@@ -202,6 +257,20 @@
 						if (res.data){
 						  if (!this.changeDeviceList.some(item => item.deviceQr === res.data.deviceQr)) {
 						    this.changeDeviceList.push(res.data)
+							const typeCounts = {};
+							this.changeDeviceList.forEach(item => {
+							  const type = item.deviceType;
+							  if (typeCounts[type]) {
+							    typeCounts[type]++;
+							  } else {
+							    typeCounts[type] = 1;
+							  }
+							});
+							// 构建新的数组来展示结果
+							this.deviceTypeList = Object.keys(typeCounts).map(type => ({
+							  deviceType: type,
+							  count: typeCounts[type]
+							}));
 						  }
 						}
 					} else {
@@ -270,7 +339,16 @@
 		padding: 5px 20px;
 		background-color: #ffffff;
 	}
-
+	.swipe-action {
+		&__content {
+	
+			&__text {
+				 font-size: 15px;
+				 color: red;
+				 padding-left: 30rpx;
+			 }
+		}
+	}
 	.input-item {
 		display: flex;
 		align-items: center;
