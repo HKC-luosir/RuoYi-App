@@ -201,6 +201,7 @@
 				}
 				this.changeDeviceList = []
 				this.device.location = ''
+				this.deviceTypeList = []
 			},
 			// 展开和折叠
 			toggleListCollapse() {
@@ -341,6 +342,17 @@
 	}
 	.swipe-action {
 		&__content {
+	
+			&__text {
+				 font-size: 15px;
+				 color: red;
+				 padding-left: 30rpx;
+			 }
+		}
+	}
+	.swipe-action {
+		&__content {
+			 padding: 25rpx 0;
 	
 			&__text {
 				 font-size: 15px;

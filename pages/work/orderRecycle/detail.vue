@@ -50,15 +50,36 @@
 			<!-- 设备列表 -->
 			<view class="example-body">
 				<view class="device-list">
-					<view class="device-item" v-for="(item, index) in deviceList" :key="index"
+					<view v-for="(item, index) in deviceList" :key="index"
 						@click="showEditModal(item)">
-						<text class="device-type">{{ item.deviceTypeName }}</text>
-						<text class="device-count">{{ item.count+" "+item.unit }}</text>
-						<text
-							class="device-quantity">{{ (item.trueCount !== null ? item.trueCount : 0 )+" "+(item.trueUnit !== null ? item.trueUnit : '' ) }}</text>
+						<uni-swipe-action>
+							<uni-swipe-action-item :right-options="optionsDelete" @click="handleDelDevice(item)">
+								<view class="device-item">
+									<view class="device-type">{{ item.deviceTypeName }}</view>
+									<view class="device-count">{{ item.count+" "+item.unit }}</view>
+									<view class="device-quantity">{{ (item.trueCount !== null ? item.trueCount : 0 )+" "+(item.trueUnit !== null ? item.trueUnit : '' ) }}</view>
+								</view>
+							</uni-swipe-action-item>
+						</uni-swipe-action>
+						<!-- <u-swipe-action>
+						    <u-swipe-action-item
+						          :options="optionsDelete"
+								  @click="handleDelDevice(item)"
+						        >
+								<view class="device-item">
+									<view class="device-type">{{ item.deviceTypeName }}</view>
+									<view class="device-count">{{ item.count+" "+item.unit }}</view>
+									<view class="device-quantity">{{ (item.trueCount !== null ? item.trueCount : 0 )+" "+(item.trueUnit !== null ? item.trueUnit : '' ) }}</view>
+								</view>
+						    </u-swipe-action-item>
+						</u-swipe-action> -->
 					</view>
 				</view>
 			</view>
+			<view class="add-icon">
+				<u-icon @click="handleAddDevice" class="icon-item" name="plus-circle" color="#2979ff" size="28"></u-icon>
+			</view>
+			<pickerSearch v-model="showAddDevice" :dataSource='deviceColumns' :pickerValues="[0]" @recload='addDeviceConfirm'></pickerSearch>
 			<!-- 编辑弹出框 -->
 			<view v-if="showEditDialog" class="edit-dialog">
 				<view class="modal"></view> <!-- 遮罩层 -->
@@ -76,7 +97,7 @@
 						</uni-forms-item>
 					</uni-forms>
 					<view class="button-box">
-						<button type="primary" @click="saveChanges">保存</button>
+						<button type="primary" @click="saveTypeChanges">保存</button>
 						<button type="primary" @click="cancelEdit">取消</button>
 					</view>
 				</view>
@@ -103,17 +124,41 @@
 	} from '@/api/system/order'
 	import {
 		listOrderDeviceTypeCount,
-		updateOrderDeviceTypeCount
+		updateOrderDeviceTypeCount,
+		addOrderDeviceTypeCount,
+		delOrderDeviceTypeCount
 	} from '@/api/system/orderDeviceTypeCount'
 	import {
 		parseDate,
 		formatTime
 	} from '@/utils/timeUtils'
 	import upload from '@/utils/upload.js'
-
+	import { getDicts } from "@/api/system/dict/data";
+	import pickerSearch from "@/components/pickerSearch.vue"
 	export default {
+		components: {pickerSearch},
 		data() {
 			return {
+				judgeIdArray: [], //判断是否可删除id
+				deviceColumns: [], //设备查询列表
+				showAddDevice: false,
+				optionsDelete: [{
+					text: '删除',
+					style: {
+						backgroundColor: '#f56c6c'
+					}
+				}],
+				deviceForm : {
+					count: 0,
+					deviceTypeId: null,
+					deviceTypeName: null,
+					remark: null,
+					trueCount: 0,
+					trueUnit: "PCS",
+					unit: "PCS",
+					id: JSON.stringify(Math.floor(Math.random()*1000000000000001)),
+					workOrderId: null
+				},
 				showEditDialog: false, // 控制编辑弹出框显示
 				editedItem: null, // 当前编辑的设备项
 				isListCollapsed: true, // 初始状态为折叠
@@ -121,7 +166,6 @@
 				task: {
 
 				},
-				recycleTypes: [],
 				deviceList: [],
 				nowImages: { //现场打卡照片
 					workOrderId: '',
@@ -157,17 +201,66 @@
 		},
 		created() {},
 		methods: {
+			getDeviceTypeList() {
+				getDicts("recycle_device_type").then(response => {
+					this.deviceColumns = response.data.map((item, index) => ({
+						name: item.dictValue,
+						id: item.dictCode
+					}));
+					this.deviceForm= {
+						...this.deviceForm,
+						id: JSON.stringify(Math.floor(Math.random()*1000000000000001)),
+						workOrderId: this.task.workOrderId
+					}
+				});	
+			},
+			// 添加设备
+			handleAddDevice() {
+				this.showAddDevice = true
+				this.getDeviceTypeList()
+			},
+			addDeviceConfirm(e) {
+				this.deviceForm = {
+					...this.deviceForm,
+					deviceTypeId: e.id,
+					deviceTypeName: e.name,
+					trueCount: 0,
+					id : JSON.stringify(Math.floor(Math.random()*1000000000000001)),
+					workOrderId: this.workOrderId
+				}
+				this.deviceList.push(this.deviceForm);
+				addOrderDeviceTypeCount(this.deviceForm).then((res) =>{
+					this.$modal.msgSuccess("添加设备成功")
+					this.showAddDevice = false;
+				})
+			},
+			// 删除设备
+			handleDelDevice(item) {
+				if (this.judgeIdArray.includes(item.id)) {
+					this.$modal.msg("该设备不能删除，您只能删除自己添加的设备");
+				} else {
+					this.$modal.confirm('确定删除该类型吗').then(() => {
+					   delOrderDeviceTypeCount(item.id).then((res) => {
+						   this.$modal.msgSuccess("删除设备成功");
+						   this.getListOrderDeviceTypeCount(this.workOrderId)
+					   })
+					})
+				}
+			},
+			// 保存修改单位数量
+			saveTypeChanges(item) {
+				console.log(this.editedItem)
+				updateOrderDeviceTypeCount(this.editedItem).then((res) => {
+					this.showEditDialog = false; // 隐藏编辑弹出框
+				})
+			},
 			showEditModal(item) {
 				this.editedItem = item; // 将当前点击的设备项保存到数据中
 				this.showEditDialog = true; // 显示编辑弹出框
 			},
 			saveChanges() {
-				// 保存修改后的实收数量和实收单位到相应的数据模型中
-				console.info( this.editedItem)
-				
-				
 				// 这里可以进行保存操作，比如向后端发送请求更新数据
-				this.showEditDialog = false; // 隐藏编辑弹出框
+				
 			},
 			cancelEdit() {
 				this.showEditDialog = false; // 取消编辑，隐藏弹出框
@@ -180,6 +273,7 @@
 					if (res.code === 200) {
 						this.deviceList = res.rows;
 						for (var i = 0; i < this.deviceList.length; i++) {
+							this.judgeIdArray.push(this.deviceList[i].id)
 							let u = this.deviceList[i].trueUnit
 							let c = this.deviceList[i].trueCount
 							if (!c) {
@@ -190,19 +284,6 @@
 							}
 						}
 					}
-				})
-			},
-			//获取所有回收的设备类型
-			getDeviceTypeList() {
-				request({
-					url: "system/dict/data/type/recycle_device_type",
-					method: 'GET'
-				}).then(res => {
-					const arr = [];
-					for (let s of res.data) {
-						arr.push(s.dictValue)
-					}
-					this.recycleTypes.push(arr);
 				})
 			},
 			//展开和折叠
@@ -339,7 +420,7 @@
 	}
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 	.page {
 		background-color: #f8f8f8;
 	}
@@ -367,12 +448,14 @@
 		display: flex;
 		align-items: center;
 	}
-
 	.example-body {
 		padding: 10px;
 		padding-top: 0;
 	}
-
+	.add-icon {
+		display: flex;
+		justify-content: center; /* 水平居中对齐 */
+	}
 	.dispatch-photos {
 		display: flex;
 		flex-wrap: wrap;
@@ -420,17 +503,16 @@
 	// 设备列表样式
 	.device-list {
 		margin-top: 10px;
+		.device-item {
+			position: relative;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			// padding: 15px 10px;
+			margin-bottom: 10px;
+			padding: 5px;
+		}
 	}
-
-	.device-item {
-		position: relative;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 10px;
-		padding: 5px;
-	}
-
 	.device-type {
 		flex: 1;
 		font-size: 12px;
