@@ -60,10 +60,10 @@
 
 			//自动登录
 			getLogin() {
-				// const token = uni.getStorageSync("token");
-				// if (token&& token!=='') {
-				// 	this.$tab.reLaunch('/pages/index')
-				// }
+				const token = uni.getStorageSync("token");
+				if (token&& token!=='') {
+					this.$tab.reLaunch('/pages/index')
+				}
 			},
 			// 用户注册
 			handleUserRegister() {

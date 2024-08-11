@@ -217,7 +217,7 @@
 	}
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 	.page {
 		background-color: #f8f8f8;
 		padding: 20px;

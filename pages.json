@@ -140,7 +140,28 @@
 
 		},
 		{
+			"path": "pages/work/orderRecycle/selectRecycleDevice",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		
+		},
+		{
 			"path": "pages/work/removehouseScan/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "uni_modules/q-sign/pages/q-sign",
+			"style": {
+				"navigationBarTitleText": "签名"
+			}
+		},
+		{
+			"path": "pages/work/orderRecycle/signature",
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false
