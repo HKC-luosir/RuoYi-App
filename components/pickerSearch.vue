@@ -9,17 +9,21 @@
 						<!-- 输入框 -->
 						<u-search style="width: 70%;" placeholder="请输入查询" @clear="clearSearch" @change='searchChange'
 							:show-action='false' v-model="searchValue" shape="round" clearabled></u-search>
-						<view @click="confirm1" class="pickerConfirm">确认</view>
+						<view @click="confirm1">确认</view>
 					</view>
-						<picker-view :immediate-change='true' indicator-class="indicator" :value="setValues"
-							@change="bindChange" mask-style="height:100rpx;"
-							style="width: 100%; height: 80%;position:absolute;bottom:0rpx;text-align:center;background:white">
-							<picker-view-column class="pickViewColumn">
-								<view v-for="item in list" :key="item.id" class="u-column-item"
-									style="height: 68rpx;overflow: hidden;">{{item.name}}
-								</view>
-							</picker-view-column>
-						</picker-view>
+					<picker-view 
+						indicator-class="indicator" 
+						:value="setValues"
+						@change="bindChange" 
+						mask-style="height:900rpx;" 
+						indicator-style="height:70rpx;"
+						style="width: 100%; height: 80%;position:absolute;bottom:0rpx;text-align:center;background:white">
+						<picker-view-column class="pickViewColumn">
+							<view v-for="item in list" :key="item.id" class="u-column-item"
+								style="line-height: 68rpx;">{{item.name}}
+							</view>
+						</picker-view-column>
+					</picker-view>
 				</view>
 			</view>
 		</view>
@@ -136,87 +140,80 @@
 	}
 </script>
  
+
 <style lang="scss" scoped>
 	.date-background {
-		position: fixed;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 9999;
-	}
- 
-	.date-gray-background {
-		position: absolute;
-		width: 100%;
-		top: 0rpx;
-		background: rgba(0, 0, 0, .5);
-		height: calc(100% - 500rpx);
-	}
- 
-	.date-container {
-		position: absolute;
-		width: 100%;
-		height: 60%;
-		overflow: hidden;
-		background: #fff;
-		bottom: 0;
-		z-index: 1000;
-	}
- 
-	.date-confirm {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 20rpx;
-		font-size: 34rpx;
-		line-height: 100rpx;
-		z-index: 2;
-		// line-height: 70rpx;
-		// color: var(--ThemeColor)
-	}
- 
-	.pickViewColumn {
-		height: 60%;
-		/* margin-top: -300rpx; */
-	}
- 
-	.indicator {
-		height: 40rpx;
-		/* border: 1rpx solid #E5E8E8; */
-	}
- 
-	.pickerCancel {
-		font-size: 30rpx;
-		color: #606266;
-		// margin-right: 30rpx;
-		// padding: 16rpx;
-		box-sizing: border-box;
-		text-align: center;
-		text-decoration: none;
- 
-		padding: 0rpx 8rpx;
-	}
- 
-	.pickerConfirm {
-		font-size: 30rpx;
-		color: #2979ff;
-		// margin-left: 30rpx;
-		// padding: 16rpx;
-		box-sizing: border-box;
-		text-align: center;
-		text-decoration: none;
-		padding: 0rpx 8rpx;
-	}
- 
-	.u-column-item {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		font-size: 30rpx;
-		color: #303133;
-		padding: 0 8rpx;
-	}
+			position: fixed;
+			left: 0;
+			top: 0;
+			bottom: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 2;
+		}
+	 
+		.date-gray-background {
+			position: absolute;
+			width: 100%;
+			top: 0rpx;
+			background: rgba(0, 0, 0, .5);
+			height: calc(100% - 500rpx);
+		}
+	 
+		.chaxunjieguo {
+			width: 100%;
+			height: 500rpx;
+			overflow: scroll;
+			color: black;
+		}
+	 
+		.chaxunjieguo text {
+			display: block;
+			text-align: center;
+			padding-bottom: 10rpx;
+		}
+	 
+		.date-container {
+			position: absolute;
+			width: 100%;
+			height: 960upx;
+			overflow: hidden;
+			background: #fff;
+			bottom: 0;
+			z-index: 1000;
+		}
+	 
+		.date-confirm {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 20rpx;
+			font-size: 34rpx;
+			line-height: 100rpx;
+			z-index: 2;
+			// line-height: 70rpx;
+			// color: var(--ThemeColor)
+		}
+	 
+		.pickViewColumn {
+			height: 900rpx;
+			/* margin-top: -300rpx; */
+		}
+	 
+		.indicator {
+			height: 80rpx;
+			/* border: 1rpx solid #E5E8E8; */
+		}
+	 
+		.pickerCancel {
+			font-size: 30rpx;
+			color: #777;
+			margin-right: 30rpx;
+		}
+	 
+		.pickerConfirm {
+			font-size: 30rpx;
+			color: #4C83D6;
+			margin-left: 30rpx;
+		}
 </style>

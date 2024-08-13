@@ -6,8 +6,15 @@
 			<view>
 				<u-form :model="addItem" ref="uForm">
 					<u-form-item label="设备类型">
-						<song-data-picker style="width: 100%;" v-model='addItem.deviceTypeId' :localdata="deviceTypes"
-							popup-title="请选择设备类型" @change="libOnchange" :openSearch="true"></song-data-picker>
+						<view style="padding: 8px 6px;border: 1px solid #dadbde; border-radius: 4px; font-size: 15px; width: 100%;">
+							<view class="test-scan">
+								<view v-if="!addItem.deviceTypeId" @click="showOpen = true">请选择设备类型</view>
+								<view v-else @click="showOpen = true">{{deviceType}}</view>
+								<pickerSearch v-model="showOpen" :dataSource='deviceTypes' :pickerValues="[5]" @recload='deviceTypeChange'></pickerSearch>
+							</view>
+						</view>
+						<!-- <song-data-picker style="width: 100%;" v-model='addItem.deviceTypeId' :localdata="deviceTypes"
+							popup-title="请选择设备类型" @change="libOnchange" :openSearch="true"></song-data-picker> -->
 
 					</u-form-item>
 					<u-form-item label="设备品牌">
@@ -17,8 +24,17 @@
 						<u-input v-model="addItem.deviceModel" placeholder="请输入设备型号" />
 					</u-form-item>
 					<u-form-item label="临时照片">
-							<uni-file-picker limit="1"
-								@select="handleFileSelect"></uni-file-picker>
+						<view>
+							<u-upload 
+								:fileList="fileList1" 
+								@afterRead="afterRead" 
+								@delete="deletePic" 
+								name="1" 
+								:maxCount="1">
+							</u-upload>
+						</view>
+							<!-- <uni-file-picker limit="1"
+								@select="handleFileSelect"></uni-file-picker> -->
 					</u-form-item>
 				</u-form>
 			</view>
@@ -61,18 +77,25 @@
 		updateModelLibrary,
 		delModelLibrary
 	} from '@/api/system/modelLibrary';
+	import config from '@/config'
 	import {
 		listType
 	} from '@/api/system/deviceType';
 	import upload from '@/utils/upload.js';
+	import pickerSearch from '@/components/pickerSearch'
 	export default {
+		components: {pickerSearch},
 		data() {
 			return {
+				showOpen: false, //类型选择弹窗
+				deviceType: null, // 展示的类型
+				BaseUrl: "",
 				tempImageUrl:'',
 				fileTemp: [],
 				deviceTypes: [],
 				deviceBrands: [],
 				addItem: {},
+				fileList1: [], //临时图片
 				deviceList: [], // 后端获取的设备列表
 				searchValue: '',
 				showAddDialog: false
@@ -81,10 +104,13 @@
 		},
 		onShow() {},
 		computed: {
-
+			
 		},
 		created() {
 			this.listTypes()
+		},
+		onLoad(options) {
+			this.BaseUrl = config.baseUrl + "/"
 		},
 		methods: {
 			//查看大图
@@ -95,9 +121,9 @@
 				});
 			},
 			//上传临时照片\	// 删除图片
-			deletePic(event) {
-				this[`fileList${event.name}`].splice(event.index, 1)
-			},
+			// deletePic(event) {
+			// 	this[`fileList${event.name}`].splice(event.index, 1)
+			// },
 			
 			handleFileSelect(event) {
 				console.log('Event:', event)
@@ -105,6 +131,17 @@
 				console.log('Files:', files)
 				// 对每个文件执行上传操作
 					this.uploadFile(files[0])
+			},
+			deviceTypeChange(item) {
+				// console.log("1", e)
+				this.addItem.deviceTypeId = item.id
+				this.deviceType = item.name
+				// this.setSelect(e.value[0].id)
+				this.cancel()
+			},
+			// 取消选择设备
+			cancel() {
+				this.showOpen = false
 			},
 			// 上传单个文件
 			uploadFile(file) {
@@ -138,18 +175,89 @@
 
 				})
 			},
+			// 新增图片
+			async afterRead(event) {
+				// 当设置 mutiple 为 true 时, file 为数组格式，否则为对象格式
+				let lists = [].concat(event.file)
+				let fileListLen = this[`fileList${event.name}`].length
+				lists.forEach((item) => {
+					this[`fileList${event.name}`].push({
+						...item,
+						status: 'uploading',
+						message: '上传中'
+					})
+				})
+				for (let i = 0; i < lists.length; i++) {
+					const result = await this.uploadFilePromise(lists[i].url, event.name)
+					let item = this[`fileList${event.name}`][fileListLen]
+					this[`fileList${event.name}`].splice(fileListLen, 1, Object.assign(item, {
+						status: 'success',
+						message: '',
+						url: result
+					}))
+					fileListLen++
+				}
+			},
+			uploadFilePromise(url, name) {
+				return new Promise((resolve, reject) => {
+					uni.$u.http.upload(`${this.BaseUrl}system/oss/upload`, {
+						params: {},
+						/* 会加在url上 */
+						// #ifdef APP-PLUS || H5
+						files: [], // 需要上传的文件列表。使用 files 时，filePath 和 name 不生效。App、H5（ 2.6.15+）
+						// #endif
+						filePath: url, // 要上传文件资源的路径。
+						// 注：如果局部custom与全局custom有同名属性，则后面的属性会覆盖前面的属性，相当于Object.assign(全局，局部)
+						custom: {
+							auth: true
+						}, // 可以加一些自定义参数，在拦截器等地方使用。比如这里我加了一个auth，可在拦截器里拿到，如果true就传token
+						name: 'file', // 文件对应的 key , 开发者在服务器端通过这个 key 可以获取到文件二进制内容
+						// #ifdef H5 || APP-PLUS
+						timeout: 60000, // H5(HBuilderX 2.9.9+)、APP(HBuilderX 2.9.9+)
+						// #endif
+						header: {
+							Authorization: uni.getStorageSync("token")
+						},
+						/* 会与全局header合并，如有同名属性，局部覆盖全局 */
+						formData: {}, // HTTP 请求中其他额外的 form data
+						// 返回当前请求的task, options。请勿在此处修改options。非必填
+						getTask: (task, options) => {},
+					}).then((res) => {
+						// console.log(res);
+						if (name == 1) {
+							this.addItem.tempImageUrl=res.data.data.url.replace("blob:", "")	
+							this.tempImageUrl = res.data.data.url.replace("blob:", "")	
+							// this.deviceForm.tempImageUrl = res.data.data.url.replace("blob:", "")	
+						}
+						resolve(res.data.data.url)
+						// 返回的res.data 已经进行JSON.parse
+					}).catch(err => {
+			
+					})
+				})
+			},
+			// 删除图片
+			deletePic(event) {
+				this[`fileList${event.name}`].splice(event.index, 1)
+			},
 			//查询所有的设备类型
 			listTypes() {
 				let q = {}
 				q.disabled = '0'
 				listType(q).then(res => {
 					if (res.code === 200) {
-						res.data.forEach(d => {
-							let a = {}
-							a.value = d.id;
-							a.text = d.code
-							this.deviceTypes.push(a)
-						})
+						// res.data.forEach(d => {
+						// 	let a = {}
+						// 	a.value = d.id;
+						// 	a.text = d.code
+						// 	this.deviceTypes.push(a)
+						// })
+						this.deviceTypes = res.data.map(item => {
+						    return {
+						      name: item.code,
+						      id: item.id
+						    };
+						});
 					}
 				})
 			},
