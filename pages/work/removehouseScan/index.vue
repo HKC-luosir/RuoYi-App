@@ -13,6 +13,11 @@
 				<uni-icons type="scan" size="20" @click="scanLocation"></uni-icons>
 			</view>
 		</view>
+		<view class="input-section">
+			<view class="input-item">
+				<input class="input-now" v-model="device.remark" @blur="confirmRemark" placeholder="请输入备注" />
+			</view>
+		</view>
 		<view class="btn-section">
 			<view class="action-btn">
 				<button @click="changeLocation" class="login-btn cu-btn block bg-blue lg round">确定移库</button>
@@ -121,7 +126,8 @@
 					deviceModelId: "",
 				},
 				device: {
-					location: ""
+					location: "",
+					remark : ""
 				},
 				containerParams: {}
 			}
@@ -152,6 +158,11 @@
 				  deviceType: type,
 				  count: typeCounts[type]
 				}));
+			},
+			confirmRemark(e) {
+				if (e.detail.value) {
+					this.device.remark = e.detail.value
+				}
 			},
 			//货位是焦方法
 			confirmLocation(e) {
@@ -200,7 +211,7 @@
 					deviceModelId: null
 				}
 				this.changeDeviceList = []
-				this.device.location = ''
+				this.device = {}
 				this.deviceTypeList = []
 			},
 			// 展开和折叠
@@ -299,7 +310,8 @@
 				}
 				this.$modal.confirm('确定移库吗').then(() => {
 				    this.changeDeviceList.forEach((item) => {
-				  	    item.location = this.device.location.trim().toUpperCase()
+				  	    item.location = this.device.location.trim().toUpperCase(),
+						item.remark = this.device.remark
 				    })
 				    updateDetailRkSnapBatch(this.changeDeviceList).then((res) => {
 				  	    this.$modal.msg(res.msg);
