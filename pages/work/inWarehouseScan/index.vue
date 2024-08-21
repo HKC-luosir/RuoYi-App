@@ -1,6 +1,5 @@
 <template>
 	<view class="container">
-
 		<view class="input-section">
 			<view class="input-item">
 				<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus"
@@ -14,6 +13,11 @@
 				<uni-icons type="scan" size="20" @click="scanLocation"></uni-icons>
 			</view>
 		</view>
+		<view class="input-section" v-if="!ifOnlyOne">
+			<view class="input-item">
+				<input class="input-now" v-model="device.workOrderId" @blur="confirmWorkOrderId" placeholder="请输入工单号" />
+			</view>
+		</view>
 		<!-- 
 		<view class="input-section">
 			<view class="input-item">
@@ -21,11 +25,15 @@
 				<uni-icons type="scan" size="20" @click="scanLocation"></uni-icons>
 			</view>
 		</view> -->
-		<view class="btn-section">
+		<view class="btn-section" v-if="ifOnlyOne">
 			<view class="action-btn">
 				<button @click="inWarehouse" class="login-btn cu-btn block bg-blue lg round">入库</button>
 			</view>
-
+		</view>
+		<view class="btn-section" v-if="!ifOnlyOne">
+			<view class="action-btn">
+				<button @click="handleContainerHouse" class="login-btn cu-btn block bg-blue lg round">入库</button>
+			</view>
 		</view>
 		<uni-section title="类别" type="line">
 			<view class="device-count">
@@ -37,8 +45,7 @@
 				</view>
 			</view>
 		</uni-section>
-		<uni-section title="设备信息" type="line">
-
+		<uni-section title="设备信息" type="line" titleFontSize="16px" v-if="ifOnlyOne">
 			<uni-list>
 				<uni-list-item title="SN" :rightText="deviceInfo.deviceSn" />
 				<uni-list-item title="资产编号" :rightText="deviceInfo.deviceAn" />
@@ -50,12 +57,47 @@
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
 			</uni-list>
 		</uni-section>
-		<uni-section title="工单信息" type="line">
+		<uni-section title="工单信息" type="line" titleFontSize="16px" v-if="ifOnlyOne">
 			<uni-list>
 				<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
 			</uni-list>
 		</uni-section>
-
+		<uni-section title="设备信息" type="line" titleFontSize="16px" v-if="!ifOnlyOne">
+			<u-collapse>
+				<view v-for="(item, index) in containerList" :key="index">
+					<u-swipe-action>
+						<u-swipe-action-item
+							:options="optionsDelete"
+							@click="handleDelDevice(index)"
+						>
+						  <view class="swipe-action u-border-top u-border-bottom">
+							<view class="swipe-action__content">
+								<view class="swipe-action__content__text">
+									<u-collapse-item :title="`${item.containerQr} / ${item.deviceModel}`">
+										<uni-list>
+											<uni-list-item title="设备型号"
+												:rightText="item.deviceType+'/'+item.deviceBrand +'/'+ item.deviceModel" />
+											<uni-list-item title="单位" :rightText="item.unit" />
+											<uni-list-item title="实际数量" :rightText="item.originalCount" />
+											<u-input placeholder="请填写实际入库数量" v-model="item.count" type="number"  @change="validateCount(item)">
+												<u-text
+													text="实际入库数量:"
+													slot="prefix"
+													margin="0 3px 0 0"
+													type="tips"
+												></u-text>
+											</u-input>
+											<!-- <uni-list-item title="备注" :rightText="item.remark" /> -->
+										</uni-list>
+									</u-collapse-item>
+								</view>
+							</view>
+						  </view>
+						</u-swipe-action-item>
+					  </u-swipe-action>
+				</view>
+			  </u-collapse>
+		</uni-section>
 	</view>
 </template>
 <script>
@@ -82,7 +124,8 @@
 	} from '@/api/system/detailSo';
 
 	import {
-		addContainerOperate
+		addContainerOperate,
+		addContainerOperateBatch
 	} from '@/api/system/containerOperate';
 	import {
 		listOrderDeviceTypeCount,
@@ -96,10 +139,17 @@
 		listLocation
 	} from '@/api/system/location';
 	import upload from '@/utils/upload.js';
+	import { listContainer } from '@/api/system/container';
 	export default {
 		data() {
 			return {
-				ifOnlyOne: true,
+				optionsDelete: [{
+					text: '删除',
+					style: {
+						backgroundColor: '#f56c6c'
+					}
+				}],
+				ifOnlyOne: true, //是否是一物一码
 				qrFocus: true,
 				snFocus: false,
 				deviceTypeList: [], //设备类型列表
@@ -126,15 +176,61 @@
 				device: {
 					location: ""
 				},
-				containerParams: {}
+				containerParams: {}, 
+				containerList: [], //容器码设备
 			}
 		},
 		onLoad(options) {
 
 		},
 		methods: {
+			// 删除入库设备
+			handleDelDevice(index) {
+				this.$modal.confirm('确定删除该设备吗').then(() => {
+				   this.containerList.splice(index, 1);
+				   // this.handleChangeType()
+				})
+			},
+			// 容器码设备入库
+			handleContainerHouse() {
+				if (!this.device.location) {
+					this.$modal.msg("输入或扫描货位");
+					return
+				}
+				if (!this.containerParams.containerQr) {
+					this.$modal.msg("输入或扫描二维码");
+					return
+				}
+				if (!this.device.workOrderId) {
+					this.$modal.msg("请输入工单号");
+					return
+				}
+				let workOrderId = this.device.workOrderId
+				let containerList1 = []
+				containerList1 = this.containerList.map((item) => ({
+				  ...item,
+				  containerQrOld: item.containerQr,
+				  containerQr: this.device.location,
+				  operatePhase: "入库",
+				  operate: "增加",
+				  orderId: this.device.workOrderId,
+				  method: "io_success"
+				}));
+				addContainerOperateBatch(containerList1).then((res) => {
+					if (res.code === 200) {
+						this.$modal.msg("入库成功");
+						this.reset()
+						this.deviceTypeList = []
+						this.device.workOrderId = ''
+						this.device.location = ''
+						this.ifOnlyOne = true
+						// this.getDeviceList(workOrderId)
+					} else {
+						this.$modal.msg(res.msg);
+					}
+				})
+			},
 			getDeviceList(workOrderId) {
-			
 				let q = {}
 				q.workOrderId = workOrderId
 				q.deviceFlowStatus = "已入库"
@@ -142,6 +238,12 @@
 				getStatistics(q).then(res => {
 					this.deviceTypeList = res.rows
 				})
+			},
+			// 监听数量的变化
+			validateCount(item) {
+				if (item.count > item.originalCount) {
+					this.$modal.msg("输入的数量不能大于实际数量");
+				}
 			},
 			//货位是焦方法
 			confirmLocation(e) {
@@ -151,7 +253,7 @@
 					listLocation().then(res => {
 						if (res.code === 200) {
 							let los = res.data.filter(item => item.code === location)
-							console.info(los)
+							// console.info(los)
 							if (!los || los.lenght < 0) {
 								uni.showModal({
 									title: '错误',
@@ -176,12 +278,33 @@
 					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
 					this.deviceInfo.deviceQr = deviceQr
 					// 判断容器码
-					// if (deviceQr.startsWith('CINO-C')) {
-					// 	this.ifOnlyOne = false
-					// 	this.containerParams.containerQr = deviceQr
-					// }
-					this.getDeviceDetail(deviceQr)	
+					if (deviceQr.startsWith('CINO-C')) {
+						this.ifOnlyOne = false
+						this.containerParams.containerQr = deviceQr
+						this.getContainerList()
+					} else {
+						this.getDeviceDetail(deviceQr)
+					}
 				}
+			},
+			// 输入工单号
+			confirmWorkOrderId(e) {
+				if (e.detail.value) {
+					this.device.workOrderId = e.detail.value
+					this.getDeviceList(this.device.workOrderId)
+				}
+			},
+			// 查询容器码数据
+			getContainerList() {
+				let d = {}
+				d.containerQr = this.containerParams.containerQr
+				d.ifSale = false
+				listContainer(d).then((res) => {
+					this.containerList = res.rows
+					this.containerList.forEach(item =>{
+						item.originalCount = item.count
+					})
+				})
 			},
 			reset() {
 				this.deviceInfo = {
@@ -194,6 +317,7 @@
 					orderId: null,
 					deviceModelId: null
 				}
+				this.containerList = []
 			},
 
 
@@ -267,19 +391,13 @@
 			},
 			//入库的方法
 			inWarehouse() {
-				if (!this.deviceInfo.workOrderId || this.deviceInfo.workOrderId === "" ){
-					
-					uni.showToast({
-						title: "该二维码无数据",
-						icon: 'none'
-					})
-					return;
-				}else if( !this.device.location || this.device.location ==="") {
-					uni.showToast({
-						title: "该货位号无数据",
-						icon: 'none'
-					})
-					return;
+				if (!this.deviceInfo.deviceQr) {
+					this.$modal.msg("该二维码无数据");
+					return
+				}
+				if (!this.device.location) {
+					this.$modal.msg("该货位号无数据");
+					return
 				}
 				let da = {}
 				da.method = "io_success"
@@ -306,7 +424,6 @@
 						let scanlocation = res.result.trim(); // 去除空格
 						this.device.location = scanlocation
 						this.confirmLocation()
-
 					}
 				})
 			},
@@ -316,8 +433,16 @@
 				uni.scanCode({
 					success: (res) => {
 						let deviceQr = res.result.trim(); // 去除空格
-						this.getDeviceDetail(deviceQr)
-
+						this.deviceInfo.deviceQr = deviceQr
+						this.$forceUpdate(); // 强制更新组件
+						// 判断是一物一码还是容器码
+						if (deviceQr.startsWith('CINO-C')) {
+							this.ifOnlyOne = false
+							this.containerParams.containerQr = deviceQr
+							this.getContainerList()
+						} else {
+							this.getDeviceDetail(deviceQr)
+						}
 					}
 				})
 			},
