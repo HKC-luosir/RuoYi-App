@@ -23,16 +23,16 @@
 						<text class="text">分拣</text>
 					</view>
 				</uni-grid-item>
-		<!-- 		<uni-grid-item>
-					<view class="grid-item-box">
-						<uni-icons type="chat" size="30"></uni-icons>
-						<text class="text">回访工单</text>
-					</view>
-				</uni-grid-item> -->
 				<uni-grid-item>
 					<view class="grid-item-box">
 						<uni-icons type="checkbox" size="30"></uni-icons>
 						<text class="text">复检</text>
+					</view>
+				</uni-grid-item>
+				<uni-grid-item>
+					<view @click="handleToNewPage('/pages/work/orderOutWarehouse/index')" class="grid-item-box">
+						<uni-icons type="upload" size="30"></uni-icons>
+						<text class="text">出库</text>
 					</view>
 				</uni-grid-item>
 			</uni-grid>
@@ -76,18 +76,6 @@
 					<view class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">销售</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="grid-item-box">
-						<uni-icons type="scan" size="30"></uni-icons>
-						<text class="text">复检</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="grid-item-box">
-						<uni-icons type="scan" size="30"></uni-icons>
-						<text class="text">出库</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
