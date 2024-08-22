@@ -2,7 +2,14 @@
 	<view class="container">
 		<view class="input-section">
 			<view class="input-item">
-				<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus"
+				<input 
+					class="input-now" 
+					:selection-start="start" 
+					:selection-end="end" 
+					@click="selectText" 
+					v-model="deviceParams.deviceQr" 
+					@blur="confirm" 
+					:focus="qrFocus"
 					placeholder="请输入或扫描二维码" />
 				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
 			</view>
@@ -107,6 +114,9 @@
 						backgroundColor: '#f56c6c'
 					}
 				}],
+				deviceParams: {
+					deviceQr: ''
+				},
 				deviceTypeList: [], // 类别
 				changeDeviceList: [], // 要更换的设备
 				ifOnlyOne: true,
@@ -129,13 +139,20 @@
 					location: "",
 					remark : ""
 				},
-				containerParams: {}
+				containerParams: {},
+				start:-1,
+				end:-1
 			}
 		},
 		onLoad(options) {
 
 		},
 		methods: {
+			selectText() {
+				this.qrFocus=true
+				this.start=0
+				this.end=this.deviceParams.deviceQr.toString().length
+			},
 			// 删除移库设备
 			handleDelDevice(index) {
 				this.$modal.confirm('确定删除该设备吗').then(() => {
@@ -193,9 +210,11 @@
 			// 二维码确定
 			confirm(e) {
 				this.qrFocus = false
+				this.start= -1
+				this.end= -1
 				if (e.detail.value) {
 					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
-					this.deviceInfo.deviceQr = deviceQr
+					this.deviceParams.deviceQr = deviceQr
 					this.getDeviceDetail(deviceQr)
 				}
 			},
@@ -210,8 +229,10 @@
 					orderId: null,
 					deviceModelId: null
 				}
+				this.deviceParams.deviceQr = ''
 				this.changeDeviceList = []
-				this.device = {}
+				this.device.location = ''
+				this.device.remark = ''
 				this.deviceTypeList = []
 			},
 			// 展开和折叠
@@ -335,6 +356,7 @@
 				uni.scanCode({
 					success: (res) => {
 						let deviceQr = res.result.trim(); // 去除空格
+						this.deviceParams.deviceQr = deviceQr
 						this.getDeviceDetail(deviceQr)
 					}
 				})
