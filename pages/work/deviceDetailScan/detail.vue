@@ -42,7 +42,7 @@
 				<uni-list-item v-if="allDeviceInfo.deviceDetailWhSnapVo" title="入库"
 					:rightText="allDeviceInfo.deviceDetailWhSnapVo.createBy+'/'+allDeviceInfo.deviceDetailWhSnapVo.createTime" />
 				<uni-list-item v-if="allDeviceInfo.saleOrderVo"  title="销售"
-					:rightText="allDeviceInfo.saleOrderVo.salesman+'/'+allDeviceInfo.saleOrderVo.createTime" />
+					:rightText="allDeviceInfo.saleOrderVo.salesman+'/'+allDeviceInfo.saleOrderVo.createTime + '/'+allDeviceInfo.saleOrderVo.orderSaleId"/>
 				<uni-list-item v-if="allDeviceInfo.orderSaleIoVo" title="出库"
 					:rightText="allDeviceInfo.orderSaleIoVo.createBy+'/'+allDeviceInfo.orderSaleIoVo.createTime" />
 				<uni-list-item v-if="allDeviceInfo.orderSaleTsVo" title="打包"
