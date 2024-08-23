@@ -15,7 +15,8 @@
 		</view>
 		<view class="input-section" v-if="!ifOnlyOne">
 			<view class="input-item">
-				<input class="input-now" v-model="device.workOrderId" @blur="confirmWorkOrderId" placeholder="请输入工单号" />
+				<view v-if="!device.workOrderId" @click="handleSelectOrder">请选择工单号</view>
+				<view v-else @click="handleSelectOrder">{{device.workOrderId}}</view>
 			</view>
 		</view>
 		<!-- 
@@ -104,7 +105,8 @@
 	import request from '@/utils/request';
 	import {
 		updateOrder,
-		getOrder
+		getOrder,
+		listOrder
 	} from '@/api/system/order';
 	import {
 		listDetail,
@@ -174,7 +176,8 @@
 
 				},
 				device: {
-					location: ""
+					location: "",
+					workOrderId: ""
 				},
 				containerParams: {}, 
 				containerList: [], //容器码设备
@@ -184,6 +187,13 @@
 
 		},
 		methods: {
+			otherFun(item) {
+				// console.log(item)
+				this.device.workOrderId = item.text
+			},
+			handleSelectOrder() {
+				this.$tab.navigateTo(`/pages/work/inWarehouseScan/selectWorkOrder`);
+			},
 			// 删除入库设备
 			handleDelDevice(index) {
 				this.$modal.confirm('确定删除该设备吗').then(() => {

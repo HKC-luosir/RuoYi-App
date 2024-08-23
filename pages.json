@@ -197,6 +197,21 @@
 				"navigationBarTitleText" : ""
 			}
 		}
+		,{
+			"path" : "pages/work/orderOutWarehouse/detail",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"enablePullDownRefresh": true
+			}
+		}
+		,{
+			"path" : "pages/work/inWarehouseScan/selectWorkOrder",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		}
 	],
 	"tabBar": {
 		"color": "#000000",
