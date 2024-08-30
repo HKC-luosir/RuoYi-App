@@ -8,10 +8,10 @@
 		<view class="page">
 			<!-- 设备条目列表 -->
 			<view class="device-list">
-				<view v-for="(device, index) in filteredOrderColumns" :key="index" class="device-card"
-					@click="handleConfirm(device)">
+				<view v-for="(item, index) in filteredOrderColumns" :key="index" class="device-card"
+					@click="handleConfirm(item)">
 					<view class="device-card-header">
-						{{ device.text }}
+						{{ item.text }}
 					</view>
 				</view>
 			</view>
@@ -47,7 +47,7 @@
 		methods: {
 			getOrderList() {
 				let d = {}
-				d.workOrderStatuss = "33,1300,1301,41,43,45,47,51,61,63"
+				d.workOrderStatusIds = "33,1300,1301,41,43,45,47,51,61,63"
 				listOrder(d).then((res) => {
 					this.workOrderList = res.rows.map((item, index) => ({
 						text: item.workOrderId,

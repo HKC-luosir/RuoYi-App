@@ -15,8 +15,7 @@
 		</view>
 		<view class="input-section" v-if="!ifOnlyOne">
 			<view class="input-item">
-				<view v-if="!device.workOrderId" @click="handleSelectOrder">请选择工单号</view>
-				<view v-else @click="handleSelectOrder">{{device.workOrderId}}</view>
+				<input class="input-now" v-model="device.workOrderId" @click="handleSelectOrder" placeholder="请选择工单号" />
 			</view>
 		</view>
 		<!-- 
@@ -187,9 +186,12 @@
 
 		},
 		methods: {
+			// 获取选择设备返回的参数
 			otherFun(item) {
-				// console.log(item)
-				this.device.workOrderId = item.text
+				if (item) {
+					console.info(item)
+					this.device.workOrderId = item.value
+				}
 			},
 			handleSelectOrder() {
 				this.$tab.navigateTo(`/pages/work/inWarehouseScan/selectWorkOrder`);
