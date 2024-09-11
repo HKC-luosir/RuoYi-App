@@ -1,12 +1,20 @@
 <template>
-	<view class="mine-container" :style="{height: `${windowHeight}px`}">
-		<image class="logo" src="@/static/logo.png"></image>
-		<view class="content-section">
-			<view class="menu-list">
-				<view class="list-cell list-cell-arrow" v-for="(item,i) in noticeList" :key="i">
-					<view class="menu-item-box">
-						<view class="iconfont icon-community menu-icon"></view>
-						<view>{{item.noticeTitle}}</view>
+	<view class="work-container">
+		<uni-section v-if="deviceList.length!=0" :title="'待检测设备: '+deviceList.length+' PCS'" type="line">
+		</uni-section>
+		<view v-if="deviceList.length!=0" class="page">
+			<!-- 设备条目列表 -->
+			<view class="device-list">
+				<view v-for="(device, index) in deviceList" :key="index" class="device-card">
+					<view class="device-card-header">
+						{{ device.deviceQr }}
+					</view>
+					<view class="device-card-content">
+						<text>{{ device.deviceType }}/</text>
+						<text>{{ device.deviceBrand }}/</text>
+						<text>{{ device.deviceModel }}</text>
+						<text>{{ device.deviceFlowStatus }}</text>
+						<!-- 可根据实际情况展示更多设备信息 -->
 					</view>
 				</view>
 			</view>
@@ -16,37 +24,56 @@
 
 
 <script>
-import { listNotice } from '@/api/system/notice'
 	import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
-  export default {
-    data() {
-      return {
-		noticeList: []
-      }
-    },
-	created() {
-		checkUpdate()
-		this.getNotices()
-	},
-    methods: {
-	//获取通知列表
-      getNotices() {
-		  let q = {}
-		q.pageSize = 10
-		q.pageNum = 1
-        listNotice(q).then(res => {
-          if (res.code === 200) {
-            this.noticeList = res.rows
-          }
-        })
-      },
-    }
-  }
+	import {
+		listDetailEx
+	} from '@/api/system/detailExSnap';
+	export default {
+		data() {
+			return {
+				methodSelect: "get_devices_from_location",
+				deviceList: []
+			}
+		},
+		onPullDownRefresh() {
+			//刷新后的效果
+			this.selectDevices()
+			uni.stopPullDownRefresh() //刷新数据之后停止刷新效果
+		},
+
+		created() {
+			checkUpdate()
+			this.selectDevices()
+		},
+		methods: {
+
+			selectDevices() {
+				let q = {}
+				q.method = this.methodSelect
+				listDetailEx(q).then(res => {
+					// console.info(res)
+					if (res.code === 200) {
+						uni.showToast({
+							title: res.msg,
+							icon: 'none'
+						})
+						this.deviceList = res.rows
+					}
+				})
+			}
+		}
+	}
 </script>
 
 <style lang="scss">
 	page {
 		background-color: #f5f6f7;
+	}
+
+	.text {
+		text-align: center;
+		font-size: 26rpx;
+		margin-top: 10rpx;
 	}
 
 	.mine-container {
@@ -122,5 +149,35 @@ import { listNotice } from '@/api/system/notice'
 		margin-right: auto;
 		margin-bottom: 50rpx;
 	}
- 
+	.page {
+		background-color: #f8f8f8;
+		padding: 20px;
+	}
+	.device-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+	
+	.device-card {
+		background-color: #fff;
+		width: calc(50% - 10px);
+		/* 每行显示两列，调整宽度可适应不同屏幕 */
+		padding: 20px;
+		border: 1px solid #ccc;
+		border-radius: 8px;
+		box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+	}
+	
+	.device-card-header {
+		font-size: 8px;
+		font-weight: bold;
+		margin-bottom: 10px;
+		border-bottom: 1px solid #ccc;
+	}
+	
+	.device-card-content {
+		font-size: 12px;
+		color: #555;
+	}
 </style>

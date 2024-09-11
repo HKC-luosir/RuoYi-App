@@ -24,6 +24,7 @@
 </template>
 
 <script>
+	import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
   export default {
     data() {
       return {
@@ -35,7 +36,7 @@
         this.$tab.navigateTo('/pages/mine/pwd/index')
       },
       handleToUpgrade() {
-        this.$modal.showToast('模块建设中~')
+        checkUpdate()
       },
       handleCleanTmp() {
         this.$modal.showToast('模块建设中~')

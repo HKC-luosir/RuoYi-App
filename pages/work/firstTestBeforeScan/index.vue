@@ -118,6 +118,7 @@
 			getDeviceList() {
 				let q = {}
 				q.method='get_devices_from_location'
+				q.deviceFlowStatus = '待检测'
 				listDetailEx(q).then(res => {
 					this.deviceCount = res.total
 				})

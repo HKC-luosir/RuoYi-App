@@ -50,13 +50,20 @@
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/firstTestBeforeScan/index')"  class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
-						<text class="text">下架</text>
+						<text class="text">待检</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/firstTestScan/index')"  class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">初检</text>
+					</view>
+				</uni-grid-item>
+				
+				<uni-grid-item>
+					<view @click="handleToNewPage('/pages/work/chaixieBeforeScan/index')"  class="grid-item-box">
+						<uni-icons type="scan" size="30"></uni-icons>
+						<text class="text">待拆</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
