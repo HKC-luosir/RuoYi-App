@@ -15,7 +15,7 @@
 		}, {
 			"path": "pages/index",
 			"style": {
-				"navigationBarTitleText": "若依移动端框架",
+				"navigationBarTitleText": "CINO电子废弃物管理移动端",
 				"navigationStyle": "custom"
 			}
 		}, {
@@ -105,6 +105,13 @@
 
 		},{
 			"path": "pages/work/firstTestScan/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},{
+			"path": "pages/work/firstTestBeforeScan/index",
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false

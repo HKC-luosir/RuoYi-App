@@ -33,6 +33,13 @@
 						:show-action="false" placeholder="选择设备" />
 				</view>
 			</view>
+			
+			<view class="input-section">
+				<view class="input-item">
+					<input class="input-now" v-model="deviceInfo.location"  placeholder="请输入或扫描货位码" />
+					<uni-icons type="scan" size="20" @click="scanLocationCode"></uni-icons>
+				</view>
+			</view>
 			<view class="input-section">
 				<view class="input-item">
 					<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus" placeholder="请输入或扫描二维码" />
@@ -137,7 +144,8 @@
 					deviceQr: "",
 					deviceSn: "",
 					deviceAn: "",
-					deviceModelId: ""
+					deviceModelId: "",
+					location: "",
 				},
 				containerParams:{}
 			}
@@ -189,10 +197,12 @@
 				}
 			},
 			reset(){
+				let locationt = this.deviceInfo.location
 				this.deviceInfo = {
 					deviceQr: "",
 					deviceSn: "",
-					deviceAn: ""
+					deviceAn: "",
+					location: locationt
 				}
 				this.containerParams = {
 					containerQr: null,
@@ -234,6 +244,13 @@
 				if (!this.deviceInfo.deviceModelId) {
 					uni.showToast({
 						title: "请选择设备类型",
+						icon: 'none'
+					});
+					return;
+				}
+				if (!this.deviceInfo.location) {
+					uni.showToast({
+						title: "请扫描或输入货位号",
 						icon: 'none'
 					});
 					return;
@@ -378,6 +395,16 @@
 						});
 					}
 				});
+			},
+			scanLocationCode(){
+			uni.scanCode({
+				success: (res) => {
+					let locationCode = res.result.trim(); // 去除空格
+					this.deviceInfo.location = locationCode
+					this.qrFocus = true;
+					this.snFocus = false;
+				}
+			})	
 			},
 			// 扫描二维码操作
 			scanQRCode() {

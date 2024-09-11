@@ -2,8 +2,8 @@
 module.exports = {
   // baseUrl: 'https://vue.ruoyi.vip/prod-api',
   // baseUrl: 'http://116.205.131.0:8888',
-  baseUrl: 'http://47.117.166.133:8888',
-  // baseUrl: 'http://localhost:8888',
+  // baseUrl: 'http://47.117.166.133:8888',
+  baseUrl: 'http://localhost:8888',
   // 应用信息
   appInfo: {
     // 应用名称

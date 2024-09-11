@@ -35,16 +35,7 @@
 				<button @click="handleContainerHouse" class="login-btn cu-btn block bg-blue lg round">入库</button>
 			</view>
 		</view>
-		<uni-section title="类别" type="line">
-			<view class="device-count">
-				<view v-for="(item, index) in deviceTypeList" :key="index">
-					<view class="device-item">
-						<span>{{item.deviceType}}</span>
-						<span>{{item.countType || 0}}/{{item.sumCountType || 0}}</span>
-					</view>
-				</view>
-			</view>
-		</uni-section>
+		
 		<uni-section title="设备信息" type="line" titleFontSize="16px" v-if="ifOnlyOne">
 			<uni-list>
 				<uni-list-item title="SN" :rightText="deviceInfo.deviceSn" />
@@ -97,6 +88,16 @@
 					  </u-swipe-action>
 				</view>
 			  </u-collapse>
+		</uni-section>
+		<uni-section title="类别" type="line">
+			<view class="device-count">
+				<view v-for="(item, index) in deviceTypeList" :key="index">
+					<view class="device-item">
+						<span>{{item.deviceType}}</span>
+						<span>{{item.countType || 0}}/{{item.sumCountType || 0}}</span>
+					</view>
+				</view>
+			</view>
 		</uni-section>
 	</view>
 </template>

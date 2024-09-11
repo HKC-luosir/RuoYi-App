@@ -47,7 +47,12 @@
 						<text class="text">详情</text>
 					</view>
 				</uni-grid-item>
-
+				<uni-grid-item>
+					<view @click="handleToNewPage('/pages/work/firstTestBeforeScan/index')"  class="grid-item-box">
+						<uni-icons type="scan" size="30"></uni-icons>
+						<text class="text">下架</text>
+					</view>
+				</uni-grid-item>
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/firstTestScan/index')"  class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>

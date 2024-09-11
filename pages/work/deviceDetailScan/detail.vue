@@ -44,28 +44,14 @@
 				<uni-list-item v-if="allDeviceInfo.saleOrderVo"  title="销售"
 					:rightText="allDeviceInfo.saleOrderVo.salesman+'/'+allDeviceInfo.saleOrderVo.createTime + '/'+allDeviceInfo.saleOrderVo.orderSaleId"/>
 				<uni-list-item v-if="allDeviceInfo.orderSaleIoVo" title="出库"
-					:rightText="allDeviceInfo.orderSaleIoVo.createBy+'/'+allDeviceInfo.orderSaleIoVo.createTime" />
+					:rightText="allDeviceInfo.orderSaleIoVo.createBy+'/'+allDeviceInfo.orderSaleIoVo.createTime+ '/'+allDeviceInfo.orderSaleIoVo.orderId" />
 				<uni-list-item v-if="allDeviceInfo.orderSaleTsVo" title="打包"
-					:rightText="allDeviceInfo.orderSaleTsVo.createBy+'/'+allDeviceInfo.orderSaleTsVo.createTime" />
+					:rightText="allDeviceInfo.orderSaleTsVo.createTime" />
 				<uni-list-item v-if="allDeviceInfo.orderSaleTsVo" title="退货"
-					:rightText="allDeviceInfo.orderSaleTsVo.createBy+'/'+allDeviceInfo.orderSaleTsVo.createTime" />
+					:rightText="allDeviceInfo.orderSaleTsVo.createTime+'/'+allDeviceInfo.orderSaleTsVo.orderId" />
 
 			</uni-list>
 		</uni-section>
-
-
-		<!-- 	<uni-section title="设备拍照" type="line">
-			<view class="example-body">
-				<view class="dispatch-photos">
-					<image v-for="(photo, index) in checkInPhotos" :src="photo" :key="index" class="dispatch-photo"
-						@click="viewPhoto(photo)" />
-				</view>
-			</view>
-			<view class="example-body">
-				<uni-file-picker limit="9" title="最多选择9张图片" @select="handleFileSelect('checkInPhotos')" />
-			</view>
-		</uni-section>
-		 -->
 	</view>
 </template>
 <script>
