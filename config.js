@@ -10,11 +10,11 @@ module.exports = {
     // 应用名称
     name: "cino-app",
     // 应用版本
-    version: "1.1.12A",
+    version: "1",
     // 应用logo
     logo: "/static/logo.png",
     // 官方网站
-    site_url: "http://cinorecycle.com",
+    site_url: "https://www.cinorecycle.com",
     // 政策协议
     agreements: [{
         title: "隐私政策",
