@@ -24,25 +24,33 @@
 				</view>
 			</view>
 		</uni-section>
-		
+
 
 		<uni-section title="操作" type="line">
+			<view class="input-section">
+				<!-- 快速扫描开关 -->
+				<view class="input-item">
+					<input class="input-now" disabled="disabled" placeholder="快扫扫描" />
+					<switch v-model="quickScanEnabled" @change="handleQuickScanChange" />
+				</view>
+			</view>
 			<view class="input-section">
 				<view class="input-item">
 					<input class="input-now" v-model="deviceForm.deviceModel" @tap="handleSelectDevice" border="false"
 						:show-action="false" placeholder="选择设备" />
 				</view>
 			</view>
-			
+
 			<view class="input-section">
 				<view class="input-item">
-					<input class="input-now" v-model="deviceInfo.location"  placeholder="请输入或扫描货位码" />
+					<input class="input-now" v-model="deviceInfo.location" placeholder="请输入或扫描货位码" />
 					<uni-icons type="scan" size="20" @click="scanLocationCode"></uni-icons>
 				</view>
 			</view>
 			<view class="input-section">
 				<view class="input-item">
-					<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus" placeholder="请输入或扫描二维码" />
+					<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus"
+						placeholder="请输入或扫描二维码" />
 					<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
 				</view>
 			</view>
@@ -58,7 +66,7 @@
 					<uni-icons type="scan" size="20" @click="scanAnCode"></uni-icons>
 				</view>
 			</view>
-			
+
 			<view class="input-section" v-if="!ifOnlyOne">
 				<view class="input-item">
 					<input class="input-now" v-model="containerParams.count" placeholder="请输入数量" />
@@ -87,7 +95,7 @@
 			<view class="action-btn" v-if="ifOnlyOne">
 				<button @click="saveChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
 			</view>
-			<view class="action-btn"  v-if="!ifOnlyOne">
+			<view class="action-btn" v-if="!ifOnlyOne">
 				<button @click="saveContainerChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
 			</view>
 		</view>
@@ -122,6 +130,7 @@
 	export default {
 		data() {
 			return {
+				quickScanEnabled: false, // 控制快扫扫描的开关状态  
 				ifOnlyOne: true,
 				qrFocus: true,
 				snFocus: false,
@@ -147,56 +156,72 @@
 					deviceModelId: "",
 					location: "",
 				},
-				containerParams:{}
+				containerParams: {}
 			}
 		},
 		onLoad(options) {
 			// 解析参数  
 			this.getOrderDetail(options.workOrderId);
 			this.workOrderId = options.workOrderId;
-			this.getDeviceList(options.workOrderId)
+			
+		},
+		created(){
+			this.getDeviceList(this.workOrderId)
 		},
 		methods: {
+			// 处理快扫扫描开关变化  
+			handleQuickScanChange(value) {
+				console.log('快扫扫描开关状态:', value);
+				this.quickScanEnabled = !this.quickScanEnabled
+				// 在这里实现快扫扫描的逻辑，比如改变扫描方式等  
+			},
 			// 新增容器码设备
 			saveContainerChanges() {
 				this.containerParams.deviceModelId = this.deviceForm.deviceModelId
 				this.containerParams.unit = this.deviceForm.unit
 				this.containerParams.orderId = this.workOrderId,
-				this.containerParams.operate = "增加"
+					this.containerParams.operate = "增加"
 				this.containerParams.operatePhase = this.task.workOrderStatus
 				this.containerParams.operatePhaseId = this.task.workOrderStatusId
 				addContainerOperate(this.containerParams).then(res => {
 					if (res.code === 200) {
 						uni.showToast({
-							title:res.msg,
-							icon:'none'
+							title: res.msg,
+							icon: 'none'
 						})
 						this.getDeviceList()
 						this.reset()
 					} else {
 						uni.showToast({
 							title: res.msg,
-							icon:'none'
+							icon: 'none'
 						})
 					}
 				})
 			},
-			
+
 			// 二维码确定
 			confirm(e) {
 				this.qrFocus = false
-				if(e.detail.value) {
+				if (e.detail.value) {
 					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
-					this.deviceInfo.deviceQr =deviceQr
-					this.snFocus = true
+					this.deviceInfo.deviceQr = deviceQr
 					// 判断容器码
 					if (deviceQr.startsWith('CINO-C')) {
 						this.ifOnlyOne = false
-						this.containerParams.containerQr =deviceQr
+						this.containerParams.containerQr = deviceQr
+					} else {
+
+						if (this.quickScanEnabled) {
+							this.saveChanges()
+						}
+						this.snFocus = true
 					}
 				}
+
 			},
-			reset(){
+
+			reset() {
 				let locationt = this.deviceInfo.location
 				this.deviceInfo = {
 					deviceQr: "",
@@ -211,7 +236,6 @@
 				}
 				this.ifOnlyOne = true
 				this.qrFocus = true
-				this.snFocus = false
 			},
 			// 获取选择设备返回的参数
 			otherFun(item) {
@@ -220,13 +244,13 @@
 				}
 			},
 			getDeviceList(workOrderId) {
-				if(workOrderId===undefined || workOrderId == null ){
+				if (workOrderId === undefined || workOrderId == null) {
 					workOrderId = this.workOrderId
 				}
-				let q ={}
+				let q = {}
 				q.workOrderId = workOrderId
 				q.deviceFlowStatus = "已分拣"
-				q.operatePhase ="分拣中-分拣"
+				q.operatePhase = "分拣中-分拣"
 				getStatistics(q).then(res => {
 					this.deviceTypeList = res.rows
 				})
@@ -257,71 +281,71 @@
 				}
 				this.deviceInfo.workOrderId = this.workOrderId,
 					this.deviceInfo.deviceFlowStatus = "已分拣",
-				
-				getDetail(this.deviceInfo.deviceQr).then((res) => {
-					if (res.data) {
-						const self = this; // 保存当前对象的引用
-						uni.showModal({
-							title: '该设备已经存在，是否要更改',
-							success: function(res) {
-								if (res.confirm) {
-									// 新增设备
-									addDetail(self.deviceInfo)
-									.then(res => {
-										if (res.code === 200) {
-											uni.showToast({
-												title: res.msg,
-												icon: 'none'
-											})
-											self.getDeviceList()
-											self.reset()
-										} else if (res.msg.trim().toLowerCase() ===
-											"数据库中已存在该记录，请联系管理员确认") {
-											uni.showToast({
-												title: "此设备已经添加过，不允许重复添加",
-												icon: 'none'
-											})
-											self.reset()
-										} else {
-											uni.showToast({
-												title: "请扫描正确的二维码",
-												icon: 'none'
-											})
-											self.reset()
-										}
-									})
 
+					getDetail(this.deviceInfo.deviceQr).then((res) => {
+						if (res.data) {
+							const self = this; // 保存当前对象的引用
+							uni.showModal({
+								title: '该设备已经存在，是否要更改',
+								success: function(res) {
+									if (res.confirm) {
+										// 新增设备
+										addDetail(self.deviceInfo)
+											.then(res => {
+												if (res.code === 200) {
+													uni.showToast({
+														title: res.msg,
+														icon: 'none'
+													})
+													self.getDeviceList()
+													self.reset()
+												} else if (res.msg.trim().toLowerCase() ===
+													"数据库中已存在该记录，请联系管理员确认") {
+													uni.showToast({
+														title: "此设备已经添加过，不允许重复添加",
+														icon: 'none'
+													})
+													self.reset()
+												} else {
+													uni.showToast({
+														title: "请扫描正确的二维码",
+														icon: 'none'
+													})
+													self.reset()
+												}
+											})
+
+									}
 								}
-							}
-						})
-					} else {
-						const self = this;
-						// 新增设备
-						addDetail(self.deviceInfo).then(res => {
-							if (res.code === 200) {
-								uni.showToast({
-									title: res.msg,
-									icon: 'none'
-								})
-								self.getDeviceList()
-								self.reset()
-							} else if (res.msg.trim().toLowerCase() === "数据库中已存在该记录，请联系管理员确认") {
-								uni.showToast({
-									title: "此设备已经添加过，不允许重复添加",
-									icon: 'none'
-								})
-								self.reset()
-							} else {
-								uni.showToast({
-									title: "请扫描正确的二维码",
-									icon: 'none'
-								})
-								self.reset()
-							}
-						})
-						
-					}
-				})
+							})
+						} else {
+							const self = this;
+							// 新增设备
+							addDetail(self.deviceInfo).then(res => {
+								if (res.code === 200) {
+									uni.showToast({
+										title: res.msg,
+										icon: 'none'
+									})
+									self.getDeviceList()
+									self.reset()
+								} else if (res.msg.trim().toLowerCase() === "数据库中已存在该记录，请联系管理员确认") {
+									uni.showToast({
+										title: "此设备已经添加过，不允许重复添加",
+										icon: 'none'
+									})
+									self.reset()
+								} else {
+									uni.showToast({
+										title: "请扫描正确的二维码",
+										icon: 'none'
+									})
+									self.reset()
+								}
+							})
+
+						}
+					})
 			},
 
 			// 展开和折叠
@@ -396,15 +420,15 @@
 					}
 				});
 			},
-			scanLocationCode(){
-			uni.scanCode({
-				success: (res) => {
-					let locationCode = res.result.trim(); // 去除空格
-					this.deviceInfo.location = locationCode
-					this.qrFocus = true;
-					this.snFocus = false;
-				}
-			})	
+			scanLocationCode() {
+				uni.scanCode({
+					success: (res) => {
+						let locationCode = res.result.trim(); // 去除空格
+						this.deviceInfo.location = locationCode
+						this.qrFocus = true;
+
+					}
+				})
 			},
 			// 扫描二维码操作
 			scanQRCode() {
@@ -413,7 +437,9 @@
 						let deviceQr = res.result.trim(); // 去除空格
 						this.deviceInfo.deviceQr = deviceQr
 						this.qrFocus = false;
-						this.snFocus = true;
+						if (deviceQr.startsWith("CINO-R-")) {
+							this.saveChanges()
+						}
 					}
 				})
 			},
@@ -424,7 +450,6 @@
 						let deviceSn = res.result.trim(); // 去除空格
 						this.deviceInfo.deviceSn = deviceSn
 						this.qrFocus = true;
-						this.snFocus = false;
 					}
 				})
 			},
@@ -519,22 +544,31 @@
 		background-color: #ffffff;
 		box-shadow: 0px -2px 4px rgba(0, 0, 0, 0.1);
 	}
+
 	.device-count {
 		display: flex;
 		margin: 10px 0;
 		flex-flow: row wrap;
 		align-content: flex-start;
 		justify-content: flex-start;
+
 		>view {
 			box-sizing: border-box;
 			flex: 0 0 33%;
 			text-align: center;
 		}
 	}
+
 	.device-item {
 		font-size: 12px;
 		display: flex;
 		align-items: center;
 		flex-direction: column;
+	}
+
+	.label {
+		/* 为标签添加样式，如果需要的话 */
+		margin-right: 10px;
+		/* 例如，给文本和开关之间添加一些间距 */
 	}
 </style>

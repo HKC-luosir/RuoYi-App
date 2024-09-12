@@ -2,6 +2,12 @@
 	<view class="container">
 		<view class="input-section">
 			<view class="input-item">
+				<input class="input-now" v-model="deviceForm.location" @tap="handleSelectLocation" border="false"
+					:show-action="false" placeholder="选择检测员" />
+			</view>
+		</view>
+		<view class="input-section">
+			<view class="input-item">
 				<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus"
 					placeholder="请输入或扫描二维码" />
 				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
@@ -95,6 +101,7 @@
 				dispatchPhotos: [],
 				nowPhotos: [],
 				allPhotos: [],
+				deviceForm: {}, //选择检测员传递的数据
 				deviceInfo: {
 					deviceQr: "",
 					deviceSn: "",
@@ -114,6 +121,10 @@
 
 		},
 		methods: {
+			// 跳转选取检测员
+			handleSelectLocation() {
+				this.$tab.navigateTo(`/pages/work/sortScan/selectdevice/selectdevice`);
+			},
 
 			getDeviceList() {
 				let q = {}

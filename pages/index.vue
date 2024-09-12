@@ -18,6 +18,25 @@
 					</view>
 				</view>
 			</view>
+		</view><uni-section v-if="deviceWaitChaixieList.length!=0"
+			:title="'待拆卸设备: '+deviceWaitChaixieList.length+' PCS'" type="line">
+		</uni-section>
+		<view v-if="deviceWaitChaixieList.length!=0" class="page">
+			<!-- 设备条目列表 -->
+			<view class="device-list">
+				<view v-for="(device, index) in deviceWaitChaixieList" :key="index" class="device-card">
+					<view class="device-card-header">
+						{{ device.deviceQr }}
+					</view>
+					<view class="device-card-content">
+						<text>{{ device.deviceType }}/</text>
+						<text>{{ device.deviceBrand }}/</text>
+						<text>{{ device.deviceModel }}</text>
+						<text>{{ device.deviceFlowStatus }}</text>
+						<!-- 可根据实际情况展示更多设备信息 -->
+					</view>
+				</view>
+			</view>
 		</view>
 	</view>
 </template>
@@ -28,24 +47,44 @@
 	import {
 		listDetailEx
 	} from '@/api/system/detailExSnap';
+	import {
+		listDeviceDetailSnap
+	} from '@/api/system/detailSnap';
 	export default {
 		data() {
 			return {
 				methodSelect: "get_devices_from_location",
-				deviceList: []
+				deviceList: [],
+				deviceWaitChaixieList: []
 			}
 		},
 		onPullDownRefresh() {
 			//刷新后的效果
 			this.selectDevices()
+			this.selectDevicesForChaixie()
 			uni.stopPullDownRefresh() //刷新数据之后停止刷新效果
 		},
 
 		created() {
 			checkUpdate()
 			this.selectDevices()
+			this.selectDevicesForChaixie()
 		},
 		methods: {
+			selectDevicesForChaixie() {
+				let q = {}
+				q.method = this.methodSelect
+				listDeviceDetailSnap(q).then(res => {
+					// console.info(res)
+					if (res.code === 200) {
+						uni.showToast({
+							title: res.msg,
+							icon: 'none'
+						})
+						this.deviceWaitChaixieList = res.rows
+					}
+				})
+			},
 
 			selectDevices() {
 				let q = {}
@@ -149,16 +188,18 @@
 		margin-right: auto;
 		margin-bottom: 50rpx;
 	}
+
 	.page {
 		background-color: #f8f8f8;
 		padding: 20px;
 	}
+
 	.device-list {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 20px;
 	}
-	
+
 	.device-card {
 		background-color: #fff;
 		width: calc(50% - 10px);
@@ -168,14 +209,14 @@
 		border-radius: 8px;
 		box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 	}
-	
+
 	.device-card-header {
 		font-size: 8px;
 		font-weight: bold;
 		margin-bottom: 10px;
 		border-bottom: 1px solid #ccc;
 	}
-	
+
 	.device-card-content {
 		font-size: 12px;
 		color: #555;

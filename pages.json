@@ -15,8 +15,7 @@
 		}, {
 			"path": "pages/index",
 			"style": {
-				"navigationBarTitleText": "CINO电子废弃物管理移动端",
-				"navigationStyle": "custom",
+				"navigationBarTitleText": "首页",
 				"enablePullDownRefresh": true
 			}
 		}, {
