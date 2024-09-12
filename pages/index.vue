@@ -1,8 +1,11 @@
 <template>
 	<view class="work-container">
-		<uni-section v-if="deviceList.length!=0" :title="'待检测设备: '+deviceList.length+' PCS'" type="line">
+		<uni-section type="line" :title="!isListCollapsed ? '展开待检测' : '折叠待检测'" @click.native="toggleListCollapse">
+			<template v-slot:right>
+				{{deviceList.length||0}}
+			</template>
 		</uni-section>
-		<view v-if="deviceList.length!=0" class="page">
+		<view v-if="isListCollapsed" class="page">
 			<!-- 设备条目列表 -->
 			<view class="device-list">
 				<view v-for="(device, index) in deviceList" :key="index" class="device-card">
@@ -18,10 +21,14 @@
 					</view>
 				</view>
 			</view>
-		</view><uni-section v-if="deviceWaitChaixieList.length!=0"
-			:title="'待拆卸设备: '+deviceWaitChaixieList.length+' PCS'" type="line">
-		</uni-section>
-		<view v-if="deviceWaitChaixieList.length!=0" class="page">
+		</view>
+		<uni-section type="line" :title="!isListCollapsedForChaixie ? '展开待拆卸' : '折叠待拆卸'"
+			@click.native="toggleListCollapseForChaixie" >
+			<template v-slot:right>
+				{{deviceWaitChaixieList.length||0}}
+			</template>
+			</uni-section>
+		<view v-if="isListCollapsedForChaixie" class="page">
 			<!-- 设备条目列表 -->
 			<view class="device-list">
 				<view v-for="(device, index) in deviceWaitChaixieList" :key="index" class="device-card">
@@ -55,7 +62,9 @@
 			return {
 				methodSelect: "get_devices_from_location",
 				deviceList: [],
-				deviceWaitChaixieList: []
+				deviceWaitChaixieList: [],
+				isListCollapsed: false,
+				isListCollapsedForChaixie: false
 			}
 		},
 		onPullDownRefresh() {
@@ -70,7 +79,31 @@
 			this.selectDevices()
 			this.selectDevicesForChaixie()
 		},
+		watch: {
+			isListCollapsed: { //普通的watch监听
+				handler(newVal, oldVal) {
+					if (newVal) {
+						this.selectDevices()
+					}
+				},
+			},
+			isListCollapsedForChaixie: { //普通的watch监听
+				handler(newVal, oldVal) {
+					if (newVal) {
+						this.selectDevicesForChaixie()
+					}
+				},
+			},
+		},
 		methods: {
+
+			toggleListCollapseForChaixie() {
+				this.isListCollapsedForChaixie = !this.isListCollapsedForChaixie
+			},
+			toggleListCollapse() {
+				this.isListCollapsed = !this.isListCollapsed
+			},
+			//获取待拆卸的设备
 			selectDevicesForChaixie() {
 				let q = {}
 				q.method = this.methodSelect
@@ -85,7 +118,7 @@
 					}
 				})
 			},
-
+			//获取待检测的设备
 			selectDevices() {
 				let q = {}
 				q.method = this.methodSelect

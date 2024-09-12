@@ -118,6 +118,13 @@
 			}
 
 		},{
+			"path": "pages/work/firstTestBeforeScan/selectLocation/selectLocation",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},{
 			"path": "pages/work/chaixieBeforeScan/index",
 			"style": {
 				"navigationBarTitleText": "",

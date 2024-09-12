@@ -30,7 +30,7 @@
 				<button @click="changeLocation" class="login-btn cu-btn block bg-blue lg round">确定移库</button>
 			</view>
 		</view>
-		<uni-section title="类别" type="line" titleFontSize="16px">
+		<uni-section title="类别" type="line">
 			<view class="device-count">
 				<view v-for="(item, index) in deviceTypeList" :key="index">
 					<view class="device-item">
@@ -40,7 +40,7 @@
 				</view>
 			</view>
 		</uni-section>
-		<uni-section title="设备信息" type="line" titleFontSize="16px">
+		<uni-section title="设备信息" type="line">
 			<u-collapse>
 				<view v-for="(item, index) in changeDeviceList" :key="index">
 					<u-swipe-action>

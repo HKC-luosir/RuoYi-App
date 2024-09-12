@@ -14,7 +14,7 @@
 			</view>
 		</view>
 
-		<uni-section title="设备信息" type="line" titleFontSize="16px">
+		<uni-section title="设备信息" type="line">
 			<uni-list>
 				<uni-list-item title="SN" :rightText="deviceInfo.deviceSn" />
 				<uni-list-item title="资产编号" :rightText="deviceInfo.deviceAn" />
@@ -26,7 +26,7 @@
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
 			</uni-list>
 		</uni-section>
-		<uni-section title="工单信息" type="line" titleFontSize="16px">
+		<uni-section title="工单信息" type="line">
 			<uni-list>
 				<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
 			</uni-list>

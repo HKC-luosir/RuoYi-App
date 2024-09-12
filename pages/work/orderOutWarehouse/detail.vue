@@ -7,7 +7,7 @@
 				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
 			</view>
 		</view>
-		<uni-section title="工单信息" type="line" titleFontSize="16px">
+		<uni-section title="工单信息" type="line" >
 			<uni-list>
 				<uni-list-item title="出库单号" :rightText="task.orderSaleIoId" />
 			</uni-list>
@@ -15,7 +15,7 @@
 		<uni-list>
 			<!-- 点击展开折叠的按钮 -->
 			<uni-section type="line" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
-				@click.native="toggleListCollapse" titleFontSize="16px"/>
+				@click.native="toggleListCollapse" />
 			<uni-list v-if="!isListCollapsed">
 				<uni-list-item title="出库单号" :rightText="task.orderSaleIoId" />
 				<uni-list-item title="关联销售单号" :rightText="task.orderSaleId" />
@@ -36,7 +36,7 @@
 				<uni-list-item title="备注" :rightText="task.remark" />
 			</uni-list>
 		</uni-list>
-		<uni-section title="设备信息" type="line" titleFontSize="16px">
+		<uni-section title="设备信息" type="line" >
 			<uni-collapse>
 				<view v-for="(item, index) in saleIoDeviceList" :key="index">
 					<u-swipe-action>

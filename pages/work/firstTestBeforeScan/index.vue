@@ -2,7 +2,7 @@
 	<view class="container">
 		<view class="input-section">
 			<view class="input-item">
-				<input class="input-now" v-model="deviceForm.location" @tap="handleSelectLocation" border="false"
+				<input class="input-now" v-model="deviceForm.userName" @tap="handleSelectLocation" border="false"
 					:show-action="false" placeholder="选择检测员" />
 			</view>
 		</view>
@@ -20,30 +20,28 @@
 			</view>
 		</view>
 
-		<uni-section title="设备信息" type="line" titleFontSize="16px">
+		<uni-section title="设备信息" type="line">
 			<uni-list>
 				<uni-list-item title="SN" :rightText="deviceInfo.deviceSn" />
 				<uni-list-item title="资产编号" :rightText="deviceInfo.deviceAn" />
-				<uni-list-item title="设备型号"
+				<uni-list-item title="设备型号" v-if="deviceInfo.deviceType"
 					:rightText="deviceInfo.deviceType+'/'+deviceInfo.deviceBrand+'/'+deviceInfo.deviceModel" />
 				<uni-list-item title="流向状态" :rightText="deviceInfo.deviceFlowStatus" />
 				<uni-list-item title="设备状态" :rightText="deviceInfo.deviceStatus" />
 				<uni-list-item title="货位" :rightText="deviceInfo.location" />
+				<uni-list-item title="检测员" v-if="deviceForm" :rightText="deviceForm.userName" />
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
 			</uni-list>
 		</uni-section>
-		<uni-section title="工单信息" type="line" titleFontSize="16px">
+		<uni-section title="工单信息" type="line">
 			<uni-list>
 				<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
 			</uni-list>
 		</uni-section>
 		<uni-section title="设备数" type="line">
-			<view class="device-count">
-					<view class="device-item">
-						<span>{{deviceCount}}</span>
-					
-					</view>
-			</view>
+			<template v-slot:right>
+				{{deviceCount||0}}
+			</template>
 		</uni-section>
 	</view>
 </template>
@@ -123,7 +121,7 @@
 		methods: {
 			// 跳转选取检测员
 			handleSelectLocation() {
-				this.$tab.navigateTo(`/pages/work/sortScan/selectdevice/selectdevice`);
+				this.$tab.navigateTo(`/pages/work/firstTestBeforeScan/selectLocation/selectLocation`);
 			},
 
 			getDeviceList() {
@@ -133,6 +131,12 @@
 				listDetailEx(q).then(res => {
 					this.deviceCount = res.total
 				})
+			},
+			// 获取选择设备返回的参数
+			otherFun(item) {
+				if (item) {
+					this.deviceForm = item
+				}
 			},
 			// 二维码确定
 			confirm(e) {
@@ -233,9 +237,14 @@
 					this.$modal.msg("该二维码无数据");
 					return
 				}
+				if(!this.deviceForm.userId){
+					this.$modal.msg("请选择检测员");
+					return
+				}
 				if(this.deviceInfo.dviceSn === undefined || this.deviceInfo.deviceSn === '' ){
 					this.deviceInfo.deviceSn = 'NA'
 				}
+				this.deviceInfo.location = this.deviceForm.userId
 				addBeforeTest(this.deviceInfo).then(res => {
 					if (res.code === 200 ) {
 						uni.showToast({
@@ -344,24 +353,5 @@
 		box-shadow: 0px -2px 4px rgba(0, 0, 0, 0.1);
 	}
 
-	.device-count {
-		display: flex;
-		margin: 10px 0;
-		flex-flow: row wrap;
-		align-content: flex-start;
-		justify-content: flex-start;
 
-		>view {
-			box-sizing: border-box;
-			flex: 0 0 33%;
-			text-align: center;
-		}
-	}
-
-	.device-item {
-		font-size: 12px;
-		display: flex;
-		align-items: center;
-		flex-direction: column;
-	}
 </style>

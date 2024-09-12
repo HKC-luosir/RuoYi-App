@@ -8,7 +8,6 @@
 				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
 			</view>
 		</view>
-
 		<uni-section title="设备信息" type="line">
 
 			<uni-list>
@@ -19,6 +18,7 @@
 				<uni-list-item title="流向状态" :rightText="deviceInfo.deviceFlowStatus" />
 				<uni-list-item title="设备状态" :rightText="deviceInfo.deviceStatus" />
 				<uni-list-item title="货位" :rightText="deviceInfo.location" />
+				<uni-list-item title="锁定" :rightText="deviceInfo.ifLock?'🔒有锁':'无锁'" />
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
 			</uni-list>
 		</uni-section>
@@ -35,14 +35,14 @@
 			<uni-list>
 				<uni-list-item v-if="allDeviceInfo.deviceDetailSoSnapVo" title="分拣"
 					:rightText="allDeviceInfo.deviceDetailSoSnapVo.createBy+'/'+allDeviceInfo.deviceDetailSoSnapVo.createTime" />
-				 <uni-list-item v-if="allDeviceInfo.deviceDetailExSnapVo" title="检测"
+				<uni-list-item v-if="allDeviceInfo.deviceDetailExSnapVo" title="检测"
 					:rightText="allDeviceInfo.deviceDetailExSnapVo.createBy+'/'+allDeviceInfo.deviceDetailExSnapVo.createTime" />
-				<uni-list-item  v-if="allDeviceInfo.deviceDetailSnapVo" title="拆卸"
+				<uni-list-item v-if="allDeviceInfo.deviceDetailSnapVo" title="拆卸"
 					:rightText="allDeviceInfo.deviceDetailSnapVo.createBy+'/'+allDeviceInfo.deviceDetailSnapVo.createTime" />
 				<uni-list-item v-if="allDeviceInfo.deviceDetailWhSnapVo" title="入库"
 					:rightText="allDeviceInfo.deviceDetailWhSnapVo.createBy+'/'+allDeviceInfo.deviceDetailWhSnapVo.createTime" />
-				<uni-list-item v-if="allDeviceInfo.saleOrderVo"  title="销售"
-					:rightText="allDeviceInfo.saleOrderVo.salesman+'/'+allDeviceInfo.saleOrderVo.createTime + '/'+allDeviceInfo.saleOrderVo.orderSaleId"/>
+				<uni-list-item v-if="allDeviceInfo.saleOrderVo" title="销售"
+					:rightText="allDeviceInfo.saleOrderVo.salesman+'/'+allDeviceInfo.saleOrderVo.createTime + '/'+allDeviceInfo.saleOrderVo.orderSaleId" />
 				<uni-list-item v-if="allDeviceInfo.orderSaleIoVo" title="出库"
 					:rightText="allDeviceInfo.orderSaleIoVo.createBy+'/'+allDeviceInfo.orderSaleIoVo.createTime+ '/'+allDeviceInfo.orderSaleIoVo.orderId" />
 				<uni-list-item v-if="allDeviceInfo.orderSaleTsVo" title="打包"

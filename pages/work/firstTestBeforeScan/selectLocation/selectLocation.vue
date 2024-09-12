@@ -6,7 +6,7 @@
 			</uni-search-bar>
 		</view>
 		<view class="page">
-			<!-- 设备条目列表 -->
+			<!-- 用户条目列表 -->
 			<view class="device-list">
 				<view v-for="(u, index) in userList" :key="index" class="device-card"
 					@click="handleConfirm(u)">
@@ -14,8 +14,8 @@
 						{{ u.userId }}
 					</view>
 					<view class="device-card-content">
-						<text>{{ u.userName }}/</text>
-						
+						<image style="height: 100rpx;width: 100rpx;" :src="u.avatar"></image>
+						<text>{{ u.userName }}</text>
 						<!-- 可根据实际情况展示更多设备信息 -->
 					</view>
 				</view>
@@ -28,12 +28,12 @@
 	import request from '@/utils/request';
 	import config from '@/config'
 	import upload from '@/utils/upload.js';
+	import {listUser} from '@/api/system/user';
 	import pickerSearch from '@/components/pickerSearch'
 	export default {
 		components: {pickerSearch},
 		data() {
 			return {
-				showOpen: false, //类型选择弹窗
 				deviceType: null, // 展示的类型
 				BaseUrl: "",
 				userList: [], // 后端获取的用户列表
@@ -55,16 +55,15 @@
 	
 			// 取消选择设备
 			cancel() {
-				this.showOpen = false
 			},
 			search(res) {
-
+				
 			},
 			input(res) {
-				this.searchDevices(res)
+				this.searchUsers(res)
 
 			},
-			clear(res) {},
+			clear(res) {}, 
 			blur(res) {
 
 			},
@@ -84,7 +83,7 @@
 				})
 			},
 			// 执行搜索操作
-			searchDevices(searchQuery) {
+			searchUsers(searchQuery) {
 				// 这里可以根据需要执行搜索逻辑，例如再次调用后端接口获取符合条件的设备列表
 				console.log('执行搜索：', searchQuery);
 				if (searchQuery == undefined || searchQuery == null || searchQuery.trim() == '') {
@@ -92,10 +91,18 @@
 					return;
 				}
 				let q = {};
-				q.deviceModel = searchQuery
+				q.userName = searchQuery
 				q.pageNum = 0;
 				q.pageSize = 30;
-				this.fetchDevices(q)
+				q.status ='0'
+				this.queryListUser(q)
+			},
+			queryListUser(query){
+				listUser(query).then(res =>{
+					if(res.code === 200){
+						this.userList = res.rows;
+					}
+				})
 			}
 		}
 	}
@@ -147,9 +154,10 @@
 	}
 
 	.device-card-header {
-		font-size: 16px;
+		font-size: 8px;
 		font-weight: bold;
 		margin-bottom: 10px;
+		border-bottom: 1px solid #ccc;
 	}
 
 	.device-card-content {

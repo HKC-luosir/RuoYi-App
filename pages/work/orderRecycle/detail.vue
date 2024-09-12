@@ -2,7 +2,7 @@
 	<view class="container">
 		<uni-list>
 			<!-- 点击展开折叠的按钮 -->
-			<uni-section type="line" titleFontSize="16px" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
+			<uni-section type="line" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
 				@click.native="toggleListCollapse" />
 
 			<uni-list v-if="!isListCollapsed">
@@ -21,7 +21,7 @@
 				<uni-list-item title="携带设备" :rightText="getRequestRightText('recycleTakeDevice')" />
 			</uni-list>
 		</uni-list>
-		<uni-section title="签字" type="line" v-if="orderStatus > 14" titleFontSize="16px">
+		<uni-section title="签字" type="line" v-if="orderStatus > 14">
 			<view class="write">
 				<view class="im">
 					<text v-if="!enginnerWriteImagesFileUrl" @click="goSign">工程师点击签字</text>
@@ -34,7 +34,7 @@
 				</view>
 			</view>
 		</uni-section>
-		<uni-section title="派单照片" type="line" titleFontSize="16px">
+		<uni-section title="派单照片" type="line" >
 			<view class="example-body">
 				<view class="dispatch-photos">
 					<view v-for="item in task.workOrderMediaVos" :key="item.mediaId">
@@ -50,7 +50,7 @@
 				</view>
 			</view>
 		</uni-section>
-		<uni-section title="打卡照片" type="line" titleFontSize="16px">
+		<uni-section title="打卡照片" type="line">
 			<view class="upload-photo">
 				<u-upload
 					multiple 
@@ -66,7 +66,7 @@
 				</u-upload>
 			</view>
 		</uni-section>
-		<uni-section title="打包照片" type="line" v-if="orderStatus>14" titleFontSize="16px">
+		<uni-section title="打包照片" type="line" v-if="orderStatus>14">
 			<view class="upload-photo">
 				<u-upload
 					multiple 
@@ -82,7 +82,7 @@
 				</u-upload>
 			</view>
 		</uni-section>
-		<uni-section title="装车照片" type="line" v-if="orderStatus>14" titleFontSize="16px">
+		<uni-section title="装车照片" type="line" v-if="orderStatus>14" >
 			<view class="upload-photo">
 				<u-upload
 					multiple 
@@ -98,7 +98,7 @@
 				</u-upload>
 			</view>
 		</uni-section>
-		<uni-section title="回收前现场照片" v-if="orderStatus>15" type="line" titleFontSize="16px">
+		<uni-section title="回收前现场照片" v-if="orderStatus>15" type="line" >
 			<view class="upload-photo">
 				<u-upload
 					multiple 
@@ -114,7 +114,7 @@
 				</u-upload>
 			</view>
 		</uni-section>
-		<uni-section title="回收后现场照片" v-if="orderStatus>15" type="line" titleFontSize="16px">
+		<uni-section title="回收后现场照片" v-if="orderStatus>15" type="line">
 			<view class="upload-photo">
 				<u-upload
 					multiple 
@@ -179,7 +179,7 @@
 				</view>
 			</view>
 		</view>
-		<uni-section title="现场反馈" type="line" titleFontSize="16px">
+		<uni-section title="现场反馈" type="line">
 			<view class="input-feedback">
 				<u-input v-model="subForm.recycleRemark" placeholder="请输入现场反馈" />
 			</view>

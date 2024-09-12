@@ -1,40 +1,51 @@
 <template>
 	<view class="work-container">
-	
+
 		<!-- 宫格组件 -->
 		<uni-section title="工单管理" type="line"></uni-section>
 		<view class="grid-body">
 			<uni-grid :column="4" :showBorder="false">
-				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/orderTemp/index')" class="grid-item-box">
-						<uni-icons type="calendar" size="30"></uni-icons>
-						<text class="text">临时</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/orderRecycle/index')" class="grid-item-box">
-						<uni-icons type="loop" size="30"></uni-icons>
-						<text class="text">回收</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/sortScan/index')" class="grid-item-box">
-						<uni-icons type="eye" size="30"></uni-icons>
-						<text class="text">分拣</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="grid-item-box">
-						<uni-icons type="checkbox" size="30"></uni-icons>
-						<text class="text">复检</text>
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/orderOutWarehouse/index')" class="grid-item-box">
-						<uni-icons type="upload" size="30"></uni-icons>
-						<text class="text">出库</text>
-					</view>
-				</uni-grid-item>
+				<!-- text来控制角标的数量 -->
+				<uni-badge :text="0" absolute="rightTop" :offset="[38, 28]" size="small">
+					<uni-grid-item>
+						<view @click="handleToNewPage('/pages/work/orderTemp/index')" class="grid-item-box">
+							<uni-icons type="calendar" size="30"></uni-icons>
+							<text class="text">临时</text>
+						</view>
+					</uni-grid-item>
+				</uni-badge>
+				<uni-badge :text="0" absolute="rightTop" :offset="[38, 28]" size="small">
+					<uni-grid-item>
+						<view @click="handleToNewPage('/pages/work/orderRecycle/index')" class="grid-item-box">
+							<uni-icons type="loop" size="30"></uni-icons>
+							<text class="text">回收</text>
+						</view>
+					</uni-grid-item>
+				</uni-badge>
+				<uni-badge :text="0" absolute="rightTop" :offset="[38, 28]" size="small">
+					<uni-grid-item>
+						<view @click="handleToNewPage('/pages/work/sortScan/index')" class="grid-item-box">
+							<uni-icons type="eye" size="30"></uni-icons>
+							<text class="text">分拣</text>
+						</view>
+					</uni-grid-item>
+				</uni-badge>
+				<uni-badge :text="0" absolute="rightTop" :offset="[38, 28]" size="small">
+					<uni-grid-item>
+						<view class="grid-item-box">
+							<uni-icons type="checkbox" size="30"></uni-icons>
+							<text class="text">复检</text>
+						</view>
+					</uni-grid-item>
+				</uni-badge>
+				<uni-badge :text="0" absolute="rightTop" :offset="[38, 28]" size="small">
+					<uni-grid-item>
+						<view @click="handleToNewPage('/pages/work/orderOutWarehouse/index')" class="grid-item-box">
+							<uni-icons type="upload" size="30"></uni-icons>
+							<text class="text">出库</text>
+						</view>
+					</uni-grid-item>
+				</uni-badge>
 			</uni-grid>
 		</view>
 		<!-- 宫格组件 -->
@@ -48,20 +59,20 @@
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/firstTestBeforeScan/index')"  class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/firstTestBeforeScan/index')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">待检</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/firstTestScan/index')"  class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/firstTestScan/index')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">初检</text>
 					</view>
 				</uni-grid-item>
-				
+
 				<uni-grid-item>
-					<view @click="handleToNewPage('/pages/work/chaixieBeforeScan/index')"  class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/chaixieBeforeScan/index')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">待拆</text>
 					</view>
@@ -79,7 +90,7 @@
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
-					<view  @click="handleToNewPage('/pages/work/inWarehouseScan/index')" class="grid-item-box">
+					<view @click="handleToNewPage('/pages/work/inWarehouseScan/index')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
 						<text class="text">入库</text>
 					</view>
@@ -98,7 +109,8 @@
 				</uni-grid-item>
 				<uni-grid-item>
 					<view class="grid-item-box">
-						<uni-icons @click="handleToNewPage('/pages/work/removehouseScan/index')" type="scan" size="30"></uni-icons>
+						<uni-icons @click="handleToNewPage('/pages/work/removehouseScan/index')" type="scan"
+							size="30"></uni-icons>
 						<text class="text">移库</text>
 					</view>
 				</uni-grid-item>
@@ -212,7 +224,7 @@
 		},
 		methods: {
 			getImages() {
-				
+
 			},
 			// 前往新的页面
 			handleToNewPage(newPage) {
@@ -248,6 +260,7 @@
 	}
 
 	/* #endif */
+
 
 	.text {
 		text-align: center;
