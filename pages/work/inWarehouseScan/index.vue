@@ -311,6 +311,8 @@
 			getContainerList() {
 				let d = {}
 				d.containerQr = this.containerParams.containerQr
+				d.pageSize = 1000
+				d.pageNum = 0
 				d.ifSale = false
 				listContainer(d).then((res) => {
 					this.containerList = res.rows
@@ -558,4 +560,5 @@
 		align-items: center;
 		flex-direction: column;
 	}
+
 </style>
