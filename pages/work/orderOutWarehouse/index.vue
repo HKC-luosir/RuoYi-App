@@ -9,11 +9,13 @@
 		<view class="task-cards-container">
 			<view class="task-card" v-for="(task, index) in searchTasks" :key="index">
 				<view class="card-content">
+					<uni-badge :text="task.totalCount" absolute="rightTop" :offset="[-10, 3]" size="small">
 					<view class="task-number">{{ task.orderSaleIoId }}</view>
+					</uni-badge>
 					<view class="separator"></view>
 					<view class="task-title">{{ task.customerName }}</view>
 					<view class="task-details">
-						<text class="detail-item">{{ task.totalCount }}</text>
+						<!-- <text class="detail-item">{{ task.totalCount }}</text> -->
 						<text class="detail-item">{{ task.salesman}}</text>
 						<text class="detail-item">{{ task.logOrder}}</text>
 						<text class="detail-item">{{ task.logisticsAddress}}</text>

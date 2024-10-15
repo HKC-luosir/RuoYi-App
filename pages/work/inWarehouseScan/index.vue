@@ -35,20 +35,22 @@
 				<button @click="handleContainerHouse" class="login-btn cu-btn block bg-blue lg round">入库</button>
 			</view>
 		</view>
-		
-		<uni-section title="设备信息" type="line"  v-if="ifOnlyOne">
+
+		<uni-section title="设备信息" type="line" v-if="ifOnlyOne">
 			<uni-list>
 				<uni-list-item title="SN" :rightText="deviceInfo.deviceSn" />
 				<uni-list-item title="资产编号" :rightText="deviceInfo.deviceAn" />
+				<uni-list-item title="可再利用" :rightText="deviceModelLib.ifReuse?'是':deviceModelLib.ifReuse===false?'否':'未知'"/>
+				
+				<uni-list-item title="流向状态" :rightText="deviceInfo.deviceFlowStatus" />
 				<uni-list-item title="设备型号"
 					:rightText="deviceInfo.deviceType+'/'+deviceInfo.deviceBrand+'/'+deviceInfo.deviceModel" />
-				<uni-list-item title="流向状态" :rightText="deviceInfo.deviceFlowStatus" />
 				<uni-list-item title="设备状态" :rightText="deviceInfo.deviceStatus" />
 				<uni-list-item title="货位" :rightText="deviceInfo.location" />
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
 			</uni-list>
 		</uni-section>
-		<uni-section title="工单信息" type="line"  v-if="ifOnlyOne">
+		<uni-section title="工单信息" type="line" v-if="ifOnlyOne">
 			<uni-list>
 				<uni-list-item title="回收工单" :rightText="deviceInfo.workOrderId" />
 			</uni-list>
@@ -57,37 +59,31 @@
 			<u-collapse>
 				<view v-for="(item, index) in containerList" :key="index">
 					<u-swipe-action>
-						<u-swipe-action-item
-							:options="optionsDelete"
-							@click="handleDelDevice(index)"
-						>
-						  <view class="swipe-action u-border-top u-border-bottom">
-							<view class="swipe-action__content">
-								<view class="swipe-action__content__text">
-									<u-collapse-item :title="`${item.containerQr} / ${item.deviceModel}`">
-										<uni-list>
-											<uni-list-item title="设备型号"
-												:rightText="item.deviceType+'/'+item.deviceBrand +'/'+ item.deviceModel" />
-											<uni-list-item title="单位" :rightText="item.unit" />
-											<uni-list-item title="实际数量" :rightText="item.originalCount" />
-											<u-input placeholder="请填写实际入库数量" v-model="item.count" type="number"  @change="validateCount(item)">
-												<u-text
-													text="实际入库数量:"
-													slot="prefix"
-													margin="0 3px 0 0"
-													type="tips"
-												></u-text>
-											</u-input>
-											<!-- <uni-list-item title="备注" :rightText="item.remark" /> -->
-										</uni-list>
-									</u-collapse-item>
+						<u-swipe-action-item :options="optionsDelete" @click="handleDelDevice(index)">
+							<view class="swipe-action u-border-top u-border-bottom">
+								<view class="swipe-action__content">
+									<view class="swipe-action__content__text">
+										<u-collapse-item :title="`${item.containerQr} / ${item.deviceModel}`">
+											<uni-list>
+												<uni-list-item title="设备型号"
+													:rightText="item.deviceType+'/'+item.deviceBrand +'/'+ item.deviceModel" />
+												<uni-list-item title="单位" :rightText="item.unit" />
+												<uni-list-item title="实际数量" :rightText="item.originalCount" />
+												<u-input placeholder="请填写实际入库数量" v-model="item.count" type="number"
+													@change="validateCount(item)">
+													<u-text text="实际入库数量:" slot="prefix" margin="0 3px 0 0"
+														type="tips"></u-text>
+												</u-input>
+												<!-- <uni-list-item title="备注" :rightText="item.remark" /> -->
+											</uni-list>
+										</u-collapse-item>
+									</view>
 								</view>
 							</view>
-						  </view>
 						</u-swipe-action-item>
-					  </u-swipe-action>
+					</u-swipe-action>
 				</view>
-			  </u-collapse>
+			</u-collapse>
 		</uni-section>
 		<uni-section title="类别" type="line">
 			<view class="device-count">
@@ -140,11 +136,18 @@
 	import {
 		listLocation
 	} from '@/api/system/location';
+	import {
+		getModelLibrary
+	} from '@/api/system/modelLibrary';
+
 	import upload from '@/utils/upload.js';
-	import { listContainer } from '@/api/system/container';
+	import {
+		listContainer
+	} from '@/api/system/container';
 	export default {
 		data() {
 			return {
+				deviceModelLib: {},
 				optionsDelete: [{
 					text: '删除',
 					style: {
@@ -179,7 +182,7 @@
 					location: "",
 					workOrderId: ""
 				},
-				containerParams: {}, 
+				containerParams: {},
 				containerList: [], //容器码设备
 			}
 		},
@@ -195,13 +198,13 @@
 				}
 			},
 			handleSelectOrder() {
-				this.$tab.navigateTo(`/pages/work/inWarehouseScan/selectWorkOrder`);
+				this.$tab.navigateTo(`/pages/work/inWarehouseScan/selectWorkOrder?deviceQr=`+this.deviceInfo.deviceQr);
 			},
 			// 删除入库设备
 			handleDelDevice(index) {
 				this.$modal.confirm('确定删除该设备吗').then(() => {
-				   this.containerList.splice(index, 1);
-				   // this.handleChangeType()
+					this.containerList.splice(index, 1);
+					// this.handleChangeType()
 				})
 			},
 			// 容器码设备入库
@@ -221,13 +224,13 @@
 				let workOrderId = this.device.workOrderId
 				let containerList1 = []
 				containerList1 = this.containerList.map((item) => ({
-				  ...item,
-				  containerQrOld: item.containerQr,
-				  containerQr: this.device.location,
-				  operatePhase: "入库",
-				  operate: "增加",
-				  orderId: this.device.workOrderId,
-				  method: "io_success"
+					...item,
+					containerQrOld: item.containerQr,
+					containerQr: this.device.location,
+					operatePhase: "入库",
+					operate: "增加",
+					orderId: this.device.workOrderId,
+					method: "io_success"
 				}));
 				addContainerOperateBatch(containerList1).then((res) => {
 					if (res.code === 200) {
@@ -247,7 +250,7 @@
 				let q = {}
 				q.workOrderId = workOrderId
 				q.deviceFlowStatus = "已入库"
-				q.operatePhase= "入库"
+				q.operatePhase = "入库"
 				getStatistics(q).then(res => {
 					this.deviceTypeList = res.rows
 				})
@@ -272,7 +275,7 @@
 									title: '错误',
 									content: '请输入正确的货位号',
 									showCancel: false,
-									success: function (res) {
+									success: function(res) {
 										if (res.confirm) {
 											console.log('用户点击确定');
 										}
@@ -316,7 +319,7 @@
 				d.ifSale = false
 				listContainer(d).then((res) => {
 					this.containerList = res.rows
-					this.containerList.forEach(item =>{
+					this.containerList.forEach(item => {
 						item.originalCount = item.count
 					})
 				})
@@ -377,7 +380,7 @@
 						title: '错误',
 						content: '请检查二维码是否合法',
 						showCancel: false,
-						success: function (res) {
+						success: function(res) {
 							if (res.confirm) {
 								console.log('用户点击确定');
 							}
@@ -389,17 +392,28 @@
 					if (res.code === 200 && res.data) {
 						this.deviceInfo = res.data;
 						this.getDeviceList(res.data.workOrderId)
+						this.getModel(res.data.deviceModelId)
 					} else {
 						uni.showModal({
 							title: '错误',
 							content: '请检查二维码是否存在数据',
 							showCancel: false,
-							success: function (res) {
+							success: function(res) {
 								if (res.confirm) {
 									console.log('用户点击确定');
 								}
 							}
 						});
+					}
+
+				})
+			},
+			//查询型号库
+			getModel(modelId) {
+
+				getModelLibrary(modelId).then(res => {
+					if (res.code === 200) {
+						this.deviceModelLib = res.data
 					}
 
 				})
@@ -560,5 +574,4 @@
 		align-items: center;
 		flex-direction: column;
 	}
-
 </style>

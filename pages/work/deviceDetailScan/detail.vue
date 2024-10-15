@@ -17,6 +17,7 @@
 					:rightText="deviceInfo.deviceType+'/'+deviceInfo.deviceBrand+'/'+deviceInfo.deviceModel" />
 				<uni-list-item title="流向状态" :rightText="deviceInfo.deviceFlowStatus" />
 				<uni-list-item title="设备状态" :rightText="deviceInfo.deviceStatus" />
+				<uni-list-item title="故障信息" :rightText="deviceInfo.deviceFaults" />
 				<uni-list-item title="货位" :rightText="deviceInfo.location" />
 				<uni-list-item title="锁定" :rightText="deviceInfo.ifLock?'🔒有锁':'无锁'" />
 				<uni-list-item title="备注" :rightText="deviceInfo.remark" />
@@ -256,8 +257,12 @@
 			getDeviceDetail(deviceQr) {
 				allDetail(deviceQr).then(res => {
 					this.deviceInfo = res.data.deviceDetailVo;
-					this.task = res.data.workOrderVo
+					this.deviceInfo.deviceFaults = '';
+					res.data.deviceFaultVoList.forEach(item => {
+						this.deviceInfo.deviceFaults += item.faultType+" "
+					})
 					this.allDeviceInfo = res.data
+					this.task = res.data.workOrderVo
 
 				})
 			},

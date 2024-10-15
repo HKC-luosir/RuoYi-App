@@ -55,10 +55,11 @@
 						{{ device.deviceModel }}
 					</view>
 					<view class="device-card-content">
-						<text>{{ device.deviceType }}/</text>
-						<text>{{ device.deviceBrand }}/</text>
-						<text>{{ device.deviceModel }}</text>
-						<text>{{ device.deviceFlowDirection }}</text>
+						<text>{{ device.deviceType }}</text>
+						<text>/{{ device.deviceBrand }}</text>
+						<text>/{{ device.deviceModel }}</text>
+						<text v-if="device.deviceFlowDirection">/{{ device.deviceFlowDirection }}</text>
+						<text>/{{ device.ifReuse?'可再利用':device.ifReuse===false?'不可再利用':'未知' }}</text>
 						<!-- 可根据实际情况展示更多设备信息 -->
 					</view>
 				</view>

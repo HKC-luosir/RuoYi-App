@@ -12,7 +12,6 @@
 				<uni-list-item title="出库单号" :rightText="task.orderSaleIoId" />
 			</uni-list>
 		</uni-section>
-		<uni-list>
 			<!-- 点击展开折叠的按钮 -->
 			<uni-section type="line" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
 				@click.native="toggleListCollapse" />
@@ -35,7 +34,6 @@
 				<!-- <uni-list-item title="" :rightText="task." /> -->
 				<uni-list-item title="备注" :rightText="task.remark" />
 			</uni-list>
-		</uni-list>
 		<uni-section title="设备信息" type="line" >
 			<uni-collapse>
 				<view v-for="(item, index) in saleIoDeviceList" :key="index">
@@ -61,7 +59,7 @@
 											<uni-list-item title="设备状态" :rightText="item.deviceStatus" />
 											<uni-list-item title="货位" :rightText="item.location" />
 											<uni-list-item title="单位" :rightText="item.unit" />
-											<uni-list-item title="数量" :rightText="item.count" />
+											<uni-list-item title="数量" :rightText="item.count+''" />
 											<uni-list-item title="备注" :rightText="item.remark" />
 										</uni-list>
 									</uni-collapse-item>

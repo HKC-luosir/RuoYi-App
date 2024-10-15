@@ -67,6 +67,16 @@
 				</view>
 			</view>
 
+			<view class="input-section" v-if="ifOnlyOne">
+				<view class="input-item">
+					<uni-data-select
+					class="input-now"
+					      v-model="deviceInfo.deviceCondition"
+					      :localdata="allCondition"
+					    ></uni-data-select>
+				</view>
+			</view>
+
 			<view class="input-section" v-if="!ifOnlyOne">
 				<view class="input-item">
 					<input class="input-now" v-model="containerParams.count" placeholder="请输入数量" />
@@ -78,19 +88,6 @@
 				</view>
 			</view>
 		</uni-section>
-		<!-- 	<uni-section title="设备拍照" type="line">
-			<view class="example-body">
-				<view class="dispatch-photos">
-					<image v-for="(photo, index) in checkInPhotos" :src="photo" :key="index" class="dispatch-photo"
-						@click="viewPhoto(photo)" />
-				</view>
-			</view>
-			<view class="example-body">
-				<uni-file-picker limit="9" title="最多选择9张图片" @select="handleFileSelect('checkInPhotos')" />
-			</view>
-		</uni-section>
-		 -->
-
 		<view class="btn-section">
 			<view class="action-btn" v-if="ifOnlyOne">
 				<button @click="saveChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
@@ -107,6 +104,9 @@
 		updateOrder,
 		getOrder
 	} from '@/api/system/order';
+	import {
+		getDicts
+	} from '@/api/system/dict/data';
 	import {
 		listDetail,
 		getDetail,
@@ -130,6 +130,7 @@
 	export default {
 		data() {
 			return {
+				allCondition: [],
 				quickScanEnabled: false, // 控制快扫扫描的开关状态  
 				ifOnlyOne: true,
 				qrFocus: true,
@@ -155,6 +156,7 @@
 					deviceAn: "",
 					deviceModelId: "",
 					location: "",
+					deviceCondition: ""
 				},
 				containerParams: {}
 			}
@@ -163,12 +165,26 @@
 			// 解析参数  
 			this.getOrderDetail(options.workOrderId);
 			this.workOrderId = options.workOrderId;
-			
+			this.getAllCondition('device_condition')
+
 		},
-		created(){
+		created() {
 			this.getDeviceList(this.workOrderId)
 		},
 		methods: {
+			getAllCondition(dictType) {
+				getDicts(dictType).then(res => {
+					if (res.code === 200) {
+						res.data.forEach(r => {
+							let condition = {}
+							condition.text = r.dictLabel
+							condition.value = r.dictValue
+							console.info(r)
+							this.allCondition.push(condition)
+						})
+					}
+				})
+			},
 			// 处理快扫扫描开关变化  
 			handleQuickScanChange(value) {
 				console.log('快扫扫描开关状态:', value);
@@ -223,11 +239,13 @@
 
 			reset() {
 				let locationt = this.deviceInfo.location
+				let deviceConditiont = this.deviceInfo.deviceCondition
 				this.deviceInfo = {
 					deviceQr: "",
 					deviceSn: "",
 					deviceAn: "",
-					location: locationt
+					location: locationt,
+					deviceCondition: deviceConditiont
 				}
 				this.containerParams = {
 					containerQr: null,

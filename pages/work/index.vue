@@ -55,7 +55,7 @@
 				<uni-grid-item>
 					<view @click="handleToNewPage('/pages/work/deviceDetailScan/detail')" class="grid-item-box">
 						<uni-icons type="scan" size="30"></uni-icons>
-						<text class="text">详情</text>
+						<text class="text">查询</text>
 					</view>
 				</uni-grid-item>
 				<uni-grid-item>
