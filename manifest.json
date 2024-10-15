@@ -78,6 +78,22 @@
                     }
                 }
             }
+        },
+        "nativePlugins" : {
+            "Ba-Beep" : {
+                "__plugin_info__" : {
+                    "name" : "声音提示、震动提示、语音播报 Ba-Beep - [试用版，仅用于自定义调试基座]",
+                    "description" : "Ba-Beep 是一款uniapp提供声音提示、震动提示的插件，如操作提示音（扫码、读卡、打印、按键、金额、到账、窗口叫号、计算等）。也可实现简单的语音播报功能，支持定制。",
+                    "platforms" : "Android",
+                    "url" : "https://ext.dcloud.net.cn/plugin?id=9974",
+                    "android_package_name" : "",
+                    "ios_bundle_id" : "",
+                    "isCloud" : true,
+                    "bought" : 0,
+                    "pid" : "9974",
+                    "parameters" : {}
+                }
+            }
         }
     },
     "quickapp" : {},

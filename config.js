@@ -1,10 +1,10 @@
 // 应用全局配置
 module.exports = {
   // baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  // baseUrl: 'http://116.205.131.0:8888',
+  baseUrl: 'http://116.205.131.0:8888',
   // baseUrl: 'https://ticket.cinorecycle.com/prod-api',
   // baseUrl: 'https://ticket-test.cinorecycle.com/prod-api',
-  baseUrl: 'http://localhost:8888',
+  // baseUrl: 'http://localhost:8888',
   // 应用信息
   appInfo: {
     // 应用名称
