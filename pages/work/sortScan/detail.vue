@@ -67,10 +67,11 @@
 				</view>
 			</view>
 
-			<view class="input-section" v-if="ifOnlyOne">
+			<view class="input-section" v-if="ifOnlyOne" style="padding: 0 16px;">
 				<view class="input-item">
 					<uni-data-select
-					class="input-now"
+					class="input-now section-quality"
+					placeholder="请选择成色"
 					      v-model="deviceInfo.deviceCondition"
 					      :localdata="allCondition"
 					    ></uni-data-select>
@@ -588,5 +589,19 @@
 		/* 为标签添加样式，如果需要的话 */
 		margin-right: 10px;
 		/* 例如，给文本和开关之间添加一些间距 */
+	}
+	
+	.section-quality::v-deep .uni-select{
+		border: none;
+		padding:0 2px 0 4px;
+		height: 32px;
+		.uni-select__input-placeholder{
+			font-size: 16px;
+			color: gray;
+		}
+		.uni-icons{
+			    display: block;
+			    width: 24px;
+		}
 	}
 </style>
