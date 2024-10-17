@@ -92,7 +92,7 @@
 		parseDate,
 		formatTime
 	} from '@/utils/timeUtils';
-	const beep = uni.requireNativePlugin('Ba-Beep')
+	const SixUniTts = uni.requireNativePlugin("SmallSix-SixUniTts");
 	export default {
 		data() {
 			return {
@@ -141,65 +141,21 @@
 				uni.stopPullDownRefresh();
 			}, 1000);
 		},
+		mounted () {
+		    // 语音播报初始化
+		    SixUniTts.initSixUniTts();
+			
+			// 设置音调
+			SixUniTts.setPitch({ pitch: '0.8f' }, callback => {
+			  console.log(callback)
+			})
+			
+			// 设置语速
+			SixUniTts.setSpeechRate({ rate: '2.0f' }, callback => {
+			  console.log(callback)
+			})
+		  },
 		methods: {
-			play(name = this.name) { //播放声音
-				beep.play({
-						beepName: name, //音频资源名称，参照“音频资源配置”
-						//volume:0.1//设置音量，默认0.1
-					},
-					(res) => {
-						console.log(res)
-						uni.showToast({
-							title: res.msg,
-							icon: "none",
-							duration: 3000
-						})
-					});
-			},
-			playList() {
-				beep.playList({
-						beepList: ["_daozhang", "_1", "_bai", "_2", "_shi", "_dian", "_5", "_yuan"],
-						//restart: true, //是否从新开始，默认false
-						//volume:0.1//设置音量，默认0.1
-					},
-					(res) => {
-						console.log(res)
-						uni.showToast({
-							title: res.msg,
-							icon: "none",
-							duration: 3000
-						})
-					});
-			},
-			playVibrate() { //震动
-				//let params = {};//默认 500
-				let params = {
-					repeat: 0, //重复 -1：表示不重复 0：循环的震动 >1：表示从哪里开始重复
-					pattern: [500, 200, 500,
-						100] //震动规则，传递一个整型数组作为关闭和开启震动的持续时间，以毫秒为单位。第一个值表示等待震动开启的毫秒数，下一个值表示保持震动的毫秒数，这个序列值交替表示震动关闭和开启的毫秒数
-				}; //自定义规则
-
-				beep.playVibrate(params,
-					(res) => {
-						console.log(res)
-						uni.showToast({
-							title: res.msg,
-							icon: "none",
-							duration: 3000
-						})
-					});
-			},
-			cancelVibrate() { //取消震动
-				beep.cancelVibrate(
-					(res) => {
-						console.log(res)
-						uni.showToast({
-							title: res.msg,
-							icon: "none",
-							duration: 3000
-						})
-					});
-			},
 			// 获取出库设备
 			handleSaleIoDeviceList() {
 				this.formData.orderId = this.orderSaleIoId
@@ -264,6 +220,7 @@
 					if (res.code === 200) {
 						// this.handleSpeak("该设备已出库");
 						this.$modal.msg("该设备已出库");
+						SixUniTts.startSpeech({ speechText: '出库成功' })
 						this.handleNewSaleIoDeviceList();
 						this.getDeviceQrList()
 						this.deviceInfo.deviceQr = '';
@@ -290,6 +247,7 @@
 			// 前往新的页面
 			handleToNewPage(newPage) {
 				this.$tab.navigateTo(newPage);
+				SixUniTts.destroy();
 			},
 			// 提交
 			handleSubmit() {
