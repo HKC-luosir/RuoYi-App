@@ -20,17 +20,11 @@
         </view>
       </view>
     </view>
-    <view class="cu-list menu">
-      <view class="cu-item item-box">
-        <view class="content text-center" @click="handleLogout">
-          <text class="text-black">退出登录</text>
-        </view>
-      </view>
-    </view>
   </view>
 </template>
 
 <script>
+	import checkUpdate from '@/uni_modules/uni-upgrade-center-app/utils/check-update-nvue'
   export default {
     data() {
       return {
@@ -42,18 +36,12 @@
         this.$tab.navigateTo('/pages/mine/pwd/index')
       },
       handleToUpgrade() {
-        this.$modal.showToast('模块建设中~')
+        checkUpdate()
       },
       handleCleanTmp() {
         this.$modal.showToast('模块建设中~')
       },
-      handleLogout() {
-        this.$modal.confirm('确定注销并退出系统吗？').then(() => {
-          this.$store.dispatch('LogOut').then(() => {
-            this.$tab.reLaunch('/pages/index')
-          })
-        })
-      }
+     
     }
   }
 </script>

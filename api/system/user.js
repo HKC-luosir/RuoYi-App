@@ -14,6 +14,14 @@ export function updateUserPwd(oldPassword, newPassword) {
   })
 }
 
+// 查询用户信息
+export function listUser(query) {
+  return request({
+    url: '/system/user/list',
+    method: 'get',
+	params: query
+  })
+}
 // 查询用户个人信息
 export function getUserProfile() {
   return request({

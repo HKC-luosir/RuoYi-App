@@ -1,5 +1,5 @@
 <template>
-  <view class="mine-container" :style="{height: `${windowHeight}px`}">
+  <view class="mine-container" >
     <!--顶部个人信息栏-->
     <view class="header-section">
       <view class="flex padding justify-between">
@@ -17,10 +17,7 @@
               用户名：{{ name }}
             </view>
           </view>
-        </view>
-        <view @click="handleToInfo" class="flex align-center">
-          <text>个人信息</text>
-          <view class="iconfont icon-right"></view>
+      
         </view>
       </view>
     </view>
@@ -28,20 +25,20 @@
     <view class="content-section">
       <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
+          <view class="iconfont icon-friendfill icon"></view>
+          <text class="text">今日收益</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
+          <view class="iconfont icon-service icon"></view>
+          <text class="text">历史工单</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
+          <view class="iconfont icon-community icon"></view>
+          <text class="text">扣罚明细</text>
         </view>
         <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
+          <view class="iconfont icon-dianzan icon"></view>
+          <text class="text">他人反馈</text>
         </view>
       </view>
 
@@ -64,12 +61,12 @@
             <view>关于我们</view>
           </view>
         </view>
-        <view class="list-cell list-cell-arrow" @click="handleToSetting">
+        <!-- <view class="list-cell list-cell-arrow" @click="handleToSetting">
           <view class="menu-item-box">
             <view class="iconfont icon-setting menu-icon"></view>
             <view>应用设置</view>
           </view>
-        </view>
+        </view> -->
       </view>
 
     </view>
@@ -83,13 +80,11 @@
     data() {
       return {
         name: this.$store.state.user.name,
-        version: getApp().globalData.config.appInfo.version
+        version: getApp().globalData.config.appInfo.version,
+		avatar: this.$store.state.user.avatar
       }
     },
     computed: {
-      avatar() {
-        return this.$store.state.user.avatar
-      },
       windowHeight() {
         return uni.getSystemInfoSync().windowHeight - 50
       }
@@ -101,9 +96,9 @@
       handleToEditInfo() {
         this.$tab.navigateTo('/pages/mine/info/edit')
       },
-      handleToSetting() {
-        this.$tab.navigateTo('/pages/mine/setting/index')
-      },
+      // handleToSetting() {
+      //   this.$tab.navigateTo('/pages/mine/setting/index')
+      // },
       handleToLogin() {
         this.$tab.reLaunch('/pages/login')
       },
@@ -124,7 +119,7 @@
         this.$tab.navigateTo('/pages/mine/about/index')
       },
       handleJiaoLiuQun() {
-        this.$modal.showToast('QQ群：①133713780、②146013835')
+        this.$modal.showToast('模块建设中~')
       },
       handleBuilding() {
         this.$modal.showToast('模块建设中~')
@@ -145,7 +140,7 @@
 
     .header-section {
       padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
+      background-color: #0d364b;
       color: white;
 
       .login-tip {

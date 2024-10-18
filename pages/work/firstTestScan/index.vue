@@ -1,0 +1,439 @@
+<template>
+	<view class="container">
+		<view class="input-section">
+			<view class="input-item">
+				<input class="input-now" v-model="deviceInfo.deviceQr" @blur="confirm" :focus="qrFocus"
+					placeholder="请输入或扫描二维码" />
+				<uni-icons type="scan" size="20" @click="scanQRCode"></uni-icons>
+			</view>
+		</view>
+
+		<uni-list>
+			<!-- 点击展开折叠的按钮 -->
+			<uni-section type="line" :title="isListCollapsed ? '展开基础信息' : '折叠基础信息'"
+				@click.native="toggleListCollapse" />
+
+			<uni-list v-if="!isListCollapsed">
+				<uni-list-item title="回收工单" :rightText="task.workOrderId" />
+				<uni-list-item title="客户" :rightText="task.customerCompanyName" />
+				<uni-list-item title="备注" :rightText="task.dispWorkOrderRemark" />
+				<uni-list-item title="检测要求" :rightText="getRequestRightText('testDeviceRequest')" />
+				<uni-list-item title="检测数据" :rightText="getRequestRightText('testDataDestroyType')" />
+			</uni-list>
+		</uni-list>
+
+		<uni-section title="类别" type="line">
+			<view class="device-count">
+				<view v-for="(item, index) in deviceTypeList" :key="index">
+					<view class="device-item">
+						<span>{{item.deviceType}}</span>
+						<span>{{item.countType || 0}}/{{item.sumCountType || 0}}</span>
+					</view>
+				</view>
+			</view>
+		</uni-section>
+		<uni-section title="操作" type="line">
+			<view class="input-section">
+				<view class="input-item">
+					<input class="input-now" v-model="deviceForm.deviceModel" @tap="handleSelectDevice" border="false"
+						:show-action="false" placeholder="选择设备" />
+				</view>
+			</view>
+			<view class="input-section" v-if="ifOnlyOne">
+				<view class="input-item">
+					<input class="input-now" v-model="deviceInfo.deviceSn" :focus="snFocus" placeholder="请输入或扫描序列号" />
+					<uni-icons type="scan" size="20" @click="scanSnCode"></uni-icons>
+				</view>
+			</view>
+			<view class="input-section" v-if="ifOnlyOne">
+				<view class="input-item">
+					<input class="input-now" v-model="deviceInfo.deviceAn" placeholder="请输入或扫描资产编号" />
+					<uni-icons type="scan" size="20" @click="scanAnCode"></uni-icons>
+				</view>
+			</view>
+
+			<view class="input-section" v-if="!ifOnlyOne">
+				<view class="input-item">
+					<input class="input-now" v-model="containerParams.count" placeholder="请输入数量" />
+				</view>
+			</view>
+			<view class="input-section">
+				<view class="input-item">
+					<input class="input-now" v-model="deviceInfo.remark" placeholder="请输入备注" />
+				</view>
+			</view>
+		</uni-section>
+		<!-- 	<uni-section title="设备拍照" type="line">
+			<view class="example-body">
+				<view class="dispatch-photos">
+					<image v-for="(photo, index) in checkInPhotos" :src="photo" :key="index" class="dispatch-photo"
+						@click="viewPhoto(photo)" />
+				</view>
+			</view>
+			<view class="example-body">
+				<uni-file-picker limit="9" title="最多选择9张图片" @select="handleFileSelect('checkInPhotos')" />
+			</view>
+		</uni-section>
+		 -->
+
+		<view class="btn-section">
+			<view class="action-btn" v-if="ifOnlyOne">
+				<button @click="saveChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
+			</view>
+			<view class="action-btn" v-if="!ifOnlyOne">
+				<button @click="saveContainerChanges" class="login-btn cu-btn block bg-blue lg round">提交</button>
+			</view>
+		</view>
+	</view>
+</template>
+<script>
+	import request from '@/utils/request';
+	import {
+		updateOrder,
+		getOrder
+	} from '@/api/system/order';
+	import {
+		listDetail,
+		getDetail,
+		addDetail,
+		updateDetail,
+		delDetail,
+		getStatistics
+	} from '@/api/system/detail';
+	import {
+		addContainerOperate
+	} from '@/api/system/containerOperate';
+	import {
+		listOrderDeviceTypeCount,
+		updateOrderDeviceTypeCount
+	} from '@/api/system/orderDeviceTypeCount';
+	import {
+		parseDate,
+		formatTime
+	} from '@/utils/timeUtils';
+	import upload from '@/utils/upload.js';
+	export default {
+		data() {
+			return {
+				ifOnlyOne: true,
+				qrFocus: true,
+				snFocus: false,
+				deviceForm: {}, //选择设备传递的数据
+				deviceTypeList: [], //设备类型列表
+				showEditDialog: false, // 控制编辑弹出框显示
+				isListCollapsed: true, // 初始状态为折叠
+				workOrderId: undefined,
+				task: {},
+				nowImages: { //现场打卡照片
+					workOrderId: '',
+					mediaType: "10",
+					mediaName: '现场照片',
+					fileUrls: []
+				},
+				dispatchPhotos: [],
+				nowPhotos: [],
+				allPhotos: [],
+				deviceInfo: {
+					deviceQr: "",
+					deviceSn: "",
+					deviceAn: "",
+					deviceModelId: ""
+				},
+				containerParams: {}
+			}
+		},
+		onLoad(options) {
+			// 解析参数  
+			// this.getOrderDetail(options.workOrderId);
+			// this.workOrderId = options.workOrderId;
+			// this.getDeviceList(options.workOrderId)
+		},
+		methods: {
+			// 新增容器码设备
+			saveContainerChanges() {
+				this.containerParams.deviceModelId = this.deviceForm.deviceModelId
+				this.containerParams.unit = this.deviceForm.unit
+				this.containerParams.orderId = this.workOrderId,
+					this.containerParams.operate = "增加"
+				this.containerParams.operatePhase = this.task.workOrderStatus
+				this.containerParams.operatePhaseId = this.task.workOrderStatusId
+				addContainerOperate(this.containerParams).then(res => {
+					if (res.code === 200) {
+						uni.showToast({
+							title: res.msg,
+							icon: 'none'
+						})
+						this.getDeviceList()
+						this.reset()
+					} else {
+						uni.showToast({
+							title: res.msg,
+							icon: 'none'
+						})
+					}
+				})
+			},
+
+			// 二维码确定
+			confirm(e) {
+				if (e.detail.value) {
+					let deviceQr = e.detail.value.trim().toUpperCase(); // 去除空格并转换为大写
+					this.getQrDetail(deviceQr)
+					
+				}else{
+					uni.showToast({
+						title: "请填写正确的二维码",
+						icon: 'none'
+					})
+				}
+			},
+			reset() {
+				this.deviceInfo = {
+					deviceQr: "",
+					deviceSn: "",
+					deviceAn: ""
+				}
+				this.containerParams = {
+					containerQr: null,
+					orderId: null,
+					deviceModelId: null
+				}
+				this.ifOnlyOne = true
+				this.qrFocus = true
+				this.snFocus = false
+			},
+			// 获取选择设备返回的参数
+			otherFun(item) {
+				if (item) {
+					this.deviceForm = item
+				}
+			},
+			getDeviceList(workOrderId) {
+				if (workOrderId === undefined || workOrderId == null) {
+					workOrderId = this.workOrderId
+				}
+				let q = {}
+				q.workOrderId = workOrderId
+				q.deviceFlowStatus = "已检测"
+				getStatistics(q).then(res => {
+					this.deviceTypeList = res.rows
+				})
+			},
+			// 展开和折叠
+			toggleListCollapse() {
+				this.isListCollapsed = !this.isListCollapsed;
+			},
+			getRequestRightText(requestType) {
+				let remark = ' ';
+				if (requestType === 'testDeviceRequest') {
+					if (this.task.testDeviceRequest != undefined) {
+						this.task.testDeviceRequest.forEach((r) => {
+							remark += (r.remark + " ");
+						});
+					}
+					remark += (this.task.testDeviceRequestOther === null ? '' : this.task.testDeviceRequestOther);
+				} else if (requestType === 'testDataDestroyType') {
+					if (this.task.testDataDestroyType != undefined) {
+						this.task.testDataDestroyType.forEach((r) => {
+							remark += (r.remark + " ");
+						});
+					}
+					remark += (this.task.testDataDestroyTypeOther === null ? '' : this.task
+						.testDataDestroyTypeOther);
+				}
+				return ((remark.trim() === undefined) || (remark.trim() === null)) ? '' : remark.trim();
+			},
+			// 查看大图
+			viewPhoto(photoUrl) {
+				uni.previewImage({
+					current: photoUrl,
+					urls: this.allPhotos
+				});
+			},
+			// 前往新的页面
+			handleToNewPage(newPage) {
+				this.$tab.navigateTo(newPage);
+			},
+			// 提交
+			handleSubmit() {
+				let d = {};
+				d.workOrderId = this.workOrderId;
+				d.method = '';
+				d.urls = this.nowImages.fileUrls;
+				
+			},
+			// 格式化时间
+			toFormatTime(date) {
+				if (date === null || date === undefined) {
+					date = "2024-03-14 00:00:00";
+				}
+				return formatTime(parseDate(date));
+			},
+			// 获取工单详情
+			getOrderDetail(workOrderId) {
+				getOrder(workOrderId).then(res => {
+					if (res.code === 200) {
+						this.task = res.data;
+						let dphotos = res.data.workOrderMediaVos;
+						dphotos.forEach((d) => {
+							this.allPhotos = d.fileUrl;
+							if (d.mediaType === '2') {
+								this.dispatchPhotos.push(d.fileUrl);
+							}
+						});
+					}
+				});
+			},
+			// 扫描二维码操作
+			scanQRCode() {
+				uni.scanCode({
+					success: (res) => {
+						let deviceQr = res.result.trim(); // 去除空格
+						this.deviceInfo.deviceQr = deviceQr
+						this.getQrDetail(deviceQr)
+						this.qrFocus = false;
+						this.snFocus = true;
+					}
+				})
+			},
+			// 扫描SN操作
+			scanSnCode() {
+				uni.scanCode({
+					success: (res) => {
+						let deviceSn = res.result.trim(); // 去除空格
+						this.deviceInfo.deviceSn = deviceSn
+						this.qrFocus = true;
+						this.snFocus = false;
+					}
+				})
+			},
+
+			// 扫描SN操作
+			scanAnCode() {
+				uni.scanCode({
+					success: (res) => {
+						let deviceAn = res.result.trim(); // 去除空格
+						this.deviceInfo.deviceAn = deviceAn
+					}
+				})
+			},
+			// 跳转选取设备
+			handleSelectDevice() {
+				this.$tab.navigateTo(`/pages/work/sortScan/selectdevice/selectdevice`);
+			},
+			getQrDetail(deviceQr) {
+				getDetail(deviceQr).then((res) => {
+					if (res.code === 200 && res.data) {
+						this.deviceInfo = res.data
+						this.deviceForm.deviceModel = res.data.deviceModel
+						this.getOrderDetail(res.data.workOrderId)
+						this.getDeviceList(res.data.workOrderId)
+					} else {
+						uni.showToast({
+							title: "请扫描正确的二维码",
+							icon: 'none'
+						})
+
+					}
+				})
+			}
+
+		}
+	}
+</script>
+<style lang="scss">
+	.page {
+		background-color: #f8f8f8;
+	}
+
+	.input-section {
+		padding: 5px 20px;
+		background-color: #ffffff;
+	}
+
+	.input-item {
+		display: flex;
+		align-items: center;
+	}
+
+	.input-now {
+		width: 100%;
+	}
+
+	.example-body {
+		padding: 10px;
+		padding-top: 0;
+	}
+
+	.dispatch-photos {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.dispatch-photo {
+		width: 100px; // Adjust as needed
+		height: 100px; // Adjust as needed
+		margin: 5rpx; // Adjust as needed
+		object-fit: cover;
+		cursor: pointer;
+	}
+
+	.header-item {
+		flex: 1;
+		font-size: 16px;
+		color: #333;
+	}
+
+	.left-align {
+		text-align: left;
+	}
+
+	.right-align {
+		text-align: right;
+	}
+
+	// 设备列表样式
+	.device-list {
+		margin-top: 10px;
+	}
+
+	// 调整按钮样式
+	.button-box {
+		display: flex;
+		justify-content: space-around;
+		margin-top: 20px;
+	}
+
+	.login-btn {
+		margin: 10rpx 0rpx;
+		height: 45px;
+	}
+
+	.btn-section {
+		margin: 5px 0;
+		padding: 10px;
+		background-color: #ffffff;
+		box-shadow: 0px -2px 4px rgba(0, 0, 0, 0.1);
+	}
+
+	.device-count {
+		display: flex;
+		margin: 10px 0;
+		flex-flow: row wrap;
+		align-content: flex-start;
+		justify-content: flex-start;
+
+		>view {
+			box-sizing: border-box;
+			flex: 0 0 33%;
+			text-align: center;
+		}
+	}
+
+	.device-item {
+		font-size: 12px;
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+	}
+</style>

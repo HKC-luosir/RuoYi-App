@@ -1,17 +1,20 @@
 // 应用全局配置
 module.exports = {
-  baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  // baseUrl: 'http://localhost:8080',
+  // baseUrl: 'https://vue.ruoyi.vip/prod-api',
+  baseUrl: 'http://116.205.131.0:8888',
+  // baseUrl: 'https://ticket.cinorecycle.com/prod-api',
+  // baseUrl: 'https://ticket-test.cinorecycle.com/prod-api',
+  // baseUrl: 'http://localhost:8888',
   // 应用信息
   appInfo: {
     // 应用名称
-    name: "ruoyi-app",
+    name: "cino-app",
     // 应用版本
-    version: "1.1.0",
+    version: "1",
     // 应用logo
     logo: "/static/logo.png",
     // 官方网站
-    site_url: "http://ruoyi.vip",
+    site_url: "https://www.cinorecycle.com",
     // 政策协议
     agreements: [{
         title: "隐私政策",

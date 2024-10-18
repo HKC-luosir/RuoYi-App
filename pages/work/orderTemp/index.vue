@@ -1,0 +1,230 @@
+<template>
+	<view>
+	<view>
+		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @input="input"
+			@cancel="cancel" @change="change" @clear="clear">
+		</uni-search-bar>
+	</view>
+	<view class="task-cards-container">
+		<view class="task-card" v-for="(task, index) in searchTasks" :key="index">
+			<view class="card-content">
+				<view class="task-number">{{ task.workOrderId }}</view>
+				<view class="separator"></view>
+				<view class="task-title">{{ task.workOrderTitle }}</view>
+				<view class="task-description">{{ task.workOrderContent }}</view>
+				<view class="task-details">
+					<text class="detail-item">{{ toFormatTime(task.preStartTime )}}~{{toFormatTime(task.preEndTime)}}</text>
+					<text class="detail-item">{{ task.contact }}</text>
+					<text class="detail-item">{{ task.address==null?"":task.address }}</text>
+				</view>
+			</view>
+			<view class="task-status">{{ task.workOrderStatus }}</view>
+			<button v-if="task.workOrderStatusId === '1'" class="accept-button"
+				@click="handleAcceptTask(task)">接单</button>
+			<button v-else @click="handleAcceptTask(task)" class="accept-button">详情</button>
+		</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	import {
+		updateOrderTemp,
+		listOrderTemp
+	} from '@/api/system/orderTemp'
+	import {
+		parseDate,
+		formatTime
+	} from '@/utils/timeUtils'
+
+	export default {
+		data() {
+			return {
+				tasks: [],
+				searchTasks: [],
+				searchValue: ''
+			}
+		},
+		created() {
+			this.getListOrderTemp()
+		},
+		methods: {
+			search(res) {
+				
+			},
+			input(res) {
+				this.searchTasks = this.tasks.filter(t =>
+					t.workOrderId.includes(res)		
+				);
+			},
+			clear(res) {
+				this.searchTasks = this.tasks;
+			},
+			blur(res) {
+			
+			},
+			cancel(res) {
+				this.searchTasks = this.tasks;
+			},
+			//处理按钮点击
+			handleAcceptTask(task) {
+				if (task.workOrderStatusId === '1') {
+					let t = {}
+					t.method = "temp_pick_order";
+					t.workOrderId = task.workOrderId;
+					//接单接口
+					updateOrderTemp(t).then(res => {
+						this.$modal.msg(res.msg)
+						if(res.code === 200 ){
+							this.getListOrderTemp();
+						}
+					})
+				} else {
+					//进入详情页面
+					this.$tab.navigateTo(`/pages/work/orderTemp/detail?workOrderId=${task.workOrderId}`)
+				}
+			},
+			//格式化时间
+			toFormatTime(date) {
+
+				return formatTime(parseDate(date));
+			},
+			//获取通知列表
+			getListOrderTemp() {
+				//获取为完成的单子
+				let q = {}
+				q.workOrderStatusIds = ['1', '13']
+				listOrderTemp(q).then(res => {
+					if (res.code === 200) {
+						this.tasks = res.rows
+						this.searchTasks = res.rows
+					}
+				})
+			},
+		}
+	}
+</script>
+
+<style>
+	.page {
+		background-color: #f5f6f7;
+	}
+
+	.task-cards-container {
+		/* 移除 flex-wrap 和 justify-content，让卡片上下排列 */
+		margin-bottom: 20px;
+		/* 可选，为容器底部添加间距 */
+		/* 可以选择为第一个任务卡片添加额外的上边距 */
+		margin-top: 10px;
+		/* 第一个卡片与容器顶部之间的边距 */
+		padding-left: 15px;
+		/* 卡片左侧内边距 */
+		padding-right: 15px;
+		/* 卡片右侧内边距 */
+	}
+
+	.task-card {
+		position: relative;
+		width: 100%;
+		background-color: #fff;
+		border-radius: 10px;
+		overflow: hidden;
+		margin-bottom: 10px;
+		/* 卡片之间的垂直间距 */
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		/* 可选，为卡片添加阴影效果 */
+		padding-top: 5px;
+		/* 卡片顶部内边距 */
+		padding-left: 15px;
+		/* 卡片左侧内边距 */
+		padding-right: 15px;
+		/* 卡片右侧内边距 */
+	}
+
+	.card-content {
+		padding: 15px;
+	}
+
+	.task-title {
+		font-size: 18px;
+		font-weight: bold;
+		margin-bottom: 10px;
+	}
+
+	.task-description {
+		font-size: 14px;
+		color: #666;
+		margin-bottom: 15px;
+	}
+
+	.task-number {
+		font-size: 16px;
+		color: #666;
+		margin-bottom: 5px;
+		/* 调整编号与分隔线之间的间距 */
+		/* border-bottom: 1px solid #ddd; */
+		padding-bottom: 5px;
+		/* 可选，给分隔线下方一些空间 */
+	}
+
+	.separator {
+		/* 如果需要进一步的自定义分隔线样式，可以在这里添加 */
+		height: 1px;
+		background-color: #ddd;
+		/* 分隔线的颜色 */
+		margin: 5px 0;
+		/* 分隔线上下边距 */
+	}
+
+	.task-details {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.detail-item {
+		font-size: 14px;
+		color: #999;
+		margin-bottom: 5px;
+	}
+
+	.task-status {
+		position: absolute;
+		/* 绝对定位 */
+		top: 10px;
+		/* 距离卡片顶部的位置 */
+		right: 15px;
+		/* 距离卡片右侧的位置 */
+		background-color: #f0f0f0;
+		padding: 5px 10px;
+		border-radius: 5px;
+		font-size: 14px;
+		color: #666;
+	}
+
+	.accept-button {
+		position: absolute;
+		/* 绝对定位按钮 */
+		bottom: 10px;
+		/* 距离卡片底部 */
+		right: 15px;
+		/* 距离卡片右侧 */
+		background-color: #2196F3;
+		/* 蓝色背景 */
+		color: white;
+		/* 白色文字 */
+		padding: 0px 10px;
+		/* 内边距，调整以改变按钮大小 */
+		border: none;
+		/* 无边框 */
+		border-radius: 5px;
+		/* 圆角 */
+		cursor: pointer;
+		/* 鼠标悬停时变为手形图标 */
+		font-size: 10px;
+		/* 字体大小，调整以改变按钮大小 */
+		text-align: center;
+		/* 文字居中 */
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		/* 添加阴影增强立体感 */
+	}
+</style>

@@ -22,6 +22,7 @@
       },
       checkLogin() {
         if (!getToken()) {
+		uni.setStorageSync('token', "");
           this.$tab.reLaunch('/pages/login') 
         }
       }
@@ -30,5 +31,6 @@
 </script>
 
 <style lang="scss">
-  @import '@/static/scss/index.scss'
+	@import "uview-ui/index.scss";
+    @import '@/static/scss/index.scss'
 </style>
