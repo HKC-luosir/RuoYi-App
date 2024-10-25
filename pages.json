@@ -12,12 +12,12 @@
 	}, {
 		"path": "pages/index",
 		"style": {
-			"navigationBarTitleText": "购物车"
+			"navigationBarTitleText": "首页"
 		}
 	},{
 		"path": "pages/work/index",
 		"style": {
-			"navigationBarTitleText": "首页"
+			"navigationBarTitleText": "购物车"
 		}
 	},  {
 		"path": "pages/mine/index",
@@ -69,14 +69,8 @@
 		"style": {
 			"navigationBarTitleText": "浏览文本"
 		}
-	}, {
-		"path": "pages/work/UserManger/UserManger",
-		"style": {
-			"navigationBarTitleText": "用户管理",
-			"enablePullDownRefresh": false
-		}
-
-	}],
+	}
+	],
 	"tabBar": {
 		"color": "#000000",
 		"selectedColor": "#000000",
