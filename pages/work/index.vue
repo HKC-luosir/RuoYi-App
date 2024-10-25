@@ -14,51 +14,51 @@
     <!-- 宫格组件 -->
     <uni-section title="系统管理" type="line"></uni-section>
     <view class="grid-body">
-      <uni-grid :column="4" :showBorder="false" @change="changeGrid">
+      <uni-grid :column="4" :showBorder="false">
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="User">
             <uni-icons type="person-filled" size="30"></uni-icons>
             <text class="text">用户管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="staff-filled" size="30"></uni-icons>
             <text class="text">角色管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="color" size="30"></uni-icons>
             <text class="text">菜单管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="settings-filled" size="30"></uni-icons>
             <text class="text">部门管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="heart-filled" size="30"></uni-icons>
             <text class="text">岗位管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="bars" size="30"></uni-icons>
             <text class="text">字典管理</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="gear-filled" size="30"></uni-icons>
             <text class="text">参数设置</text>
           </view>
         </uni-grid-item>
         <uni-grid-item>
-          <view class="grid-item-box">
+          <view class="grid-item-box" @click="changeGrid">
             <uni-icons type="chat-filled" size="30"></uni-icons>
             <text class="text">通知公告</text>
           </view>
@@ -101,7 +101,12 @@
       },
       changeGrid(e) {
         this.$modal.showToast('模块建设中~')
-      }
+      },
+	  User(){
+		  uni.navigateTo({
+		  	url:'/pages/work/UserManger/UserManger'
+		  })
+	  },
     }
   }
 </script>
