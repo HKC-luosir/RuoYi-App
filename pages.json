@@ -79,15 +79,7 @@
             }
             
         }
-        ,{
-            "path" : "pages/work/UserManger/Test/Test",
-            "style" :                                                                                    
-            {
-                "navigationBarTitleText": "",
-                "enablePullDownRefresh": false
-            }
-            
-        }
+
     ],
   "tabBar": {
     "color": "#000000",
