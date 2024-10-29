@@ -21,7 +21,11 @@
 						{{item.name}}
 						<view>
 							价格: {{item.price}}
+							<view>							
+							<image class="img" :src="item.imageUrl"></image>
+							</view>
 						</view>
+						
 					</view>
 				</uni-grid-item>
 		
@@ -31,8 +35,10 @@
 
 	</view>
 </template>
-
+import { getGood } from '@/api/system/user'
 <script>
+
+import { getGood } from '../api/system/user'
 	export default {
 		data() {
 			return {
@@ -48,20 +54,21 @@
 						image: '/static/images/banner/banner03.jpg'
 					}
 				],
-				goodsList: [{
-						name: '商品1',
-						price: 12.7,
-
-					},
-					{
-						name: '商品2',
-						price: 22,
-					}
-				]
+				goodsList: []
 			}
 		},
+		created() {
+		  this.goodLoad()
+		},
 		methods: {
-
+			// 密码登录
+			async goodLoad() {
+			  getGood().then(res => {
+				  
+				  console.log(res)
+				  this.goodsList=res.rows
+			  })
+			},
 		}
 	}
 </script>
@@ -78,7 +85,7 @@
 	}
 
 	view {
-		font-size: 14px;
+		font-size: 15px;
 		line-height: inherit;
 	}
 
@@ -105,6 +112,11 @@
 		width: 690rpx;
 		width: 100%;
 		;
+	}
+
+	.img{
+		width: 150px;
+		height: 130px;
 	}
 
 	.swiper {
