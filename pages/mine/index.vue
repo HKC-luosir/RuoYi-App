@@ -28,8 +28,9 @@
     <view class="content-section">
       <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
+          <!-- <view class="iconfont icon-friendfill text-pink icon"></view> -->
+		  <image src="../../static/images/car.jpg" mode="aspectFit" class="icon-image"></image>
+          <text class="text">待收货</text>
         </view>
         <view class="action-item" @click="handleBuilding">
           <view class="iconfont icon-service text-blue icon"></view>
@@ -37,11 +38,11 @@
         </view>
         <view class="action-item" @click="handleBuilding">
           <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
+          <text class="text">订单详情</text>
         </view>
         <view class="action-item" @click="handleBuilding">
           <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
+          <text class="text">我的评价</text>
         </view>
       </view>
 
@@ -145,7 +146,8 @@
 
     .header-section {
       padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
+      // background-color: #3c96f3;
+      background-color: orangered;
       color: white;
 
       .login-tip {
@@ -170,6 +172,10 @@
         }
       }
     }
+	.icon-image{
+		width: 30px;
+		height: 26px;
+	}
 
     .content-section {
       position: relative;

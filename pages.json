@@ -14,12 +14,12 @@
 		"style": {
 			"navigationBarTitleText": "首页"
 		}
-	},{
+	}, {
 		"path": "pages/work/index",
 		"style": {
 			"navigationBarTitleText": "购物车"
 		}
-	},  {
+	}, {
 		"path": "pages/mine/index",
 		"style": {
 			"navigationBarTitleText": "我的"
@@ -69,8 +69,7 @@
 		"style": {
 			"navigationBarTitleText": "浏览文本"
 		}
-	}
-	],
+	}],
 	"tabBar": {
 		"color": "#000000",
 		"selectedColor": "#000000",

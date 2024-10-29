@@ -15,37 +15,16 @@
 			</swiper>
 		</uni-swiper-dot>
 		<scroll-view>
-			<uni-grid column="2">
-				<uni-grid-item>
+			<uni-grid column="2" >
+				<uni-grid-item v-for="(item ,index) in goodsList" key="index">
 					<view class="item-goods">
-						商品1
+						{{item.name}}
+						<view>
+							价格: {{item.price}}
+						</view>
 					</view>
 				</uni-grid-item>
-				<uni-grid-item>
-					<view class="item-goods">
-						商品2
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="item-goods">
-						商品3
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="item-goods">
-						商品4
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="item-goods">
-						商品5
-					</view>
-				</uni-grid-item>
-				<uni-grid-item>
-					<view class="item-goods">
-						商品6
-					</view>
-				</uni-grid-item>
+		
 
 			</uni-grid>
 		</scroll-view>
@@ -67,6 +46,16 @@
 					},
 					{
 						image: '/static/images/banner/banner03.jpg'
+					}
+				],
+				goodsList: [{
+						name: '商品1',
+						price: 12.7,
+
+					},
+					{
+						name: '商品2',
+						price: 22,
 					}
 				]
 			}
