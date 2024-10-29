@@ -22,6 +22,23 @@ export function getUserProfile() {
   })
 }
 
+// 查询商品
+export function getGood() {
+  return request({
+    url: '/fjx/product/list',
+    method: 'get'
+  })
+}
+
+// 根据商品名查询
+export function getGoodByName(data) {
+  return request({
+    url: '/fjx/product/list',
+    method: 'get',
+	params:data
+  })
+}
+
 // 修改用户个人信息
 export function updateUserProfile(data) {
   return request({

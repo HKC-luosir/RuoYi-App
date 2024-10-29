@@ -15,20 +15,19 @@
 			</swiper>
 		</uni-swiper-dot>
 		<scroll-view>
-			<uni-grid column="2" >
+			<uni-grid column="2">
 				<uni-grid-item v-for="(item ,index) in goodsList" key="index">
 					<view class="item-goods">
 						{{item.name}}
 						<view>
 							价格: {{item.price}}
-							<view>							
-							<image class="img" :src="item.imageUrl"></image>
+							<view>
+								<image class="img" :src="item.imageUrl"></image>
 							</view>
 						</view>
-						
+
 					</view>
 				</uni-grid-item>
-		
 
 			</uni-grid>
 		</scroll-view>
@@ -37,13 +36,17 @@
 </template>
 import { getGood } from '@/api/system/user'
 <script>
-
-import { getGood } from '../api/system/user'
+	import {
+		getGood,
+		getGoodByName
+	} from '../api/system/user'
 	export default {
 		data() {
 			return {
+				debouncedInput: null, // 用于存储防抖后的输入函数
 				current: 0,
 				swiperDotIndex: 0,
+				searchValue: '',
 				data: [{
 						image: '/static/images/banner/banner01.jpg'
 					},
@@ -58,16 +61,45 @@ import { getGood } from '../api/system/user'
 			}
 		},
 		created() {
-		  this.goodLoad()
+			this.goodLoad()
+			this.debouncedInput = this.debounce(this.input, 8000);
 		},
 		methods: {
 			// 密码登录
 			async goodLoad() {
-			  getGood().then(res => {
-				  
-				  console.log(res)
-				  this.goodsList=res.rows
-			  })
+				getGood().then(res => {
+					console.log(res)
+					this.goodsList = res.rows
+				})
+			},
+			clear() {
+				this.goodsList = []; // 清空商品列表
+			},
+			changeSwiper() {
+
+			},
+
+			blur() {
+
+			},
+			debounce(fn, delay) {
+				let timeout;
+				return function(...args) {
+					const context = this;
+					clearTimeout(timeout);
+					timeout = setTimeout(() => fn.apply(context, args), delay);
+				};
+			},
+
+			input() {
+				console.log("输入", this.searchValue);
+				let queryData = {
+					name: this.searchValue
+				}
+				getGoodByName(queryData).then((res) => {
+					console.log("请求", res);
+					this.goodsList = res.rows;
+				})
 			},
 		}
 	}
@@ -114,7 +146,7 @@ import { getGood } from '../api/system/user'
 		;
 	}
 
-	.img{
+	.img {
 		width: 150px;
 		height: 130px;
 	}
