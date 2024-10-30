@@ -42,7 +42,7 @@
 					<text>总计：</text>
 					<text>￥{{totalPrice}}</text>
 				</view>
-				<view class="bill">
+				<view class="bill" @click="toPay">
 					<text>结算</text>
 				</view>
 			</view>
@@ -163,6 +163,9 @@
 						item.checked = false
 					})
 				}
+			},
+			toPay(){
+				
 			}
 		}
 	}

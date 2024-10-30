@@ -71,8 +71,13 @@
             <view>应用设置</view>
           </view>
         </view>
+		<view class="list-cell list-cell-arrow" @click="handleToFeback">
+		  <view class="menu-item-box">
+		    <view class="iconfont icon-service menu-icon"></view>
+		    <view>系统反馈</view>
+		  </view>
+		</view>
       </view>
-
     </view>
   </view>
 </template>
@@ -129,7 +134,10 @@
       },
       handleBuilding() {
         this.$modal.showToast('模块建设中~')
-      }
+      },
+	  handleToFeback(){
+		this.$tab.navigateTo('/pages/mine/feback/index')
+	  }
     }
   }
 </script>

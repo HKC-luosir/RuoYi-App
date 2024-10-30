@@ -1,7 +1,7 @@
 <template>
 	<view class="work-container">
 		<!-- 搜索框 -->
-		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @focus="focus" @input="input"
+		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @focus="focus" @input="debouncedInput"
 			@cancel="cancel" @clear="clear">
 		</uni-search-bar>
 		<!-- 轮播图 -->
@@ -15,8 +15,8 @@
 			</swiper>
 		</uni-swiper-dot>
 		<scroll-view>
-			<uni-grid column="2">
-				<uni-grid-item v-for="(item ,index) in goodsList" key="index">
+			<uni-grid :column=2>
+				<uni-grid-item v-for="(item ,index) in goodsList" :key="index">
 					<view class="item-goods">
 						{{item.name}}
 						<view>
@@ -47,6 +47,7 @@ import { getGood } from '@/api/system/user'
 				current: 0,
 				swiperDotIndex: 0,
 				searchValue: '',
+				goodsList: [],
 				data: [{
 						image: '/static/images/banner/banner01.jpg'
 					},
@@ -57,12 +58,15 @@ import { getGood } from '@/api/system/user'
 						image: '/static/images/banner/banner03.jpg'
 					}
 				],
-				goodsList: []
-			}
+			};
+		},
+		mounted() {
+			// 初始化防抖后的函数
+			this.debouncedInput = this.debounce(this.input, 1000); // 300ms 的延迟
+			this.debouncedInput();
 		},
 		created() {
 			this.goodLoad()
-			this.debouncedInput = this.debounce(this.input, 8000);
 		},
 		methods: {
 			// 密码登录
@@ -78,19 +82,27 @@ import { getGood } from '@/api/system/user'
 			changeSwiper() {
 
 			},
+			search() {
 
+			},
 			blur() {
 
 			},
+			focus() {
+
+			},
 			debounce(fn, delay) {
+				console.log(delay)
 				let timeout;
 				return function(...args) {
 					const context = this;
 					clearTimeout(timeout);
-					timeout = setTimeout(() => fn.apply(context, args), delay);
+					timeout = setTimeout(() => {
+						console.log("Executing debounced function"); // 调试日志
+						fn.apply(context, args);
+					}, delay);
 				};
 			},
-
 			input() {
 				console.log("输入", this.searchValue);
 				let queryData = {

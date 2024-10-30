@@ -60,6 +60,11 @@
 			"navigationBarTitleText": "关于我们"
 		}
 	}, {
+		"path": "pages/mine/feback/index",
+		"style": {
+			"navigationBarTitleText": "系统反馈"
+		}
+	}, {
 		"path": "pages/common/webview/index",
 		"style": {
 			"navigationBarTitleText": "浏览网页"
