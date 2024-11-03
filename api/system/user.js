@@ -65,3 +65,39 @@ export function addUserFeedback(feedbackData) {
 		data: feedbackData // 发送反馈数据
 	})
 }
+
+// 查询收藏信息
+export function getCollection(data){
+	return request({
+		url:'/fjx/collection/list',
+		method:'GET',
+		params:data
+	})
+}
+
+
+// 增添收藏信息
+export function addCollection(data){
+	return request({
+		url:'/fjx/collection/add',
+		method:'post',
+		data:data
+	})
+}
+
+// 删除收藏信息
+export function delCollection(id){
+	return request({
+		url:'/fjx/collection/'+ id,
+		method:'DELETE',
+	})
+}
+
+//添加购物车
+export function addShop(data){
+	return request({
+		url:'/fjx/cart',
+		method:'post',
+		data:data
+	})
+}

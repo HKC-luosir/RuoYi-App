@@ -1,8 +1,8 @@
 <template>
 	<view class="work-container">
 		<!-- 搜索框 -->
-		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @focus="focus" @input="debouncedInput"
-			@cancel="cancel" @clear="clear">
+		<uni-search-bar @confirm="search" :focus="true" v-model="searchValue" @blur="blur" @focus="focus"
+			@input="debouncedInput" @cancel="cancel" @clear="clear">
 		</uni-search-bar>
 		<!-- 轮播图 -->
 		<uni-swiper-dot class="uni-swiper-dot-box" :info="data" :current="current" field="content">
@@ -17,7 +17,7 @@
 		<scroll-view>
 			<uni-grid :column=2>
 				<uni-grid-item v-for="(item ,index) in goodsList" :key="index">
-					<view class="item-goods">
+					<view class="item-goods" @click="goToProduct(item.productId)">
 						{{item.name}}
 						<view>
 							价格: {{item.price}}
@@ -64,6 +64,7 @@ import { getGood } from '@/api/system/user'
 			// 初始化防抖后的函数
 			this.debouncedInput = this.debounce(this.input, 1000); // 300ms 的延迟
 			this.debouncedInput();
+			this.startAutoScroll();
 		},
 		created() {
 			this.goodLoad()
@@ -91,8 +92,23 @@ import { getGood } from '@/api/system/user'
 			focus() {
 
 			},
+			startAutoScroll() {
+				this.autoScrollInterval = setInterval(() => {
+					this.swiperDotIndex = (this.swiperDotIndex + 1) % this.data.length;
+				}, 3000); // 每3秒滚动一次
+			},
+			stopAutoScroll() {
+				clearInterval(this.autoScrollInterval);
+			},
+			changeSwiper(event) {
+				this.swiperDotIndex = event.detail.current;
+				this.stopAutoScroll();
+				this.startAutoScroll(); // 用户交互后重新开始自动滚动
+			}
+
+			,
 			debounce(fn, delay) {
-				console.log(delay)
+				// console.log(delay)
 				let timeout;
 				return function(...args) {
 					const context = this;
@@ -104,7 +120,7 @@ import { getGood } from '@/api/system/user'
 				};
 			},
 			input() {
-				console.log("输入", this.searchValue);
+				// console.log("输入", this.searchValue);
 				let queryData = {
 					name: this.searchValue
 				}
@@ -113,6 +129,15 @@ import { getGood } from '@/api/system/user'
 					this.goodsList = res.rows;
 				})
 			},
+
+			// 点击商品进行跳转  根据商品Id
+			goToProduct(productId) {
+				console.log("商品ID", productId);
+				uni.navigateTo({
+					url: '/pages/product/index?productId=' + productId,
+
+				});
+			}
 		}
 	}
 </script>
