@@ -91,7 +91,7 @@ export function getShoppingCartList(userId) {
   return request({
     url: '/fjx/cart/list',
     method: 'get',
-    params: userId , 
+    params: userId ,
   });
 }
 
@@ -102,7 +102,7 @@ export function getAddresList(userId) {
   return request({
     url: '/fjx/address/list',
     method: 'get',
-    params: userId , 
+    params: userId ,
   });
 }
 
@@ -110,5 +110,19 @@ export function getAddressListById(id){
 	return request({
 		url: `/fjx/address/${id}`,
 		method: 'get',
+	})
+}
+export function selectCollectionList(feedbackData) {
+	return request({
+		url: '/fjx/collection/list',
+		method: 'GET', // 使用 POST 方法来添加数据
+		data: feedbackData // 发送反馈数据
+	})
+}
+export function delectshoucang(feedbackData) {
+	return request({
+		url: '/fjx/collection/delete',
+		method: 'POST', // 使用 POST 方法来添加数据
+		data: feedbackData // 发送反馈数据
 	})
 }

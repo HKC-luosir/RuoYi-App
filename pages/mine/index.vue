@@ -32,15 +32,15 @@
 		  <image src="../../static/images/car.jpg" mode="aspectFit" class="icon-image"></image>
           <text class="text">待收货</text>
         </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
+        <view class="action-item" @click="shoucang">
+		  <image src="../../static/images/shoucang.jpg" mode="aspectFit" class="icon-image"></image>
+          <text class="text">收藏</text>
         </view>
         <view class="action-item" @click="handleBuilding">
           <view class="iconfont icon-community text-mauve icon"></view>
           <text class="text">订单详情</text>
         </view>
-        <view class="action-item" @click="handleBuilding">
+        <view class="action-item" @click="pingjia">
           <view class="iconfont icon-dianzan text-green icon"></view>
           <text class="text">我的评价</text>
         </view>
@@ -101,6 +101,12 @@
       }
     },
     methods: {
+	  pingjia(){
+		  this.$tab.navigateTo('/pages/chenglongtian/pingjia/pingjia')
+	  },
+	  shoucang(){
+		  this.$tab.navigateTo('/pages/chenglongtian/shoucang/shoucang')
+	  },
       handleToInfo() {
         this.$tab.navigateTo('/pages/mine/info/index')
       },
