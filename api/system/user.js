@@ -66,22 +66,22 @@ export function addUserFeedback(feedbackData) {
 	})
 }
 
-/**
- * 添加购物车项
- * @param {Object} cartData 购物车项数据
- */
-export function addShoppingCartItem(cartData) {
-  return request({
-    url: '/fjx/cart', 
-    method: 'post',
-    data: {
-      userId: cartData.userId, // 用户ID
-      productId: cartData.productId, // 商品ID
-      quantity: cartData.quantity, // 商品数量
-    }
-  });
+// 查询收藏信息
+export function getCollection(data){
+	return request({
+		url:'/fjx/collection/list',
+		method:'GET',
+		params:data
+	})
 }
 
+
+// 增添收藏信息
+export function addCollection(data){
+	return request({
+		url:'/fjx/collection/add',
+		method:'post',
+		data:data
 /**
  * 查询购物车列表
  */
