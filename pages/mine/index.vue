@@ -28,20 +28,21 @@
     <view class="content-section">
       <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
+          <!-- <view class="iconfont icon-friendfill text-pink icon"></view> -->
+		  <image src="../../static/images/car.jpg" mode="aspectFit" class="icon-image"></image>
+          <text class="text">待收货</text>
         </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
+        <view class="action-item" @click="shoucang">
+		  <image src="../../static/images/shoucang.jpg" mode="aspectFit" class="icon-image"></image>
+          <text class="text">收藏</text>
         </view>
         <view class="action-item" @click="handleBuilding">
           <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
+          <text class="text">订单详情</text>
         </view>
-        <view class="action-item" @click="handleBuilding">
+        <view class="action-item" @click="pingjia">
           <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
+          <text class="text">我的评价</text>
         </view>
       </view>
 
@@ -70,8 +71,13 @@
             <view>应用设置</view>
           </view>
         </view>
+		<view class="list-cell list-cell-arrow" @click="handleToFeback">
+		  <view class="menu-item-box">
+		    <view class="iconfont icon-service menu-icon"></view>
+		    <view>系统反馈</view>
+		  </view>
+		</view>
       </view>
-
     </view>
   </view>
 </template>
@@ -95,6 +101,12 @@
       }
     },
     methods: {
+	  pingjia(){
+		  this.$tab.navigateTo('/pages/chenglongtian/pingjia/pingjia')
+	  },
+	  shoucang(){
+		  this.$tab.navigateTo('/pages/chenglongtian/shoucang/shoucang')
+	  },
       handleToInfo() {
         this.$tab.navigateTo('/pages/mine/info/index')
       },
@@ -128,7 +140,10 @@
       },
       handleBuilding() {
         this.$modal.showToast('模块建设中~')
-      }
+      },
+	  handleToFeback(){
+		this.$tab.navigateTo('/pages/mine/feback/index')
+	  }
     }
   }
 </script>
@@ -145,7 +160,8 @@
 
     .header-section {
       padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
+      // background-color: #3c96f3;
+      background-color: orangered;
       color: white;
 
       .login-tip {
@@ -170,6 +186,10 @@
         }
       }
     }
+	.icon-image{
+		width: 30px;
+		height: 26px;
+	}
 
     .content-section {
       position: relative;

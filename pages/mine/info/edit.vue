@@ -78,6 +78,7 @@
       getUser() {
         getUserProfile().then(response => {
           this.user = response.data
+		  console.log(response);
         })
       },
       submit(ref) {

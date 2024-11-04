@@ -21,19 +21,19 @@
       return {
         list: [{
             icon: 'iconfont icon-github',
-            title: '若依问题',
+            title: '系统问题',
             childList: [{
-              title: '若依开源吗？',
-              content: '开源'
+              title: '如何查询自己订单？',
+              content: '在“我的”找到“订单详情”，点开来就能查看自己购物记录。'
             }, {
-              title: '若依可以商用吗？',
-              content: '可以'
+              title: '如何退货？',
+              content: '在订单详情中选择需要退货的商品，点击“申请退货”，按照提示填写退货理由并提交申请。'
             }, {
-              title: '若依官网地址多少？',
-              content: 'http://ruoyi.vip'
+              title: '如何联系客服？',
+              content: '在“我的”找到“在线客服”，可以通过在线客服、电话或联系客服。'
             }, {
-              title: '若依文档地址多少？',
-              content: 'http://doc.ruoyi.vip'
+              title: '如何查看我的评价？',
+              content: '在“我的”找到“我的评价”，可以查看自己对商品的评价记录。'
             }]
           },
           {
