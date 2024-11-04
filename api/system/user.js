@@ -126,3 +126,17 @@ export function delectshoucang(feedbackData) {
 		data: feedbackData // 发送反馈数据
 	})
 }
+export function selectCollectionList(feedbackData) {
+	return request({
+		url: '/fjx/collection/list',
+		method: 'GET', // 使用 POST 方法来添加数据
+		data: feedbackData // 发送反馈数据
+	})
+}
+export function delectshoucang(feedbackData) {
+	return request({
+		url: '/fjx/collection/delete',
+		method: 'POST', // 使用 POST 方法来添加数据
+		data: feedbackData // 发送反馈数据
+	})
+}
