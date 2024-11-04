@@ -104,14 +104,6 @@ export function getAddresList(userId) {
   });
 }
 
-// export function getAddressListById(id){
-// 	return request({
-// 		url: '/fjx/address/id',
-// 		method: 'get',
-// 		params: {id : id } , 
-// 	})
-// }
-
 export function getAddressListById(id){
 	return request({
 		url: `/fjx/address/${id}`,

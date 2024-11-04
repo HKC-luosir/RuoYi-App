@@ -25,7 +25,11 @@ import { addUserFeedback } from '@/api/system/user'
 			submit() {
 				console.log("输入", this.searchValue);
 				let queryData = {
-					name: this.searchValue
+					feedbackId: 1,
+					content: this.searchValue,
+					userId: 1,
+					feedbackTime:'2024-10-30',
+					updatedTime:'2024-10-30',
 				}
 				addUserFeedback(queryData).then((res) => {
 					console.log("请求成功", res);
