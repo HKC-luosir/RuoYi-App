@@ -74,7 +74,25 @@
 		"style": {
 			"navigationBarTitleText": "浏览文本"
 		}
-	}],
+	}    ,{
+            "path" : "pages/chenglongtian/shoucang/shoucang",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/chenglongtian/pingjia/pingjia",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+    ],
 	"tabBar": {
 		"color": "#000000",
 		"selectedColor": "#000000",
