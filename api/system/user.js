@@ -81,7 +81,9 @@ export function addCollection(data){
 	return request({
 		url:'/fjx/collection/add',
 		method:'post',
-		data:data
+		data:data,
+	});
+}
 /**
  * 查询购物车列表
  */
