@@ -19,7 +19,24 @@
 		"style": {
 			"navigationBarTitleText": "购物车"
 		}
-	}, {
+	},{
+		"path": "pages/work/checkout",
+		"style": {
+			"navigationBarTitleText": "结算订单"
+		}
+	},{
+		"path": "pages/work/address_list",
+		"style": {
+			"navigationBarTitleText": "收获地址"
+		}
+	},
+	{
+		"path" : "pages/work/address",
+		"style" : 
+		{
+			"navigationBarTitleText" : "地址内容"
+		}
+	},  {
 		"path": "pages/mine/index",
 		"style": {
 			"navigationBarTitleText": "我的"

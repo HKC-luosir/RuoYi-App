@@ -65,3 +65,56 @@ export function addUserFeedback(feedbackData) {
 		data: feedbackData // 发送反馈数据
 	})
 }
+
+/**
+ * 添加购物车项
+ * @param {Object} cartData 购物车项数据
+ */
+export function addShoppingCartItem(cartData) {
+  return request({
+    url: '/fjx/cart', 
+    method: 'post',
+    data: {
+      userId: cartData.userId, // 用户ID
+      productId: cartData.productId, // 商品ID
+      quantity: cartData.quantity, // 商品数量
+    }
+  });
+}
+
+/**
+ * 查询购物车列表
+ */
+export function getShoppingCartList(userId) {
+  return request({
+    url: '/fjx/cart/list',
+    method: 'get',
+    params: userId , 
+  });
+}
+
+/**
+ * 查询收货地址列表
+ */
+export function getAddresList(userId) {
+  return request({
+    url: '/fjx/address/list',
+    method: 'get',
+    params: userId , 
+  });
+}
+
+// export function getAddressListById(id){
+// 	return request({
+// 		url: '/fjx/address/id',
+// 		method: 'get',
+// 		params: {id : id } , 
+// 	})
+// }
+
+export function getAddressListById(id){
+	return request({
+		url: `/fjx/address/${id}`,
+		method: 'get',
+	})
+}

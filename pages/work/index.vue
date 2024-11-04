@@ -15,17 +15,17 @@
 				</checkbox-group>
 				<view class="details">
 					<view class="img">
-						<image :src="item.url"></image>
+						<image :src="item.product.imageUrl"></image>
 					</view>
 					<view class="text">
-						<text>{{item.name}}</text>
-						<text>{{item.trip}}</text>
-						<text>￥{{item.price}}/张</text>
+						<text>{{item.product.name}}</text>
+						<text>{{item.product.trip}}</text>
+						<text>￥{{item.product.price}}/张</text>
 					</view>
 				</view>
 				<view class="action">
 					<text @click="reduce(item)">-</text>
-					<text>{{item.num}}</text>
+					<text>{{item.shoppingCart.quantity}}</text>
 					<text @click="add(item)">+</text>
 				</view>
 			</view>
@@ -51,58 +51,28 @@
 </template>
 
 <script>
+	import { getUserProfile,getShoppingCartList  } from '@/api/system/user.js';
+		
 	export default {
 		data() {
 			return {
 				allChecked: false,
 				inputs: "",
 				searchValue: '',
-				list: [{
-						trip: "飞机-轮船-国际火车",
-						num: 1,
-						checked: false,
-						price: 149,
-						name: '波兰斯维诺乌伊希切',
-						url: "https://img-blog.csdnimg.cn/2ebd84257f154cb8848aab94dd663bb4.png",
-					},
-					{
-						trip: "飞机-轮船-国际火车",
-						num: 1,
-						checked: false,
-						price: 240,
-						name: '冰岛尼斯湖',
-						url: "https://img-blog.csdnimg.cn/6cc01905e7e942bdadb574af1079ae15.png",
-					},
-					{
-						trip: "飞机-轮船-汽车-火车",
-						num: 1,
-						checked: false,
-						price: 410,
-						name: '云南西双版纳',
-						url: "https://img-blog.csdnimg.cn/23ad5958b6534375b42cee837eeaefbf.png",
-					},
-					{
-						trip: "飞机-轮船-汽车-火车",
-						num: 1,
-						checked: false,
-						price: 500,
-						name: '阿尔卑斯雪山',
-						url: "https://img-blog.csdnimg.cn/8717f0e8d2b64efebcdc9c506a39bd61.png",
-					},
-				],
+				list: [],
+				
 			}
 		},
 		computed: {
 			totalPrice() {
-				//总计金额
-				var str = 0;
-				for (var i = 0; i < this.searchData.length; i++) {
-					if (this.searchData[i].checked) {
-						str += this.searchData[i].num * this.searchData[i].price;
-					}
-				}
-				return str;
-			},
+				let total = 0; 
+			        this.list.forEach(item => {
+			          if (item.shoppingCart.checked) {
+			            total += item.product.price * item.shoppingCart.quantity;
+			          }
+			        });
+			        return total;
+			  },
 
 			searchData: function() {
 				//模糊查询
@@ -115,59 +85,101 @@
 			},
 		},
 		methods: {
+			 // 从接口获取商品数据
+			    fetchGoods() {
+			      getUserProfile().then(response => { 
+			        getShoppingCartList(response.data.userId).then(response => { 
+			          if (response.rows && response.rows.length > 0) {
+			            this.list = response.rows;
+			          } else {
+			            console.error('No data received from the API');
+			          }
+			        }).catch((error) => {
+			          console.error('Error fetching data:', error);
+			        });
+			      });
+			    },
 			// 搜索框 输入
 			input() {
 				console.log("ni", this.searchValue);
 			},
 			add(item) { //加加
-				let num = item.num
-				item.num = num + 1
+				let num = item.shoppingCart.quantity
+				item.shoppingCart.quantity = num + 1
 			},
 			reduce(item) { //减减
-				let num = item.num
+				let num = item.shoppingCart.quantity
 				if (num > 1) {
 					num -= 1
-				} else if (num = 1) {
+				} else {
 					uni.showToast({
 						title: "该宝贝不能减少了哟~"
-					})
+					});
 				}
-				item.num = num
+				item.shoppingCart.quantity = num;
 			},
-			// 单个商品的选择
 			checkClick(item) {
-				item.checked = !item.checked
-				if (!item.checked) {
-					this.allChecked = false
-				} else {
-					// 判断每一个商品是否是被选择的状态
-					const goods = this.list.every(item => {
-						return item.checked === true
-					})
-					if (goods) {
-						this.allChecked = true
-					} else {
-						this.allChecked = false
-					}
+							item.shoppingCart.checked = !item.shoppingCart.checked
+							if (!item.shoppingCart.checked) {
+								this.allChecked = false
+							} else {
+								// 判断每一个商品是否是被选择的状态
+								const goods = this.list.every(item => {
+									return item.shoppingCart.checked === true
+								})
+								if (goods) {
+									this.allChecked = true
+								} else {
+									this.allChecked = false
+								}
+							}
+						},
+						//全选、全不选
+						checkAll() {
+							this.allChecked = !this.allChecked
+							if (this.allChecked) {
+								this.list.map(item => {
+									item.shoppingCart.checked = true
+								})
+							} else {
+								this.list.map(item => {
+									item.shoppingCart.checked = false
+								})
+							}
+						},
+			toPay() {
+				let total= this.totalPrice;
+				if( total == 0){
+					uni.showToast({
+						title: "请选择商品进行结算"
+					});
+					return ;
 				}
-			},
-			//全选、全不选
-			checkAll() {
-				this.allChecked = !this.allChecked
-				if (this.allChecked) {
-					this.list.map(item => {
-						item.checked = true
-					})
-				} else {
-					this.list.map(item => {
-						item.checked = false
-					})
-				}
-			},
-			toPay(){
-				
-			}
-		}
+			    // 构建要传递的数据对象
+			    const payload = {
+			      total: this.totalPrice,
+			      // 可以在这里添加其他需要传递的数据，例如选中的商品列表
+			      items: this.list.filter(item => item.checked).map(item => ({
+			        id: item.id,
+			        name: item.product.name,
+			        price: item.product.price,
+			        quantity: item.shoppingCart.quantity
+			      }))
+			    };
+			    // 将对象转换为查询字符串
+			    const queryString = Object.keys(payload)
+			      .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(JSON.stringify(payload[key]))}`)
+			      .join('&');
+			    // 跳转到结算页面，并带上查询字符串
+			    uni.navigateTo({
+			      url: `./checkout?${queryString}`
+			    });
+			  }
+		},
+			 // 在组件创建时获取数据
+			  created() {
+			    this.fetchGoods();
+			  }
 	}
 </script>
 
