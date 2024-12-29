@@ -1,7 +1,10 @@
 // 应用全局配置
 module.exports = {
-  baseUrl: 'https://vue.ruoyi.vip/prod-api',
+  // baseUrl: 'http://36.140.137.233:180/prod-api',
+  baseUrl: 'https://www.ctqct.net/prod-api',
+  // baseUrl: 'http://crm-pro.yikousushi.shop/prod-api',
   // baseUrl: 'http://localhost:8080',
+  wxAppid: "wxb89ba266ee0d469c",
   // 应用信息
   appInfo: {
     // 应用名称

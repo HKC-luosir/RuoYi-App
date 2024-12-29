@@ -2,9 +2,19 @@
   "pages": [{
     "path": "pages/login",
     "style": {
-      "navigationBarTitleText": "登录"
+      "navigationBarTitleText": ""
     }
   }, {
+    "path": "pages/loginForPhone",
+    "style": {
+      "navigationBarTitleText": "账户登陆"
+    }
+  }, {
+    "path": "pages/accountLogin",
+    "style": {
+      "navigationBarTitleText": "账号登录"
+    }
+  },{
     "path": "pages/register",
     "style": {
       "navigationBarTitleText": "注册"
@@ -12,8 +22,50 @@
   }, {
     "path": "pages/index",
     "style": {
-      "navigationBarTitleText": "若依移动端框架",
-      "navigationStyle": "custom"
+      "navigationBarTitleText": "泰寓"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/home/lock-setting/index",
+    "style": {
+      "navigationBarTitleText": "门锁"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/home/lock-setting/fingerprintAdd",
+    "style": {
+      "navigationBarTitleText": "添加指纹"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/home/lock-setting/icCardAdd",
+    "style": {
+      "navigationBarTitleText": "添加房卡"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/home/repair/index",
+    "style": {
+      "navigationBarTitleText": "报修"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/home/repair/new-repair",
+    "style": {
+      "navigationBarTitleText": "新建报修"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/billing/index",
+    "style": {
+      "navigationBarTitleText": "账单"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/billing/roomList",
+    "style": {
+      "navigationBarTitleText": "选择房间"
+      // "navigationStyle": "custom"
     }
   }, {
     "path": "pages/work/index",
@@ -70,7 +122,36 @@
     "style": {
       "navigationBarTitleText": "浏览文本"
     }
-  }],
+  },
+  {
+  	"path" : "pages/device/lock/index",
+  	"style" : {
+  		"navigationBarTitleText" : "锁管理",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+    {
+      "path" : "pages/device/lock/add-step-first",
+      "style" : {
+        "navigationBarTitleText" : "添加智能锁",
+        "enablePullDownRefresh" : false
+      }
+    },
+    {
+      "path" : "pages/device/lock/add-step-second",
+      "style" : {
+        "navigationBarTitleText" : "附近的锁",
+        "enablePullDownRefresh" : false
+      }
+    },
+	{
+	  "path" : "pages/device/lock/add-success",
+	  "style" : {
+	    "navigationBarTitleText" : "添加成功",
+	    "enablePullDownRefresh" : false
+	  }
+	}
+  ],
   "tabBar": {
     "color": "#000000",
     "selectedColor": "#000000",
@@ -81,12 +162,14 @@
         "iconPath": "static/images/tabbar/home.png",
         "selectedIconPath": "static/images/tabbar/home_.png",
         "text": "首页"
-      }, {
-        "pagePath": "pages/work/index",
-        "iconPath": "static/images/tabbar/work.png",
-        "selectedIconPath": "static/images/tabbar/work_.png",
-        "text": "工作台"
-      }, {
+      }, 
+	  // {
+   //      "pagePath": "pages/work/index",
+   //      "iconPath": "static/images/tabbar/work.png",
+   //      "selectedIconPath": "static/images/tabbar/work_.png",
+   //      "text": "工作台"
+   //    }, 
+	  {
         "pagePath": "pages/mine/index",
         "iconPath": "static/images/tabbar/mine.png",
         "selectedIconPath": "static/images/tabbar/mine_.png",
@@ -98,5 +181,52 @@
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "RuoYi",
     "navigationBarBackgroundColor": "#FFFFFF"
-  }
+  },
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "登陆", //模式名称
+				"path": "pages/login", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "手机号登陆", //模式名称
+				"path": "pages/loginForPhone", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "首页", //模式名称
+				"path": "pages/index", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "账单", //模式名称
+				"path": "pages/billing/index", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "房间列表", //模式名称
+				"path": "pages/billing/roomList", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "门锁设置", //模式名称s
+				"path": "pages/home/lock-setting/index", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "报修", //模式名称
+				"path": "pages/home/repair/index", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "新建报修", //模式名称
+				"path": "pages/home/repair/new-repair", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "个人中心", //模式名称
+				"path": "pages/mine/index", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
+	}
+
 }

@@ -3,7 +3,11 @@ import App from './App'
 import store from './store' // store
 import plugins from './plugins' // plugins
 import './permission' // permission
+import uView from '@/uni_modules/uview-ui'
+
+
 Vue.use(plugins)
+Vue.use(uView)
 
 Vue.config.productionTip = false
 Vue.prototype.$store = store

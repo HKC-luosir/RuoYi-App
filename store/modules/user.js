@@ -1,7 +1,7 @@
 import config from '@/config'
 import storage from '@/utils/storage'
 import constant from '@/utils/constant'
-import { login, logout, getInfo } from '@/api/login'
+import { login, logout, getInfo, wechatLogin } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 
 const baseUrl = config.baseUrl
@@ -46,14 +46,26 @@ const user = {
       const uuid = userInfo.uuid
       return new Promise((resolve, reject) => {
         login(username, password, code, uuid).then(res => {
-          setToken(res.token)
-          commit('SET_TOKEN', res.token)
+          setToken(res.data.access_token)
+          commit('SET_TOKEN', res.data.access_token)
           resolve()
         }).catch(error => {
           reject(error)
         })
       })
     },
+	// 微信登录
+	WechatLogin({ commit }, openid) {
+		return new Promise((resolve, reject) => {
+		  wechatLogin(openid).then(res => {
+		    setToken(res.data.access_token)
+		    commit('SET_TOKEN', res.data.access_token)
+		    resolve()
+		  }).catch(error => {
+		    reject(error)
+		  })
+		})
+	},
 
     // 获取用户信息
     GetInfo({ commit, state }) {
@@ -62,6 +74,7 @@ const user = {
           const user = res.user
           const avatar = (user == null || user.avatar == "" || user.avatar == null) ? require("@/static/images/profile.jpg") : baseUrl + user.avatar
           const username = (user == null || user.userName == "" || user.userName == null) ? "" : user.userName
+          // TODO - 权限等信息修改
           if (res.roles && res.roles.length > 0) {
             commit('SET_ROLES', res.roles)
             commit('SET_PERMISSIONS', res.permissions)

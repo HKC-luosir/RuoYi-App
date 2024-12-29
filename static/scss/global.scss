@@ -3,15 +3,19 @@
 }
 
 .font-13 {
-	font-size: 13px;
+	font-size: 26rpx;
 }
 
 .font-12 {
-	font-size: 12px;
+	font-size: 24rpx;
 }
 
 .font-11 {
-	font-size: 11px;
+	font-size: 22rpx;
+}
+
+.font-10 {
+	font-size: 20rpx;
 }
 
 .text-grey1 {
@@ -19,6 +23,18 @@
 }
 .text-grey2 {
 	color: #aaa;
+}
+.fc-base {
+	color: $uni-text-color;
+}
+.fc-grey {
+	color: $uni-text-color-grey;
+}
+.fc-placeholder {
+	color: $uni-text-color-placeholder;
+}
+.fc-disable {
+	color: $uni-text-color-disable;
 }
 
 .list-cell-arrow::before {
@@ -69,6 +85,8 @@
   
   .menu-list {
     margin: 15px 15px;
+	border-radius: 20rpx;
+	overflow: hidden;
   
     .menu-item-box {
       width: 100%;
