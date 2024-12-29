@@ -2,7 +2,12 @@
   "pages": [{
     "path": "pages/login",
     "style": {
-      "navigationBarTitleText": "登录"
+      "navigationBarTitleText": ""
+    }
+  }, {
+    "path": "pages/loginForPhone",
+    "style": {
+      "navigationBarTitleText": "账户登陆"
     }
   }, {
     "path": "pages/accountLogin",
@@ -183,6 +188,14 @@
 			{
 				"name": "", //模式名称
 				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "登陆", //模式名称
+				"path": "pages/login", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
+				"name": "手机号登陆", //模式名称
+				"path": "pages/loginForPhone", //启动页面，必选
 				"query": "" //启动参数，在页面的onLoad函数里面得到
 			}, {
 				"name": "首页", //模式名称

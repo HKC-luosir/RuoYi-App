@@ -1,7 +1,7 @@
 <template>
 	<view class="flex-row">
 		<img :src="url" :style="{'width': width,'height': height}" mode="aspectFit" alt="">
-		<span>{{ number }}%</span>
+		<span class="font-12" :style="{'color': 'var(--tai-tips-color)'}">{{ number }}%</span>
 	</view>
 </template>
 
