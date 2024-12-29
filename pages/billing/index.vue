@@ -35,6 +35,7 @@
 			return {
 				check: false,
 				status: 'loadmore',
+				roomId: "",
 				list: [{
 					billName: 'A101租金',
 					builderName: '朝花夕拾',
@@ -135,6 +136,9 @@
 			} else {
 				this.getList()
 			}
+		},
+		onLoad({roomId}) {
+			this.roomId = roomId;
 		},
 		methods: {
 			handleCheck(row, index) {

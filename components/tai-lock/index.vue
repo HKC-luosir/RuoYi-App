@@ -1,5 +1,5 @@
 <template>
-	<view class="tai-lock" :class="{'isloading': loading}" :style="{width: size, height: size}">
+	<view class="tai-lock" :class="{'isloading': loading}" :style="{width: size, height: size}" @click="onClick">
 		<view class="tai-lock__wrap">
 			<!-- <uni-icons type="locked" size="48"></uni-icons> -->
 			<slot></slot>
@@ -10,6 +10,7 @@
 
 <script>
 	export default {
+		emit: ["click"],
 		props: {
 			size: {
 				type: String,
@@ -19,6 +20,11 @@
 		data() {
 			return {
 				loading: false
+			}
+		},
+		methods: {
+			onClick() {
+				this.$emit("click")
 			}
 		}
 	}

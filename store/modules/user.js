@@ -1,7 +1,7 @@
 import config from '@/config'
 import storage from '@/utils/storage'
 import constant from '@/utils/constant'
-import { login, logout, getInfo } from '@/api/login'
+import { login, logout, getInfo, wechatLogin } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 
 const baseUrl = config.baseUrl
@@ -54,6 +54,18 @@ const user = {
         })
       })
     },
+	// 微信登录
+	WechatLogin({ commit }, openid) {
+		return new Promise((resolve, reject) => {
+		  wechatLogin(openid).then(res => {
+		    setToken(res.data.access_token)
+		    commit('SET_TOKEN', res.data.access_token)
+		    resolve()
+		  }).catch(error => {
+		    reject(error)
+		  })
+		})
+	},
 
     // 获取用户信息
     GetInfo({ commit, state }) {

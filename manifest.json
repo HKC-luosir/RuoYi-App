@@ -47,6 +47,12 @@
             "es6" : false,
             "minified" : true,
             "postcss" : true
-        }
+        },
+		"plugins": {
+			"myPlugin": {
+				"version": "3.0.6",
+				"provider": "wx43d5971c94455481"
+			}
+		}
     }
 }

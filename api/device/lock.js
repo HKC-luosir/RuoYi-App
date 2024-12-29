@@ -47,3 +47,37 @@ export function deleteLock(params) {
     params: data
   })
 }
+
+/* 获取我名下关联的门锁列表 */
+export function associatedLock() {
+	return request({
+	  url: '/wechat/device/my-list',
+	  method: 'get'
+	})
+}
+
+/* 远程开锁 */
+export function remoteUnlock(lockId) {
+	return request({
+	  url: `/tai-device/lock/unlock/${lockId}`,
+	  method: 'post'
+	})
+}
+
+/* 更新门锁电量 */
+export function uploadQuantity(lockId, data) {
+	return request({
+	  url: `/tai-device/lock/upload-quantity/${lockId}`,
+	  method: 'post',
+	  data,
+	})
+}
+
+/* 添加密码 */
+export function addPwd(data) {
+	return request({
+	  url: `/tai-device/lock/add-pwd`,
+	  method: 'post',
+	  data,
+	})
+}

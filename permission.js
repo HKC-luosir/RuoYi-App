@@ -5,7 +5,7 @@ const loginPage = "/pages/login"
   
 // 页面白名单
 const whiteList = [
-  '/pages/login', '/pages/register', '/pages/common/webview/index', '/pages/billing/index', '/pages/home/lock-setting/index', '/pages/home/lock-setting/fingerprintAdd'
+  '/pages/login', '/pages/register', '/pages/common/webview/index', '/pages/accountLogin'
 ]
 
 // 检查地址白名单
@@ -19,9 +19,10 @@ let list = ["navigateTo", "redirectTo", "reLaunch", "switchTab"]
 list.forEach(item => {
   uni.addInterceptor(item, {
     invoke(to) {
-		// getToken()
-		let auth = true
+	  let auth = getToken()
+	  console.log("auth验证：>>>", auth)
       if (auth) {
+		  console.log("path: >>>", to.url)
         if (to.url === loginPage) {
           uni.reLaunch({ url: "/pages/index" })
         }

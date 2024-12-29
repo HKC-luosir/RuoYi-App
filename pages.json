@@ -5,6 +5,11 @@
       "navigationBarTitleText": "登录"
     }
   }, {
+    "path": "pages/accountLogin",
+    "style": {
+      "navigationBarTitleText": "账号登录"
+    }
+  },{
     "path": "pages/register",
     "style": {
       "navigationBarTitleText": "注册"
@@ -49,6 +54,12 @@
     "path": "pages/billing/index",
     "style": {
       "navigationBarTitleText": "账单"
+      // "navigationStyle": "custom"
+    }
+  }, {
+    "path": "pages/billing/roomList",
+    "style": {
+      "navigationBarTitleText": "选择房间"
       // "navigationStyle": "custom"
     }
   }, {
@@ -146,12 +157,14 @@
         "iconPath": "static/images/tabbar/home.png",
         "selectedIconPath": "static/images/tabbar/home_.png",
         "text": "首页"
-      }, {
-        "pagePath": "pages/work/index",
-        "iconPath": "static/images/tabbar/work.png",
-        "selectedIconPath": "static/images/tabbar/work_.png",
-        "text": "工作台"
-      }, {
+      }, 
+	  // {
+   //      "pagePath": "pages/work/index",
+   //      "iconPath": "static/images/tabbar/work.png",
+   //      "selectedIconPath": "static/images/tabbar/work_.png",
+   //      "text": "工作台"
+   //    }, 
+	  {
         "pagePath": "pages/mine/index",
         "iconPath": "static/images/tabbar/mine.png",
         "selectedIconPath": "static/images/tabbar/mine_.png",
@@ -180,6 +193,10 @@
 				"path": "pages/billing/index", //启动页面，必选
 				"query": "" //启动参数，在页面的onLoad函数里面得到
 			}, {
+				"name": "房间列表", //模式名称
+				"path": "pages/billing/roomList", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}, {
 				"name": "门锁设置", //模式名称s
 				"path": "pages/home/lock-setting/index", //启动页面，必选
 				"query": "" //启动参数，在页面的onLoad函数里面得到
@@ -198,4 +215,5 @@
 			}
 		]
 	}
+
 }
