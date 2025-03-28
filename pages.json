@@ -21,6 +21,18 @@
       "navigationBarTitleText": "工作台"
     }
   }, {
+      "path": "pages/work/set",
+      "style": {
+        "navigationBarTitleText": "工作台-管理",
+        "enablePullDownRefresh": false
+      }
+  }, {
+      "path": "pages/work/more",
+      "style": {
+        "navigationBarTitleText": "工作台-更多",
+        "enablePullDownRefresh": false
+      }
+  }, {
     "path": "pages/mine/index",
     "style": {
       "navigationBarTitleText": "我的"

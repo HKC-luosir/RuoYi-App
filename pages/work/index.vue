@@ -10,63 +10,21 @@
         </swiper-item>
       </swiper>
     </uni-swiper-dot>
-
+    
     <!-- 宫格组件 -->
-    <uni-section title="系统管理" type="line"></uni-section>
+    <uni-section title="常用功能" type="line"></uni-section>
     <view class="grid-body">
       <uni-grid :column="4" :showBorder="false" @change="changeGrid">
-        <uni-grid-item>
+        <uni-grid-item v-for="(item,index) in worklist" :key="index" :index="index">
           <view class="grid-item-box">
-            <uni-icons type="person-filled" size="30"></uni-icons>
-            <text class="text">用户管理</text>
+            <svg-icon :iconClass="item.icon" size="30"/>
+            <text class="text">{{item.title}}</text>
           </view>
         </uni-grid-item>
-        <uni-grid-item>
+        <uni-grid-item :index="-1">
           <view class="grid-item-box">
-            <uni-icons type="staff-filled" size="30"></uni-icons>
-            <text class="text">角色管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="color" size="30"></uni-icons>
-            <text class="text">菜单管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="settings-filled" size="30"></uni-icons>
-            <text class="text">部门管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="heart-filled" size="30"></uni-icons>
-            <text class="text">岗位管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="bars" size="30"></uni-icons>
-            <text class="text">字典管理</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="gear-filled" size="30"></uni-icons>
-            <text class="text">参数设置</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="chat-filled" size="30"></uni-icons>
-            <text class="text">通知公告</text>
-          </view>
-        </uni-grid-item>
-        <uni-grid-item>
-          <view class="grid-item-box">
-            <uni-icons type="wallet-filled" size="30"></uni-icons>
-            <text class="text">日志管理</text>
+            <uni-icons type="more-filled" size="30"></uni-icons>
+            <text class="text"></text>
           </view>
         </uni-grid-item>
       </uni-grid>
@@ -89,8 +47,12 @@
           {
             image: '/static/images/banner/banner03.jpg'
           }
-        ]
+        ],
+        worklist: []
       }
+    },
+    onLoad() {
+      this.worklist = this.$store.state.workbench.workbench;
     },
     methods: {
       clickBannerItem(item) {
@@ -100,7 +62,36 @@
         this.current = e.detail.current
       },
       changeGrid(e) {
-        this.$modal.showToast('模块建设中~')
+        const work = this.worklist[e.detail.index]??{path:'/pages/work/more'};
+        // 链接
+        if (work.link) {
+          // #ifdef MP
+          uni.setClipboardData({
+            data:work.link,
+            success() {
+              uni.showModal({
+                title:'由于小程序限制，已为您复制链接，请到浏览器中打开',
+                showCancel:false,
+                confirmText:'好的'
+              })
+            }
+          })
+          // #endif
+          // #ifndef MP
+          window.open(work.link)
+          // #endif
+          return;
+        }
+        // 页面
+        if (work.path) {
+          uni.navigateTo({
+            url: work.path,
+            fail:e=>{
+              console.log(e.errMsg)
+              this.$modal.showToast('模块建设中~')
+            }
+          })
+        }
       }
     }
   }
