@@ -81,7 +81,7 @@
   import { computed , getCurrentInstance } from "vue"
 
   const { proxy } = getCurrentInstance()
-  const name = useUserStore().name
+  const name = useUserStore().nickname
   const avatar = computed(() => useUserStore().avatar)
   const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
 

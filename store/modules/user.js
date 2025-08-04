@@ -13,7 +13,8 @@ const baseUrl = config.baseUrl
 export const useUserStore = defineStore('user', () => {
   const token = ref(getToken())
   const id = ref(storage.get(constant.id))
-  const name = ref(storage.get(constant.name))
+  const username = ref(storage.get(constant.username))
+  const nickname = ref(storage.get(constant.nickname))
   const avatar = ref(storage.get(constant.avatar))
   const roles = ref(storage.get(constant.roles))
   const permissions = ref(storage.get(constant.permissions))
@@ -25,10 +26,16 @@ export const useUserStore = defineStore('user', () => {
     id.value = val
     storage.set(constant.id, val)
   }
-  const SET_NAME = (val) => {
-    name.value = val
-    storage.set(constant.name, val)
+  const SET_NICKNAME = (val) => {
+    nickname.value = val
+    storage.set(constant.nickname, val)
   }
+  
+  const SET_USERNAME = (val) => {
+    username.value = val
+    storage.set(constant.username, val)
+  }
+  
   const SET_AVATAR = (val) => {
     avatar.value = val
     storage.set(constant.avatar, val)
@@ -46,12 +53,10 @@ export const useUserStore = defineStore('user', () => {
   const loginAction = (userInfo) => {
     const username = userInfo.username.trim()
     const password = userInfo.password
-    const code = userInfo.code
-    const uuid = userInfo.uuid
     return new Promise((resolve, reject) => {
-      login(username, password, code, uuid).then(res => {
-        setToken(res.token)
-        SET_TOKEN(res.token)
+      login(username, password).then(res => {
+        setToken(res.data)
+        SET_TOKEN(res.data)
         resolve()
       }).catch(error => {
         reject(error)
@@ -63,13 +68,14 @@ export const useUserStore = defineStore('user', () => {
   const getInfoAction = () => {
     return new Promise((resolve, reject) => {
       getInfo().then(res => {
-        const user = res.user
+        const user = res.data
         let avatar = user.avatar || ""
         if (!isHttp(avatar)) {
           avatar = (isEmpty(avatar)) ? defAva : baseUrl + avatar
         }
         const userid = (isEmpty(user) || isEmpty(user.userId)) ? "" : user.userId
         const username = (isEmpty(user) || isEmpty(user.userName)) ? "" : user.userName
+		const nickname = (isEmpty(user) || isEmpty(user.nickName)) ? "" : user.nickName
         if (res.roles && res.roles.length > 0) {
           SET_ROLES(res.roles)
           SET_PERMISSIONS(res.permissions)
@@ -77,7 +83,8 @@ export const useUserStore = defineStore('user', () => {
           SET_ROLES(['ROLE_DEFAULT'])
         }
 		SET_ID(userid)
-        SET_NAME(username)
+        SET_USERNAME(username)
+		SET_NICKNAME(nickname)
         SET_AVATAR(avatar)
         resolve(res)
       }).catch(error => {
@@ -105,7 +112,8 @@ export const useUserStore = defineStore('user', () => {
   return {
     token,
     id,
-    name,
+    nickname,
+	username,
     avatar,
     roles,
     permissions,

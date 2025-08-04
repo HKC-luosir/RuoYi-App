@@ -1,12 +1,10 @@
 import request from '@/utils/request'
 
 // 登录方法
-export function login(username, password, code, uuid) {
+export function login(username, password) {
   const data = {
     username,
-    password,
-    code,
-    uuid
+    password
   }
   return request({
     'url': '/login',
@@ -14,7 +12,7 @@ export function login(username, password, code, uuid) {
       isToken: false
     },
     'method': 'post',
-    'data': data
+    'params': data
   })
 }
 

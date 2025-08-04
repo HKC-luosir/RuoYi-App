@@ -1,13 +1,13 @@
 // 应用全局配置
 export default {
-  baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  // baseUrl: 'http://localhost:8080',
+  // baseUrl: 'https://vue.ruoyi.vip/prod-api',
+  baseUrl: 'http://localhost:8000',
   // 应用信息
   appInfo: {
     // 应用名称
-    name: "ruoyi-app",
+    name: "怀慈医录",
     // 应用版本
-    version: "1.2.0",
+    version: "1.0.0",
     // 应用logo
     logo: "/static/logo.png",
     // 官方网站
