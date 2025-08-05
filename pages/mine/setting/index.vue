@@ -38,7 +38,8 @@
   const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
 
   function handleToPwd() {
-    proxy.$tab.navigateTo('/pages/mine/pwd/index')
+	  proxy.$modal.showToast('模块建设中~')
+    //proxy.$tab.navigateTo('/pages/mine/pwd/index')
   }
 
   function handleToUpgrade() {
@@ -50,7 +51,7 @@
   }
 
   function handleLogout() {
-    proxy.$modal.confirm('确定注销并退出系统吗？').then(() => {
+    proxy.$modal.confirm('确定注销并退出吗？').then(() => {
       useUserStore().logOut().then(() => {}).finally(()=>{
         proxy.$tab.reLaunch('/pages/index')
       })

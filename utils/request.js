@@ -30,9 +30,10 @@ const request = config => {
         dataType: 'json'
       }).then(response => {
         const res = response
-        const code = res.statusCode || 200
+        const statusCode = res.statusCode || 200
+		const code=res.data?.code;
         const msg = errorCode[code] || res.data.msg || errorCode['default']
-        if (code === 401) {
+        if (statusCode === 401) {
           showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(res => {
             if (res.confirm) {
               useUserStore().logOut().then(res => {
@@ -40,11 +41,11 @@ const request = config => {
               })
             }
           })
-          reject('无效的会话，或者会话已过期，请重新登录。')
+          reject('登录状态无效或者已过期，请重新登录。')
         } else if (code === 500) {
           toast(msg)
           reject('500')
-        } else if (code !== 200) {
+        } else if (code !== 0) {
           toast(msg)
           reject(code)
         }

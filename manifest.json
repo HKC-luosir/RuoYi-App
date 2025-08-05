@@ -1,8 +1,8 @@
 {
-    "name" : "若依移动端",
+    "name" : "怀慈医录",
     "appid" : "__UNI__25A9D80",
-    "description" : "",
-    "versionName" : "1.2.0",
+    "description" : "记录中医医案",
+    "versionName" : "1.0.0",
     "versionCode" : "100",
     "transformPx" : false,
     "app-plus" : {
@@ -43,7 +43,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxccd7e2a0911b3397",
+        "appid" : "wxe63c6aa88812b004",
         "setting" : {
             "urlCheck" : false,
             "es6" : false,
@@ -67,5 +67,6 @@
             "mode" : "hash",
             "base" : "./"
         }
-    }
+    },
+    "locale" : "zh-Hans"
 }

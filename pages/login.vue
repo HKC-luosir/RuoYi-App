@@ -70,14 +70,14 @@
     } else if (loginForm.value.password === "") {
       proxy.$modal.msgError("请输入密码")
     }  else {
-      proxy.$modal.loading("登录中，请耐心等待...")
+      //proxy.$modal.loading("登录中，请耐心等待...")
       pwdLogin()
     }
   }
 
   // 密码登录
   async function pwdLogin() {
-    useUserStore().login(loginForm.value).then(() => {
+    useUserStore().login(loginForm.value).then((res) => {
       proxy.$modal.closeLoading()
       loginSuccess()
     }).catch(() => {
