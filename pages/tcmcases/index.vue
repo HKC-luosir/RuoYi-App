@@ -141,6 +141,7 @@ const filteredRecords = computed(() => {
     font-size: 28rpx;
     padding: 8rpx 30rpx;
     line-height: 1.5;
+	height: 60rpx;
   }
 }
 
@@ -160,13 +161,13 @@ const filteredRecords = computed(() => {
   .avatar {
     width: 80rpx;
     height: 80rpx;
-    background: #e6f7ff; // 淡蓝色头像背景
+    background-color: #007AFF; // 淡蓝色头像背景
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 36rpx;
-    color: #007AFF;
+    color: white;
     margin-right: 30rpx;
   }
 

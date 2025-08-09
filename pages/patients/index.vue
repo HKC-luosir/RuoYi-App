@@ -14,9 +14,10 @@
           class="search-input" 
           placeholder="请输入姓名" 
           placeholder-class="placeholder-style"
+		  v-model="searchText"
         />
       </view>
-      <button class="search-btn">搜索</button>
+      <button class="search-btn" @click="searchPatient">搜索</button>
     </view>
 
 
@@ -30,19 +31,19 @@
       >
         <!-- 头像区域 -->
         <view class="avatar">
-          <text>欧</text>
+          <text>{{ patient.patientName.charAt(0) }}</text>
         </view>
         
         <!-- 患者信息 -->
         <view class="info">
           <view class="basic-info">
-            <text class="name">{{ patient.name }}</text>
-            <text class="age">{{ patient.age }}岁</text>
-            <text class="gender">| {{ patient.gender }}</text>
+            <text class="name">{{ patient.patientName }}</text>
+            <text class="age">{{ calculateAge(patient.birth) }}岁</text>
+            <text class="sex">| {{ displaySex(patient.sex) }}</text>
           </view>
           
           <view class="history">
-            <text>既往史：{{ patient.medicalHistory }}</text>
+            <text>既往史：{{ patient.pastHistory }}</text>
           </view>
         </view>
       </view>
@@ -51,25 +52,40 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
+import {getPatientList} from '@/api/tcm/patient.js';
+import {displaySex,calculateAge} from '@/utils/common.js';
 
+const searchText = ref('');
+
+const defaultSort = ref({ prop: "patientId", order: "descending"});
+const queryParam=reactive({
+    pageNum: 1,
+    pageSize: 20,
+    patientName: '',
+    orderByColumn : defaultSort.value.prop,
+    isAsc:defaultSort.value.order
+	});
 // 患者数据
-const patients = ref([
-  {
-    id: 1,
-    name: "欧阳雪花",
-    age: 24,
-    gender: "女",
-    medicalHistory: "海鲜过敏，糖尿病多年"
-  },
-  {
-    id: 2,
-    name: "李二娃",
-    age: 24,
-    gender: "男",
-    medicalHistory: "海鲜过敏，糖尿病多年，有多年风湿病，双腿关节伸展不利。先天性心脏病，呼吸..."
-  }
-]);
+const patients = ref([]);
+
+function searchPatient(){
+	queryParam.patientName=searchText.value;
+	queryParam.pageNum=1;
+	selectList();
+}
+
+/**
+ * 查询列表
+ */
+function selectList(){
+	getPatientList(queryParam).then(res=>{
+		patients.value=res.data.rows;
+	});
+}
+
+selectList();
+
 </script>
 
 <style lang="scss" scoped>
@@ -104,7 +120,7 @@ page {
 .add-btn-container {
   display: flex;
   justify-content: flex-end;
-  padding-bottom: 16rpx;
+  padding-bottom: 36rpx;
 }
 
 .add-btn {
