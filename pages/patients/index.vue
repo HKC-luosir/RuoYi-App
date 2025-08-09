@@ -1,0 +1,213 @@
+<template>
+  <view class="container">
+
+    <!-- 添加按钮 -->
+    <view class="add-btn-container">
+      <button class="add-btn">添加</button>
+    </view>
+
+    <!-- 搜索区域 -->
+    <view class="search-container">
+      <view class="search-box">
+        <uni-icons type="search" size="18" color="#999" />
+        <input 
+          class="search-input" 
+          placeholder="请输入姓名" 
+          placeholder-class="placeholder-style"
+        />
+      </view>
+      <button class="search-btn">搜索</button>
+    </view>
+
+
+
+    <!-- 就诊人列表 -->
+    <scroll-view class="patient-list" scroll-y>
+      <view 
+        v-for="patient in patients" 
+        :key="patient.id" 
+        class="patient-card"
+      >
+        <!-- 头像区域 -->
+        <view class="avatar">
+          <text>欧</text>
+        </view>
+        
+        <!-- 患者信息 -->
+        <view class="info">
+          <view class="basic-info">
+            <text class="name">{{ patient.name }}</text>
+            <text class="age">{{ patient.age }}岁</text>
+            <text class="gender">| {{ patient.gender }}</text>
+          </view>
+          
+          <view class="history">
+            <text>既往史：{{ patient.medicalHistory }}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+// 患者数据
+const patients = ref([
+  {
+    id: 1,
+    name: "欧阳雪花",
+    age: 24,
+    gender: "女",
+    medicalHistory: "海鲜过敏，糖尿病多年"
+  },
+  {
+    id: 2,
+    name: "李二娃",
+    age: 24,
+    gender: "男",
+    medicalHistory: "海鲜过敏，糖尿病多年，有多年风湿病，双腿关节伸展不利。先天性心脏病，呼吸..."
+  }
+]);
+</script>
+
+<style lang="scss" scoped>
+/* 全局样式 */
+page {
+  background-color: #f8f8f8;
+  height: 100%;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 15rpx;
+  height: 100%;
+}
+
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar-placeholder {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+}
+
+/* 添加按钮 */
+.add-btn-container {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 16rpx;
+}
+
+.add-btn {
+  background-color: #007AFF;
+  color: white;
+  font-size: 28rpx;
+  width: 150rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 10rpx;
+  margin: 0;
+}
+
+/* 搜索区域 */
+.search-container {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 20rpx 25rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  margin-left: 15rpx;
+}
+
+.placeholder-style {
+  color: #999;
+}
+
+.search-btn {
+  background-color: #007AFF;
+  color: white;
+  font-size: 28rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  border-radius: 10rpx;
+}
+
+/* 就诊人卡片 */
+.patient-list {
+  flex: 1;
+  overflow: hidden;
+}
+
+.patient-card {
+  display: flex;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #007AFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 25rpx;
+}
+
+.avatar text {
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.info {
+  flex: 1;
+}
+
+.basic-info {
+  margin-bottom: 15rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-right: 15rpx;
+}
+
+.age, .gender {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.history {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.4;
+}
+</style>

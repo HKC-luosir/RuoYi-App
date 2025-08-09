@@ -14,14 +14,17 @@
           </view>
           <view v-if="name" @click="handleToInfo" class="user-info">
             <view class="u_title">
-              用户名：{{ name }}
+              {{ name }}
             </view>
+			<view class="u_body">
+			  用户名:{{ username }}
+			</view>
           </view>
         </view>
-        <view @click="handleToInfo" class="flex align-center">
+        <!-- <view @click="handleToInfo" class="flex align-center">
           <text>个人信息</text>
           <view class="iconfont icon-right"></view>
-        </view>
+        </view> -->
       </view>
     </view>
 
@@ -82,6 +85,7 @@
 
   const { proxy } = getCurrentInstance()
   const name = useUserStore().nickname
+  const username = useUserStore().username
   const avatar = computed(() => useUserStore().avatar)
   const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
 
@@ -154,9 +158,13 @@
         margin-left: 15px;
 
         .u_title {
-          font-size: 18px;
+          font-size: 16px;
           line-height: 30px;
         }
+		.u_body {
+		  font-size: 14px;
+		  line-height: 30px;
+		}
       }
     }
 

@@ -1,36 +1,109 @@
 <template>
-  <view class="content">
-    <image class="logo" src="@/static/logo.png"></image>
-    <view class="text-area">
-      <text class="title">Hello RuoYi</text>
+  <view class="container">
+    <!-- 顶部导航 -->
+    <view class="top-nav">
+      <view 
+        v-for="(item, index) in tabs" 
+        :key="index"
+        :class="['tab-item', { 'active': currentTab === index }]"
+        @click="currentTab = index"
+      >
+        {{ item }}
+      </view>
     </view>
+	<CaseList v-if="currentTab==0"/>
+	<PatientList v-if="currentTab==1"/>
   </view>
 </template>
 
-<style scoped>
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
+<script setup>
+import { ref, computed } from 'vue'
+import CaseList from '@/pages/tcmcases/index.vue'
+import PatientList from '@/pages/patients/index.vue'
 
-  .logo {
-    height: 200rpx;
-    width: 200rpx;
-    margin-top: 200rpx;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 50rpx;
-  }
 
-  .text-area {
-    display: flex;
-    justify-content: center;
-  }
+// 导航标签
+const tabs = ['医案记录', '就诊人']
+const currentTab = ref(0)
 
-  .title {
-    font-size: 36rpx;
-    color: #8f8f94;
+// 搜索词
+const searchText = ref('')
+
+// 就诊记录数据
+const records = ref([
+  {
+    name: '欧阳雪花',
+    age: 24,
+    gender: '女',
+    time: '今天 13:50',
+    diagnosis: ['营卫不和', '胸痹']
+  },
+  {
+    name: '李花花',
+    age: 24,
+    gender: '女',
+    time: '昨天 16:00',
+    diagnosis: ['营卫不和', '心肾不交']
+  },
+  {
+    name: '张小宝',
+    age: 4,
+    gender: '男',
+    time: '2024-06-15',
+    diagnosis: ['营卫不和', '脾虚内湿']
   }
+])
+
+// 过滤就诊记录
+const filteredRecords = computed(() => {
+  if (!searchText.value) return records.value
+  
+  const query = searchText.value.toLowerCase()
+  return records.value.filter(record => 
+    record.name.toLowerCase().includes(query) ||
+    record.diagnosis.some(d => d.toLowerCase().includes(query))
+  )
+})
+</script>
+
+<style lang="scss">
+.container {
+  background-color: #f5f5f7; // 浅灰色背景
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  position: relative;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 1rpx solid #eee;
+  padding-bottom: 10rpx;
+  margin-bottom: 12rpx;
+
+  .tab-item {
+    font-size: 32rpx;
+    padding: 10rpx 0;
+    color: #666;
+    position: relative;
+
+    &.active {
+      color: #007AFF; // 主色调蓝色
+      font-weight: 500;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -22rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80rpx;
+        height: 4rpx;
+        background-color: #007AFF;
+        border-radius: 4rpx;
+      }
+    }
+  }
+}
+
 </style>
