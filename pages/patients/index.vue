@@ -3,7 +3,7 @@
 
     <!-- 添加按钮 -->
     <view class="add-btn-container">
-      <button class="add-btn">添加</button>
+      <button class="add-btn" @click="handleAdd">添加</button>
     </view>
 
     <!-- 搜索区域 -->
@@ -23,7 +23,7 @@
 
 
     <!-- 就诊人列表 -->
-    <scroll-view class="patient-list" scroll-y>
+    <scroll-view class="patient-list" scroll-y  @scrolltolower="loadMore">
       <view 
         v-for="patient in patients" 
         :key="patient.id" 
@@ -39,7 +39,7 @@
           <view class="basic-info">
             <text class="name">{{ patient.patientName }}</text>
             <text class="age">{{ calculateAge(patient.birth) }}岁</text>
-            <text class="sex">| {{ displaySex(patient.sex) }}</text>
+            <text class="sex"> | {{ displaySex(patient.sex) }}</text>
           </view>
           
           <view class="history">
@@ -52,10 +52,11 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue';
+import { reactive, ref,getCurrentInstance } from 'vue';
 import {getPatientList} from '@/api/tcm/patient.js';
 import {displaySex,calculateAge} from '@/utils/common.js';
 
+  const { proxy } = getCurrentInstance();
 const searchText = ref('');
 
 const defaultSort = ref({ prop: "patientId", order: "descending"});
@@ -76,9 +77,24 @@ function searchPatient(){
 }
 
 /**
+ * 新增
+ */
+function handleAdd(){
+	 proxy.$tab.navigateTo('/pages/patients/add');
+}
+
+/**
  * 查询列表
  */
 function selectList(){
+	getPatientList(queryParam).then(res=>{
+		patients.value=res.data.rows;
+	});
+}
+
+
+function loadMore(){
+	queryParam.pageNum++;
 	getPatientList(queryParam).then(res=>{
 		patients.value=res.data.rows;
 	});
@@ -173,7 +189,7 @@ page {
 /* 就诊人卡片 */
 .patient-list {
   flex: 1;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .patient-card {
@@ -213,7 +229,7 @@ page {
 .name {
   font-size: 32rpx;
   font-weight: 500;
-  margin-right: 15rpx;
+  margin-right: 36rpx;
 }
 
 .age, .gender {
