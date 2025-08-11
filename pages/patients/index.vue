@@ -28,6 +28,7 @@
         v-for="patient in patients" 
         :key="patient.id" 
         class="patient-card"
+		@click="handleEdit(patient.patientId)"
       >
         <!-- 头像区域 -->
         <view class="avatar">
@@ -81,6 +82,13 @@ function searchPatient(){
  */
 function handleAdd(){
 	 proxy.$tab.navigateTo('/pages/patients/add');
+}
+
+/**
+ * 更新
+ */
+function handleEdit(id){
+	 proxy.$tab.navigateTo('/pages/patients/edit?id='+id);
 }
 
 /**

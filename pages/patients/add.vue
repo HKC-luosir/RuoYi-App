@@ -40,7 +40,7 @@
       <view class="form-item">
         <view class="label">
           <text class="required">*</text>
-          <text>出生年月</text>
+          <text>出生日期</text>
         </view>
         <view class="birth-row">
 		  <picker mode="date" :value="defaultBirth" :start="startDate" :end="endDate" @change="birtDateChange">
