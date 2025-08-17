@@ -74,6 +74,13 @@
   	}
   },
   {
+  	"path" : "pages/tcmcases/addCase",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "添加医案"
+  	}
+  },
+  {
   	"path" : "pages/patients/add",
   	"style" : 
   	{

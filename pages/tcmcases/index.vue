@@ -33,15 +33,16 @@
     </scroll-view>
 
     <!-- 悬浮添加按钮 -->
-    <view class="add-button">
+    <view class="add-button" @click="handleAdd">
       <text class="plus">+</text>
     </view>
   </view>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed ,getCurrentInstance } from 'vue'
 
+const {proxy} = getCurrentInstance()
 // 导航标签
 const tabs = ['医案记录', '就诊人']
 const currentTab = ref(0)
@@ -106,6 +107,14 @@ const filteredRecords = computed(() => {
     record.diagnosis.some(d => d.toLowerCase().includes(query))
   )
 })
+
+/**
+ * 新增
+ */
+function handleAdd(){
+	 proxy.$tab.navigateTo('/pages/tcmcases/addCase');
+}
+
 </script>
 
 <style lang="scss" scoped>

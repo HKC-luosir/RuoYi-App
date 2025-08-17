@@ -44,6 +44,7 @@
         </view>
         <view class="birth-row">
 		  <picker mode="date" :value="defaultBirth" :start="startDate" :end="endDate" @change="birtDateChange">
+			  
 			  <view class="uni-input" v-if="form.birth">{{form.birth}}</view>
 			  <view class="placeholder" v-else>请选择出生日期</view>
 		  </picker>
@@ -120,7 +121,6 @@ const endDate= parseTime(currentDate,'{y}-{m}-{d}');
 
 // 倒退30年
 let defaultBirth=parseTime(currentDate.setFullYear(currentDate.getFullYear() - 30),'{y}-{m}-{d}');
-
   
 // 表单数据模型
 const form = ref({

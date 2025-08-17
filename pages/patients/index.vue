@@ -249,5 +249,10 @@ page {
   font-size: 26rpx;
   color: #888;
   line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* 限制显示3行 */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>

@@ -120,9 +120,7 @@
 	});
 
 	onLoad((options) => {
-		getDetails(options.id).then(res => {
-			patient.value = res.data
-		});
+		getDetails(options.id);
 	});
 </script>
 
