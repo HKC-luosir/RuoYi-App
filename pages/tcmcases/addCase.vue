@@ -1,33 +1,59 @@
 <template>
 	<view class="container">
 		<view class="example">
-			<uni-forms ref="form" :model="patient" labelWidth="80px">
+			<uni-forms ref="form" :model="tcmCase" labelWidth="80px" label-position="top">
 				<uni-forms-item label="就诊人" name="patientId" required>
-					<view class="text-info" @click="openSelectPatient">请选择就诊人</view>
+					<view class="text-info" v-if="tcmCase.patientId">
+						<view>
+							<text>{{tcmCase.patientName}}</text>
+							<text>{{tcmCase.sex}}</text>
+							<text>{{age}}</text>
+						</view>
+						<view>
+							<text>{{tcmCase.pastHistory}}</text>
+						</view>
+						
+					</view>
+					<view class="text-info" v-else @click="openSelectPatient">请选择就诊人</view>
 				</uni-forms-item>
-				<uni-forms-item label="性别" name="sex" required>
-					<uni-data-checkbox v-model="patient.sex" :localdata="sexs" />
+				<uni-forms-item label="主诉" name="chiefComplaint">
+					<uni-easyinput type="textarea" v-model="tcmCase.chiefComplaint" placeholder="促使患者就诊的主要症状、体征及持续时间，是疾病主要矛盾的体现" autoHeight
+						:maxlength="200" />
 				</uni-forms-item>
-				<uni-forms-item label="出生日期" name="birth" required>
-					<uni-datetime-picker type="date" v-model="patient.birth" :clear-icon="false" />
+				<uni-forms-item label="望闻切诊" name="threeChecks">
+					<uni-easyinput type="textarea" v-model="tcmCase.threeChecks" :clear-icon="false" placeholder="简明扼要记录望、闻、切诊情况"/>
 				</uni-forms-item>
-				<uni-forms-item label="手机号码" name="phonenumber">
-					<uni-easyinput type="digit" v-model="patient.phonenumber" placeholder="请输入手机号码" maxlength="11"
-						:clearable="false" />
+				<uni-forms-item label="诊断" name="what" required>
+					<uni-easyinput v-model="tcmCase.what" placeholder="请输入诊断结果" maxlength="64" />
 				</uni-forms-item>
-				<uni-forms-item label="地址" name="address">
-					<uni-easyinput v-model="patient.address" placeholder="请输入居住地址" :maxlength="200" :clearable="false" />
+				<uni-forms-item label="辨证" name="why">
+					<uni-easyinput v-model="tcmCase.why" placeholder="证型是什么" maxlength="64" />
 				</uni-forms-item>
-				<uni-forms-item label="既往史" name="pastHistory">
-					<uni-easyinput type="textarea" v-model="patient.pastHistory" placeholder="请输入既往病史" autoHeight
+				<uni-forms-item label="论治" name="how">
+					<uni-easyinput v-model="tcmCase.how" placeholder="怎么治疗" maxlength="64" />
+				</uni-forms-item>
+				<uni-forms-item label="处方" name="materials" required>
+					<view class="chufang" @click="openPrescript">
+						<text >
+							{{tcmCase.materials}}
+						</text>	
+					</view>
+					
+				</uni-forms-item>
+				<uni-forms-item label="备注" name="remark">
+					<uni-easyinput type="textarea" v-model="tcmCase.remark" autoHeight
 						:maxlength="200" />
 				</uni-forms-item>
 			</uni-forms>
 			<button type="primary" @click="submit">提交</button>
 		</view>
 		<view>
-			<uni-popup ref="popupRef" type="top" border-radius="10px 10px 0 0">
+			<uni-popup ref="popupRef" type="top" background-color="#F2F3F5">
 				<SelectPatient @selected="onSelectedPatient"/>
+			</uni-popup>
+			
+			<uni-popup ref="popupRef2" type="top" background-color="#F2F3F5">
+				<Prescript/>
 			</uni-popup>
 		</view>
 	</view>
@@ -50,22 +76,13 @@
 		getPatientDetails
 	} from '@/api/tcm/patient.js';
 	import SelectPatient from '@/pages/patients/select.vue';
-
+	import Prescript from '@/pages/tcmcases/prescript.vue';
+	
 	const {
 		proxy
 	} = getCurrentInstance();
 	// 创建ref对象，初始值为null
 	const  popupRef= ref(null);
-	
-	const patient = ref({
-		patientId: '',
-		patientName: "",
-		sex: "",
-		birth: '',
-		phonenumber: "",
-		address: "",
-		pastHistory: ""
-	});
 	
 	const tcmCase=ref({
 		patientId: '',
@@ -76,14 +93,23 @@
 		phonenumber: "",
 		address: "",
 		pastHistory: "" ,
-		complaint:"",
+		chiefComplaint:"",
 		threeChecks: "",
 		what:"",
 		why:"",
 		how:"",
+		materials:"",
 		attachment:[],
 		remark:""
 	});
+	
+	// 年龄计算
+	const age = computed(() => {
+	  if (!tcmCase.value.birth) return ''
+	  const birthYear = new Date(tcmCase.value.birth).getFullYear()
+	  const currentYear = new Date().getFullYear()
+	  return `${currentYear - birthYear}岁`
+	})
 	
 	const sexs = [{
 		text: '男',
@@ -123,19 +149,27 @@
 	})
 
 	function getDetails(id) {
-		getPatientDetails(id).then(response => {
-			patient.value = response.data
-		})
+		
 	}
+
+
+	function gotoPrescript(){
+		uni.navigateBack();
+	}
+	
 
 	function submit(ref) {
 		proxy.$refs.form.validate().then(res => {
-			editPatient(patient.value).then(response => {
+			editPatient(tcmCase.value).then(response => {
 				proxy.$modal.msgSuccess("更新成功");
 				//back to last
 				uni.navigateBack();
 			})
 		})
+	}
+	
+	function openPrescript(){
+		proxy.$refs.popupRef2.open('top');
 	}
 	
 	function openSelectPatient(){
@@ -145,7 +179,15 @@
 	}
 	
 	function onSelectedPatient(p){
-		console.log(p)
+		tcmCase.value=p;
+		//防止被复制到remark字段
+		p.remark='';
+		Object.keys(p).forEach(key => {
+		  if (key in p) {
+		    tcmCase.value[key] = p[key];
+		  }
+		});
+		
 		if(popupRef.value){
 			popupRef.value.close()
 		}
@@ -170,6 +212,12 @@
 		.text-info {
 			color: #999;
 			vertical-align: middle;
+		}
+		.chufang{
+			color: #323333;
+			min-height: 2rem;
+			border: 1rpx solid red;
+			border-radius: 4rpx;
 		}
 	}
 
