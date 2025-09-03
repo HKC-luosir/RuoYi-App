@@ -1,0 +1,100 @@
+.ly-flex {
+    display: flex;
+  }
+  
+  .ly-justify-around {
+    justify-content: space-around;
+  }
+  
+  .ly-justify-center {
+    justify-content: center;
+  }
+  
+  .ly-justify-belyeen {
+    justify-content: space-belyeen;
+  }
+  
+  .ly-justify-start {
+    justify-content: flex-start;
+  }
+  
+  .ly-justify-end {
+    justify-content: flex-end;
+  }
+  
+  .ly-items-start {
+    align-items: flex-start;
+  }
+  
+  .ly-items-center {
+    align-items: center;
+  }
+  
+  .ly-items-end {
+    align-items: flex-end;
+  }
+  
+  .ly-flex-col {
+    flex-direction: column;
+  }
+  
+  .ly-flex-col-reverse {
+    flex-direction: column-reverse;
+  }
+  
+  .ly-flex-row {
+    flex-direction: row;
+  }
+  
+  .ly-flex-wrap {
+    flex-wrap: wrap;
+  }
+  
+  .ly-flex-wrap-reverse {
+    flex-wrap: wrap-reverse;
+  }
+  
+  .ly-flex-no-wrap {
+    flex-wrap: nowrap;
+  }
+  
+  .ly-flex-1 {
+    flex: 1;
+  }
+  
+  .ly-text-center {
+    text-align: center;
+  }
+
+  .ly-w-full{
+    width: 100%;
+  }
+
+  .ly-h-full{
+    height: 100%;
+  }
+
+  .ly-overflow-hidden{
+    overflow: hidden;
+  }
+
+  .ly-overflow-auto{
+    overflow: auto;
+  }
+
+  .ly-overflow-y-auto{
+    overflow-y: auto;
+  }
+  .ly-overflow-x-auto{
+    overflow-x: auto;
+  }
+
+  .ly-overflow-y-hidden{
+    overflow-y: hidden;
+  }
+  .ly-overflow-x-hidden{
+    overflow-x: hidden;
+  }
+  .ly-overflow-y-scroll{
+    overflow-y: scroll;
+  }

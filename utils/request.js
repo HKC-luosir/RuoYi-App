@@ -31,7 +31,7 @@ const request = config => {
       }).then(response => {
         const res = response
         const statusCode = res.statusCode || 200
-		const code=res.data?.code;
+				const code=res.data?.code;
         const msg = errorCode[code] || res.data.msg || errorCode['default']
         if (statusCode === 401) {
           showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(res => {

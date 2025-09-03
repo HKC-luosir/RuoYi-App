@@ -1,5 +1,5 @@
 <template>
-  <view class="container">
+  <view class="ly-w-full ly-h-full ly-flex ly-flex-col ly-overflow-hidden">
 	  
     <!-- 搜索区域 -->
     <view class="search-container">
@@ -14,7 +14,7 @@
     </view>
 
     <!-- 就诊记录列表 -->
-    <scroll-view class="record-list" scroll-y>
+    <scroll-view class="record-list ly-flex-1 ly-overflow-hidden" scroll-y :lower-threshold="100" :refresher-enabled="true" :enable-flex="true" :refresher-triggered="isOpenRefresh" @refresherrefresh="onRefresh" @scrolltolower="onScrollToLower">
       <view 
         v-for="(record, index) in filteredRecords" 
         :key="index" 
@@ -30,9 +30,10 @@
           <text class="diagnosis">诊断: {{ record.diagnosis.join('，') }}</text>
         </view>
       </view>
+      <uni-load-more iconType="circle" :status="loadingStatus" />
     </scroll-view>
 
-    <!-- 悬浮添加按钮 -->
+    <!-- 悬浮添加按钮 --> 
     <view class="add-button" @click="handleAdd">
       <text class="plus">+</text>
     </view>
@@ -40,7 +41,7 @@
 </template>
 
 <script setup>
-import { ref, computed ,getCurrentInstance } from 'vue'
+import { ref,reactive, computed ,getCurrentInstance,nextTick } from 'vue'
 
 const {proxy} = getCurrentInstance()
 // 导航标签
@@ -49,7 +50,8 @@ const currentTab = ref(0)
 
 // 搜索词
 const searchText = ref('')
-
+const isOpenRefresh = ref(false)
+const loadingStatus = ref('more')
 // 就诊记录数据
 const records = ref([
   {
@@ -96,7 +98,10 @@ const records = ref([
   }
   
 ])
-
+const page = reactive({
+  pageNum: 1,
+  pageSize: 10
+})
 // 过滤就诊记录
 const filteredRecords = computed(() => {
   if (!searchText.value) return records.value
@@ -114,7 +119,88 @@ const filteredRecords = computed(() => {
 function handleAdd(){
 	 proxy.$tab.navigateTo('/pages/tcmcases/addCase');
 }
+/**
+ * 刷新
+ */
+function onRefresh(){
+	isOpenRefresh.value = true
+	nextTick(() => {
+    page.pageNum=0
+    getDataList()
+  })
+}
 
+// 获取列表数据
+function getDataList(){
+  loadingStatus.value = 'loading'
+  page.pageNum++
+  let list=[
+    {
+      name: '欧阳雪花',
+      age: 24,
+      gender: '女',
+      time: '今天 13:50',
+      diagnosis: ['营卫不和', '胸痹']
+    },
+    {
+      name: '李花花',
+      age: 24,
+      gender: '女',
+      time: '昨天 16:00',
+      diagnosis: ['营卫不和', '心肾不交']
+    },
+    {
+      name: '张小宝',
+      age: 4,
+      gender: '男',
+      time: '2024-06-15',
+      diagnosis: ['营卫不和', '脾虚内湿']
+    },
+    {
+      name: '张小宝',
+      age: 4,
+      gender: '男',
+      time: '2024-06-15',
+      diagnosis: ['营卫不和', '脾虚内湿']
+    },
+    {
+      name: '张小宝',
+      age: 4,
+      gender: '男',
+      time: '2024-06-15',
+      diagnosis: ['营卫不和', '脾虚内湿']
+    },
+    {
+      name: '张小宝',
+      age: 4,
+      gender: '男',
+      time: '2024-06-15',
+      diagnosis: ['营卫不和', '脾虚内湿']
+    }
+    
+  ]
+  if(page.pageNum==1){
+    records.value = list
+  }else{
+    records.value = [...records.value, ...list]
+  }
+  isOpenRefresh.value = false
+  if(page.pageNum*page.pageSize>=records.value.length){
+    loadingStatus.value = 'no-more'
+    return
+  }else{
+    loadingStatus.value = 'more'
+  }
+}
+/**
+ * 滚动到底部
+ */
+function onScrollToLower(){
+  // if(loadingStatus.value == 'loading'||loadingStatus.value == 'no-more'){
+  //   return
+  // }
+  getDataList()
+}
 </script>
 
 <style lang="scss" scoped>
@@ -156,7 +242,7 @@ function handleAdd(){
 
 .record-list {
   height: 100%;
-  margin-bottom: 60rpx;
+  // margin-bottom: 60rpx;
 }
 
 .record-item {
@@ -201,8 +287,10 @@ function handleAdd(){
 
     .time {
       display: block;
-      font-size: 26rpx;
-      color: #666;
+      font-weight: 400;
+      font-size: 24rpx;
+      color: #7A7A7A;
+      line-height: 24rpx;
       margin-bottom: 10rpx;
     }
 

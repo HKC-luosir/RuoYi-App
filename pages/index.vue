@@ -1,5 +1,5 @@
 <template>
-  <view class="container">
+  <view class="container ly-flex ly-flex-col ly-overflow-hidden">
     <!-- 顶部导航 -->
     <view class="top-nav">
       <view 
@@ -11,8 +11,10 @@
         {{ item }}
       </view>
     </view>
-	<CaseList v-if="currentTab==0"/>
-	<PatientList v-if="currentTab==1"/>
+    <view class="ly-flex-1 ly-overflow-hidden">
+      <CaseList v-show="currentTab==0"/>
+      <PatientList v-show="currentTab==1"/>
+    </view>
   </view>
 </template>
 
@@ -68,8 +70,8 @@ const filteredRecords = computed(() => {
 
 <style lang="scss">
 .container {
-  background-color: #f5f5f7; // 浅灰色背景
-  min-height: 100vh;
+  background: #F8FAFC;// 浅灰色背景
+  height: calc(100vh  - 100rpx);
   padding: 20rpx 30rpx;
   position: relative;
 }
