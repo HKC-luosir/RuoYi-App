@@ -44,6 +44,6 @@ export function deletePatients(ids) {
   return request({
     url: '/tcm/patient/delete',
     method: 'post',
-	data:[...ids]
+	  data:[ids]
   })
 }

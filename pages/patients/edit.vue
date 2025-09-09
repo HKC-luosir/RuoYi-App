@@ -76,9 +76,10 @@
       </scroll-view>
     </uni-forms>
 
-    <!-- 提交按钮 -->
+    <!-- 更新、删除按钮 -->
     <view class="submit-area">
-      <button class="submit-btn" @click="submitForm">更新</button>
+	  <button class="delete-btn" @click="deletePatient">删除</button>
+      <button class="submit-btn" @click="submitForm">保存</button>
     </view>
   </view>
 </template>
@@ -87,7 +88,7 @@
 import { ref, computed, getCurrentInstance } from 'vue';
 import { onReady, onLoad } from '@dcloudio/uni-app';
 import { parseTime } from '@/utils/common.js';
-import { getPatientDetails, editPatient } from '@/api/tcm/patient.js';
+import { getPatientDetails, editPatient, deletePatients } from '@/api/tcm/patient.js';
 
 const { proxy } = getCurrentInstance();
 const formRef = ref(null);
@@ -192,6 +193,25 @@ const submitForm = async () => {
   }
 }
 
+// 删除患者
+const deletePatient = () => {
+  uni.showModal({
+    title: '提示',
+    content: '确定要删除该患者吗？',
+    success: async (res) => {
+      if (res.confirm) {
+        await deletePatients(patient.value.patientId);
+        uni.$emit('refreshPatientList');
+        uni.showToast({
+          title: '删除成功',
+          icon: 'success'
+        });
+        uni.navigateBack();
+      }
+    }
+  })
+}
+
 onReady(() => {
   formRef.value.setRules(rules.value);
 });
@@ -231,7 +251,7 @@ onLoad((options) => {
   background: linear-gradient(135deg, #3b82f6, #1d4ed8);
   color: #fff;
   padding: 8rpx 16rpx;
-  border-radius: 20rpx;
+  border-radius: 8rpx;
   font-size: 24rpx;
   font-weight: 500;
   margin-left: 20rpx;
@@ -262,19 +282,36 @@ onLoad((options) => {
   border-top: 1rpx solid #e2e8f0;
   box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);
   backdrop-filter: blur(10rpx);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
 }
-
+.delete-btn {
+  background: #fff;
+  color: #f56c6c;
+  border-radius: 8rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: 1px solid #f56c6c;
+//   box-shadow: 0 8rpx 24rpx rgba(245, 108, 108, 0.4);
+  transition: all 0.3s ease;
+  flex: 1;
+}
 .submit-btn {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background:#3C6DF8;
   color: #fff;
-  border-radius: 16rpx;
+  border-radius: 8rpx;
   height: 88rpx;
   line-height: 88rpx;
   font-size: 32rpx;
   font-weight: 600;
   border: none;
-  box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
+//   box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
   transition: all 0.3s ease;
+  flex: 1;
   
   &:active {
     transform: translateY(2rpx);
