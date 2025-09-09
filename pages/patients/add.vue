@@ -1,103 +1,70 @@
 <template>
   <view class="container">
+    <!-- uni-forms表单 -->
+    <uni-forms ref="formRef" :model="form" :rules="rules" label-width="120" label-position="top">
+      <scroll-view class="form-container" scroll-y>
+        <!-- 姓名 -->
+        <uni-forms-item label="姓名" name="patientName" required>
+          <uni-easyinput 
+            v-model="form.patientName" 
+            placeholder="请输入姓名"
+            :clearable="true"
+          />
+        </uni-forms-item>
 
-    <!-- 表单区域 -->
-    <scroll-view class="form-container" scroll-y>
-      <!-- 姓名 -->
-      <view class="form-item">
-        <view class="label">
-          <text class="required">*</text>
-          <text>姓名</text>
-        </view>
-        <input 
-          v-model="form.patientName" 
-          placeholder="请输入姓名"
-          placeholder-class="placeholder"
-        />
-        <text v-if="errors.name" class="error-text">{{ errors.name }}</text>
-      </view>
+        <!-- 性别 -->
+        <uni-forms-item label="性别" name="sex" required>
+          <uni-data-checkbox 
+            v-model="form.sex" 
+            :localdata="sexOptions"
+          />
+        </uni-forms-item>
 
-      <!-- 性别 -->
-      <view class="form-item">
-        <view class="label">
-          <text class="required">*</text>
-          <text>性别</text>
-        </view>
-        <view class="gender-selector">
-          <text 
-            :class="['gender-option', form.sex === '0' && 'selected']"
-            @click="form.sex = '0'"
-          >男</text>
-          <text 
-            :class="['gender-option', form.sex === '1' && 'selected']"
-            @click="form.sex = '1'"
-          >女</text>
-        </view>
-        <text v-if="errors.gender" class="error-text">{{ errors.gender }}</text>
-      </view>
+        <!-- 出生日期 -->
+        <uni-forms-item label="出生日期" name="birth" required>
+          <view class="birth-row">
+            <uni-datetime-picker 
+              v-model="form.birth"
+              type="date"
+              :start="startDate"
+              :end="endDate"
+              placeholder="请选择出生日期"
+            />
+            <text class="age-display" v-if="form.birth">{{ age }}</text>
+          </view>
+        </uni-forms-item>
 
-      <!-- 出生日期 -->
-      <view class="form-item">
-        <view class="label">
-          <text class="required">*</text>
-          <text>出生日期</text>
-        </view>
-        <view class="birth-row">
-		  <picker mode="date" :value="defaultBirth" :start="startDate" :end="endDate" @change="birtDateChange">
-			  
-			  <view class="uni-input" v-if="form.birth">{{form.birth}}</view>
-			  <view class="placeholder" v-else>请选择出生日期</view>
-		  </picker>
-          <text class="age-display">{{ age }}</text>
-        </view>
-        <text v-if="errors.birthDate" class="error-text">{{ errors.birthDate }}</text>
-      </view>
+        <!-- 手机号 -->
+        <uni-forms-item label="手机号" name="phonenumber">
+          <uni-easyinput 
+            v-model="form.phonenumber" 
+            placeholder="请输入手机号码"
+            type="number"
+            :clearable="true"
+          />
+        </uni-forms-item>
 
-      <!-- 手机号 -->
-      <view class="form-item">
-        <view class="label">
-          <text>手机号</text>
-        </view>
-        <input 
-          v-model="form.phonenumber" 
-          placeholder="请输入手机号码"
-          placeholder-class="placeholder"
-          type="number"
-          maxlength="11"
-        />
-        <text v-if="errors.phone" class="error-text">{{ errors.phone }}</text>
-      </view>
+        <!-- 地址 -->
+        <uni-forms-item label="地址" name="address">
+          <uni-easyinput 
+            v-model="form.address" 
+            placeholder="请输入地址"
+            :clearable="true"
+          />
+        </uni-forms-item>
 
-      <!-- 地址 -->
-      <view class="form-item">
-        <view class="label">
-          <text>地址</text>
-        </view>
-        <input 
-          v-model="form.address" 
-          placeholder="请输入地址"
-          placeholder-class="placeholder"
-		  maxlength="200"
-        />
-      </view>
-
-      <!-- 既往史 -->
-      <view class="form-item">
-        <view class="label">
-          <text>既往史</text>
-        </view>
-        <textarea
-          v-model="form.pastHistory"
-          placeholder="请输入既往史"
-          placeholder-class="placeholder"
-          maxlength="200"
-          auto-height
-        />
-        <view class="counter">
-          {{ form.pastHistory.length }} / 200
-        </view>
-      </view>
-    </scroll-view>
+        <!-- 既往史 -->
+        <uni-forms-item label="既往史" name="pastHistory">
+          <uni-easyinput 
+            v-model="form.pastHistory"
+            type="textarea"
+            placeholder="请输入既往史"
+            :maxlength="200"
+            :show-word-limit="true"
+          />
+        </uni-forms-item>
+      </scroll-view>
+    </uni-forms>
 
     <!-- 提交按钮 -->
     <view class="submit-area">
@@ -106,22 +73,18 @@
   </view>
 </template>
 <script setup>
-import { ref, computed,getCurrentInstance } from 'vue';
-import { onReady } from '@dcloudio/uni-app';
-import {parseTime} from '@/utils/common.js';
-import {createPatient} from '@/api/tcm/patient.js';
-
+import { ref, computed, getCurrentInstance } from 'vue';
+import { parseTime } from '@/utils/common.js';
+import { createPatient } from '@/api/tcm/patient.js';
 
 const { proxy } = getCurrentInstance();
+const formRef = ref(null);
+
 // 获取当前日期
 let currentDate = new Date();
-const startDate= '1900-01-01';
-const endDate= parseTime(currentDate,'{y}-{m}-{d}');
+const startDate = '1900-01-01';
+const endDate = parseTime(currentDate, '{y}-{m}-{d}');
 
-
-// 倒退30年
-let defaultBirth=parseTime(currentDate.setFullYear(currentDate.getFullYear() - 30),'{y}-{m}-{d}');
-  
 // 表单数据模型
 const form = ref({
   patientName: '',
@@ -132,12 +95,50 @@ const form = ref({
   pastHistory: ''
 })
 
-// 错误提示信息
-const errors = ref({
-  name: '',
-  gender: '',
-  birthDate: '',
-  phone: ''
+// 性别选项
+const sexOptions = ref([
+  { value: '0', text: '男' },
+  { value: '1', text: '女' }
+])
+
+// uni-forms验证规则
+const rules = ref({
+  patientName: {
+    rules: [
+      {
+        required: true,
+        errorMessage: '姓名不能为空'
+      },
+      {
+        pattern: /^[\u4e00-\u9fa5]{2,10}$/,
+        errorMessage: '请输入2-10个汉字'
+      }
+    ]
+  },
+  sex: {
+    rules: [
+      {
+        required: true,
+        errorMessage: '请选择性别'
+      }
+    ]
+  },
+  birth: {
+    rules: [
+      {
+        required: true,
+        errorMessage: '请选择出生日期'
+      }
+    ]
+  },
+  phonenumber: {
+    rules: [
+      {
+        pattern: /^1[3-9]\d{9}$/,
+        errorMessage: '手机号格式不正确'
+      }
+    ]
+  }
 })
 
 // 年龄计算
@@ -148,61 +149,25 @@ const age = computed(() => {
   return `${currentYear - birthYear}岁`
 })
 
-// 表单验证规则
-const validate = () => {
-  let isValid = true
-  
-  // 重置错误信息
-  errors.value = { name: '', gender: '', birthDate: '', phone: '' }
-  
-  // 姓名验证 (2-10个汉字)
-  if (!form.value.patientName) {
-    errors.value.name = '姓名不能为空'
-    isValid = false
-  } else if (!/^[\u4e00-\u9fa5]{2,10}$/.test(form.value.patientName)) {
-    errors.value.name = '请输入2-10个汉字'
-    isValid = false
-  }
-  
-  // 性别验证
-  if (!form.value.sex) {
-    errors.value.gender = '请选择性别'
-    isValid = false
-  }
-  
-  // 出生日期验证
-  if (!form.value.sex) {
-    errors.value.birthDate = '请选择出生日期'
-    isValid = false
-  }
-  
-  // 手机号验证 (可选但需符合格式)
-  if (form.value.phonenumber && !/^1[3-9]\d{9}$/.test(form.value.phonenumber)) {
-    errors.value.phone = '手机号格式不正确'
-    isValid = false
-  }
-  
-  return isValid
-}
-
 // 提交表单
-const submitForm = () => {
-	
-  if (validate()) {
-	createPatient(form.value).then(res=>{
-		uni.showToast({
-		  title: '提交成功',
-		  icon: 'success'
-		});
-		//back to last
-		uni.navigateBack();
-	}) 
-
+const submitForm = async () => {
+  try {
+    // 使用uni-forms的验证方法
+    await formRef.value.validate()
+    
+    // 验证通过，提交数据
+    await createPatient(form.value)
+    
+    uni.showToast({
+      title: '提交成功',
+      icon: 'success'
+    });
+    uni.$emit('refreshPatientList');
+    // 返回上一页
+    // uni.navigateBack();
+  } catch (error) {
+    console.log('表单验证失败:', error)
   }
-}
-
-function birtDateChange(e){
-	form.value.birth = e.detail.value
 }
 
 </script>
@@ -214,102 +179,132 @@ function birtDateChange(e){
   background-color: #f5f5f5;
   display: flex;
   flex-direction: column;
+  height: 100vh;
 }
 
 .form-container {
   background-color: #fff;
   flex: 1;
-  padding: 0 30rpx;
+  padding-bottom: 160rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  // padding: 0 30rpx;
 }
 
-.form-item {
-  padding: 30rpx 0;
-  border-bottom: 1rpx solid #eee;
-  position: relative;
-}
-
-.label {
-  font-size: 30rpx;
-  color: #333;
-  margin-bottom: 20rpx;
-}
-
-.required {
-  color: #f56c6c;
-  margin-right: 8rpx;
-}
-
-input, textarea {
-  font-size: 28rpx;
-  color: #333;
-  width: 100%;
-}
-
-input {
-  height: 40rpx;
-}
-
-.placeholder {
-  color: #999;
-  font-size: 28rpx;
-}
-
-.gender-selector {
-  display: flex;
-  margin-top: 10rpx;
-}
-
-.gender-option {
-  padding: 8rpx 24rpx;
-  border: 1rpx solid #c0c4cc;
-  border-radius: 6rpx;
-  margin-right: 20rpx;
-  font-size: 28rpx;
-}
-
-.selected {
-  background-color: #007aff;
-  color: #fff;
-  border-color: #007aff;
-}
 
 .birth-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #e2e8f0;
 }
 
 .age-display {
-  color: #999;
-  margin-left: 30rpx;
-  font-size: 26rpx;
-}
-
-.error-text {
-  position: absolute;
-  bottom: 8rpx;
-  left: 0;
-  color: #f56c6c;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
   font-size: 24rpx;
-}
-
-.counter {
-  text-align: right;
-  color: #999;
-  font-size: 24rpx;
-  margin-top: 10rpx;
+  font-weight: 500;
+  margin-left: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(59, 130, 246, 0.3);
 }
 
 .submit-area {
   padding: 40rpx 30rpx;
-  background-color: #f5f5f5;
+  background-color: #fff;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-top:1rpx solid #E7EAF2;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10rpx);
 }
 
 .submit-btn {
-  background-color: #007aff;
+  background-color:  #3C6DF8;
   color: #fff;
-  border-radius: 40rpx;
+  border-radius: 8rpx;
   height: 80rpx;
   line-height: 80rpx;
   font-size: 30rpx;
+  border: none;
+}
+
+/* uni-forms组件样式调整 */
+:deep(.uni-forms-item) {
+  padding: 24rpx 32rpx 16rpx;
+  border-bottom: 24rpx solid #F8F9FA;
+  margin-bottom: 0;
+}
+
+:deep(.uni-forms-item__label) {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: normal;
+  padding-bottom: 0 !important;
+  &::before {
+    content: '';
+    width: 4rpx;
+    height: 24rpx;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-radius: 2rpx;
+    margin-right: 12rpx;
+  }
+}
+:deep(.is-required) {
+  color: #f56c6c;
+  margin-right: 3rpx;
+}
+:deep(.uni-forms-item__content) {
+  // margin-top: 20rpx;
+}
+
+:deep(.uni-easyinput__content),:deep(.uni-easyinput__content-textarea),:deep(.uni-date-x--border) {
+  border: none;
+  padding:0;
+  border-radius: 8rpx;
+  // padding: 20rpx;
+  font-size: 28rpx;
+}
+//占位符样式
+:deep(.uni-input-placeholder),:deep(.uni-date__x-input),:deep(.uni-textarea-placeholder) {
+  font-size: 30rpx !important;
+  color: #AAAAB4;
+}
+:deep(.uni-easyinput__content-input),:deep(.uni-easyinput__content-textarea) {
+  padding: 0 !important;
+}
+
+:deep(.uni-easyinput__content-input),:deep(.uni-textarea-textarea),:deep(.uni-date__x-input) {
+  font-size: 30rpx;
+  color: #1A1A1A;
+}
+
+:deep(.uni-data-checkbox) {
+  margin-top: 10rpx;
+}
+
+:deep(.uni-datetime-picker) {
+  flex: 1;
+}
+
+:deep(.uni-datetime-picker__container) {
+  border: 1rpx solid #e4e7ed;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+/* 错误提示样式 */
+:deep(.uni-forms-item__error) {
+  color: #f56c6c;
+  font-size: 24rpx;
+  margin-top: 10rpx;
 }
 </style>

@@ -3,7 +3,8 @@
     <view class="logo-content align-center justify-center flex">
       <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
       </image>
-      <text class="title">怀慈医录</text>
+      <!-- <text class="title">怀慈医录</text> -->
+      <text class="title">测试</text>
     </view>
     <view class="login-form-content">
       <view class="input-item flex align-center">

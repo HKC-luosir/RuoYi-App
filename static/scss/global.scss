@@ -88,3 +88,65 @@
       }
     }
   }
+  .search-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 50rpx;
+    padding: 10rpx 24rpx;
+    border: 1rpx solid #eee;
+    // box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+    margin-bottom: 24rpx;
+    .search-input {
+      flex: 1;
+      font-size: 28rpx;
+      height: 60rpx;
+      padding: 0 15rpx;
+    }
+  
+    .placeholder-style {
+      color: #bbb;
+    }
+  
+    .search-btn {
+      background: #007AFF;
+      color: white;
+      border-radius: 16rpx;
+      font-size: 28rpx;
+      padding: 8rpx 30rpx;
+      line-height: 1.5;
+      height: 60rpx;
+    }
+  }
+  .add-button {
+    position: fixed;
+    right: 50rpx;
+    bottom: 20%;
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4dabff, #007AFF);
+    box-shadow: 0 8rpx 20rpx rgba(0, 122, 255, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    .plus {
+      color: white;
+      font-size: 60rpx;
+      line-height: 1;
+    }
+  }
+
+
+  
+.submit-area {
+  padding: 40rpx 30rpx;
+  background-color: #fff;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-top:2rpx solid #E7EAF2;
+}

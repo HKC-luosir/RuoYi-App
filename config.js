@@ -1,7 +1,7 @@
 // 应用全局配置
 export default {
   // baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  baseUrl: 'http://localhost:8000',
+  baseUrl: 'http://8.137.102.124:8000',
   // 应用信息
   appInfo: {
     // 应用名称

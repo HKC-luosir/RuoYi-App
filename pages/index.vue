@@ -1,6 +1,5 @@
 <template>
   <view class="container ly-flex ly-flex-col ly-overflow-hidden">
-    <!-- 顶部导航 -->
     <view class="top-nav">
       <view 
         v-for="(item, index) in tabs" 
@@ -70,18 +69,18 @@ const filteredRecords = computed(() => {
 
 <style lang="scss">
 .container {
-  background: #F8FAFC;// 浅灰色背景
+  background: #fff;// 浅灰色背景
   height: calc(100vh  - 100rpx);
-  padding: 20rpx 30rpx;
+  padding: 20rpx 0;
   position: relative;
 }
 
 .top-nav {
   display: flex;
   justify-content: space-around;
-  border-bottom: 1rpx solid #eee;
+  // border-bottom: 1rpx solid #eee;
   padding-bottom: 10rpx;
-  margin-bottom: 12rpx;
+  margin-bottom: 24rpx;
 
   .tab-item {
     font-size: 32rpx;
@@ -96,7 +95,7 @@ const filteredRecords = computed(() => {
       &::after {
         content: '';
         position: absolute;
-        bottom: -22rpx;
+        bottom: -5rpx;
         left: 50%;
         transform: translateX(-50%);
         width: 80rpx;
