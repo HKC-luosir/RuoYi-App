@@ -48,7 +48,7 @@ const upOption = {
   page: {
     size: 10 // 每页数据的数量
   },
-  noMoreSize: 4, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
+  noMoreSize: 3, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
   empty: {
     tip: '~ 搜索无数据 ~', // 提示
     btnText: '去看看'
@@ -149,7 +149,7 @@ page {
 .search-container {
   background: #fff;
   margin: 20rpx 32rpx;
-  padding: 24rpx 32rpx;
+  padding: 16rpx 32rpx;
   border-radius: 16rpx;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
   display: flex;
@@ -280,9 +280,9 @@ page {
   color: #64748b;
   line-height: 1.5;
   background: #f8fafc;
-  padding: 16rpx 20rpx 0;
+  padding: 16rpx 20rpx 4rpx;
   border-radius: 12rpx;
-  border: 1rpx solid #e2e8f0;
+  // border: 1rpx solid #e2e8f0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

@@ -6,13 +6,9 @@
       <uni-icons type="search" size="18" color="#999" />
       <input class="search-input" placeholder="请输入姓名/诊断" placeholder-class="placeholder-style" v-model="searchText"
         @confirm="handleSearch" />
-      <!-- <button class="search-btn">搜索</button> -->
     </view>
 
     <!-- 就诊记录列表 -->
-    <!-- <scroll-view class="record-list ly-flex-1 ly-overflow-hidden" scroll-y :lower-threshold="100"
-      :refresher-enabled="true" :enable-flex="true" :refresher-triggered="isOpenRefresh" @refresherrefresh="onRefresh"
-      @scrolltolower="onScrollToLower"> -->
     <mescroll-uni @init="mescrollInit" @down="downCallback" @up="upCallback" :up="upOption" :down="downOption"
       :fixed="false">
       <view v-for="(record, index) in filteredRecords" :key="index" class="record-item">
@@ -26,9 +22,7 @@
           <text class="diagnosis">诊断: {{ record.diagnosis.join('，') }}</text>
         </view>
       </view>
-      <!-- <uni-load-more iconType="circle" :status="loadingStatus" /> -->
     </mescroll-uni>
-    <!-- </scroll-view> -->
 
     <!-- 悬浮添加按钮 -->
     <view class="add-button" @click="handleAdd">
@@ -76,26 +70,12 @@ const upCallback = (mescroll) => {
   getCaseList({
     pageNo: mescroll.num,
     pageSize: mescroll.size,
-    '姓名或诊断': searchText.value,
     keyword: searchText.value
   }).then(res => {
     const curPageData = res.data.rows || [] // 当前页数据
     if (mescroll.num == 1) records.value = []; // 第一页需手动制空列表
     records.value = records.value.concat(curPageData); //追加新数据
-    //联网成功的回调,隐藏下拉刷新和上拉加载的状态;
-    //mescroll会根据传的参数,自动判断列表如果无任何数据,则提示空;列表无下一页数据,则提示无更多数据;
-
-    //方法一(推荐): 后台接口有返回列表的总页数 totalPage
-    //mescroll.endByPage(curPageData.length, totalPage); //必传参数(当前页的数据个数, 总页数)
-
-    //方法二(推荐): 后台接口有返回列表的总数据量 totalSize
-    //mescroll.endBySize(curPageData.length, totalSize); //必传参数(当前页的数据个数, 总数据量)
-
-    //方法三(推荐): 您有其他方式知道是否有下一页 hasNext
-    //mescroll.endSuccess(curPageData.length, hasNext); //必传参数(当前页的数据个数, 是否有下一页true/false)
-
-    //方法四 (不推荐),会存在一个小问题:比如列表共有20条数据,每页加载10条,共2页.如果只根据当前页的数据个数判断,则需翻到第三页才会知道无更多数据.
-    mescroll.endSuccess(curPageData.length); // 请求成功, 结束加载
+    mescroll.endByPage(curPageData.length, res.data.total); //必传参数(当前页的数据个数, 总页数)
   }).catch(() => {
     mescroll.endErr(); // 请求失败, 结束加载
   })
