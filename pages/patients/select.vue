@@ -14,7 +14,7 @@
           class="search-input" 
           placeholder="请输入姓名" 
           placeholder-class="placeholder-style"
-		  v-model="searchText"
+		      v-model="searchText"
         />
       </view>
       <button class="search-btn" @click="searchPatient">搜索</button>

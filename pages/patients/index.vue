@@ -231,7 +231,7 @@ page {
   
   text {
     color: #fff;
-    font-size: 36rpx;
+    font-size: 28rpx;
     font-weight: 600;
     text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
   }
@@ -258,8 +258,8 @@ page {
 }
 
 .name {
-  font-size: 34rpx;
-  font-weight: 600;
+  font-size: 28rpx;
+  font-weight: 500;
   color: #1e293b;
   margin-right: 0;
 }
