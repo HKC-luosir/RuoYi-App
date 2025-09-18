@@ -1,27 +1,24 @@
 <template>
 	<view class="container">
 		<view class="example">
-			<uni-easyinput suffixIcon="keywords" v-model="value" placeholder="输入中药或者方剂的拼音首字母" @iconClick="searchMaterials"></uni-easyinput>
+			<uni-easyinput suffixIcon="search" v-model="keyword" placeholder="输入中药或者方剂的拼音首字母" @input="searchMaterials"></uni-easyinput>
 			<view class="search-result-section">
-				<view v-for="ele in searchList">
-					<uni-tag :text="ele.originName" :type="computeStyle(ele.type)"></uni-tag>
+				<view v-for="(ele,index) in searchList" :key="index" :class="computeClass(ele.type)">
+					<uni-tag :text="ele.originName"  @click="chooseMaterial(ele)"></uni-tag>
 				</view>
 			</view>
-			<!-- 克数 -->
-			<!-- <view class="how-many">
-				<view v-for="ele in grammages">
-					<uni-tag :text="ele.label" @click="triggerGrammage(ele.value)" type="success"></uni-tag>
+			<view class="search-result-section">
+				<view v-for="(item,index) in grammages" :key="index">
+					<uni-tag :text="item.label"  @click="chooseWeight(item)"></uni-tag>
 				</view>
-			</view> -->
-			<!-- 处理方式 -->
-			<!-- <view class="deal-it">
-				<view v-for="ele in dealWays">
-					<uni-tag :text="ele.label" @click="triggerDealWay(ele.value)" type="success"></uni-tag>
+			</view>
+			<view class="search-result-section">
+				<view v-for="(item,index) in dealWays" :key="index">
+					<uni-tag :text="item.label"  @click="chooseWay(item)"></uni-tag>
 				</view>
-			</view> -->
-			<!-- 处方内容 -->
+			</view>
 			<view class="prescript-content">
-				<uni-easyinput type="textarea" v-model="prescriptContent.prescript" :clear-icon="false"/>
+				<uni-easyinput type="textarea" placeholder="请输入中药处方" v-model="prescriptContent.prescript" :clear-icon="false"/>
 			</view>
 			<!-- 服用方法 -->
 			<view class="take-way">
@@ -58,13 +55,16 @@
 		getPatientDetails,
 		editPatient
 	} from '@/api/tcm/patient.js';
-
+	import {
+		getMedicineList,
+		getComposeDetail
+	} from '@/api/tcm/case.js'
 
 	const {
 		proxy
 	} = getCurrentInstance()
 	
-	const keywords=ref();
+	const keyword=ref();
 	const prescriptContent=reactive({
 		prescript:'',
 		medicines:'',
@@ -129,10 +129,45 @@
 		})
 	}
 
-	function searchMaterials(){
-		
+	function searchMaterials(val){
+		if(!val){
+			searchList.value=[]
+			return
+		}
+		getMedicineList({
+			keyword:val
+		}).then(res=>{
+			searchList.value=res.data
+		})
 	}
-
+	// 选择中药或方剂
+	function chooseMaterial(item){
+		if(item.type==='ZHONGYAO'){
+			prescriptContent.prescript=!prescriptContent.prescript?item.originName:prescriptContent.prescript+'，'+item.originName
+		}else{
+			getComposeDetail({
+				id:item.originId
+			}).then((res)=>{
+				let obj=res.data.team?JSON.parse(res.data.team):[]
+				let str=''
+				obj.map(item=>{
+					if(str.length){
+						str+='，'
+					}
+					str+=item.name+item.weight+item.unit
+				})
+				prescriptContent.prescript=!prescriptContent.prescript?str:prescriptContent.prescript+'，'+str
+			})
+		}
+	}
+	// 选择克数
+	function chooseWeight(item){
+		prescriptContent.prescript+=item.value+'g'
+	}
+	// 选择方式
+	function chooseWay(item){
+		prescriptContent.prescript+='['+item.value+']'
+	}
 	function submit(ref) {
 		proxy.$refs.form.validate().then(res => {
 			editPatient(patient.value).then(response => {
@@ -151,7 +186,7 @@
 		
 	}
 
-	function computeStyle(type){
+	function computeClass(type){
 		if(type=='FANGJI'){
 			return "primary";
 		}
@@ -170,6 +205,28 @@
 </script>
 
 <style lang="scss" scoped>
+	.search-result-section{
+		display: flex;
+		flex-wrap: wrap;
+		margin: 24rpx 0;
+		border-bottom: 1px solid #E7EAF2;
+		::v-deep .uni-tag{
+			background: #F5F5F5;
+			color:#1A1A1A;
+			border:none;
+			margin-right:12rpx;
+			margin-bottom: 24rpx;
+			display: inline-block;
+			font-weight: 400;
+			font-size: 24rpx;
+		}
+		.primary{
+			::v-deep .uni-tag{
+				background: #E4EBFF;
+				color: #3C6DF8;
+			}
+		}
+	}
 	page {
 		background-color: #ffffff;
 	}

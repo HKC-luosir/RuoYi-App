@@ -81,6 +81,13 @@
   	}
   },
   {
+  	"path" : "pages/tcmcases/prescript",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "编辑处方"
+  	}
+  },
+  {
   	"path" : "pages/patients/add",
   	"style" : 
   	{

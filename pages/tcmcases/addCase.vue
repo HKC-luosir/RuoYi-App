@@ -221,13 +221,14 @@
 	}
 	
 	function openPrescript(){
-		proxy.$refs.popupRef2.open('top');
+		uni.navigateTo({
+			url:"/pages/tcmcases/prescript"
+		})
 	}
 	
 	function openSelectPatient(){
-		if(popupRef.value){
 			popupRef.value.open('top')
-		}
+		
 	}
 	
 	function onSelectedPatient(p){
