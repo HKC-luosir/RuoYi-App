@@ -145,32 +145,6 @@ page {
   min-height: 100vh;
 }
 
-/* 搜索区域 - 医患风格 */
-.search-container {
-  background: #fff;
-  margin: 20rpx 32rpx;
-  padding: 16rpx 32rpx;
-  border-radius: 16rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
-  display: flex;
-  align-items: center;
-  border: 1rpx solid #e2e8f0;
-  
-  .uni-icons {
-    margin-right: 16rpx;
-    color: #94a3b8;
-  }
-  
-  .search-input {
-    flex: 1;
-    font-size: 30rpx;
-    color: #1e293b;
-    font-weight: 500;
-    background: transparent;
-    border: none;
-    outline: none;
-  }
-}
 
 .placeholder-style {
   color: #94a3b8;
@@ -383,15 +357,6 @@ page {
     border-radius: 16rpx;
   }
   
-  .add-button {
-    bottom: 32rpx;
-    right: 32rpx;
-    width: 100rpx;
-    height: 100rpx;
-    
-    .plus {
-      font-size: 40rpx;
-    }
-  }
+  
 }
 </style>

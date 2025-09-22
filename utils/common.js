@@ -1,3 +1,6 @@
+export const mediaPreviewUrl='https://wecarry-test-bucket.oss-cn-chengdu.aliyuncs.com/'
+
+
 /**
 * 显示消息提示框
 * @param content 提示的标题

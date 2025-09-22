@@ -29,7 +29,7 @@
     </view>
 
     <view class="content-section">
-      <view class="mine-actions grid col-4 text-center">
+     <!-- <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
           <view class="iconfont icon-friendfill text-pink icon"></view>
           <text class="text">交流群</text>
@@ -46,10 +46,10 @@
           <view class="iconfont icon-dianzan text-green icon"></view>
           <text class="text">点赞我们</text>
         </view>
-      </view>
+      </view> -->
 
       <view class="menu-list">
-        <view class="list-cell list-cell-arrow" @click="handleToEditInfo">
+        <!-- <view class="list-cell list-cell-arrow" @click="handleToEditInfo">
           <view class="menu-item-box">
             <view class="iconfont icon-user menu-icon"></view>
             <view>编辑资料</view>
@@ -72,7 +72,20 @@
             <view class="iconfont icon-setting menu-icon"></view>
             <view>设置</view>
           </view>
-        </view>
+        </view> -->
+		<view class="list-cell list-cell-arrow" >
+		  <view class="menu-item-box">
+		    <view class="iconfont icon-help menu-icon"></view>
+		    <!-- <view>意见反馈</view> -->
+			<button open-type="feedback">意见反馈</button>
+		  </view>
+		</view>
+		<view class="list-cell list-cell-arrow" @click="handleAbout">
+		  <view class="menu-item-box">
+		    <view class="iconfont icon-setting menu-icon"></view>
+		    <view>退出登录</view>
+		  </view>
+		</view>
       </view>
 
     </view>
@@ -191,5 +204,18 @@
         }
       }
     }
+  }
+  .menu-item-box{
+	  button{
+		  background:#fff;
+		  color:#333;
+		  font-size: 28rpx;
+		  line-height: 28rpx;
+		  margin:0;
+		  padding:0;
+		  &::after{
+			  border:none;
+		  }
+	  }
   }
 </style>

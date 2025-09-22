@@ -118,25 +118,45 @@
       height: 60rpx;
     }
   }
+  /* 添加按钮 - 医患风格 */
   .add-button {
     position: fixed;
-    right: 50rpx;
-    bottom: 20%;
-    width: 100rpx;
-    height: 100rpx;
+    bottom: 280rpx;
+    right: 40rpx;
+    width: 120rpx;
+    height: 120rpx;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     border-radius: 50%;
-    background: linear-gradient(135deg, #4dabff, #007AFF);
-    box-shadow: 0 8rpx 20rpx rgba(0, 122, 255, 0.4);
     display: flex;
     justify-content: center;
     align-items: center;
-  
+    box-shadow: 0 12rpx 40rpx rgba(59, 130, 246, 0.4);
+    z-index: 100;
+    transition: all 0.3s ease;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -4rpx;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      z-index: -1;
+      opacity: 0.2;
+    }
+    
+    &:active {
+      transform: scale(0.95);
+      box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
+    }
+    
     .plus {
-      color: white;
-      font-size: 60rpx;
-      line-height: 1;
+      color: #fff;
+      font-size: 48rpx;
+      font-weight: 300;
+      text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
     }
   }
+  
 
 
   
@@ -148,5 +168,53 @@
   left: 0;
   right: 0;
   width: 100%;
-  border-top:2rpx solid #E7EAF2;
+  border-top: 1rpx solid #E7EAF2;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10rpx);
+  .submit-btn {
+    background-color: #3C6DF8;
+    color: #fff;
+    border-radius: 8rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 30rpx;
+    border: none;
+  }
+}
+
+.info-list{
+	height:100%;
+	overflow:hidden;
+	.mescroll-uni-warp{
+		height:100%;
+		overflow:hidden;
+	}
+}
+
+
+/* 搜索区域 - 医患风格 */
+.search-container {
+  background: #fff;
+  margin: 20rpx 32rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  border: 1rpx solid #e2e8f0;
+  
+  .uni-icons {
+    margin-right: 16rpx;
+    color: #94a3b8;
+  }
+  
+  .search-input {
+    flex: 1;
+    font-size: 30rpx;
+    color: #1e293b;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    outline: none;
+  }
 }

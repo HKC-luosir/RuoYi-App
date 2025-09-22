@@ -1,5 +1,5 @@
 <template>
-  <view class="container ly-flex ly-flex-col ly-overflow-hidden">
+  <view class="container ly-flex ly-flex-col ly-overflow-hidden" >
     <view class="top-nav">
       <view 
         v-for="(item, index) in tabs" 
@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed,onMounted } from 'vue'
 import CaseList from '@/pages/tcmcases/index.vue'
 import PatientList from '@/pages/patients/index.vue'
 
@@ -26,7 +26,7 @@ import PatientList from '@/pages/patients/index.vue'
 // 导航标签
 const tabs = ['医案记录', '就诊人']
 const currentTab = ref(0)
-
+const safeTop=ref(0)
 // 搜索词
 const searchText = ref('')
 
@@ -65,14 +65,21 @@ const filteredRecords = computed(() => {
     record.diagnosis.some(d => d.toLowerCase().includes(query))
   )
 })
+
+onMounted(()=>{
+	let systemInfo=uni.getSystemInfoSync()
+	safeTop.value=systemInfo.safeAreaInsets.top
+})
 </script>
 
 <style lang="scss">
 .container {
   background: #fff;// 浅灰色背景
-  height: calc(100vh  - 100rpx);
+  // height: calc(100vh  - 100rpx);
+  height:100vh;
   padding: 20rpx 0;
   position: relative;
+  box-sizing: border-box;
 }
 
 .top-nav {
