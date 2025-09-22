@@ -1,8 +1,8 @@
 <template>
     <view class="container">
         <!-- uni-forms表单 -->
-        <uni-forms ref="form" :model="tcmCase" :rules="rules" label-width="120" label-position="top" :disabled="true">
-            <scroll-view class="form-container" scroll-y>
+        <uni-forms ref="form" :model="tcmCase" :rules="rules" label-width="120" label-position="top" :disabled="true" >
+            <view class="form-container ly-flex ly-flex-col ly-overflow-y-hidden">
                 <!-- 就诊人 -->
                 <view class="patient-select" v-if="tcmCase.patientId" @click="openSelectPatient">
                     <view class="patient-info">
@@ -13,90 +13,87 @@
                         <text>既往史：{{ tcmCase.pastHistory }}</text>
                     </view>
                 </view>
-                <view class="ly-flex ly-justify-between">
-                    <uni-icons type="left" size="30" @click="next(false)"></uni-icons>
-                    <view>{{ tcmCase.createTime }}</view>
-                    <uni-icons type="right" size="30" @click="next(true)"></uni-icons> 
-                </view>
-                <!-- 主诉 -->
-                <uni-forms-item label="主诉" name="chiefComplaint">
-                    {{ tcmCase.chiefComplaint || '无' }}
-                </uni-forms-item>
-
-                <!-- 望闻切诊 -->
-                <uni-forms-item label="望闻切诊" name="threeChecks">
-                    {{ tcmCase.threeChecks || '无' }}
-                </uni-forms-item>
-                <!-- 附件 -->
-                <uni-forms-item label="附件" name="threeChecks">
-                    <view class="attachment-list ly-flex ly-flex-wrap">
-                        <image v-for="(item, index) in tcmCase.attachment" :key="index"
-                            @click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'></image>
-
+                <view class="ly-flex ly-justify-between ly-items-center time-select">
+                    <!-- 切换外添加一个容器，用于点击事件 -->
+                    <view @click="next(false)" class="next-icon">
+                        <uni-icons type="left" size="16" ></uni-icons>
                     </view>
-                </uni-forms-item>
-                <!-- 诊断 -->
-                <uni-forms-item label="诊断" name="what" required>
-                    {{ tcmCase.what || '无' }}
-                </uni-forms-item>
+                    <view>{{ tcmCase.createTime }}</view>
+                    <view @click="next(true)" class="next-icon">
+                        <uni-icons type="right" size="16" ></uni-icons>  
+                    </view>
+                </view>
+                <scroll-view class="form-container-content ly-flex-1 ly-overflow-y-hidden" scroll-y>
+                    <!-- 主诉 -->
+                    <uni-forms-item label="主诉" name="chiefComplaint">
+                        {{ tcmCase.chiefComplaint || '无' }}
+                    </uni-forms-item>
 
-                <!-- 辨证 -->
-                <uni-forms-item label="辨证" name="why">
-                    {{ tcmCase.why || '无' }}
-                </uni-forms-item>
+                    <!-- 望闻切诊 -->
+                    <uni-forms-item label="望闻切诊" name="threeChecks">
+                        {{ tcmCase.threeChecks || '无' }}
+                    </uni-forms-item>
+                    <!-- 附件 -->
+                    <uni-forms-item label="附件" name="threeChecks">
+                        <view class="attachment-list ly-flex ly-flex-wrap">
+                            <image v-for="(item, index) in tcmCase.attachment" :key="index"
+                                @click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'>
+                            </image>
 
-                <!-- 论治 -->
-                <uni-forms-item label="论治" name="how">
-                    {{ tcmCase.how || '无' }}
-                </uni-forms-item>
+                        </view>
+                    </uni-forms-item>
+                    <!-- 诊断 -->
+                    <uni-forms-item label="诊断" name="what" required>
+                        {{ tcmCase.what || '无' }}
+                    </uni-forms-item>
 
-                <!-- 处方 -->
-                <uni-forms-item label="处方" name="materials" required>
-                    <template #label>
-                        <view class="label ly-flex ly-items-center">
-                            <view class=" ly-flex ly-items-center ly-justify-between ly-flex-1">
-                                <view><text class="is-required">*</text>处方</view>
-                                <view class="ly-flex ly-items-center">
+                    <!-- 辨证 -->
+                    <uni-forms-item label="辨证" name="why">
+                        {{ tcmCase.why || '无' }}
+                    </uni-forms-item>
+
+                    <!-- 论治 -->
+                    <uni-forms-item label="论治" name="how">
+                        {{ tcmCase.how || '无' }}
+                    </uni-forms-item>
+
+                    <!-- 处方 -->
+                    <uni-forms-item label="处方" name="materials" required>
+                        <template #label>
+                            <view class="label ly-flex ly-items-center">
+                                <view class=" ly-flex ly-items-center ly-justify-between ly-flex-1">
+                                    <view><text class="is-required">*</text>处方</view>
+                                    <view class="ly-flex ly-items-center">
+                                    </view>
                                 </view>
                             </view>
+                        </template>
+                        <view class="prescription-area">
+                            <view class="prescription-text" v-if="tcmCase.dataType != 'IMAGE'">
+                                {{ tcmCase.materials || '请选择处方' }}</view>
+                            <image @click="preview(tcmCase.materials)" mode="aspectFit"
+                                v-if="tcmCase.materials && tcmCase.dataType == 'IMAGE'"
+                                :src='getPicUrl(tcmCase.materials)'>
+                            </image>
+                            <view v-if="tcmCase.materials && tcmCase.dataType === 'WRITE'" class="extra">
+                                <text>共{{ tcmCase.medicines }}剂</text>
+                                <text>一剂{{ tcmCase.takeTimes }}天</text>
+                                <text>{{ tcmCase.whenTake }}服用</text>
+                            </view>
+                            <view v-if="tcmCase.extra && tcmCase.dataType === 'WRITE'" class="extra">附注：{{ tcmCase.extra
+                                }}</view>
                         </view>
-                    </template>
-                    <view class="prescription-area">
-                        <view class="prescription-text" v-if="tcmCase.dataType != 'IMAGE'">
-                            {{ tcmCase.materials || '请选择处方' }}</view>
-                        <image @click="preview(tcmCase.materials)" mode="aspectFit"
-                            v-if="tcmCase.materials && tcmCase.dataType == 'IMAGE'" :src='getPicUrl(tcmCase.materials)'>
-                        </image>
-                        <view v-if="tcmCase.materials && tcmCase.dataType === 'WRITE'" class="extra">
-                            <text>共{{ tcmCase.medicines }}剂</text>
-                            <text>一剂{{ tcmCase.takeTimes }}天</text>
-                            <text>{{ tcmCase.whenTake }}服用</text>
-                        </view>
-                        <view v-if="tcmCase.extra && tcmCase.dataType === 'WRITE'" class="extra">附注：{{ tcmCase.extra }}</view>
-                    </view>
 
-                </uni-forms-item>
+                    </uni-forms-item>
 
-                <!-- 备注 -->
-                <uni-forms-item label="备注" name="remark">
-                    {{ tcmCase.remark || '无' }}
+                    <!-- 备注 -->
+                    <uni-forms-item label="备注" name="remark">
+                        {{ tcmCase.remark || '无' }}
 
-                </uni-forms-item>
-            </scroll-view>
+                    </uni-forms-item>
+                </scroll-view>
+            </view>
         </uni-forms>
-
-        <!-- 提交按钮 -->
-        <view class="submit-area">
-            <button class="submit-btn" @click="submit">提交</button>
-        </view>
-
-        <!-- 弹窗组件 -->
-        <view>
-            <uni-popup ref="popupRef" type="right" background-color="#F2F3F5">
-                <SelectPatient @selected="onSelectedPatient" />
-            </uni-popup>
-
-        </view>
     </view>
 </template>
 <script setup>
@@ -359,15 +356,23 @@ const chooseImg = (count, callback, type) => {
     }
 }
 // 上一个下一个切换
-function next(isNext) { 
+function next(isNext) {
     getCaseNextDetail({
         patientId: tcmCase.value.patientId,
-        caseId: tcmCase.value.id,
+        caseId: tcmCase.value.id||tcmCase.value.caseId,
         isNext
     }).then(res => {
-        tcmCase.value = res 
+        if (res.data) {
+            tcmCase.value = res.data
+        } else {
+            uni.showToast({
+                title: `没有${isNext ? '下一个' : '上一个'}病案了`,
+                icon: 'none'
+            })
+            return
+        }
     })
-}   
+}
 onReady(() => {
     // openSelectPatient()
     proxy.$refs.form.setRules(rules.value);
@@ -399,7 +404,7 @@ onLoad(async (options) => {
             }
         });
         tcmCase.value.id = options.id
-        tcmCase.value.createTime=data.createTime
+        tcmCase.value.createTime = data.createTime
         // tcmCase.value=resp
     }
     if (options.person) {
@@ -419,20 +424,26 @@ onLoad(async (options) => {
 
 .form-container {
     background-color: #fff;
-    flex: 1;
-    padding-bottom: 160rpx;
-    margin-top: 20rpx;
+    height: 100vh;
     box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
 }
 
 .patient-select {
-    background: #f8fafc;
+    // background: #f8fafc;
     padding: 20rpx;
     border-radius: 12rpx;
-    border: 1rpx solid #e2e8f0;
+    // border: 1rpx solid #e2e8f0;
     cursor: pointer;
 }
-
+.time-select{
+    padding: 20rpx 32rpx;
+    border-bottom: 1rpx solid #E7EAF2;
+    border-top: 1rpx solid #E7EAF2;
+    background: #EEF3FF;
+}
+.next-icon{
+    padding:6rpx 12rpx;
+}
 .patient-info {
     display: flex;
     align-items: center;

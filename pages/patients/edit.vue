@@ -5,66 +5,38 @@
       <scroll-view class="form-container" scroll-y>
         <!-- 姓名 -->
         <uni-forms-item label="姓名" name="patientName" required>
-          <uni-easyinput 
-            v-model="patient.patientName" 
-            placeholder="请输入姓名"
-            :clearable="true"
-            maxlength="30"
-          />
+          <uni-easyinput v-model="patient.patientName" placeholder="请输入姓名" :clearable="true" maxlength="30" />
         </uni-forms-item>
 
         <!-- 性别 -->
         <uni-forms-item label="性别" name="sex" required>
-          <uni-data-checkbox 
-            v-model="patient.sex" 
-            :localdata="sexOptions"
-          />
+          <uni-data-checkbox v-model="patient.sex" :localdata="sexOptions" />
         </uni-forms-item>
 
         <!-- 出生日期 -->
         <uni-forms-item label="出生日期" name="birth" required>
           <view class="birth-row">
-            <uni-datetime-picker 
-              v-model="patient.birth"
-              type="date"
-              :start="startDate"
-              :end="endDate"
-              placeholder="请选择出生日期"
-            />
+            <uni-datetime-picker v-model="patient.birth" type="date" :start="startDate" :end="endDate"
+              placeholder="请选择出生日期" />
             <text class="age-display">{{ age }}</text>
           </view>
         </uni-forms-item>
 
         <!-- 手机号 -->
         <uni-forms-item label="手机号" name="phonenumber">
-          <uni-easyinput 
-            v-model="patient.phonenumber" 
-            placeholder="请输入手机号码"
-            type="number"
-            :clearable="true"
-            maxlength="11"
-          />
+          <uni-easyinput v-model="patient.phonenumber" placeholder="请输入手机号码" type="number" :clearable="true"
+            maxlength="11" />
         </uni-forms-item>
 
         <!-- 地址 -->
         <uni-forms-item label="地址" name="address">
-          <uni-easyinput 
-            v-model="patient.address" 
-            placeholder="请输入地址"
-            :clearable="true"
-            maxlength="200"
-          />
+          <uni-easyinput v-model="patient.address" placeholder="请输入地址" :clearable="true" maxlength="200" />
         </uni-forms-item>
 
         <!-- 既往史 -->
         <uni-forms-item label="既往史" name="pastHistory">
-          <uni-easyinput 
-            v-model="patient.pastHistory"
-            type="textarea"
-            placeholder="请输入既往史"
-            :maxlength="200"
-            :show-word-limit="true"
-          />
+          <uni-easyinput v-model="patient.pastHistory" type="textarea" placeholder="请输入既往史" :maxlength="200"
+            :show-word-limit="true" />
         </uni-forms-item>
 
         <!-- 更新时间 -->
@@ -78,7 +50,7 @@
 
     <!-- 更新、删除按钮 -->
     <view class="submit-area">
-	  <button class="delete-btn" @click="deletePatient">删除</button>
+      <button class="delete-btn" @click="deletePatient">删除</button>
       <button class="submit-btn" @click="submitForm">保存</button>
     </view>
   </view>
@@ -176,18 +148,19 @@ const submitForm = async () => {
   try {
     // 使用uni-forms的验证方法
     await formRef.value.validate()
-    
+
     // 验证通过，更新数据
     await editPatient(patient.value)
-    uni.$emit('refreshPatientList');
-    
+
     uni.showToast({
       title: '更新成功',
       icon: 'success'
     });
-    
-    // 返回上一页
-    uni.navigateBack();
+    setTimeout(() => {
+      // 返回上一页
+      uni.$emit('refreshPatientList');
+      uni.navigateBack();
+    }, 1000);
   } catch (error) {
     console.log('表单验证失败:', error)
   }
@@ -201,12 +174,14 @@ const deletePatient = () => {
     success: async (res) => {
       if (res.confirm) {
         await deletePatients(patient.value.patientId);
-        uni.$emit('refreshPatientList');
         uni.showToast({
           title: '删除成功',
           icon: 'success'
         });
-        uni.navigateBack();
+        setTimeout(() => {
+          uni.$emit('refreshPatientList');
+          uni.navigateBack();
+        }, 1000);
       }
     }
   })
@@ -287,6 +262,7 @@ onLoad((options) => {
   align-items: center;
   gap: 20rpx;
 }
+
 .delete-btn {
   background: #fff;
   color: #f56c6c;
@@ -296,12 +272,13 @@ onLoad((options) => {
   font-size: 32rpx;
   font-weight: 600;
   border: 1px solid #f56c6c;
-//   box-shadow: 0 8rpx 24rpx rgba(245, 108, 108, 0.4);
+  //   box-shadow: 0 8rpx 24rpx rgba(245, 108, 108, 0.4);
   transition: all 0.3s ease;
   flex: 1;
 }
+
 .submit-btn {
-  background:#3C6DF8;
+  background: #3C6DF8;
   color: #fff;
   border-radius: 8rpx;
   height: 88rpx;
@@ -309,15 +286,16 @@ onLoad((options) => {
   font-size: 32rpx;
   font-weight: 600;
   border: none;
-//   box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
+  //   box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
   transition: all 0.3s ease;
   flex: 1;
-  
+
   &:active {
     transform: translateY(2rpx);
     box-shadow: 0 4rpx 16rpx rgba(59, 130, 246, 0.4);
   }
 }
+
 /* uni-forms组件样式调整 */
 :deep(.uni-forms-item) {
   padding: 24rpx 32rpx 16rpx;
@@ -330,6 +308,7 @@ onLoad((options) => {
   color: #333;
   font-weight: normal;
   padding-bottom: 0 !important;
+
   &::before {
     content: '';
     width: 4rpx;
@@ -339,31 +318,42 @@ onLoad((options) => {
     margin-right: 12rpx;
   }
 }
+
 :deep(.is-required) {
   color: #f56c6c;
   margin-right: 3rpx;
 }
+
 :deep(.uni-forms-item__content) {
   // margin-top: 20rpx;
 }
 
-:deep(.uni-easyinput__content),:deep(.uni-easyinput__content-textarea),:deep(.uni-date-x--border) {
+:deep(.uni-easyinput__content),
+:deep(.uni-easyinput__content-textarea),
+:deep(.uni-date-x--border) {
   border: none;
-  padding:0;
+  padding: 0;
   border-radius: 8rpx;
   // padding: 20rpx;
   font-size: 28rpx;
 }
+
 //占位符样式
-:deep(.uni-input-placeholder),:deep(.uni-date__x-input),:deep(.uni-textarea-placeholder) {
+:deep(.uni-input-placeholder),
+:deep(.uni-date__x-input),
+:deep(.uni-textarea-placeholder) {
   font-size: 30rpx !important;
   color: #AAAAB4;
 }
-:deep(.uni-easyinput__content-input),:deep(.uni-easyinput__content-textarea) {
+
+:deep(.uni-easyinput__content-input),
+:deep(.uni-easyinput__content-textarea) {
   padding: 0 !important;
 }
 
-:deep(.uni-easyinput__content-input),:deep(.uni-textarea-textarea),:deep(.uni-date__x-input) {
+:deep(.uni-easyinput__content-input),
+:deep(.uni-textarea-textarea),
+:deep(.uni-date__x-input) {
   font-size: 30rpx;
   color: #1A1A1A;
 }

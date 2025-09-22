@@ -23,11 +23,6 @@
 							<text class=""> | </text>
 							<text class="age">{{ calculateAge(patient.birth) }}岁</text>
 							<!-- <text class="sex">{{ displaySex(patient.sex) }}</text> -->
-
-						</view>
-
-						<view class="history">
-							<text>既往史：{{ patient.pastHistory }}</text>
 						</view>
 					</view>
 				</view>
@@ -81,8 +76,7 @@
 		},
 		noMoreSize: 3, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
 		empty: {
-			tip: '~ 搜索无数据 ~', // 提示
-			btnText: '去看看'
+			tip: '~ 暂无数据 ~', // 提示
 		}
 	}
 	const downOption = {
@@ -190,84 +184,89 @@
 
 	}
 
-	/* 全局样式 - 医患风格 */
+	/* 全局样式 - 选择人员风格 */
 	page {
-		background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+		background: #f5f5f5;
 		height: 100%;
 	}
 
 	.ly-w-full {
-		background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+		background: #f5f5f5;
 		min-height: 100vh;
 	}
 
 
-	.placeholder-style {
-		color: #94a3b8;
-		font-size: 30rpx;
+	.search-container {
+		background: #fff;
+		margin: 16rpx 24rpx;
+		padding: 20rpx 24rpx;
+		border-radius: 12rpx;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+		border: 1rpx solid #e8e8e8;
+		display: flex;
+		align-items: center;
+		// gap: 16rpx;
 	}
 
-	/* 患者卡片 - 医患风格 */
+	.search-input {
+		flex: 1;
+		font-size: 28rpx;
+		color: #333;
+		border: none;
+		outline: none;
+		background: transparent;
+	}
+
+	.placeholder-style {
+		color: #999;
+		font-size: 28rpx;
+	}
+
+	/* 人员卡片 - 选择列表风格 */
 	.patient-card {
 		display: flex;
+		align-items: center;
 		background: #fff;
-		border-radius: 20rpx;
-		padding: 32rpx;
-		margin: 0 32rpx 24rpx;
-		box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-		border: 1rpx solid #f1f5f9;
-		transition: all 0.3s ease;
+		border-radius: 12rpx;
+		padding: 24rpx 32rpx;
+		margin: 0 24rpx 16rpx;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+		border: 1rpx solid #e8e8e8;
+		transition: all 0.2s ease;
 		position: relative;
 
-		&::before {
-			content: '';
-			position: absolute;
-			left: 0;
-			top: 0;
-			bottom: 0;
-			width: 6rpx;
-			background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-			border-radius: 20rpx 0 0 20rpx;
+		&:active {
+			background: #f8f9fa;
+			transform: scale(0.98);
 		}
 
-		&:active {
-			transform: translateY(2rpx);
-			box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+		&.selected {
+			background: #f0f7ff;
+			border-color: #3C6DF8;
+			box-shadow: 0 2rpx 8rpx rgba(24, 144, 255, 0.15);
 		}
 	}
 
-	/* 头像 - 医患风格 */
+	/* 头像 - 选择列表风格 */
 	.avatar {
-		width: 88rpx;
-		height: 88rpx;
+		width: 80rpx;
+		height: 80rpx;
 		border-radius: 50%;
-		background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+		background: #3C6DF8;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		margin-right: 32rpx;
-		box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.3);
+		margin-right: 24rpx;
 		position: relative;
-
-		&::after {
-			content: '';
-			position: absolute;
-			inset: -2rpx;
-			border-radius: 50%;
-			background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-			z-index: -1;
-			opacity: 0.2;
-		}
 
 		text {
 			color: #fff;
-			font-size: 28rpx;
-			font-weight: 600;
-			text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+			font-size: 26rpx;
+			font-weight: 500;
 		}
 	}
 
-	/* 患者信息 - 医患风格 */
+	/* 人员信息 - 选择列表风格 */
 	.info {
 		flex: 1;
 		display: flex;
@@ -276,90 +275,34 @@
 	}
 
 	.basic-info {
-		margin-bottom: 16rpx;
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 16rpx;
+		gap: 12rpx;
 
 		.sex {
-			width: 40rpx;
-			height: 40rpx;
+			width: 32rpx;
+			height: 32rpx;
 		}
 	}
 
 	.name {
-		font-size: 28rpx;
+		font-size: 30rpx;
 		font-weight: 500;
-		color: #1e293b;
+		color: #333;
 		margin-right: 0;
 	}
 
 	.age {
-		background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-		color: #fff;
-		padding: 6rpx 12rpx;
-		border-radius: 8rpx;
-		font-size: 24rpx;
-		font-weight: 500;
-		box-shadow: 0 2rpx 8rpx rgba(59, 130, 246, 0.3);
+		background: #f0f0f0;
+		color: #666;
+		padding: 4rpx 8rpx;
+		border-radius: 6rpx;
+		font-size: 22rpx;
+		font-weight: 400;
 	}
 
 
-	.history {
-		font-size: 28rpx;
-		color: #64748b;
-		line-height: 1.5;
-		background: #f8fafc;
-		padding: 16rpx 20rpx 4rpx;
-		border-radius: 12rpx;
-		// border: 1rpx solid #e2e8f0;
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		position: relative;
-	}
-
-	/* 添加按钮 - 医患风格 */
-	.add-button {
-		position: fixed;
-		bottom: 280rpx;
-		right: 40rpx;
-		width: 120rpx;
-		height: 120rpx;
-		background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-		border-radius: 50%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		box-shadow: 0 12rpx 40rpx rgba(59, 130, 246, 0.4);
-		z-index: 100;
-		transition: all 0.3s ease;
-
-		&::before {
-			content: '';
-			position: absolute;
-			inset: -4rpx;
-			border-radius: 50%;
-			background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-			z-index: -1;
-			opacity: 0.2;
-		}
-
-		&:active {
-			transform: scale(0.95);
-			box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.4);
-		}
-
-		.plus {
-			color: #fff;
-			font-size: 48rpx;
-			font-weight: 300;
-			text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
-		}
-	}
 
 	/* mescroll-uni 样式调整 */
 	:deep(.mescroll-uni) {
@@ -374,47 +317,45 @@
 	/* 空状态样式 */
 	:deep(.mescroll-empty) {
 		background: #fff;
-		margin: 40rpx 32rpx;
-		border-radius: 20rpx;
-		padding: 80rpx 40rpx;
-		box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-		border: 1rpx solid #f1f5f9;
+		margin: 40rpx 24rpx;
+		border-radius: 12rpx;
+		padding: 60rpx 40rpx;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 加载更多样式 */
 	:deep(.mescroll-upwarp) {
 		background: #fff;
-		margin: 0 32rpx 40rpx;
-		border-radius: 20rpx;
-		padding: 40rpx;
-		box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-		border: 1rpx solid #f1f5f9;
+		margin: 0 24rpx 40rpx;
+		border-radius: 12rpx;
+		padding: 30rpx;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 下拉刷新样式 */
 	:deep(.mescroll-downwarp) {
 		background: #fff;
-		margin: 0 32rpx;
-		border-radius: 20rpx;
-		box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-		border: 1rpx solid #f1f5f9;
+		margin: 0 24rpx;
+		border-radius: 12rpx;
+		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 响应式调整 */
 	@media screen and (max-width: 750rpx) {
 		.search-container {
-			margin: 16rpx 24rpx;
+			margin: 16rpx 20rpx;
 			padding: 20rpx 24rpx;
 			border-radius: 12rpx;
 		}
 
 		.patient-card {
-			margin: 0 24rpx 20rpx;
-			padding: 28rpx;
-			border-radius: 16rpx;
+			margin: 0 20rpx 16rpx;
+			padding: 20rpx 24rpx;
+			border-radius: 12rpx;
 		}
-
-
 	}
 
 	.select-btn-groups {

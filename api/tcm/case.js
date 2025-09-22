@@ -65,3 +65,12 @@ export function getCaseNextDetail(query) {
   	params: query
   })
 }
+
+// 删除病案
+export function deleteCase(query) {
+  return request({
+    url: '/tcm/case/delete',
+    method: 'post',
+  	data: query
+  })
+}

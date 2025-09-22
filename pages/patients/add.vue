@@ -159,12 +159,12 @@ const submitForm = async () => {
     await createPatient(form.value)
     
     uni.showToast({
-      title: '提交成功',
+      title: '添加成功',
       icon: 'success'
     });
     uni.$emit('refreshPatientList');
     // 返回上一页
-    // uni.navigateBack();
+    uni.navigateBack();
   } catch (error) {
     console.log('表单验证失败:', error)
   }

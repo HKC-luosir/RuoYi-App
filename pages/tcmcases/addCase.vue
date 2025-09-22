@@ -5,7 +5,7 @@
 			<scroll-view class="form-container" scroll-y>
 				<!-- 就诊人 -->
 				<uni-forms-item label="就诊人" name="patientId" required>
-					<view class="patient-select" v-if="tcmCase.patientId" @click="openSelectPatient">
+					<view class="patient-select" v-if="tcmCase.patientId">
 						<view class="patient-info">
 							<text class="patient-name">{{tcmCase.patientName}}</text>
 							<text class="patient-detail">{{tcmCase.sex===0?'男':'女'}} | {{age}}</text>
@@ -382,6 +382,11 @@
 	});
 	onLoad(async (options) => {
 		readType.value = options.type
+		if(options.type==1){
+			uni.setNavigationBarTitle({
+				title: '编辑病案'
+			})
+		}
 		if (options.id) {
 			let {
 				data

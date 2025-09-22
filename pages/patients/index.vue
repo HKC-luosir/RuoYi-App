@@ -50,8 +50,7 @@ const upOption = {
   },
   noMoreSize: 3, //如果列表已无数据,可设置列表的总数量要大于半页才显示无更多数据;避免列表数据过少(比如只有一条数据),显示无更多数据会不好看; 默认5
   empty: {
-    tip: '~ 搜索无数据 ~', // 提示
-    btnText: '去看看'
+    tip: '~ 暂无数据 ~', // 提示
   }
 }
 const downOption = {
@@ -86,8 +85,10 @@ const upCallback = (mescroll) => {
 }
 function searchPatient() {
   queryParam.patientName = searchText.value;
-  queryParam.pageNum = 1;
-  selectList();
+  // queryParam.pageNum = 1;
+  // selectList();
+  getMescroll().resetUpScroll();
+  getMescroll().scrollTo(0)
 }
 function refresh() {
   getMescroll().resetUpScroll();
@@ -154,6 +155,7 @@ page {
 /* 患者卡片 - 医患风格 */
 .patient-card {
   display: flex;
+  align-items: center;
   background: #fff;
   border-radius: 20rpx;
   padding: 32rpx;
@@ -317,30 +319,16 @@ page {
 /* 空状态样式 */
 :deep(.mescroll-empty) {
   background: #fff;
-  margin: 40rpx 32rpx;
-  border-radius: 20rpx;
-  padding: 80rpx 40rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-  border: 1rpx solid #f1f5f9;
 }
 
 /* 加载更多样式 */
 :deep(.mescroll-upwarp) {
   background: #fff;
-  margin: 0 32rpx 40rpx;
-  border-radius: 20rpx;
-  padding: 40rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-  border: 1rpx solid #f1f5f9;
 }
 
 /* 下拉刷新样式 */
 :deep(.mescroll-downwarp) {
   background: #fff;
-  margin: 0 32rpx;
-  border-radius: 20rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
-  border: 1rpx solid #f1f5f9;
 }
 
 /* 响应式调整 */

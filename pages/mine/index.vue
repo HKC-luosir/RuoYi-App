@@ -1,5 +1,5 @@
 <template>
-  <view class="mine-container" :style="{height: `${windowHeight}px`}">
+  <view class="mine-container" :style="{ height: `${windowHeight}px` }">
     <!--顶部个人信息栏-->
     <view class="header-section">
       <view class="flex padding justify-between">
@@ -16,9 +16,9 @@
             <view class="u_title">
               {{ name }}
             </view>
-			<view class="u_body">
-			  用户名:{{ username }}
-			</view>
+            <view class="u_body">
+              用户名:{{ username }}
+            </view>
           </view>
         </view>
         <!-- <view @click="handleToInfo" class="flex align-center">
@@ -29,7 +29,7 @@
     </view>
 
     <view class="content-section">
-     <!-- <view class="mine-actions grid col-4 text-center">
+      <!-- <view class="mine-actions grid col-4 text-center">
         <view class="action-item" @click="handleJiaoLiuQun">
           <view class="iconfont icon-friendfill text-pink icon"></view>
           <text class="text">交流群</text>
@@ -73,19 +73,19 @@
             <view>设置</view>
           </view>
         </view> -->
-		<view class="list-cell list-cell-arrow" >
-		  <view class="menu-item-box">
-		    <view class="iconfont icon-help menu-icon"></view>
-		    <!-- <view>意见反馈</view> -->
-			<button open-type="feedback">意见反馈</button>
-		  </view>
-		</view>
-		<view class="list-cell list-cell-arrow" @click="handleAbout">
-		  <view class="menu-item-box">
-		    <view class="iconfont icon-setting menu-icon"></view>
-		    <view>退出登录</view>
-		  </view>
-		</view>
+        <view class="list-cell list-cell-arrow">
+          <view class="menu-item-box">
+            <view class="iconfont icon-help menu-icon"></view>
+            <!-- <view>意见反馈</view> -->
+            <button open-type="feedback">意见反馈</button>
+          </view>
+        </view>
+        <view class="list-cell list-cell-arrow" @click="handleLogout">
+          <view class="menu-item-box">
+            <view class="iconfont icon-setting menu-icon"></view>
+            <view>退出登录</view>
+          </view>
+        </view>
       </view>
 
     </view>
@@ -93,129 +93,144 @@
 </template>
 
 <script setup>
-  import { useUserStore } from '@/store'
-  import { computed , getCurrentInstance } from "vue"
+import { useUserStore } from '@/store'
+import { computed, getCurrentInstance } from "vue"
 
-  const { proxy } = getCurrentInstance()
-  const name = useUserStore().nickname
-  const username = useUserStore().username
-  const avatar = computed(() => useUserStore().avatar)
-  const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
+const { proxy } = getCurrentInstance()
+const name = useUserStore().nickname
+const username = useUserStore().username
+const avatar = computed(() => useUserStore().avatar)
+const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
 
-  function handleToInfo() {
-    proxy.$tab.navigateTo('/pages/mine/info/index')
-  }
+function handleToInfo() {
+  proxy.$tab.navigateTo('/pages/mine/info/index')
+}
 
-  function handleToEditInfo() {
-    proxy.$tab.navigateTo('/pages/mine/info/edit')
-  }
+function handleToEditInfo() {
+  proxy.$tab.navigateTo('/pages/mine/info/edit')
+}
 
-  function handleToSetting() {
-    proxy.$tab.navigateTo('/pages/mine/setting/index')
-  }
+function handleToSetting() {
+  proxy.$tab.navigateTo('/pages/mine/setting/index')
+}
 
-  function handleToLogin() {
-    proxy.$tab.reLaunch('/pages/login')
-  }
+function handleToLogin() {
+  proxy.$tab.reLaunch('/pages/login')
+}
 
-  function handleToAvatar() {
-    proxy.$tab.navigateTo('/pages/mine/avatar/index')
-  }
-      
-  function handleHelp() {
-    proxy.$tab.navigateTo('/pages/mine/help/index')
-  }
-      
-  function handleAbout() {
-    proxy.$tab.navigateTo('/pages/mine/about/index')
-  }
-      
-  function handleJiaoLiuQun() {
-    proxy.$modal.showToast('QQ群：①133713780(满)、②146013835(满)、③189091635')
-  }
-      
-  function handleBuilding() {
-    proxy.$modal.showToast('模块建设中~')
-  }
+function handleToAvatar() {
+  proxy.$tab.navigateTo('/pages/mine/avatar/index')
+}
+
+function handleHelp() {
+  proxy.$tab.navigateTo('/pages/mine/help/index')
+}
+
+function handleAbout() {
+  proxy.$tab.navigateTo('/pages/mine/about/index')
+}
+
+function handleJiaoLiuQun() {
+  proxy.$modal.showToast('QQ群：①133713780(满)、②146013835(满)、③189091635')
+}
+
+function handleBuilding() {
+  proxy.$modal.showToast('模块建设中~')
+}
+function handleLogout() {
+  uni.showModal({
+    title: '提示',
+    content: '确定退出登录吗？',
+    success: (res) => {
+      if (res.confirm) {
+        useUserStore().logout()
+        proxy.$tab.reLaunch('/pages/login')
+      }
+    }
+  })
+}
 </script>
 
 <style lang="scss" scoped>
-  page {
-    background-color: #f5f6f7;
-  }
+page {
+  background-color: #f5f6f7;
+}
 
-  .mine-container {
-    width: 100%;
-    height: 100%;
+.mine-container {
+  width: 100%;
+  height: 100%;
 
 
-    .header-section {
-      padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
-      color: white;
+  .header-section {
+    padding: 15px 15px 45px 15px;
+    background-color: #3c96f3;
+    color: white;
 
-      .login-tip {
-        font-size: 18px;
-        margin-left: 10px;
+    .login-tip {
+      font-size: 18px;
+      margin-left: 10px;
+    }
+
+    .cu-avatar {
+      border: 2px solid #eaeaea;
+
+      .icon {
+        font-size: 40px;
+      }
+    }
+
+    .user-info {
+      margin-left: 15px;
+
+      .u_title {
+        font-size: 16px;
+        line-height: 30px;
       }
 
-      .cu-avatar {
-        border: 2px solid #eaeaea;
+      .u_body {
+        font-size: 14px;
+        line-height: 30px;
+      }
+    }
+  }
 
+  .content-section {
+    position: relative;
+    top: -50px;
+
+    .mine-actions {
+      margin: 15px 15px;
+      padding: 20px 0px;
+      border-radius: 8px;
+      background-color: white;
+
+      .action-item {
         .icon {
-          font-size: 40px;
+          font-size: 28px;
         }
-      }
 
-      .user-info {
-        margin-left: 15px;
-
-        .u_title {
-          font-size: 16px;
-          line-height: 30px;
-        }
-		.u_body {
-		  font-size: 14px;
-		  line-height: 30px;
-		}
-      }
-    }
-
-    .content-section {
-      position: relative;
-      top: -50px;
-
-      .mine-actions {
-        margin: 15px 15px;
-        padding: 20px 0px;
-        border-radius: 8px;
-        background-color: white;
-
-        .action-item {
-          .icon {
-            font-size: 28px;
-          }
-
-          .text {
-            display: block;
-            font-size: 13px;
-            margin: 8px 0px;
-          }
+        .text {
+          display: block;
+          font-size: 13px;
+          margin: 8px 0px;
         }
       }
     }
   }
-  .menu-item-box{
-	  button{
-		  background:#fff;
-		  color:#333;
-		  font-size: 28rpx;
-		  line-height: 28rpx;
-		  margin:0;
-		  padding:0;
-		  &::after{
-			  border:none;
-		  }
-	  }
+}
+
+.menu-item-box {
+  button {
+    background: #fff;
+    color: #333;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    margin: 0;
+    padding: 0;
+
+    &::after {
+      border: none;
+    }
   }
+}
 </style>
