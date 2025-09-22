@@ -574,7 +574,7 @@
 	}
 
 	:deep(.uni-forms-item__content) {
-		margin-top: 20rpx;
+		// margin-top: 20rpx;
 	}
 
 	:deep(.uni-easyinput__content),

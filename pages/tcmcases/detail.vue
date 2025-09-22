@@ -35,11 +35,14 @@
                     </uni-forms-item>
                     <!-- 附件 -->
                     <uni-forms-item label="附件" name="threeChecks">
-                        <view class="attachment-list ly-flex ly-flex-wrap">
+                        <view class="attachment-list ly-flex ly-flex-wrap" v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
                             <image v-for="(item, index) in tcmCase.attachment" :key="index"
                                 @click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'>
                             </image>
 
+                        </view>
+                        <view v-else>
+                            <text>无</text>
                         </view>
                     </uni-forms-item>
                     <!-- 诊断 -->
@@ -589,7 +592,7 @@ onLoad(async (options) => {
 }
 
 :deep(.uni-forms-item__content) {
-    margin-top: 20rpx;
+    // margin-top: 20rpx;
 }
 
 :deep(.uni-easyinput__content),
