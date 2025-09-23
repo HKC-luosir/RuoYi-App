@@ -233,7 +233,7 @@
 				...tcmCase.value,
 				age: age.value.slice(0, -1)
 			}).then(res => {
-				proxy.$modal.msgSuccess(tcmCase.value.id ? "更新成功" : "新增成功");
+				proxy.$modal.msgSuccess(tcmCase.value.id ? "更新成功" : "添加成功");
 				uni.$emit('refreshCaseList');
 				uni.navigateBack();
 			})

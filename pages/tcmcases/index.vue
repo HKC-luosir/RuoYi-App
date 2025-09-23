@@ -4,7 +4,7 @@
 		<view class="search-container">
 			<uni-icons type="search" size="18" color="#999" />
 			<input class="search-input" placeholder="请输入姓名/诊断" placeholder-class="placeholder-style"
-				v-model="searchText" @confirm="handleSearch" />
+				v-model="searchText" @confirm="handleSearch" :clearable="true"/>
 		</view>
 
 		<!-- 就诊记录列表 -->
@@ -59,7 +59,7 @@ import {
 	getCaseDetail
 } from '@/api/tcm/case'
 // 导航标签
-const tabs = ['医案记录', '就诊人']
+const tabs = ['病案记录', '就诊人']
 const currentTab = ref(0)
 const {
 	mescrollInit,

@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<view class="example">
-			<uni-easyinput suffixIcon="search" v-model="keyword" placeholder="输入中药或者方剂的拼音首字母"
+			<uni-easyinput suffixIcon="search" v-model="keyword" placeholder="输入中药、方剂的名称或拼音首字母"
 				@input="searchMaterials"></uni-easyinput>
 			<view class="search-result-section" v-if="searchList.length">
 				<view v-for="(ele,index) in searchList" :key="index" :class="computeClass(ele.type)">
@@ -76,7 +76,7 @@
 	const prescriptContent = reactive({
 		materials: '',
 		medicines: 1,
-		takeTimes: 0.5,
+		takeTimes: 1,
 		whenTake: '',
 		extra: ''
 	});

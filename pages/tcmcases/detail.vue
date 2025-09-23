@@ -369,7 +369,7 @@ function next(isNext) {
             tcmCase.value = res.data
         } else {
             uni.showToast({
-                title: `没有${isNext ? '下一个' : '上一个'}病案了`,
+                title: `没有${isNext ? '更新' : '更早'}的病案了`,
                 icon: 'none'
             })
             return
