@@ -115,8 +115,7 @@
 
 	function searchPatient() {
 		queryParam.patientName = searchText.value;
-		queryParam.pageNum = 1;
-		selectList();
+		refresh()
 	}
 
 	function refresh() {
@@ -317,30 +316,16 @@
 	/* 空状态样式 */
 	:deep(.mescroll-empty) {
 		background: #fff;
-		margin: 40rpx 24rpx;
-		border-radius: 12rpx;
-		padding: 60rpx 40rpx;
-		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
-		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 加载更多样式 */
 	:deep(.mescroll-upwarp) {
 		background: #fff;
-		margin: 0 24rpx 40rpx;
-		border-radius: 12rpx;
-		padding: 30rpx;
-		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
-		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 下拉刷新样式 */
 	:deep(.mescroll-downwarp) {
 		background: #fff;
-		margin: 0 24rpx;
-		border-radius: 12rpx;
-		box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
-		border: 1rpx solid #e8e8e8;
 	}
 
 	/* 响应式调整 */

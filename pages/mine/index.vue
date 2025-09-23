@@ -7,7 +7,7 @@
           <view v-if="!avatar" class="cu-avatar xl round bg-white">
             <view class="iconfont icon-people text-gray icon"></view>
           </view>
-          <image v-if="avatar" @click="handleToAvatar" :src="avatar" class="cu-avatar xl round" mode="widthFix">
+          <image v-if="avatar" :src="avatar" class="cu-avatar xl round" mode="widthFix">
           </image>
           <view v-if="!name" @click="handleToLogin" class="login-tip">
             点击登录
@@ -143,7 +143,7 @@ function handleLogout() {
     content: '确定退出登录吗？',
     success: (res) => {
       if (res.confirm) {
-        useUserStore().logout()
+        useUserStore().logOut()
         proxy.$tab.reLaunch('/pages/login')
       }
     }
@@ -220,6 +220,10 @@ page {
 }
 
 .menu-item-box {
+  color: #333;
+  font-size: 28rpx;
+  line-height: 28rpx;
+
   button {
     background: #fff;
     color: #333;

@@ -80,20 +80,63 @@ export function displaySex(sex){
 }
 
 /**
- * 计算年龄
- * @param {Object} sex
+ * 计算年龄，小于三岁时，展示为小数点岁，例如1.3岁，大于三岁保留整数
+ * @param {String|Date} birthDate 出生日期
+ * @returns {Number|String} 年龄，小于3岁返回小数，大于等于3岁返回整数
  */
 export function calculateAge(birthDate) {
-    const today = new Date();
-    const birth = new Date(birthDate);
-    let age = today.getFullYear() - birth.getFullYear();
-    const monthDiff = today.getMonth() - birth.getMonth();
-    
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-        age--;
+    // 参数验证
+    if (!birthDate) {
+        console.warn('calculateAge: birthDate is required');
+        return 0;
     }
     
-    return age;
+    const today = new Date();
+    const birth = new Date(birthDate);
+    
+    // 验证日期有效性
+    if (isNaN(birth.getTime())) {
+        console.warn('calculateAge: invalid birthDate format');
+        return 0;
+    }
+    
+    // 检查出生日期不能晚于今天
+    if (birth > today) {
+        console.warn('calculateAge: birthDate cannot be later than today');
+        return 0;
+    }
+    
+    // 计算精确年龄（以月为单位）
+    let years = today.getFullYear() - birth.getFullYear();
+    let months = today.getMonth() - birth.getMonth();
+    let days = today.getDate() - birth.getDate();
+    
+    // 调整月份和年份
+    if (days < 0) {
+        months--;
+        // 获取上个月的天数
+        const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += lastMonth.getDate();
+    }
+    
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+    
+    // 计算总月数
+    const totalMonths = years * 12 + months;
+    
+    // 小于3岁（36个月）时，返回小数年龄
+    if (totalMonths < 36) {
+        // 计算精确年龄（年.月）
+        const preciseAge = years + (months / 12) + (days / 365);
+        // 保留一位小数
+        return Math.round(preciseAge * 10) / 10;
+    }
+    
+    // 大于等于3岁时，返回整数年龄
+    return years;
 }
 
 /**

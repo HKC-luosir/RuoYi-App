@@ -96,16 +96,12 @@ export const useUserStore = defineStore('user', () => {
   // 退出系统
   const logOutAction = () => {
     return new Promise((resolve, reject) => {
-      logout(token.value).then(() => {
-        SET_TOKEN('')
-        SET_ROLES([])
-        SET_PERMISSIONS([])
-        removeToken()
-        storage.clean()
-        resolve()
-      }).catch(error => {
-        reject(error)
-      })
+      SET_TOKEN('')
+      SET_ROLES([])
+      SET_PERMISSIONS([])
+      removeToken()
+      storage.clean()
+      resolve()
     })
   }
 

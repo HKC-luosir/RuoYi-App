@@ -74,7 +74,7 @@
 </template>
 <script setup>
 import { ref, computed, getCurrentInstance } from 'vue';
-import { parseTime } from '@/utils/common.js';
+import { parseTime, calculateAge } from '@/utils/common.js';
 import { createPatient } from '@/api/tcm/patient.js';
 
 const { proxy } = getCurrentInstance();
@@ -144,9 +144,7 @@ const rules = ref({
 // 年龄计算
 const age = computed(() => {
   if (!form.value.birth) return ''
-  const birthYear = new Date(form.value.birth).getFullYear()
-  const currentYear = new Date().getFullYear()
-  return `${currentYear - birthYear}岁`
+  return calculateAge(form.value.birth)+'岁'
 })
 
 // 提交表单
