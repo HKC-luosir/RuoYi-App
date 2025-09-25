@@ -24,7 +24,7 @@ import PatientList from '@/pages/patients/index.vue'
 
 
 // 导航标签
-const tabs = ['医案记录', '就诊人']
+const tabs = ['病案记录', '就诊人']
 const currentTab = ref(0)
 const safeTop=ref(0)
 // 搜索词

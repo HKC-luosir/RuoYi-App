@@ -113,7 +113,8 @@ import {
     onLoad
 } from '@dcloudio/uni-app';
 import {
-    parseTime
+    parseTime,
+    calculateAge
 } from '@/utils/common.js';
 import {
     addCase,
@@ -160,9 +161,7 @@ const tcmCase = ref({
 // 年龄计算
 const age = computed(() => {
     if (!tcmCase.value.birth) return ''
-    const birthYear = new Date(tcmCase.value.birth).getFullYear()
-    const currentYear = new Date().getFullYear()
-    return `${currentYear - birthYear}岁`
+    return calculateAge(tcmCase.value.birth)+'岁'
 })
 
 const sexs = [{

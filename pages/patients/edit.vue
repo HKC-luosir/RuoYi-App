@@ -59,7 +59,7 @@
 <script setup>
 import { ref, computed, getCurrentInstance } from 'vue';
 import { onReady, onLoad } from '@dcloudio/uni-app';
-import { parseTime } from '@/utils/common.js';
+import { parseTime, calculateAge } from '@/utils/common.js';
 import { getPatientDetails, editPatient, deletePatients } from '@/api/tcm/patient.js';
 
 const { proxy } = getCurrentInstance();
@@ -131,9 +131,7 @@ const rules = ref({
 // 年龄计算
 const age = computed(() => {
   if (!patient.value.birth) return ''
-  const birthYear = new Date(patient.value.birth).getFullYear()
-  const currentYear = new Date().getFullYear()
-  return `${currentYear - birthYear}岁`
+ return calculateAge(patient.value.birth)+'岁'
 })
 
 // 获取患者详情

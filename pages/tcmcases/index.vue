@@ -18,7 +18,7 @@
 					<view class="info ly-flex ly-justify-between ly-items-center">
 						<view class="name-line">
 							<text class="name">{{ record.patientName }}</text>
-							<image class="sex" v-if="record.sex === '0'" src="@/static/images/boy.png" mode="widthFix">
+							<image class="sex" v-if="record.sex == '0'" src="@/static/images/boy.png" mode="widthFix">
 							</image>
 							<image class="sex" v-else src="@/static/images/girl.png" mode="widthFix"></image>
 							<text class=""> | </text>
@@ -59,7 +59,7 @@ import {
 	getCaseDetail
 } from '@/api/tcm/case'
 // 导航标签
-const tabs = ['医案记录', '就诊人']
+const tabs = ['病案记录', '就诊人']
 const currentTab = ref(0)
 const {
 	mescrollInit,
@@ -139,36 +139,34 @@ function handleDetail(item) {
 		url: "/pages/tcmcases/detail?id=" + item.caseId,
 	})
 }
-function handleEdit(item) {
-	//0:新增  1：编辑
+function handleEdit(item,type = 0) {
+	//0:新增  1：编辑 2：复制
 	uni.navigateTo({
-		url: "/pages/tcmcases/addCase?type=1&id=" + item.caseId,
+		url: "/pages/tcmcases/addCase?type=" + type + "&id=" + item.caseId,
 	})
 }
 function handleCopy(item) {
-	console.log(item, '00020')
-	getCaseDetail({
-		caseId:item.caseId
-	}).then(res => {
-		console.log(res, '0000')
-		let resp = res.data
-		addCase({
-			...resp,
-			id:item.caseId,
-			age: item.age
-		}).then(res => {
-			console.log(res, '0000')
-			if (res.code === 200) {
-				uni.showToast({
-					title: '复制成功',
-					icon: 'success'
-				})
-			}
-			refresh()
-		})
-	})
-
-
+	handleEdit(item,2)
+	// getCaseDetail({
+	// 	caseId:item.caseId
+	// }).then(res => {
+	// 	console.log(res, '0000')
+	// 	let resp = res.data
+	// 	addCase({
+	// 		...resp,
+	// 		id:item.caseId,
+	// 		age: item.age
+	// 	}).then(res => {
+	// 		console.log(res, '0000')
+	// 		if (res.code === 200) {
+	// 			uni.showToast({
+	// 				title: '复制成功',
+	// 				icon: 'success'
+	// 			})
+	// 		}
+	// 		refresh()
+	// 	})
+	// })
 }
 /**
  * 搜索功能
@@ -221,7 +219,7 @@ function handleLongpress(record) {
 		success: (res) => {
 			console.log(res, '0000')
 			if (res.tapIndex === 0) {
-				handleEdit(record)
+				handleEdit(record,1)
 			} else if (res.tapIndex === 1) {
 				handleDelete(record)
 			}
@@ -299,7 +297,7 @@ page {
 	}
 }
 
-/* 医案记录卡片 - 医患风格 */
+/* 病案记录卡片 - 医患风格 */
 .record-item {
 	//   display: flex;
 	background: #fff;
@@ -359,7 +357,7 @@ page {
 	}
 }
 
-/* 医案信息 - 医患风格 */
+/* 病案信息 - 医患风格 */
 .info {
 	flex: 1;
 	display: flex;

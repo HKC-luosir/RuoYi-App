@@ -29,6 +29,7 @@
               :start="startDate"
               :end="endDate"
               placeholder="请选择出生日期"
+              :default="defaultDate"
             />
             <text class="age-display" v-if="form.birth">{{ age }}</text>
           </view>
@@ -85,6 +86,8 @@ let currentDate = new Date();
 const startDate = '1900-01-01';
 const endDate = parseTime(currentDate, '{y}-{m}-{d}');
 
+// 默认日期为30年前的今天
+const defaultDate = parseTime(currentDate.setFullYear(currentDate.getFullYear() - 30), '{y}-{m}-{d}');
 // 表单数据模型
 const form = ref({
   patientName: '',
