@@ -4,7 +4,7 @@
 		<view class="search-container">
 			<uni-icons type="search" size="18" color="#999" />
 			<input class="search-input" placeholder="请输入姓名/诊断" placeholder-class="placeholder-style"
-				v-model="searchText" @confirm="handleSearch" />
+				v-model="searchText" @confirm="handleSearch" :clearable="true"/>
 		</view>
 
 		<!-- 就诊记录列表 -->

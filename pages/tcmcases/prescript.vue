@@ -1,7 +1,7 @@
 <template>
 	<view class="container">
 		<view class="example">
-			<uni-easyinput suffixIcon="search" v-model="keyword" placeholder="输入中药或者方剂的拼音首字母"
+			<uni-easyinput suffixIcon="search" v-model="keyword" placeholder="输入中药、方剂的名称或拼音首字母"
 				@input="searchMaterials"></uni-easyinput>
 			<view class="search-result-section" v-if="searchList.length">
 				<view v-for="(ele, index) in searchList" :key="index" :class="computeClass(ele.type)">
@@ -74,68 +74,68 @@ const {
 	proxy
 } = getCurrentInstance()
 
-const keyword = ref();
-const prescriptContent = reactive({
-	materials: '',
-	medicines: 1,
-	takeTimes: 0.5,
-	whenTake: '',
-	extra: ''
-});
-const compostStr = ref()
-//id,keywords,type,originName,originId
-let searchList = ref([
-	// {
-	// 	"id": 1,
-	// 	"type": "ZHONGYAO",
-	// 	"originName": "黄芪"
-	// },
-	// {
-	// 	"id": 2,
-	// 	"type": "ZHONGYAO",
-	// 	"originName": "党参"
-	// },
-	// {
-	// 	"id": 3,
-	// 	"type": "FANGJI",
-	// 	"originName": "四君子汤"
-	// },
-	// {
-	// 	"id": 4,
-	// 	"type": "ZHONGYAO",
-	// 	"originName": "阿胶"
-	// }
-]);
+	const keyword = ref();
+	const prescriptContent = reactive({
+		materials: '',
+		medicines: 1,
+		takeTimes: 1,
+		whenTake: '',
+		extra: ''
+	});
+	const compostStr = ref()
+	//id,keywords,type,originName,originId
+	let searchList = ref([
+		// {
+		// 	"id": 1,
+		// 	"type": "ZHONGYAO",
+		// 	"originName": "黄芪"
+		// },
+		// {
+		// 	"id": 2,
+		// 	"type": "ZHONGYAO",
+		// 	"originName": "党参"
+		// },
+		// {
+		// 	"id": 3,
+		// 	"type": "FANGJI",
+		// 	"originName": "四君子汤"
+		// },
+		// {
+		// 	"id": 4,
+		// 	"type": "ZHONGYAO",
+		// 	"originName": "阿胶"
+		// }
+	]);
 
-//克数
-const grammages = ref([{
-	"label": "3g",
-	"value": 3
-}, {
-	"label": "6g",
-	"value": 6
-},
-{
-	"label": "9g",
-	"value": 9
-}, {
-	"label": "12g",
-	"value": 12
-}, {
-	"label": "15g",
-	"value": 15
-},
-{
-	"label": "20g",
-	"value": 20
-}, {
-	"label": "30g",
-	"value": 30
-}, {
-	"label": "50g",
-	"value": 50
-}
-]);
+	//克数
+	const grammages = ref([{
+			"label": "3g",
+			"value": 3
+		}, {
+			"label": "6g",
+			"value": 6
+		},
+		{
+			"label": "9g",
+			"value": 9
+		}, {
+			"label": "12g",
+			"value": 12
+		}, {
+			"label": "15g",
+			"value": 15
+		},
+		{
+			"label": "20g",
+			"value": 20
+		}, {
+			"label": "30g",
+			"value": 30
+		}, {
+			"label": "50g",
+			"value": 50
+		}
+	]);
 
 //煎煮方式
 const dealWays = ref([{
@@ -235,7 +235,7 @@ function chooseMaterial(item) {
 			} else {
 				prescriptContent.materials = str
 			}
-			// 
+			//
 		})
 	}
 }
@@ -276,21 +276,21 @@ function submit() {
 	// })
 }
 
-function triggerGrammage(g) {
+	function triggerGrammage(g) {
 
-}
-
-function triggerDealWay(w) {
-
-}
-
-function computeClass(type) {
-	if (type == 'FANGJI') {
-		return "primary";
-	} else {
-		return "default";
 	}
-}
+
+	function triggerDealWay(w) {
+
+	}
+
+	function computeClass(type) {
+		if (type == 'FANGJI') {
+			return "primary";
+		} else {
+			return "default";
+		}
+	}
 
 onLoad((options) => {
 	if (options.params) {

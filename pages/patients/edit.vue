@@ -41,7 +41,7 @@
 
         <!-- 更新时间 -->
         <uni-forms-item label="更新时间" name="updateTime">
-          <view class="update-time">
+          <view >
             <text class="time-text">{{ patient.updateTime }}</text>
           </view>
         </uni-forms-item>

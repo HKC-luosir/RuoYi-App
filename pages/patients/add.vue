@@ -42,6 +42,7 @@
             placeholder="请输入手机号码"
             type="number"
             :clearable="true"
+			maxlength="11"
           />
         </uni-forms-item>
 

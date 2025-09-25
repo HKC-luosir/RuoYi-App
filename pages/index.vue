@@ -32,27 +32,7 @@ const searchText = ref('')
 
 // 就诊记录数据
 const records = ref([
-  {
-    name: '欧阳雪花',
-    age: 24,
-    gender: '女',
-    time: '今天 13:50',
-    diagnosis: ['营卫不和', '胸痹']
-  },
-  {
-    name: '李花花',
-    age: 24,
-    gender: '女',
-    time: '昨天 16:00',
-    diagnosis: ['营卫不和', '心肾不交']
-  },
-  {
-    name: '张小宝',
-    age: 4,
-    gender: '男',
-    time: '2024-06-15',
-    diagnosis: ['营卫不和', '脾虚内湿']
-  }
+  
 ])
 
 // 过滤就诊记录
