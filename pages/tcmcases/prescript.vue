@@ -38,7 +38,7 @@
 				何时服 <uni-easyinput v-model="prescriptContent.whenTake" placeholder="输入何时服用"></uni-easyinput>
 			</view>
 			<view class="ly-flex ly-items-center when">
-				<uni-easyinput v-model="prescriptContent.extra" placeholder="备注" maxlength="20" :clearable="true" />
+				<uni-easyinput v-model="prescriptContent.extra" placeholder="请输入医嘱、禁忌等" maxlength="20" :clearable="true" />
 			</view>
 			<view class="submit-area">
 				<button class="submit-btn" @click="submit">提交</button>
@@ -179,12 +179,6 @@ const useWhens = ref([{
 	value: "空腹"
 }]);
 
-
-function getDetails(id) {
-	getPatientDetails(id).then(response => {
-		patient.value = response.data
-	})
-}
 
 function searchMaterials(val) {
 	if (!val) {

@@ -26,12 +26,12 @@
                 <scroll-view class="form-container-content ly-flex-1 ly-overflow-y-hidden" scroll-y>
                     <!-- 主诉 -->
                     <uni-forms-item label="主诉" name="chiefComplaint">
-                        {{ tcmCase.chiefComplaint || '无' }}
+                        <view class="form-text">{{ tcmCase.chiefComplaint || '无' }}</view>
                     </uni-forms-item>
 
                     <!-- 望闻切诊 -->
                     <uni-forms-item label="望闻切诊" name="threeChecks">
-                        {{ tcmCase.threeChecks || '无' }}
+                        <view class="form-text">{{ tcmCase.threeChecks || '无' }}</view>
                     </uni-forms-item>
                     <!-- 附件 -->
                     <uni-forms-item label="附件" name="threeChecks">
@@ -39,25 +39,24 @@
                             <image v-for="(item, index) in tcmCase.attachment" :key="index"
                                 @click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'>
                             </image>
-
                         </view>
                         <view v-else>
-                            <text>无</text>
+                            <view class="form-text">无</view>
                         </view>
                     </uni-forms-item>
                     <!-- 诊断 -->
                     <uni-forms-item label="诊断" name="what" required>
-                        {{ tcmCase.what || '无' }}
+                        <view class="form-text">{{ tcmCase.what || '无' }}</view>
                     </uni-forms-item>
 
                     <!-- 辨证 -->
                     <uni-forms-item label="辨证" name="why">
-                        {{ tcmCase.why || '无' }}
+                        <view class="form-text">{{ tcmCase.why || '无' }}</view>
                     </uni-forms-item>
 
                     <!-- 论治 -->
                     <uni-forms-item label="论治" name="how">
-                        {{ tcmCase.how || '无' }}
+                        <view class="form-text">{{ tcmCase.how || '无' }}</view>
                     </uni-forms-item>
 
                     <!-- 处方 -->
@@ -91,7 +90,7 @@
 
                     <!-- 备注 -->
                     <uni-forms-item label="备注" name="remark">
-                        {{ tcmCase.remark || '无' }}
+                        <view class="form-text">{{ tcmCase.remark || '无' }}</view>
 
                     </uni-forms-item>
                 </scroll-view>
@@ -493,7 +492,7 @@ onLoad(async (options) => {
     border: 1rpx solid #e2e8f0;
     cursor: pointer;
     min-height: 80rpx;
-
+    margin-top: 20rpx;
     // display: flex;
     // align-items: center;
     .extra {
@@ -592,6 +591,10 @@ onLoad(async (options) => {
 
 :deep(.uni-forms-item__content) {
     // margin-top: 20rpx;
+}
+.form-text{
+    font-size: 30rpx;
+    color: #1A1A1A;
 }
 
 :deep(.uni-easyinput__content),

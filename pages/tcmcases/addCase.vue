@@ -34,8 +34,12 @@
 				<!-- 附件 -->
 				<uni-forms-item label="附件" name="threeChecks">
 					<view class="attachment-list ly-flex ly-flex-wrap">
-						<image v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)"
+						<view v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)" class="attachment-item">
+							<image v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)"
 							mode="aspectFit" :src='getPicUrl(item)'></image>
+							<uni-icons type="clear" size="16" @click="deleteAttachment(item)" class="delete-icon"></uni-icons>
+						</view>
+						
 						<image src="@/static/images/upload-video.png" v-if="tcmCase.attachment.length < 6"
 							@click="chooseAttachment"></image>
 					</view>
@@ -135,6 +139,7 @@ import Prescript from '@/pages/tcmcases/prescript.vue';
 import {
 	mediaPreviewUrl
 } from '@/utils/common'
+import { deleteFile } from '../../api/tcm/case';
 const {
 	proxy
 } = getCurrentInstance();
@@ -224,11 +229,6 @@ function gotoPrescript() {
 
 function submit(ref) {
 	proxy.$refs.form.validate().then(res => {
-		// editPatient(tcmCase.value).then(response => {
-		// 	proxy.$modal.msgSuccess("更新成功");
-		// 	//back to last
-		// 	uni.navigateBack();
-		// })
 		let api = tcmCase.value.id ? updateCase : addCase
 		api({
 			...tcmCase.value,
@@ -380,15 +380,27 @@ function preview(url,list) {
 		urls: list ? list : [url]
 	})
 }
+// 删除附件
+function deleteAttachment(url) {
+	deleteFile([url]).then(res => {
+		tcmCase.value.attachment = tcmCase.value.attachment.filter(item => item !== url)
+	})
+}
 onReady(() => {
 	// openSelectPatient()
 	proxy.$refs.form.setRules(rules.value);
 	uni.$off('sendPrescript')
 	uni.$off('choosePatient')
 	uni.$on('sendPrescript', (prescriptContent) => {
+		if(tcmCase.value.materials&&tcmCase.value.dataType=='IMAGE'){
+			deleteFile([tcmCase.value.materials]).then(res => {
+				tcmCase.value.materials = ''
+			})
+		}
 		tcmCase.value = {
 			...tcmCase.value,
-			...prescriptContent
+			...prescriptContent,
+			dataType: 'WRITE'
 		}
 		console.log(tcmCase.value)
 	})
@@ -525,6 +537,16 @@ onLoad(async (options) => {
 		width: 200rpx;
 		height: 200rpx;
 	}
+	.attachment-item{
+		position: relative;
+	}
+	.delete-icon{
+		position: absolute;
+		right: -2px;
+		top: -2px;
+		z-index: 99;
+	}
+
 }
 
 .btn {

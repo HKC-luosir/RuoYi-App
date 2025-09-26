@@ -29,7 +29,7 @@
               :start="startDate"
               :end="endDate"
               placeholder="请选择出生日期"
-              :default="defaultDate"
+              :modelValue="defaultDate"
             />
             <text class="age-display" v-if="form.birth">{{ age }}</text>
           </view>
@@ -42,7 +42,7 @@
             placeholder="请输入手机号码"
             type="number"
             :clearable="true"
-			maxlength="11"
+			      maxlength="11"
           />
         </uni-forms-item>
 
@@ -83,12 +83,14 @@ const { proxy } = getCurrentInstance();
 const formRef = ref(null);
 
 // 获取当前日期
-let currentDate = new Date();
+const currentDate = new Date();
 const startDate = '1900-01-01';
 const endDate = parseTime(currentDate, '{y}-{m}-{d}');
 
-// 默认日期为30年前的今天
-const defaultDate = parseTime(currentDate.setFullYear(currentDate.getFullYear() - 30), '{y}-{m}-{d}');
+// 默认日期为30年前的今天（不修改原Date对象）
+const thirtyYearsAgo = new Date();
+thirtyYearsAgo.setFullYear(currentDate.getFullYear() - 30);
+const defaultDate = parseTime(thirtyYearsAgo, '{y}-{m}-{d}');
 // 表单数据模型
 const form = ref({
   patientName: '',

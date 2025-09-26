@@ -29,65 +29,41 @@
     </view>
 
     <view class="content-section">
-      <!-- <view class="mine-actions grid col-4 text-center">
-        <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
-        </view>
-      </view> -->
-
-      <view class="menu-list">
-        <!-- <view class="list-cell list-cell-arrow" @click="handleToEditInfo">
-          <view class="menu-item-box">
-            <view class="iconfont icon-user menu-icon"></view>
-            <view>编辑资料</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleHelp">
-          <view class="menu-item-box">
-            <view class="iconfont icon-help menu-icon"></view>
-            <view>常见问题</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleAbout">
-          <view class="menu-item-box">
-            <view class="iconfont icon-aixin menu-icon"></view>
-            <view>关于我们</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleToSetting">
-          <view class="menu-item-box">
-            <view class="iconfont icon-setting menu-icon"></view>
-            <view>设置</view>
-          </view>
-        </view> -->
-        <view class="list-cell list-cell-arrow">
-          <view class="menu-item-box">
-            <view class="iconfont icon-help menu-icon"></view>
-            <!-- <view>意见反馈</view> -->
-            <button open-type="feedback">意见反馈</button>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleLogout">
-          <view class="menu-item-box">
-            <view class="iconfont icon-setting menu-icon"></view>
-            <view>退出登录</view>
-          </view>
+      <!-- 意见反馈卡片 -->
+      <view class="menu-card">
+        <view class="menu-item">
+          <button class="menu-item-content feedback-full-btn" open-type="feedback" hover-class="ripple" hover-start-time="0" hover-stay-time="250">
+            <view class="menu-icon-wrapper feedback-icon">
+              <view class="iconfont icon-help"></view>
+            </view>
+            <view class="menu-text">
+              <view class="menu-title">意见反馈</view>
+              <view class="menu-desc">告诉我们您的想法和建议</view>
+            </view>
+            <view class="menu-arrow">
+              <view class="iconfont icon-right"></view>
+            </view>
+          </button>
         </view>
       </view>
 
+      <!-- 退出登录卡片 -->
+      <view class="menu-card logout-card">
+        <view class="menu-item logout-item" @click="handleLogout">
+          <view class="menu-item-content">
+            <view class="menu-icon-wrapper logout-icon">
+              <view class="iconfont icon-logout"></view>
+            </view>
+            <view class="menu-text">
+              <view class="menu-title">退出登录</view>
+              <view class="menu-desc">安全退出当前账户</view>
+            </view>
+            <view class="menu-arrow">
+              <view class="iconfont icon-right"></view>
+            </view>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 </template>
@@ -163,7 +139,7 @@ page {
 
   .header-section {
     padding: 15px 15px 45px 15px;
-    background-color: #3c96f3;
+    background-color: #3C6DF8;
     color: white;
 
     .login-tip {
@@ -196,45 +172,167 @@ page {
 
   .content-section {
     position: relative;
-    top: -50px;
+    padding: 20px 15px;
+    background-color: #f5f6f7;
+    min-height: calc(100vh - 200px);
 
-    .mine-actions {
-      margin: 15px 15px;
-      padding: 20px 0px;
-      border-radius: 8px;
-      background-color: white;
+    .menu-card {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.3s ease;
 
-      .action-item {
-        .icon {
-          font-size: 28px;
+      &:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .menu-item {
+        position: relative;
+        transition: all 0.2s ease;
+
+          &:active {
+            background-color: #f8f9fa;
+          }
+
+        .menu-item-content {
+          display: flex;
+          align-items: center;
+          padding: 20px;
+          min-height: 80px;
+
+          .menu-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            transition: all 0.3s ease;
+
+            .iconfont {
+              font-size: 24px;
+              color: #ffffff;
+            }
+
+            &.feedback-icon {
+              background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            }
+
+            &.logout-icon {
+              background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            }
+          }
+
+          .menu-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .menu-title {
+              font-size: 16px;
+              font-weight: 500;
+              color: #333;
+              margin-bottom: 4px;
+              line-height: 1.4;
+              text-align: left;
+            }
+
+            .menu-desc {
+              font-size: 13px;
+              color: #999;
+              line-height: 1.3;
+              text-align: left;
+            }
+          }
+
+          .menu-arrow {
+            .iconfont {
+              font-size: 16px;
+              color: #ccc;
+              transition: all 0.2s ease;
+            }
+          }
+
+          .feedback-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+
+            &::after {
+              border: none;
+            }
+
+            &:active {
+              transform: scale(0.95);
+              opacity: 0.8;
+            }
+          }
         }
 
-        .text {
-          display: block;
-          font-size: 13px;
-          margin: 8px 0px;
+        /* Ripple 水波纹效果 */
+        .ripple {
+          position: relative;
+          overflow: hidden;
+        }
+        .ripple::after {
+          content: '';
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 0;
+          height: 0;
+          background: rgba(0, 0, 0, 0.08);
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          animation: ripple-anim 0.4s ease-out;
+          pointer-events: none;
+        }
+        @keyframes ripple-anim {
+          from { width: 0; height: 0; opacity: 0.5; }
+          to { width: 800rpx; height: 800rpx; opacity: 0; }
+        }
+        /* 让整行按钮可点击且无按钮默认样式 */
+        .menu-item .menu-item-content.feedback-full-btn {
+          width: 100%;
+          text-align: left;
+          background: transparent;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          margin: 0;
+          padding: 20px;
+        }
+        .menu-item .menu-item-content.feedback-full-btn::after {
+          border: none;
+        }
+      }
+
+      &.logout-card {
+        .logout-item {
+          .menu-item-content {
+            .menu-text {
+              .menu-title {
+                color: #ff6b6b;
+                font-weight: 600;
+              }
+            }
+          }
         }
       }
     }
   }
 }
-
-.menu-item-box {
-  color: #333;
-  font-size: 28rpx;
-  line-height: 28rpx;
-
-  button {
-    background: #fff;
-    color: #333;
-    font-size: 28rpx;
-    line-height: 28rpx;
-    margin: 0;
-    padding: 0;
-
-    &::after {
-      border: none;
-    }
-  }
+:deep(.uni-button::after){
+  border: none;
 }
 </style>

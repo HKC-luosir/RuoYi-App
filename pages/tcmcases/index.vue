@@ -122,8 +122,8 @@ const filteredRecords = computed(() => {
 })
 
 onMounted(() => {
-	uni.$off('refreshPatientList');
-	uni.$on('refreshPatientList', refresh);
+	uni.$off('refreshCaseList');
+	uni.$on('refreshCaseList', refresh);
 })
 /**
  * 新增

@@ -74,3 +74,12 @@ export function deleteCase(query) {
   	data: query
   })
 }
+
+// 删除文件
+export function deleteFile(query) {
+  return request({
+    url: '/tcm/common/file/remove',
+    method: 'post',
+  	data: query
+  })
+}
