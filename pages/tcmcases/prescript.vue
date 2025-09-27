@@ -382,4 +382,7 @@ page {
 	line-height: 35px;
 	margin-left: 10px;
 }
+.submit-area {
+	position:relative
+}
 </style>

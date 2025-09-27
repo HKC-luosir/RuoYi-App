@@ -192,16 +192,16 @@
 		value: "1"
 	}]
 	const rules = ref({
-		patientName: {
+		what: {
 			rules: [{
 				required: true,
-				errorMessage: '姓名不能为空'
+				errorMessage: '诊断不能为空'
 			}]
 		},
-		birth: {
+		materials: {
 			rules: [{
 				required: true,
-				errorMessage: '出生日期不能为空'
+				errorMessage: '处方不能为空'
 			}]
 		},
 		phonenumber: {
@@ -604,7 +604,7 @@
 		font-size: 28rpx;
 		color: #1A1A1A;
 		flex: 1;
-		line-height: 48rpx;
+		line-height: 60rpx;
 	}
 
 	.attachment-list {
@@ -731,5 +731,6 @@
 		color: #f56c6c;
 		font-size: 24rpx;
 		margin-top: 10rpx;
+		position: relative;
 	}
 </style>
