@@ -4,7 +4,7 @@ import { HMAC } from './hmac.js'
 import { SHA1 } from './sha1.js'
 
 // 下面这3个信息必填
-const url = 'https://wecarry-test-bucket.oss-cn-chengdu.aliyuncs.com/'
+const url = 'https://wecarry-prod-bucket.oss-cn-chengdu.aliyuncs.com/'
 const OSSAccessKeyId = 'LTAI5tH1bQWvvgnxzbR9Nt1Z'
 const OssAccesskeySercet= '6oycHYtFCQruh0cx7W41bwh3NsP5pX';
 

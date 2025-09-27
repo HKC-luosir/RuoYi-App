@@ -1,4 +1,4 @@
-export const mediaPreviewUrl='https://wecarry-test-bucket.oss-cn-chengdu.aliyuncs.com/'
+export const mediaPreviewUrl='https://oss.wecarry.cn/'
 
 
 /**
