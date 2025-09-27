@@ -80,9 +80,14 @@ export function displaySex(sex){
 }
 
 /**
- * 计算年龄，小于三岁时，展示为小数点岁，例如1.3岁，大于三岁保留整数
+ * 计算年龄，小于三岁时，展示为小数点岁，例如一岁六个月等于1.5岁，大于三岁保留整数
+ * @param {String|Date} birthDate 出出日期
+ * @returns {Number} 年龄，小于3岁返回小数，大于等于3岁返回整数
+ */
+/**
+ * 计算年龄，小于三岁时，展示为小数点岁，例如一岁六个月等于1.5岁，大于三岁保留整数
  * @param {String|Date} birthDate 出生日期
- * @returns {Number|String} 年龄，小于3岁返回小数，大于等于3岁返回整数
+ * @returns {Number} 年龄，小于3岁返回小数，大于等于3岁返回整数
  */
 export function calculateAge(birthDate) {
     // 参数验证
@@ -106,7 +111,19 @@ export function calculateAge(birthDate) {
         return 0;
     }
     
-    // 计算精确年龄（以月为单位）
+    // 计算精确的年龄差（毫秒）
+    const diffTime = Math.abs(today - birth);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    // 如果小于1岁（365天）
+    if (diffDays < 365) {
+        // 直接计算年份小数
+        const ageInYears = diffDays / 365;
+        // 保留一位小数
+        return Math.round(ageInYears * 10) / 10;
+    }
+    
+    // 计算年、月、日差值（用于1岁以上的计算）
     let years = today.getFullYear() - birth.getFullYear();
     let months = today.getMonth() - birth.getMonth();
     let days = today.getDate() - birth.getDate();
@@ -129,16 +146,16 @@ export function calculateAge(birthDate) {
     
     // 小于3岁（36个月）时，返回小数年龄
     if (totalMonths < 36) {
-        // 计算精确年龄（年.月）
-        const preciseAge = years + (months / 12) + (days / 365);
+        // 使用总月数加上天数占比来计算更准确的小数年龄
+        const totalDays = totalMonths * 30 + days; // 近似计算总天数
+        const ageInYears = totalDays / 365;
         // 保留一位小数
-        return Math.round(preciseAge * 10) / 10;
+        return Math.round(ageInYears * 10) / 10;
     }
     
     // 大于等于3岁时，返回整数年龄
     return years;
 }
-
 /**
  * 格式化显示日期
  * @param {Object} dateString

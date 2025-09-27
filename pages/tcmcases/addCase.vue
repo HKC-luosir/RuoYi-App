@@ -11,7 +11,7 @@
 							<text class="patient-detail">{{ tcmCase.sex == 0 ? '男' : '女' }} | {{ age }}</text>
 						</view>
 						<view class="patient-history">
-							<text>既往史：{{ tcmCase.pastHistory }}</text>
+							<text>既往史：{{ tcmCase.pastHistory ||'无' }}</text>
 						</view>
 					</view>
 					<view class="patient-placeholder" v-else>
@@ -34,12 +34,14 @@
 				<!-- 附件 -->
 				<uni-forms-item label="附件" name="threeChecks">
 					<view class="attachment-list ly-flex ly-flex-wrap">
-						<view v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)" class="attachment-item">
-							<image v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)"
-							mode="aspectFit" :src='getPicUrl(item)'></image>
-							<uni-icons type="clear" size="16" @click="deleteAttachment(item)" class="delete-icon"></uni-icons>
+						<view v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)"
+							class="attachment-item">
+							<image mode="aspectFit" :src='getPicUrl(item)'></image>
+							<view @click.stop="deleteAttachment(item)" class="delete-icon">
+								<uni-icons type="clear" size="24"></uni-icons>
+							</view>
 						</view>
-						
+
 						<image src="@/static/images/upload-video.png" v-if="tcmCase.attachment.length < 6"
 							@click="chooseAttachment"></image>
 					</view>
@@ -67,19 +69,20 @@
 								<view><text class="is-required">*</text>处方</view>
 								<view class="ly-flex ly-items-center">
 									<view @click="chooseMaterals" class="btn" v-if="!tcmCase.id">上传图片</view>
-									<view @click="openPrescript()" class="btn" v-if="!tcmCase.id">手工上传</view>
+									<view @click="openPrescript(1)" class="btn" v-if="!tcmCase.id">手工上传</view>
 								</view>
 							</view>
 						</view>
 					</template>
 					<view class="prescription-area">
-						<view class="prescription-text" v-if="tcmCase.dataType != 'IMAGE'">
-							{{ tcmCase.materials || '请选择处方' }}</view>
+						<view class="prescription-text" v-if="tcmCase.dataType != 'IMAGE'" @click="openPrescript(2)">
+							{{ tcmCase.materials || '请选择处方' }}
+						</view>
 						<image @click="preview(tcmCase.materials)" mode="aspectFit"
 							v-if="tcmCase.materials && tcmCase.dataType == 'IMAGE'" :src='getPicUrl(tcmCase.materials)'>
 						</image>
 						<view v-if="tcmCase.materials && tcmCase.dataType === 'WRITE'" class="extra"
-							@click="openPrescript()">
+							@click="openPrescript(2)">
 							<text>共{{ tcmCase.medicines }}剂</text>
 							<text>一剂{{ tcmCase.takeTimes }}天</text>
 							<text>{{ tcmCase.whenTake }}服用</text>
@@ -139,7 +142,9 @@ import Prescript from '@/pages/tcmcases/prescript.vue';
 import {
 	mediaPreviewUrl
 } from '@/utils/common'
-import { deleteFile } from '../../api/tcm/case';
+import {
+	deleteFile
+} from '../../api/tcm/case';
 const {
 	proxy
 } = getCurrentInstance();
@@ -148,7 +153,7 @@ const popupRef = ref(null);
 const readType = ref(0)
 
 const tcmCase = ref({
-	dataType: "WRITE",
+	dataType: "",
 	patientId: '',
 	patientName: "",
 	sex: "",
@@ -241,20 +246,56 @@ function submit(ref) {
 	})
 }
 
-function openPrescript() {
-	if (tcmCase.value.dataType === 'WRITE') {
-		let params = {
-			materials: tcmCase.value.materials,
-			medicines: tcmCase.value.medicines,
-			takeTimes: tcmCase.value.takeTimes,
-			whenTake: tcmCase.value.whenTake,
-			extra: tcmCase.value.extra
+function openPrescript(type) {
+	if (type == 2) {
+		if (tcmCase.value.dataType === 'WRITE') {
+			let params = {
+				materials: tcmCase.value.materials,
+				medicines: tcmCase.value.medicines,
+				takeTimes: tcmCase.value.takeTimes,
+				whenTake: tcmCase.value.whenTake,
+				extra: tcmCase.value.extra
+			}
+			uni.navigateTo({
+				url: "/pages/tcmcases/prescript?params=" + JSON.stringify(params)
+			})
 		}
-		uni.navigateTo({
-			url: "/pages/tcmcases/prescript?params=" + JSON.stringify(params)
-		})
+	} else {
+		if (tcmCase.value.dataType === 'WRITE' && tcmCase.value.materials) {
+			let params = {
+				materials: tcmCase.value.materials,
+				medicines: tcmCase.value.medicines,
+				takeTimes: tcmCase.value.takeTimes,
+				whenTake: tcmCase.value.whenTake,
+				extra: tcmCase.value.extra
+			}
+			uni.navigateTo({
+				url: "/pages/tcmcases/prescript?params=" + JSON.stringify(params)
+			})
+		} else {
+			uni.navigateTo({
+				url: "/pages/tcmcases/prescript"
+			})
+		}
 	}
+	// if (tcmCase.value.dataType === 'WRITE') {
+	// 	let params = {
+	// 		materials: tcmCase.value.materials,
+	// 		medicines: tcmCase.value.medicines,
+	// 		takeTimes: tcmCase.value.takeTimes,
+	// 		whenTake: tcmCase.value.whenTake,
+	// 		extra: tcmCase.value.extra
+	// 	}
+	// 	uni.navigateTo({
+	// 		url: "/pages/tcmcases/prescript?params=" + JSON.stringify(params)
+	// 	})
+	// } else if(tcmCase.value.dataType){
+	// 	uni.navigateTo({
+	// 		url: "/pages/tcmcases/prescript"
+	// 	})
+	// }
 }
+
 function openSelectPatient() {
 	// popupRef.value.open()
 	//传递了type表示是重新选择
@@ -328,20 +369,28 @@ const chooseImg = (count, callback, type) => {
 			sourceType: type ? ['camera'] : ['album'],
 			success: async (file) => {
 				let imgs = []
-				file.tempFilePaths.map(async (item, index) => {
-					const {
-						success,
-						data
-					} = await ossUpload(item, file.tempFiles[index].path, dir)
-					if (success) {
-						console.log(data)
-						imgs.push(data)
-						if (index === file.tempFilePaths.length - 1) {
-							callback(imgs)
-						}
-					}
-					console.log(index, file.tempFilePaths.length)
+				let uploadCount = 0 // 添加计数器
 
+				// 使用 Promise.all 确保所有上传完成
+				const uploadPromises = file.tempFilePaths.map(async (item, index) => {
+					try {
+						const { success, data } = await ossUpload(item, file.tempFiles[index].path, dir)
+						if (success) {
+							console.log(data)
+							imgs[index] = data // 保持索引位置
+						}
+						return success
+					} catch (error) {
+						console.error('上传失败:', error)
+						return false
+					}
+				})
+
+				// 等待所有上传完成
+				Promise.all(uploadPromises).then(results => {
+					// 过滤掉上传失败的项
+					const successfulUploads = imgs.filter(img => img !== undefined)
+					callback(successfulUploads)
 				})
 			},
 			fail(res) {
@@ -354,27 +403,48 @@ const chooseImg = (count, callback, type) => {
 			type: 'image',
 			success: async (file) => {
 				let imgs = []
-				file.tempFiles.map(async (item, index) => {
-					const {
-						success,
-						data
-					} = await ossUpload(item.path, file.tempFiles[index].path, dir)
-					if (success) {
-						console.log(data)
-						imgs.push(data)
-						if (index === file.tempFiles.length - 1) {
-							callback(imgs)
-						}
-					}
-					console.log(index, file.tempFiles.length)
+				// file.tempFiles.map(async (item, index) => {
+				// 	const {
+				// 		success,
+				// 		data
+				// 	} = await ossUpload(item.path, file.tempFiles[index].path, dir)
+				// 	if (success) {
+				// 		console.log(data)
+				// 		imgs.push(data)
+				// 		if (index === file.tempFiles.length - 1) {
+				// 			callback(imgs)
+				// 		}
+				// 	}
+				// 	console.log(index, file.tempFiles.length)
 
+				// })
+				// 使用 Promise.all 确保所有上传完成
+				const uploadPromises = file.tempFiles.map(async (item, index) => {
+					try {
+						const { success, data } = await ossUpload(item.path, file.tempFiles[index].path, dir)
+						if (success) {
+							console.log(data)
+							imgs[index] = data // 保持索引位置
+						}
+						return success
+					} catch (error) {
+						console.error('上传失败:', error)
+						return false
+					}
+				})
+
+				// 等待所有上传完成
+				Promise.all(uploadPromises).then(results => {
+					// 过滤掉上传失败的项
+					const successfulUploads = imgs.filter(img => img !== undefined)
+					callback(successfulUploads)
 				})
 			}
 		})
 	}
 }
 // 预览图片
-function preview(url,list) {
+function preview(url, list) {
 	uni.previewImage({
 		current: url,
 		urls: list ? list : [url]
@@ -392,16 +462,29 @@ onReady(() => {
 	uni.$off('sendPrescript')
 	uni.$off('choosePatient')
 	uni.$on('sendPrescript', (prescriptContent) => {
-		if(tcmCase.value.materials&&tcmCase.value.dataType=='IMAGE'){
+		if (tcmCase.value.materials && tcmCase.value.dataType == 'IMAGE') {
 			deleteFile([tcmCase.value.materials]).then(res => {
 				tcmCase.value.materials = ''
+				tcmCase.value = {
+					...tcmCase.value,
+					...prescriptContent,
+					dataType: 'WRITE'
+				}
+			}).catch(() => {
+				tcmCase.value = {
+					...tcmCase.value,
+					...prescriptContent,
+					dataType: 'WRITE'
+				}
 			})
+		} else {
+			tcmCase.value = {
+				...tcmCase.value,
+				...prescriptContent,
+				dataType: 'WRITE'
+			}
 		}
-		tcmCase.value = {
-			...tcmCase.value,
-			...prescriptContent,
-			dataType: 'WRITE'
-		}
+
 		console.log(tcmCase.value)
 	})
 	uni.$on('choosePatient', (resp) => {
@@ -511,6 +594,7 @@ onLoad(async (options) => {
 	cursor: pointer;
 	min-height: 80rpx;
 	margin-top: 20rpx;
+
 	// display: flex;
 	// align-items: center;
 	.extra {
@@ -537,10 +621,12 @@ onLoad(async (options) => {
 		width: 200rpx;
 		height: 200rpx;
 	}
-	.attachment-item{
+
+	.attachment-item {
 		position: relative;
 	}
-	.delete-icon{
+
+	.delete-icon {
 		position: absolute;
 		right: -2px;
 		top: -2px;

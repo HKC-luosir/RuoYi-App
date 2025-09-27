@@ -37,8 +37,9 @@
 			<view class="ly-flex ly-items-center when">
 				何时服 <uni-easyinput v-model="prescriptContent.whenTake" placeholder="输入何时服用"></uni-easyinput>
 			</view>
-			<view class="ly-flex ly-items-center when">
-				<uni-easyinput v-model="prescriptContent.extra" placeholder="请输入医嘱、禁忌等" maxlength="20" :clearable="true" />
+			<uni-data-checkbox mode="tag" v-model="prescriptContent.whenTake" :localdata="useWhens"></uni-data-checkbox>
+			<view class="ly-flex ly-items-center" style="margin-top: 24rpx;">
+				<uni-easyinput type="textarea" v-model="prescriptContent.extra" placeholder="请输入医嘱、禁忌等" maxlength="200" :clearable="true" />
 			</view>
 			<view class="submit-area">
 				<button class="submit-btn" @click="submit">提交</button>
@@ -235,10 +236,12 @@ function chooseMaterial(item) {
 }
 // 选择克数
 function chooseWeight(item) {
+	keyword.value = ''
 	prescriptContent.materials += item.value + 'g'
 }
 // 选择方式
 function chooseWay(item) {
+	keyword.value = ''
 	prescriptContent.materials += '[' + item.value + ']'
 }
 // 删除
@@ -288,12 +291,20 @@ function submit() {
 
 onLoad((options) => {
 	if (options.params) {
-		prescriptContent.value = JSON.parse(options.params)
+		let params=JSON.parse(options.params)
+		prescriptContent.materials=params.materials
+		prescriptContent.medicines=params.medicines
+		prescriptContent.takeTimes=params.takeTimes
+		prescriptContent.whenTake=params.whenTake
+		prescriptContent.extra=params.extra
 	}
 });
 </script>
 
 <style lang="scss" scoped>
+	.container{
+		padding-bottom:200rpx;
+	}
 .search-result-section {
 	display: flex;
 	flex-wrap: wrap;

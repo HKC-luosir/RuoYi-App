@@ -15,7 +15,17 @@ export function login(username, password) {
     'params': data
   })
 }
-
+// 微信登录
+export function wxLoginAPI(data) {
+  return request({
+    'url': '/wxlogin',
+    headers: {
+      isToken: false
+    },
+    'method': 'post',
+    'params': data
+  })
+}
 // 注册方法
 export function register(data) {
   return request({

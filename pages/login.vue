@@ -1,28 +1,30 @@
 <template>
   <view class="normal-login-container">
-    <view class="logo-content align-center justify-center flex">
-      <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
+    <view class="logo-content align-center justify-center flex ly-flex-col">
+      <image style="width: 160rpx;height: 160rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
       </image>
-      <!-- <text class="title">怀慈医录</text> -->
-      <text class="title">测试</text>
+      <text class="title">怀慈医录</text>
     </view>
     <view class="login-form-content">
-      <view class="input-item flex align-center">
+      <!-- <view class="input-item flex align-center">
         <view class="iconfont icon-user icon"></view>
         <input v-model="loginForm.username" class="input" type="text" placeholder="请输入账号" maxlength="30" />
       </view>
       <view class="input-item flex align-center">
         <view class="iconfont icon-password icon"></view>
         <input v-model="loginForm.password" type="password" class="input" placeholder="请输入密码" maxlength="20" />
-      </view>
-      <view class="action-btn">
+      </view> -->
+      <!-- <view class="action-btn">
         <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
+      </view> -->
+      <view class="action-btn">
+        <button @click="handleWxLogin" class="login-btn cu-btn block bg-blue lg round">微信登录</button>
       </view>
-      <view class="xieyi text-center">
+      <!-- <view class="xieyi text-center">
         <text class="text-grey1">登录即代表同意</text>
         <text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
         <text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
-      </view>
+      </view> -->
     </view>
      
   </view>
@@ -85,7 +87,56 @@
 
     })
   }
-
+  // handleWxLogin
+async function handleWxLogin() {
+  // #ifdef MP-WEIXIN
+  uni.login({
+    provider: 'weixin',
+    success: async (loginRes) => {
+      // 获取用户信息
+      uni.getUserInfo({
+        // desc: '用于完善会员资料',
+        success: async (userRes) => {
+          const userInfo = {
+            code: loginRes.code,
+            nickname: userRes.userInfo.nickName,
+            avatar: userRes.userInfo.avatarUrl
+          }
+          console.log('用户信息', userInfo)
+          // 调用后端登录接口
+          await wxLogin(userInfo)
+        },
+        fail: (err) => {
+          console.error('获取用户信息失败', err)
+          proxy.$modal.msgError("获取用户信息失败")
+        }
+      })
+    },
+    fail: (err) => {
+      console.error('微信登录失败', err)
+      proxy.$modal.msgError("微信登录失败")
+    }
+  })
+  // #endif
+  
+  // 非微信小程序环境提示
+  // #ifndef MP-WEIXIN
+  proxy.$modal.msgError("请在微信小程序中使用微信登录")
+  // #endif
+}
+// 微信登录
+async function wxLogin(userInfo) {
+  // 假设你有一个 wxLogin API 函数
+  try {
+    const res = await useUserStore().wxLogin(userInfo)
+    proxy.$modal.closeLoading()
+    loginSuccess(res)
+  } catch (error) {
+    console.error('微信登录失败', error)
+    proxy.$modal.closeLoading()
+    proxy.$modal.msgError(error.message || "微信登录失败")
+  }
+}
   // 登录成功后，处理函数
   function loginSuccess(result) {
     // 设置用户信息
@@ -94,12 +145,10 @@
     })
   }
 
-  onLoad(() => {
-    //#ifdef H5
+  onLoad(() => { 
     if (getToken()) {
       proxy.$tab.reLaunch('/pages/index')
     }
-    //#endif
   })
 
 </script>
@@ -116,14 +165,15 @@
       width: 100%;
       font-size: 21px;
       text-align: center;
-      padding-top: 15%;
+      padding-top: 30%;
 
       image {
         border-radius: 4px;
       }
 
       .title {
-        margin-left: 10px;
+		margin-top: 24rpx;
+		font-size: 36rpx;
       }
     }
 

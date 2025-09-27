@@ -29,7 +29,6 @@
               :start="startDate"
               :end="endDate"
               placeholder="请选择出生日期"
-              :modelValue="defaultDate"
             />
             <text class="age-display" v-if="form.birth">{{ age }}</text>
           </view>

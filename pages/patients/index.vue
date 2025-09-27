@@ -24,7 +24,7 @@
           </view>
 
           <view class="history">
-            <text>既往史：{{ patient.pastHistory }}</text>
+            <text>既往史：{{ patient.pastHistory||'无' }}</text>
           </view>
         </view>
       </view>

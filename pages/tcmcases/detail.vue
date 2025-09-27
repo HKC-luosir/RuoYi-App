@@ -10,7 +10,7 @@
                         <text class="patient-detail">{{ tcmCase.sex === 0 ? '男' : '女' }} | {{ age }}</text>
                     </view>
                     <view class="patient-history">
-                        <text>既往史：{{ tcmCase.pastHistory }}</text>
+                        <text>既往史：{{ tcmCase.pastHistory ||'无'}}</text>
                     </view>
                 </view>
                 <view class="ly-flex ly-justify-between ly-items-center time-select">

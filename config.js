@@ -9,7 +9,7 @@ export default {
     // 应用版本
     version: "1.0.0",
     // 应用logo
-    logo: "/static/logo.png",
+    logo: "/static/images/logo.png",
     // 官方网站
     site_url: "http://ruoyi.vip",
     // 政策协议

@@ -16,9 +16,9 @@
             <view class="u_title">
               {{ name }}
             </view>
-            <view class="u_body">
+            <!-- <view class="u_body">
               用户名:{{ username }}
-            </view>
+            </view> -->
           </view>
         </view>
         <!-- <view @click="handleToInfo" class="flex align-center">
@@ -73,8 +73,8 @@ import { useUserStore } from '@/store'
 import { computed, getCurrentInstance } from "vue"
 
 const { proxy } = getCurrentInstance()
-const name = useUserStore().nickname
-const username = useUserStore().username
+const name =  computed(() => useUserStore().nickname)
+const username =  computed(() => useUserStore().username)
 const avatar = computed(() => useUserStore().avatar)
 const windowHeight = computed(() => uni.getSystemInfoSync().windowHeight - 50)
 
@@ -332,7 +332,7 @@ page {
     }
   }
 }
-:deep(.uni-button::after){
+:deep(button::after){
   border: none;
 }
 </style>
