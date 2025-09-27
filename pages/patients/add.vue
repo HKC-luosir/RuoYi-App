@@ -9,6 +9,7 @@
             v-model="form.patientName" 
             placeholder="请输入姓名"
             :clearable="true"
+			maxlength="10"
           />
         </uni-forms-item>
 

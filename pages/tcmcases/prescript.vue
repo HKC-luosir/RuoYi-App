@@ -256,12 +256,12 @@ function submit() {
 		})
 		return
 	}
-	if (!prescriptContent.whenTake) {
-		uni.showToast({
-			title: '请完善：何时服'
-		})
-		return
-	}
+	// if (!prescriptContent.whenTake) {
+	// 	uni.showToast({
+	// 		title: '请完善：何时服'
+	// 	})
+	// 	return
+	// }
 	uni.$emit('sendPrescript', prescriptContent)
 	uni.navigateBack()
 	// proxy.$refs.form.validate().then(res => {

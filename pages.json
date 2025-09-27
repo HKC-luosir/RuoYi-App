@@ -117,6 +117,7 @@
 		"selectedColor": "#2563eb",
 		"borderStyle": "white",
 		"backgroundColor": "#ffffff",
+		"custom": true,
 		"list": [{
 			"pagePath": "pages/index",
 			"iconPath": "static/images/tabbar/home.png",

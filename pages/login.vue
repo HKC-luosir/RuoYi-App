@@ -90,6 +90,10 @@
   // handleWxLogin
 async function handleWxLogin() {
   // #ifdef MP-WEIXIN
+  // uni.showLoading({
+  // 	title:'登录中...'
+  // })
+  proxy.$modal.loading("登录中...")
   uni.login({
     provider: 'weixin',
     success: async (loginRes) => {
@@ -108,12 +112,14 @@ async function handleWxLogin() {
         },
         fail: (err) => {
           console.error('获取用户信息失败', err)
+		  proxy.$modal.closeLoading()
           proxy.$modal.msgError("获取用户信息失败")
         }
       })
     },
     fail: (err) => {
       console.error('微信登录失败', err)
+	   proxy.$modal.closeLoading()
       proxy.$modal.msgError("微信登录失败")
     }
   })

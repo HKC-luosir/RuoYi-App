@@ -139,7 +139,7 @@
 	function handleSelect(value) {
 		if(!type){
 			uni.redirectTo({
-				url: '/pages/tcmcases/addCase?type=1&person=' + JSON.stringify(value)
+				url: '/pages/tcmcases/addCase?type=0&person=' + JSON.stringify(value)
 			})
 		}else{
 			uni.$emit('choosePatient',value)
@@ -164,7 +164,7 @@
 		});
 	}
 	onMounted(() => {
-		uni.$off('refreshPatientList');
+		// uni.$off('refreshPatientList');
 		uni.$on('refreshPatientList', refresh);
 	})
 	onLoad((options)=>{

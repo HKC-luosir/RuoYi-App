@@ -69,7 +69,7 @@ const queryParam = reactive({
 const patients = ref([]);
 
 const upCallback = (mescroll) => {
-  console.log(mescroll,'0000')
+  console.log('0000')
   getPatientList({
     pageNum: mescroll.num,
     pageSize: mescroll.size,
@@ -80,6 +80,7 @@ const upCallback = (mescroll) => {
     const curPageData = res.data.rows || [] // 当前页数据
     if (mescroll.num == 1) patients.value = []; // 第一页需手动制空列表
     patients.value = patients.value.concat(curPageData); //追加新数据
+	console.log(patients.value)
     mescroll.endSuccess(curPageData.length); // 请求成功, 结束加载
   })
 }
@@ -135,6 +136,9 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.container {
+  height:calc(100vh - 100rpx);
+}
 /* 全局样式 - 医患风格 */
 page {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
@@ -143,7 +147,7 @@ page {
 
 .ly-w-full {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  min-height: 100vh;
+  // min-height: 100vh;
 }
 
 

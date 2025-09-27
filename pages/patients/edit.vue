@@ -5,7 +5,7 @@
       <scroll-view class="form-container" scroll-y>
         <!-- 姓名 -->
         <uni-forms-item label="姓名" name="patientName" required>
-          <uni-easyinput v-model="patient.patientName" placeholder="请输入姓名" :clearable="true" maxlength="30" />
+          <uni-easyinput v-model="patient.patientName" placeholder="请输入姓名" :clearable="true" maxlength="10" />
         </uni-forms-item>
 
         <!-- 性别 -->

@@ -4,7 +4,7 @@
 		<view class="search-container">
 			<uni-icons type="search" size="18" color="#999" />
 			<input class="search-input" placeholder="请输入姓名/诊断" placeholder-class="placeholder-style"
-				v-model="searchText" @confirm="handleSearch" :clearable="true"/>
+				v-model="searchText" @confirm="handleSearch" :clearable="true" />
 		</view>
 
 		<!-- 就诊记录列表 -->
@@ -28,7 +28,8 @@
 					</view>
 				</view>
 				<view class="diagnosis">诊断: {{ record.what }}</view>
-				<image class="copy" src="@/static/images/copy.png" @click.stop="handleCopy(record)" mode="widthFix"></image>
+				<image class="copy" src="@/static/images/copy.png" @click.stop="handleCopy(record)" mode="widthFix">
+				</image>
 			</view>
 		</mescroll-uni>
 
@@ -36,6 +37,13 @@
 		<view class="add-button" @click="handleAdd">
 			<text class="plus">+</text>
 		</view>
+		<uni-popup ref="popupRef" type="bottom" background-color="#f7f7f7">
+			<view class="custom-action-sheet-content">
+				<view class="action-sheet-item" @click="handleAction(0)">编辑</view>
+				<view class="action-sheet-item delete-item" @click="handleAction(1)">删除</view>
+				<view class="action-sheet-cancel" @click="closeActionSheet">取消</view>
+			</view>
+		</uni-popup>
 	</view>
 </template>
 
@@ -85,6 +93,8 @@ const searchList = ref([])
 const searchText = ref('')
 const isOpenRefresh = ref(false)
 const loadingStatus = ref('more')
+const popupRef = ref(null)
+let currentRecord = null
 // 就诊记录数据
 const records = ref()
 const page = reactive({
@@ -139,14 +149,14 @@ function handleDetail(item) {
 		url: "/pages/tcmcases/detail?id=" + item.caseId,
 	})
 }
-function handleEdit(item,type = 0) {
+function handleEdit(item, type = 0) {
 	//0:新增  1：编辑 2：复制
 	uni.navigateTo({
 		url: "/pages/tcmcases/addCase?type=" + type + "&id=" + item.caseId,
 	})
 }
 function handleCopy(item) {
-	handleEdit(item,2)
+	handleEdit(item, 2)
 	// getCaseDetail({
 	// 	caseId:item.caseId
 	// }).then(res => {
@@ -212,26 +222,61 @@ function formatTimeString(timeString) {
 	}
 }
 // 长按出现选择：编辑/删除
+// function handleLongpress(record) {
+// 	console.log(record, '0000')
+// 	uni.showActionSheet({
+// 		itemList: ['编辑', '删除'],
+// 		itemColor: "#f43f3b",
+// 		success: (res) => {
+// 			console.log(res, '0000')
+// 			if (res.tapIndex === 0) {
+// 				handleEdit(record, 1)
+// 			} else if (res.tapIndex === 1) {
+// 				handleDelete(record)
+// 			}
+// 		},
+// 		fail: (err) => {
+// 			console.log(err, '0000')
+// 		},
+// 		complete: (res) => {
+// 			console.log(res, '0000')
+// 		}
+// 	})
+// }
+// 长按出现选择：编辑/删除
 function handleLongpress(record) {
-	console.log(record, '0000')
-	uni.showActionSheet({
-		itemList: ['编辑', '删除'],
-		success: (res) => {
-			console.log(res, '0000')
-			if (res.tapIndex === 0) {
-				handleEdit(record,1)
-			} else if (res.tapIndex === 1) {
-				handleDelete(record)
-			}
-		},
-		fail: (err) => {
-			console.log(err, '0000')
-		},
-		complete: (res) => {
-			console.log(res, '0000')
-		}
-	})
+  console.log(record, '0000')
+  currentRecord = record
+  popupRef.value.open()
 }
+
+function handleAction(index) {
+  closeActionSheet()
+  if (index === 0) {
+    handleEdit(currentRecord, 1)
+  } else if (index === 1) {
+    // 删除操作添加确认对话框
+    handleDelete(currentRecord)
+  }
+}
+
+function closeActionSheet() {
+  popupRef.value.close()
+}
+// 在你的方法中替换原来的 showActionSheet
+// function handleLongpress(record) {
+//   currentRecord = record;
+//   showCustomActionSheet.value = true;
+// }
+
+// function handleAction(index) {
+//   showCustomActionSheet.value = false;
+//   if (index === 0) {
+//     handleEdit(currentRecord, 1)
+//   } else if (index === 1) {
+//     handleDelete(currentRecord)
+//   }
+// }
 //删除，弹出二次确认框
 function handleDelete(record) {
 	console.log(record, '0000')
@@ -239,17 +284,19 @@ function handleDelete(record) {
 		title: '提示',
 		content: '确定删除该病案吗？',
 		success: (res) => {
-			console.log(res, '0000')
-			deleteCase([record.caseId]).then(res => {
+			if(res.confirm){
 				console.log(res, '0000')
-				if (res.code === 200) {
-					uni.showToast({
-						title: '删除成功',
-						icon: 'success'
-					})
-				}
-				refresh()
-			})
+				deleteCase([record.caseId]).then(res => {
+					console.log(res, '0000')
+					if (res.code === 200) {
+						uni.showToast({
+							title: '删除成功',
+							icon: 'success'
+						})
+					}
+					refresh()
+				})
+			}
 		},
 		fail: (err) => {
 			console.log(err, '0000')
@@ -270,7 +317,7 @@ page {
 
 .ly-w-full {
 	background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-	min-height: 100vh;
+	// min-height: 100vh;
 }
 
 .placeholder-style {
@@ -335,7 +382,7 @@ page {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	margin-right: 32rpx;
+	margin-right: 16rpx;
 	box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.3);
 	position: relative;
 
@@ -361,25 +408,30 @@ page {
 .info {
 	flex: 1;
 	display: flex;
+	gap:16rpx;
 }
 
 .name-line {
 	margin-bottom: 16rpx;
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
+	// flex-wrap: wrap;
 	gap: 16rpx;
-
+	overflow: hidden;
 	.name {
 		font-size: 28rpx;
 		font-weight: 500;
 		color: #1e293b;
 		margin-right: 0;
+		// overflow:hidden;
+		// white-space: nowrap;
+		// text-overflow: ellipsis;
 	}
 
 	.sex {
 		width: 40rpx;
 		height: 40rpx;
+		flex-shrink: 0;
 	}
 
 	.meta {
@@ -390,6 +442,7 @@ page {
 		font-size: 24rpx;
 		font-weight: 500;
 		box-shadow: 0 2rpx 8rpx rgba(59, 130, 246, 0.3);
+		flex-shrink: 0;
 	}
 }
 
@@ -400,6 +453,8 @@ page {
 	color: #7A7A7A;
 	line-height: 24rpx;
 	margin-bottom: 10rpx;
+	flex-shrink: 0;
+	white-space: nowrap;
 }
 
 .diagnosis {
@@ -502,5 +557,61 @@ page {
 		padding: 28rpx;
 		border-radius: 16rpx;
 	}
+}
+
+.custom-action-sheet {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9999;
+}
+
+.action-sheet-mask {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.4);
+}
+
+.action-sheet-content {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-color: #f7f7f7;
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	padding: 20rpx 0;
+}
+
+.action-sheet-item {
+	height: 100rpx;
+	line-height: 100rpx;
+	text-align: center;
+	background-color: #ffffff;
+	margin: 0 20rpx 20rpx;
+	border-radius: 10rpx;
+	font-size: 32rpx;
+	color: #333333;
+}
+
+.delete-item {
+	color: #ff0000;
+	font-weight: bold;
+}
+
+.action-sheet-cancel {
+	height: 100rpx;
+	line-height: 100rpx;
+	text-align: center;
+	background-color: #ffffff;
+	margin: 0 20rpx;
+	border-radius: 10rpx;
+	font-size: 32rpx;
+	color: #333333;
 }
 </style>
