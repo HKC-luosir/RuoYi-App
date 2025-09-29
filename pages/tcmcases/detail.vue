@@ -7,7 +7,7 @@
 				<view class="patient-select" v-if="tcmCase.patientId" @click="openSelectPatient">
 					<view class="patient-info">
 						<text class="patient-name">{{ tcmCase.patientName }}</text>
-						<text class="patient-detail">{{ tcmCase.sex === 0 ? '男' : '女' }} | {{ age }}</text>
+						<text class="patient-detail">{{ tcmCase.sex == 0 ? '男' : '女' }} | {{ age }}</text>
 					</view>
 					<view class="patient-history">
 						<text>既往史：{{ tcmCase.pastHistory ||'无'}}</text>
