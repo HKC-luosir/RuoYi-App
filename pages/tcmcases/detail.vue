@@ -32,9 +32,9 @@
 					<!-- 望闻切诊 -->
 					<uni-forms-item label="望闻切诊" name="threeChecks">
 						<view class="form-text">{{ tcmCase.threeChecks || '无' }}</view>
-					</uni-forms-item>
+					
 					<!-- 附件 -->
-					<uni-forms-item label="附件" name="threeChecks">
+			
 						<view class="attachment-list ly-flex ly-flex-wrap"
 							v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
 							<image v-for="(item, index) in tcmCase.attachment" :key="index"
