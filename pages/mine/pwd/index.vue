@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <view class="pwd-retrieve-container">
     <uni-forms ref="form" :value="user" labelWidth="80px">
       <uni-forms-item name="oldPassword" label="旧密码">
@@ -76,4 +76,4 @@
     padding-top: 36rpx;
     padding: 15px;
   }
-</style>
+</style -->>

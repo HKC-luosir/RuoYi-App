@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <view class="container">
     <uni-list>
       <uni-list-item showExtraIcon="true" :extraIcon="{type: 'person-filled'}" title="昵称" :rightText="user.nickName" />
@@ -34,4 +34,4 @@
   page {
     background-color: #ffffff;
   }
-</style>
+</style> -->

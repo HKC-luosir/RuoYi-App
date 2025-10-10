@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <view class="help-container">
     <view v-for="(item, findex) in list" :key="findex" :title="item.title" class="list-title">
       <view class="text-title">
@@ -105,4 +105,4 @@
     color: #606266;
     font-size: 28rpx;
   }
-</style>
+</style -->>

@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
 	<view class="container">
 		<view class="page-body uni-content-info">
 			<view class='cropper-content'>
@@ -615,4 +615,4 @@
 		position: absolute;
 		z-index: 2;
 	}
-</style>
+</style> -->

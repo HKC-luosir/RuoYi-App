@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <view class="container">
     <view class="example">
       <uni-forms ref="form" :model="user" labelWidth="80px">
@@ -121,4 +121,4 @@
     line-height: 35px;
     margin-left: 10px;
   }
-</style>
+</style -->>

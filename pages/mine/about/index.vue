@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <view class="about-container">
     <view class="header-section text-center">
       <image style="width: 150rpx;height: 150rpx;" src="/static/logo200.png" mode="widthFix">
@@ -68,4 +68,4 @@
     flex-direction: column;
     align-items: center;
   }
-</style>
+</style -->>

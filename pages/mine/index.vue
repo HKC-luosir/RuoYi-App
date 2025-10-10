@@ -166,9 +166,9 @@ function handleToInfo() {
 	proxy.$tab.navigateTo('/pages/mine/info/index')
 }
 
-function handleToEditInfo() {
-	proxy.$tab.navigateTo('/pages/mine/info/edit')
-}
+// function handleToEditInfo() {
+// 	proxy.$tab.navigateTo('/pages/mine/info/edit')
+// }
 
 function handleToSetting() {
 	proxy.$tab.navigateTo('/pages/mine/setting/index')
@@ -184,10 +184,6 @@ function handleToAvatar() {
 
 function handleHelp() {
 	proxy.$tab.navigateTo('/pages/mine/help/index')
-}
-
-function handleAbout() {
-	proxy.$tab.navigateTo('/pages/mine/about/index')
 }
 
 function handleJiaoLiuQun() {
