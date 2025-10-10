@@ -32,9 +32,15 @@
 					<!-- 望闻切诊 -->
 					<uni-forms-item label="望闻切诊" name="threeChecks">
 						<view class="form-text">{{ tcmCase.threeChecks || '无' }}</view>
+						<view class="attachment-list ly-flex ly-flex-wrap"
+							v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
+							<image v-for="(item, index) in tcmCase.attachment" :key="index"
+								@click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'>
+							</image>
+						</view>
 					</uni-forms-item>
 					<!-- 附件 -->
-					<uni-forms-item label="附件" name="threeChecks">
+					<!-- <uni-forms-item label="附件" name="threeChecks">
 						<view class="attachment-list ly-flex ly-flex-wrap"
 							v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
 							<image v-for="(item, index) in tcmCase.attachment" :key="index"
@@ -44,7 +50,7 @@
 						<view v-else>
 							<view class="form-text">无</view>
 						</view>
-					</uni-forms-item>
+					</uni-forms-item> -->
 					<!-- 诊断 -->
 					<uni-forms-item label="诊断" name="what" required>
 						<view class="form-text">{{ tcmCase.what || '无' }}</view>
