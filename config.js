@@ -1,8 +1,8 @@
 // 应用全局配置
 export default {
   // baseUrl: 'https://vue.ruoyi.vip/prod-api',
-  // baseUrl: 'http://8.137.102.124:8000',
-  baseUrl: 'https://huaici.wecarry.cn',
+  baseUrl: 'http://8.156.79.168:8000',
+  // baseUrl: 'https://huaici.wecarry.cn',
   // 应用信息
   appInfo: {
     // 应用名称
