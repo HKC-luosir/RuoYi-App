@@ -20,11 +20,11 @@
       <view class="action-btn">
         <button @click="handleWxLogin" class="login-btn cu-btn block bg-blue lg round">微信登录</button>
       </view>
-      <!-- <view class="xieyi text-center">
+      <view class="xieyi text-center">
         <text class="text-grey1">登录即代表同意</text>
         <text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
         <text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
-      </view> -->
+      </view>
     </view>
      
   </view>
@@ -55,14 +55,16 @@
 
   // 隐私协议
   function handlePrivacy() {
-    let site = globalConfig.appInfo.agreements[0]
-    proxy.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
+    // let site = globalConfig.appInfo.agreements[0]
+    // proxy.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
+	proxy.$tab.navigateTo(`/pages/common/agreements/privacy`)
   }
 
   // 用户协议
   function handleUserAgrement() {
-    let site = globalConfig.appInfo.agreements[1]
-    proxy.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
+    // let site = globalConfig.appInfo.agreements[1]
+    // proxy.$tab.navigateTo(`/pages/common/webview/index?title=${site.title}&url=${site.url}`)
+	proxy.$tab.navigateTo(`/pages/common/agreements/services`)
   }
 
 

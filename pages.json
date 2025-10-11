@@ -34,7 +34,18 @@
 			"style": {
 				"navigationBarTitleText": "浏览文本"
 			}
+		}, {
+			"path": "pages/common/agreements/services",
+			"style": {
+				"navigationBarTitleText": "用户协议"
+			}
+		}, {
+			"path": "pages/common/agreements/privacy",
+			"style": {
+				"navigationBarTitleText": "隐私协议"
+			}
 		},
+		
 		{
 			"path": "pages/patients/edit",
 			"style": {
