@@ -31,7 +31,8 @@
 
 					<!-- 望闻切诊 -->
 					<uni-forms-item label="望闻切诊" name="threeChecks">
-						<view class="form-text">{{ tcmCase.threeChecks || '无' }}</view>
+						<view class="form-text" v-if=" tcmCase.threeChecks">{{ tcmCase.threeChecks }}</view>
+						<view class="form-text" v-else-if=" !tcmCase.attachment || tcmCase.attachment.length == 0">'无'</view>
 						<view class="attachment-list ly-flex ly-flex-wrap"
 							v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
 							<image v-for="(item, index) in tcmCase.attachment" :key="index"
@@ -538,7 +539,6 @@
 
 	.attachment-list {
 		gap: 12rpx;
-
 		image {
 			width: 200rpx;
 			height: 200rpx;
@@ -619,6 +619,7 @@
 
 	.form-text {
 		font-size: 30rpx;
+		margin-bottom: 30rpx;
 		color: #1A1A1A;
 	}
 
