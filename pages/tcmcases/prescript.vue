@@ -119,7 +119,11 @@ const {
 		{
 			"label": "9g",
 			"value": 9
-		}, {
+		}, 
+		{
+			"label": "10g",
+			"value": 10
+		},{
 			"label": "12g",
 			"value": 12
 		}, {
@@ -132,9 +136,6 @@ const {
 		}, {
 			"label": "30g",
 			"value": 30
-		}, {
-			"label": "50g",
-			"value": 50
 		}
 	]);
 
