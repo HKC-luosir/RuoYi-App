@@ -17,14 +17,18 @@
       <!-- <view class="action-btn">
         <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
       </view> -->
+	  <view class="xieyi text-center">
+		<checkbox-group @change="checkboxChange">
+		    <checkbox value="agree" />
+			<text class="text-grey1">已阅读并同意</text>
+			<text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
+			<text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
+		</checkbox-group>
+	  </view>
       <view class="action-btn">
         <button @click="handleWxLogin" class="login-btn cu-btn block bg-blue lg round">微信登录</button>
       </view>
-      <view class="xieyi text-center">
-        <text class="text-grey1">登录即代表同意</text>
-        <text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
-        <text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
-      </view>
+      
     </view>
      
   </view>
@@ -39,8 +43,9 @@
 
   const { proxy } = getCurrentInstance()
   const globalConfig = useConfigStore().config
-  // 验证码开关
-  const captchaEnabled = ref(false)
+  // 协议同意开关
+  const agreement = ref(false);
+  const agreementsOps=[{"value": 'agree',"text": ""}];
   // 用户注册开关
   const register = ref(false)
   const loginForm = ref({
@@ -67,6 +72,11 @@
 	proxy.$tab.navigateTo(`/pages/common/agreements/services`)
   }
 
+//agree 
+  function checkboxChange(e) {
+      // e.detail.value 是一个数组，包含所有选中的值
+      agreement.value = e.detail.value.includes('agree');
+	}
 
   // 登录方法
   async function handleLogin() {
@@ -95,6 +105,12 @@ async function handleWxLogin() {
   // uni.showLoading({
   // 	title:'登录中...'
   // })
+  
+  if(!agreement.value){
+	  proxy.$modal.msgError("请勾选同意协议");
+	  return;
+  }
+  
   proxy.$modal.loading("登录中...")
   uni.login({
     provider: 'weixin',
@@ -108,7 +124,7 @@ async function handleWxLogin() {
             nickname: userRes.userInfo.nickName,
             avatar: userRes.userInfo.avatarUrl
           }
-          console.log('用户信息', userInfo)
+          // console.log('用户信息', userInfo)
           // 调用后端登录接口
           await wxLogin(userInfo)
         },
