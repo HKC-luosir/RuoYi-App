@@ -15,14 +15,14 @@
         <view class="iconfont icon-password icon"></view>
         <input v-model="loginForm.password" type="password" class="input" placeholder="请输入密码" maxlength="20" />
       </view>
-	  <view class="xieyi text-center">
+	  <!-- <view class="xieyi text-center">
 		<checkbox-group @change="checkboxChange">
 		    <checkbox value="agree" />
 			<text class="text-grey1">已阅读并同意</text>
 			<text @click="handleUserAgrement" class="text-blue">《用户协议》</text>
 			<text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
 		</checkbox-group>
-	  </view>
+	  </view> -->
 	  <view class="action-btn">
 	    <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
 		<button @click="handleWxLogin" class="login-btn cu-btn block bg-white lg round">微信登录</button>
@@ -43,7 +43,7 @@
   const { proxy } = getCurrentInstance()
   const globalConfig = useConfigStore().config
   // 协议同意开关
-  const agreement = ref(false);
+  const agreement = ref(true);
   const agreementsOps=[{"value": 'agree',"text": ""}];
   // 用户注册开关
   const register = ref(false)
@@ -213,7 +213,7 @@ async function wxLogin(userInfo) {
     .login-form-content {
       text-align: center;
       margin: 20px auto;
-      margin-top: 40rpx;
+      margin-top: 15%;
       width: 80%;
 
       .input-item {
