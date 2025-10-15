@@ -1,5 +1,12 @@
 {
-	"pages": [{
+	"pages": [
+		{
+			"path": "pages/home",
+			"style": {
+				"navigationBarTitleText": "怀慈医录",
+				"enablePullDownRefresh": false
+			}
+		},{
 			"path": "pages/login",
 			"style": {
 				"navigationBarTitleText": "登录",
@@ -11,7 +18,8 @@
 				"navigationBarTitleText": "注册",
 				"enablePullDownRefresh": false
 			}
-		}, {
+		},
+		{
 			"path": "pages/index",
 			"style": {
 				"navigationBarTitleText": "怀慈医录",
