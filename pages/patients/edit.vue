@@ -205,7 +205,7 @@ onLoad((options) => {
 .form-container {
   background-color: #fff;
   flex: 1;
-  padding-bottom: 160rpx;
+  // padding-bottom: 160rpx;
   margin-top: 20rpx;
   box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
 }
@@ -247,10 +247,10 @@ onLoad((options) => {
 .submit-area {
   padding: 32rpx 32rpx 40rpx;
   background: #fff;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  // position: fixed;
+  // bottom: 0;
+  // left: 0;
+  // right: 0;
   width: 100%;
   border-top: 1rpx solid #e2e8f0;
   box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);

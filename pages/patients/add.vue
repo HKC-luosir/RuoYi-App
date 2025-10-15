@@ -65,12 +65,13 @@
             :show-word-limit="true"
           />
         </uni-forms-item>
+		<!-- 提交按钮 -->
+		<view class="submit-area">
+		  <button class="submit-btn" @click="submitForm">提交</button>
+		</view>
       </scroll-view>
     </uni-forms>
-	<!-- 提交按钮 -->
-	<view class="submit-area">
-	  <button class="submit-btn" @click="submitForm">提交</button>
-	</view>
+	
   </view>
  
 </template>
@@ -181,9 +182,9 @@ const submitForm = async () => {
 <style lang="scss" scoped>
 .container {
   background-color: #f5f5f5;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
+  // display: flex;
+  // flex-direction: column;
+  // height: 100vh;
 }
 
 .form-container {

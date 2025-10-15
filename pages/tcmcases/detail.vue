@@ -564,10 +564,10 @@
 	.submit-area {
 		padding: 40rpx 30rpx;
 		background-color: #fff;
-		position: fixed;
-		bottom: 0;
-		left: 0;
-		right: 0;
+		// position: fixed;
+		// bottom: 0;
+		// left: 0;
+		// right: 0;
 		width: 100%;
 		border-top: 1rpx solid #E7EAF2;
 		box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);
