@@ -245,7 +245,6 @@ function formatTimeString(timeString) {
 // }
 // 长按出现选择：编辑/删除
 function handleLongpress(record) {
-  console.log(record, '0000')
   currentRecord = record
   popupRef.value.open()
 }

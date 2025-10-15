@@ -7,7 +7,7 @@
     </view>
     <!-- <scroll-view class="patient-list" scroll-y @scrolltolower="loadMore"> -->
     <mescroll-uni @init="mescrollInit" class="info-list" @down="downCallback" @up="upCallback" :up="upOption" :down="downOption" :fixed="false">
-      <view v-for="patient in patients" :key="patient.id" class="patient-card" @click="handleEdit(patient.patientId)">
+      <view v-for="patient in patients" :key="patient.id" class="patient-card" @click="handleEdit(patient.patientId)" @longpress="handleLongpress(patient)">
         <view class="avatar">
           <text>{{ patient.patientName.charAt(0) }}</text>
         </view>
@@ -19,7 +19,7 @@
             <image class="sex" v-else src="@/static/images/girl.png" mode="widthFix" ></image>
             <text class=""> | </text>
             <text class="age">{{ calculateAge(patient.birth) }}岁</text>
-            <!-- <text class="sex">{{ displaySex(patient.sex) }}</text> -->
+        
            
           </view>
 
@@ -33,16 +33,25 @@
     <view class="add-button" @click="handleAdd">
       <text class="plus">+</text>
     </view>
+	<uni-popup ref="popupRef" type="bottom" background-color="#f7f7f7">
+		<view class="custom-action-sheet-content">
+			<view class="action-sheet-item" @click="handleAction(0)">编辑</view>
+			<view class="action-sheet-item delete-item" @click="handleAction(1)">删除</view>
+			<view class="action-sheet-cancel" @click="closeActionSheet">取消</view>
+		</view>
+	</uni-popup>
   </view>
 </template>
 
 <script setup>
 import { reactive, ref, getCurrentInstance,defineExpose,onMounted } from 'vue';
-import { getPatientList } from '@/api/tcm/patient.js';
+import { getPatientList,deletePatients } from '@/api/tcm/patient.js';
 import { displaySex, calculateAge } from '@/utils/common.js';
 import useMescroll from "@/uni_modules/mescroll-uni/hooks/useMescroll.js";
 const { proxy } = getCurrentInstance();
+const popupRef = ref(null)
 const searchText = ref('');
+let currentRecord = null;
 const { mescrollInit, downCallback, getMescroll } = useMescroll() 
 const upOption = {
   page: {
@@ -125,6 +134,54 @@ function loadMore() {
     patients.value = res.data.rows;
   });
 }
+
+// 长按出现选择：编辑/删除
+function handleLongpress(record) {
+  currentRecord = record
+  popupRef.value.open()
+}
+
+function handleAction(index) {
+  closeActionSheet()
+  if (index === 0) {
+    handleEdit(currentRecord.patientId)
+  } else if (index === 1) {
+    // 删除操作添加确认对话框
+    handleDelete(currentRecord)
+  }
+}
+
+function closeActionSheet() {
+  popupRef.value.close()
+}
+
+//删除，弹出二次确认框
+function handleDelete(record) {
+	uni.showModal({
+		title: '提示',
+		content: '确定删除该就诊人吗？',
+		success: (res) => {
+			if(res.confirm){
+				deletePatients(record.patientId).then(res => {
+					if (res.code === 200) {
+						uni.showToast({
+							title: '删除成功',
+							icon: 'success'
+						})
+					}
+					refresh()
+				})
+			}
+		},
+		fail: (err) => {
+			console.log(err, '0000')
+		},
+		complete: (res) => {
+			console.log(res, '0000')
+		}
+	})
+}
+
 onMounted(() => {
   uni.$off('refreshPatientList');
   uni.$on('refreshPatientList', refresh);
@@ -269,6 +326,63 @@ page {
   overflow: hidden;
   text-overflow: ellipsis;
   position: relative;
+}
+
+
+.custom-action-sheet {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9999;
+}
+
+.action-sheet-mask {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.4);
+}
+
+.action-sheet-content {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-color: #f7f7f7;
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	padding: 20rpx 0;
+}
+
+.action-sheet-item {
+	height: 100rpx;
+	line-height: 100rpx;
+	text-align: center;
+	background-color: #ffffff;
+	margin: 0 20rpx 20rpx;
+	border-radius: 10rpx;
+	font-size: 32rpx;
+	color: #333333;
+}
+
+.delete-item {
+	color: #ff0000;
+	font-weight: bold;
+}
+
+.action-sheet-cancel {
+	height: 100rpx;
+	line-height: 100rpx;
+	text-align: center;
+	background-color: #ffffff;
+	margin: 0 20rpx;
+	border-radius: 10rpx;
+	font-size: 32rpx;
+	color: #333333;
 }
 
 /* 添加按钮 - 医患风格 */
