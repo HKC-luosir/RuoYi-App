@@ -1,12 +1,6 @@
 {
 	"pages": [
 		{
-			"path": "pages/home",
-			"style": {
-				"navigationBarTitleText": "怀慈医录",
-				"enablePullDownRefresh": false
-			}
-		},{
 			"path": "pages/login",
 			"style": {
 				"navigationBarTitleText": "登录",

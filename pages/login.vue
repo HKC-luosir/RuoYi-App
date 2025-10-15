@@ -1,22 +1,20 @@
 <template>
   <view class="normal-login-container">
     <view class="logo-content align-center justify-center flex ly-flex-col">
-      <image style="width: 160rpx;height: 160rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
+      <image style="width: 160rpx;height: 160rpx;border-radius: 50%;" :src="globalConfig.appInfo.logo" mode="scaleToFill">
       </image>
       <text class="title">怀慈医录</text>
+	  <text class="app-description">随时随地记录，让中医病案管理更简单</text>
     </view>
     <view class="login-form-content">
-      <!-- <view class="input-item flex align-center">
+      <view class="input-item flex align-center">
         <view class="iconfont icon-user icon"></view>
         <input v-model="loginForm.username" class="input" type="text" placeholder="请输入账号" maxlength="30" />
       </view>
       <view class="input-item flex align-center">
         <view class="iconfont icon-password icon"></view>
         <input v-model="loginForm.password" type="password" class="input" placeholder="请输入密码" maxlength="20" />
-      </view> -->
-      <!-- <view class="action-btn">
-        <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
-      </view> -->
+      </view>
 	  <view class="xieyi text-center">
 		<checkbox-group @change="checkboxChange">
 		    <checkbox value="agree" />
@@ -25,9 +23,10 @@
 			<text @click="handlePrivacy" class="text-blue">《隐私协议》</text>
 		</checkbox-group>
 	  </view>
-      <view class="action-btn">
-        <button @click="handleWxLogin" class="login-btn cu-btn block bg-blue lg round">微信登录</button>
-      </view>
+	  <view class="action-btn">
+	    <button @click="handleLogin" class="login-btn cu-btn block bg-blue lg round">登录</button>
+		<button @click="handleWxLogin" class="login-btn cu-btn block bg-white lg round">微信登录</button>
+	  </view>
       
     </view>
      
@@ -49,8 +48,8 @@
   // 用户注册开关
   const register = ref(false)
   const loginForm = ref({
-    username: "tcm",
-    password: "111111"
+    username: "",
+    password: ""
   })
 
   // 用户注册
@@ -80,6 +79,11 @@
 
   // 登录方法
   async function handleLogin() {
+	  if(!agreement.value){
+	  	  proxy.$modal.msgError("请勾选同意协议");
+	  	  return;
+	  }
+	  
     if (loginForm.value.username === "") {
       proxy.$modal.msgError("请输入账号")
     } else if (loginForm.value.password === "") {
@@ -189,7 +193,7 @@ async function wxLogin(userInfo) {
       width: 100%;
       font-size: 21px;
       text-align: center;
-      padding-top: 30%;
+      padding-top: 15%;
 
       image {
         border-radius: 4px;
@@ -199,12 +203,17 @@ async function wxLogin(userInfo) {
 		margin-top: 24rpx;
 		font-size: 36rpx;
       }
+	  .app-description{
+		margin-top: 24rpx;
+		font-size: 28rpx;
+		color: #777777;
+	  }
     }
 
     .login-form-content {
       text-align: center;
       margin: 20px auto;
-      margin-top: 15%;
+      margin-top: 40rpx;
       width: 80%;
 
       .input-item {
@@ -230,7 +239,7 @@ async function wxLogin(userInfo) {
       }
 
       .login-btn {
-        margin-top: 40px;
+        margin-top: 20px;
         height: 45px;
       }
       

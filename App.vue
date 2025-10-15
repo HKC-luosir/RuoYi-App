@@ -27,7 +27,7 @@
 
   function checkLogin() {
     if (!getToken()) {
-      proxy.$tab.reLaunch('/pages/home') 
+      proxy.$tab.reLaunch('/pages/login') 
     }
   }
 </script>
