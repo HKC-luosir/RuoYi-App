@@ -67,12 +67,12 @@
         </uni-forms-item>
       </scroll-view>
     </uni-forms>
-
-    <!-- 提交按钮 -->
-    <view class="submit-area">
-      <button class="submit-btn" @click="submitForm">提交</button>
-    </view>
+	<!-- 提交按钮 -->
+	<view class="submit-area">
+	  <button class="submit-btn" @click="submitForm">提交</button>
+	</view>
   </view>
+ 
 </template>
 <script setup>
 import { ref, computed, getCurrentInstance } from 'vue';
@@ -189,7 +189,7 @@ const submitForm = async () => {
 .form-container {
   background-color: #fff;
   flex: 1;
-  padding-bottom: 160rpx;
+  padding-bottom: 20rpx;
   margin-top: 20rpx;
   box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
   // padding: 0 30rpx;
@@ -220,10 +220,10 @@ const submitForm = async () => {
 .submit-area {
   padding: 40rpx 30rpx;
   background-color: #fff;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  // position: fixed;
+  // bottom: 0;
+  // left: 0;
+  // right: 0;
   width: 100%;
   border-top:1rpx solid #E7EAF2;
   box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.08);
