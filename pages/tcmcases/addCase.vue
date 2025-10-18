@@ -301,12 +301,12 @@
 			success: function(res) {
 				chooseImg(1, (data) => {
 					if(tcmCase.value.dataType == 'IMAGE'&&tcmCase.value.materials){
-						deleteFile(tcmCase.value.materials).then(res=>{
-							tcmCase.value.materials = data[0]
+						deleteFile([tcmCase.value.materials]).then(res=>{
+							tcmCase.value.materials = getPicUrl(data[0])
 						})
 					}else{
 						tcmCase.value.dataType = 'IMAGE'
-						tcmCase.value.materials = data[0]
+						tcmCase.value.materials = getPicUrl(data[0])
 						tcmCase.value.medicines = ''
 						tcmCase.value.takeTimes = ''
 						tcmCase.value.whenTake = ''
@@ -327,7 +327,7 @@
 			success: function(res) {
 				chooseImg(6 - tcmCase.value.attachment.length, (data) => {
 					console.log(data)
-					tcmCase.value.attachment = tcmCase.value.attachment.concat(data)
+					tcmCase.value.attachment = tcmCase.value.attachment.concat(getPicUrl(data))
 				}, res.tapIndex)
 			},
 			fail: function(res) {
@@ -387,21 +387,7 @@
 				type: 'image',
 				success: async (file) => {
 					let imgs = []
-					// file.tempFiles.map(async (item, index) => {
-					// 	const {
-					// 		success,
-					// 		data
-					// 	} = await ossUpload(item.path, file.tempFiles[index].path, dir)
-					// 	if (success) {
-					// 		console.log(data)
-					// 		imgs.push(data)
-					// 		if (index === file.tempFiles.length - 1) {
-					// 			callback(imgs)
-					// 		}
-					// 	}
-					// 	console.log(index, file.tempFiles.length)
-
-					// })
+					
 					// 使用 Promise.all 确保所有上传完成
 					const uploadPromises = file.tempFiles.map(async (item, index) => {
 						try {

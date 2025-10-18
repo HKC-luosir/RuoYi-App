@@ -214,7 +214,7 @@
 	}
 
 	function getPicUrl(url) {
-		return mediaPreviewUrl + url
+		return url.indexOf('http') == -1 ? mediaPreviewUrl + url : url;
 	}
 
 	function gotoPrescript() {
@@ -277,12 +277,18 @@
 			itemList: ['相册', '拍照', '微信聊天'],
 			success: function(res) {
 				chooseImg(1, (data) => {
-					tcmCase.value.dataType = 'IMAGE'
-					tcmCase.value.materials = data[0]
-					tcmCase.value.medicines = ''
-					tcmCase.value.takeTimes = ''
-					tcmCase.value.whenTake = ''
-					tcmCase.value.extra = ''
+					tcmCase.value.dataType = 'IMAGE';
+					if(tcmCase.value.materials){
+						deleteFile([tcmCase.value.materials]).then(res=>{
+							tcmCase.value.materials = getPicUrl(data[0])
+						})
+					}else{
+						tcmCase.value.materials = getPicUrl(data[0])
+						tcmCase.value.medicines = ''
+						tcmCase.value.takeTimes = ''
+						tcmCase.value.whenTake = ''
+						tcmCase.value.extra = ''
+					}
 				}, res.tapIndex)
 			},
 			fail: function(res) {
@@ -297,7 +303,7 @@
 			success: function(res) {
 				chooseImg(6 - tcmCase.value.attachment.length, (data) => {
 					console.log(data)
-					tcmCase.value.attachment = tcmCase.value.attachment.concat(data)
+					tcmCase.value.attachment = tcmCase.value.attachment.concat(getPicUrl(data))
 				}, res.tapIndex)
 			},
 			fail: function(res) {
