@@ -40,18 +40,7 @@
 							</image>
 						</view>
 					</uni-forms-item>
-					<!-- 附件 -->
-					<!-- <uni-forms-item label="附件" name="threeChecks">
-						<view class="attachment-list ly-flex ly-flex-wrap"
-							v-if="tcmCase.attachment && tcmCase.attachment.length > 0">
-							<image v-for="(item, index) in tcmCase.attachment" :key="index"
-								@click="preview(item, tcmCase.attachment)" mode="aspectFit" :src='getPicUrl(item)'>
-							</image>
-						</view>
-						<view v-else>
-							<view class="form-text">无</view>
-						</view>
-					</uni-forms-item> -->
+					
 					<!-- 诊断 -->
 					<uni-forms-item label="诊断" name="what" required>
 						<view class="form-text">{{ tcmCase.what || '无' }}</view>
@@ -78,7 +67,7 @@
 								</view>
 							</view>
 						</template>
-						<view class="prescription-area">
+						<view class="prescription-area" @click="copyToClipboard">
 							<view class="prescription-text" v-if="tcmCase.dataType != 'IMAGE'">
 								{{ tcmCase.materials || '请选择处方' }}
 							</view>
@@ -370,6 +359,42 @@
 				}
 			})
 		}
+	}
+	
+	//复制处方栏的内容到剪贴板
+	function copyToClipboard() {
+		let copiedText=tcmCase.value.materials;
+		if(tcmCase.value.materials && tcmCase.value.dataType === 'WRITE'){
+			copiedText=copiedText.concat(`\n共${tcmCase.value.medicines}剂，一剂${tcmCase.value.takeTimes}天`);
+			if(tcmCase.value.whenTake){
+				copiedText=copiedText.concat(`，${tcmCase.value.whenTake}服用`);
+			}
+			if(tcmCase.value.extra){
+				copiedText=copiedText.concat(`\n附注：${tcmCase.value.extra}`);
+			}
+		}
+	
+	      uni.setClipboardData({
+			// 要复制的文本
+	        data: copiedText, 
+	        success: () => {
+	          // 复制成功后的回调
+	          uni.showToast({
+	            title: '复制成功',
+	            icon: 'success',
+	            duration: 2000
+	          });
+	        },
+	        fail: (err) => {
+	          // 复制失败的回调
+	          console.error('复制失败:', err);
+	          uni.showToast({
+	            title: '复制失败',
+	            icon: 'none',
+	            duration: 2000
+	          });
+	        }
+	      });
 	}
 	// 上一个下一个切换
 	function next(isNext) {
