@@ -364,7 +364,7 @@
 	//复制处方栏的内容到剪贴板
 	function copyToClipboard() {
 		let copiedText=tcmCase.value.materials;
-		if(tcmCase.value.materials && tcmCase.value.dataType === 'WRITE'){
+		/* if(tcmCase.value.materials && tcmCase.value.dataType === 'WRITE'){
 			copiedText=copiedText.concat(`\n共${tcmCase.value.medicines}剂，一剂${tcmCase.value.takeTimes}天`);
 			if(tcmCase.value.whenTake){
 				copiedText=copiedText.concat(`，${tcmCase.value.whenTake}服用`);
@@ -372,7 +372,7 @@
 			if(tcmCase.value.extra){
 				copiedText=copiedText.concat(`\n附注：${tcmCase.value.extra}`);
 			}
-		}
+		} */
 	
 	      uni.setClipboardData({
 			// 要复制的文本
