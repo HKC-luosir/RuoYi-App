@@ -8,7 +8,7 @@ export default {
     // 应用名称
     name: "怀慈医录",
     // 应用版本
-    version: "1.0.0",
+    version: "1.2.0",
     // 应用logo
     logo: "/static/images/logo.png",
     // 官方网站

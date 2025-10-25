@@ -8,6 +8,8 @@
 					<view class="patient-info">
 						<text class="patient-name">{{ tcmCase.patientName }}</text>
 						<text class="patient-detail">{{ tcmCase.sex == 0 ? '男' : '女' }} | {{ age }}</text>
+						<image class="copy-case" src="@/static/images/copy.png" @click.stop="handleCopy" mode="widthFix">
+						</image>
 					</view>
 					<view class="patient-history">
 						<text>既往史：{{ tcmCase.pastHistory ||'无'}}</text>
@@ -245,6 +247,13 @@
 
 	}
 
+function handleCopy() {
+	//0:新增  1：编辑 2：复制
+	uni.navigateTo({
+		url: "/pages/tcmcases/addCase?type=2" + "&id=" + tcmCase.value.id,
+	})
+}
+
 	function onSelectedPatient(p) {
 		// tcmCase.value=p;
 		//防止被复制到remark字段
@@ -364,15 +373,6 @@
 	//复制处方栏的内容到剪贴板
 	function copyToClipboard() {
 		let copiedText=tcmCase.value.materials;
-		/* if(tcmCase.value.materials && tcmCase.value.dataType === 'WRITE'){
-			copiedText=copiedText.concat(`\n共${tcmCase.value.medicines}剂，一剂${tcmCase.value.takeTimes}天`);
-			if(tcmCase.value.whenTake){
-				copiedText=copiedText.concat(`，${tcmCase.value.whenTake}服用`);
-			}
-			if(tcmCase.value.extra){
-				copiedText=copiedText.concat(`\n附注：${tcmCase.value.extra}`);
-			}
-		} */
 	
 	      uni.setClipboardData({
 			// 要复制的文本
@@ -404,7 +404,8 @@
 			isNext
 		}).then(res => {
 			if (res.data) {
-				tcmCase.value = res.data
+				tcmCase.value = res.data;
+				tcmCase.value.id=res.data.caseId;
 			} else {
 				uni.showToast({
 					title: `没有${isNext ? '更新' : '更早'}的病案了`,
@@ -485,7 +486,7 @@
 		padding: 20rpx;
 		border-radius: 12rpx;
 		// border: 1rpx solid #e2e8f0;
-		cursor: pointer;
+		//cursor: pointer;
 	}
 
 	.time-select {
@@ -520,6 +521,14 @@
 		padding: 4rpx 12rpx;
 		border-radius: 6rpx;
 		font-size: 24rpx;
+	}
+
+	.copy-case {
+		width: 36rpx;
+		height: 36rpx;
+		position: absolute;
+		right: 36rpx;
+		top: 16rpx;
 	}
 
 	.patient-history {

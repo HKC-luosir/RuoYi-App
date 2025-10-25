@@ -243,7 +243,7 @@
 			}).then(res => {
 				proxy.$modal.msgSuccess(tcmCase.value.id ? "更新成功" : "新增成功");
 				uni.$emit('refreshCaseList');
-				uni.navigateBack();
+				proxy.$tab.switchTab('/pages/index')
 			})
 		})
 	}
@@ -488,10 +488,21 @@
 					tcmCase.value[key] = data[key];
 				}
 			});
+			//编辑时
 			if (options.type == 1) {
 				tcmCase.value.id = options.id
 			}
-			// tcmCase.value=resp
+			//复制时
+			else if(options.type == 2){
+				//望闻问切的图片不复制
+				tcmCase.value['attachment']=[];
+				//处方是图片的话，重置为手工输入
+				if(tcmCase.value.dataType=='IMAGE'){
+					tcmCase.value.dataType='WRITE';
+					tcmCase.value['materials']="";
+				}
+			}
+			
 		}
 		if (options.person) {
 			let person = JSON.parse(options.person)

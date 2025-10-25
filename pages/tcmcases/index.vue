@@ -28,8 +28,6 @@
 					</view>
 				</view>
 				<view class="diagnosis">诊断: {{ record.what }}</view>
-				<image class="copy" src="@/static/images/copy.png" @click.stop="handleCopy(record)" mode="widthFix">
-				</image>
 			</view>
 		</mescroll-uni>
 
@@ -155,29 +153,7 @@ function handleEdit(item, type = 0) {
 		url: "/pages/tcmcases/addCase?type=" + type + "&id=" + item.caseId,
 	})
 }
-function handleCopy(item) {
-	handleEdit(item, 2)
-	// getCaseDetail({
-	// 	caseId:item.caseId
-	// }).then(res => {
-	// 	console.log(res, '0000')
-	// 	let resp = res.data
-	// 	addCase({
-	// 		...resp,
-	// 		id:item.caseId,
-	// 		age: item.age
-	// 	}).then(res => {
-	// 		console.log(res, '0000')
-	// 		if (res.code === 200) {
-	// 			uni.showToast({
-	// 				title: '复制成功',
-	// 				icon: 'success'
-	// 			})
-	// 		}
-	// 		refresh()
-	// 	})
-	// })
-}
+
 /**
  * 搜索功能
  */
