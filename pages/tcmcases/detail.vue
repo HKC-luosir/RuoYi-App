@@ -4,7 +4,7 @@
 		<uni-forms ref="form" :model="tcmCase" :rules="rules" label-width="120" label-position="top" :disabled="true">
 			<view class="form-container ly-flex ly-flex-col ly-overflow-y-hidden">
 				<!-- 就诊人 -->
-				<view class="patient-select" v-if="tcmCase.patientId" @click="openSelectPatient">
+				<view class="patient-select" >
 					<view class="patient-info">
 						<text class="patient-name">{{ tcmCase.patientName }}</text>
 						<text class="patient-detail">{{ tcmCase.sex == 0 ? '男' : '女' }} | {{ age }}</text>
