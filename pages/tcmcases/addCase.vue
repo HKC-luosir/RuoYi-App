@@ -326,8 +326,11 @@
 			itemList: ['相册', '拍照', '微信聊天'],
 			success: function(res) {
 				chooseImg(6 - tcmCase.value.attachment.length, (data) => {
-					console.log(data)
-					tcmCase.value.attachment = tcmCase.value.attachment.concat(getPicUrl(data))
+					let urlArray=[];
+					for(let i of data){
+						urlArray.push(getPicUrl(i));
+					}
+					tcmCase.value.attachment = tcmCase.value.attachment.concat(urlArray)
 				}, res.tapIndex)
 			},
 			fail: function(res) {
@@ -532,7 +535,7 @@
 		padding: 20rpx;
 		border-radius: 12rpx;
 		border: 1rpx solid #e2e8f0;
-		cursor: pointer;
+		// cursor: pointer;
 	}
 
 	.patient-info {
