@@ -398,9 +398,12 @@ function handleCopy() {
 	}
 	// 上一个下一个切换
 	function next(isNext) {
+		const defaultSort = isNext? "ascending": "descending" ;
 		getCaseNextDetail({
 			patientId: tcmCase.value.patientId,
 			caseId: tcmCase.value.id || tcmCase.value.caseId,
+			orderByColumn: "caseId",
+			isAsc: defaultSort,
 			isNext
 		}).then(res => {
 			if (res.data) {
