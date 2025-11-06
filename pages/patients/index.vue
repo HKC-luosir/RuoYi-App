@@ -87,10 +87,11 @@ const upCallback = (mescroll) => {
     isAsc: defaultSort.value.order
   }).then(res => {
     const curPageData = res.data.rows || [] // 当前页数据
-    if (mescroll.num == 1) patients.value = []; // 第一页需手动制空列表
+    if (mescroll.num == 1) {
+		patients.value = []; // 第一页需手动制空列表
+	}
     patients.value = patients.value.concat(curPageData); //追加新数据
-	console.log(patients.value)
-    mescroll.endSuccess(curPageData.length); // 请求成功, 结束加载
+	mescroll.endBySize(curPageData.length, res.data.total); //必传参数(当前页的数据个数, 总个数)
   })
 }
 function searchPatient() {
@@ -186,7 +187,7 @@ onMounted(() => {
   uni.$off('refreshPatientList');
   uni.$on('refreshPatientList', refresh);
 })
-selectList();
+// selectList();
 defineExpose({
   refresh
 })

@@ -102,16 +102,18 @@ const page = reactive({
 const upCallback = (mescroll) => {
 	console.log(mescroll, '0000')
 	getCaseList({
-		pageNo: mescroll.num,
+		pageNum: mescroll.num,
 		pageSize: mescroll.size,
 		keyword: searchText.value,
 		orderByColumn: defaultSort.value.prop,
 		isAsc: defaultSort.value.order
 	}).then(res => {
 		const curPageData = res.data.rows || [] // 当前页数据
-		if (mescroll.num == 1) records.value = []; // 第一页需手动制空列表
+		if (mescroll.num == 1){
+			records.value = []; // 第一页需手动制空列表
+		} 
 		records.value = records.value.concat(curPageData); //追加新数据
-		mescroll.endByPage(curPageData.length, res.data.total); //必传参数(当前页的数据个数, 总页数)
+		mescroll.endBySize(curPageData.length, res.data.total); //必传参数(当前页的数据个数, 总个数)
 	}).catch(() => {
 		mescroll.endErr(); // 请求失败, 结束加载
 	})
