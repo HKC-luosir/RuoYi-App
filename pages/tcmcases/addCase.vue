@@ -26,10 +26,10 @@
 						:show-word-limit="true" />
 				</uni-forms-item>
 
-				<!-- 望闻切诊 -->
-				<uni-forms-item label="望闻切诊" name="threeChecks">
+				<!-- 望闻问切 -->
+				<uni-forms-item label="望闻问切" name="threeChecks">
 					<uni-easyinput type="textarea" v-model="tcmCase.threeChecks" :clear-icon="false"
-						placeholder="简明扼要记录望、闻、切诊情况" :maxlength="200" :show-word-limit="true" />
+						placeholder="简明扼要记录望、闻、问、切情况" :maxlength="200" :show-word-limit="true" />
 						<!-- 附件 -->
 					<view class="attachment-list ly-flex ly-flex-wrap">
 						<view v-for="(item, index) in tcmCase.attachment" @click="preview(item, tcmCase.attachment)"

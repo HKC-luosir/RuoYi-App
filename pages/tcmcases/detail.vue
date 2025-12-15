@@ -31,8 +31,8 @@
 						<view class="form-text">{{ tcmCase.chiefComplaint || '无' }}</view>
 					</uni-forms-item>
 
-					<!-- 望闻切诊 -->
-					<uni-forms-item label="望闻切诊" name="threeChecks">
+					<!-- 望闻问切 -->
+					<uni-forms-item label="望闻问切" name="threeChecks">
 						<view class="form-text" v-if=" tcmCase.threeChecks">{{ tcmCase.threeChecks }}</view>
 						<view class="form-text" v-else-if=" !tcmCase.attachment || tcmCase.attachment.length == 0">无</view>
 						<view class="attachment-list ly-flex ly-flex-wrap"
