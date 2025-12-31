@@ -4,7 +4,7 @@
 		<uni-forms ref="form" :model="tcmCase" :rules="rules" label-width="120" label-position="top" :disabled="true">
 			<view class="form-container ly-flex ly-flex-col ly-overflow-y-hidden">
 				<!-- 就诊人 -->
-				<view class="patient-select" >
+				<view class="header-patient" >
 					<view class="patient-info">
 						<text class="patient-name">{{ tcmCase.patientName }}</text>
 						<text class="patient-detail">{{ tcmCase.sex == 0 ? '男' : '女' }} | {{ age }}</text>
@@ -24,17 +24,18 @@
 						</view>
 					
 					</view>
-				</view>
-				<view class="ly-flex ly-justify-between ly-items-center time-select">
-					<!-- 切换外添加一个容器，用于点击事件 -->
-					<view @click="next(false)" class="next-icon">
-						<uni-icons type="left" size="16"></uni-icons>
+					<view class="ly-flex ly-justify-between ly-items-center time-select">
+						<!-- 切换外添加一个容器，用于点击事件 -->
+						<view @click="next(false)" class="next-icon">
+							<uni-icons type="left" size="16"></uni-icons>
+						</view>
+						<view>{{treatmentLabel}} {{ currentTreatment.createTime }}</view>
+						<view @click="next(true)" class="next-icon">
+							<uni-icons type="right" size="16"></uni-icons>
+						</view>
 					</view>
-					<view>{{treatmentLabel}} {{ currentTreatment.createTime }}</view>
-					<view @click="next(true)" class="next-icon">
-						<uni-icons type="right" size="16"></uni-icons>
-					</view>
 				</view>
+				
 				<scroll-view class="form-container-content ly-flex-1 ly-overflow-y-hidden" scroll-y>
 				
 					<!-- 望闻问切 -->
@@ -93,15 +94,16 @@
 						</view>
 
 					</uni-forms-item>
-
+				<!-- 提交按钮 -->
+				<view class="action-area">
+					<button class="add-btn" @click="handleCopy">添加复诊</button>
+					<button class="update-btn" @click="handleEdit">编辑修改</button>
+				</view>
 				</scroll-view>
+				
 			</view>
 		</uni-forms>
-		<!-- 提交按钮 -->
-		<view class="action-area">
-			<button class="add-btn" @click="handleCopy">添加复诊</button>
-			<button class="update-btn" @click="handleEdit">编辑修改</button>
-		</view>
+		
 	</view>
 </template>
 <script setup>
@@ -423,16 +425,14 @@ function handleEdit(){
 
 	.form-container {
 		background-color: #fff;
-		// height: 100vh;
+		height: 100vh;
 		box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
 	}
 
-	.patient-select {
-		// background: #f8fafc;
-		padding: 20rpx;
+	.header-patient {
 		border-radius: 12rpx;
-		// border: 1rpx solid #e2e8f0;
-		//cursor: pointer;
+		background-color: #f8fafc;
+		z-index: 99;
 	}
 
 	.time-select {
@@ -446,10 +446,19 @@ function handleEdit(){
 		padding: 6rpx 12rpx;
 	}
 
+	.primary-info {
+		font-size: 26rpx;
+		color: #666;
+		line-height: 1.4;
+		padding: 0  20rpx;
+		margin-bottom: 10rpx;
+	}
+
 	.patient-info {
 		display: flex;
 		align-items: center;
 		margin-bottom: 10rpx;
+		padding: 0  20rpx;
 	}
 
 	.patient-name {
@@ -475,12 +484,6 @@ function handleEdit(){
 		position: absolute;
 		right: 36rpx;
 		top: 16rpx;
-	}
-
-	.primary-info {
-		font-size: 26rpx;
-		color: #666;
-		line-height: 1.4;
 	}
 
 	.patient-placeholder {
