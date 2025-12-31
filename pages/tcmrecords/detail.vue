@@ -433,6 +433,7 @@ function handleEdit(){
 		border-radius: 12rpx;
 		background-color: #f8fafc;
 		z-index: 99;
+		padding-top: 20rpx;
 	}
 
 	.time-select {

@@ -35,7 +35,7 @@
 
 				<!-- 按语 -->
 				<uni-forms-item label="按语" name="remark">
-					<uni-easyinput type="textarea" v-model="tcmCase.remark" placeholder="论述对本病的思辨特点，是病案的重点和精华所在" autoHeight :maxlength="500"
+					<uni-easyinput type="textarea" v-model="tcmCase.remark" placeholder="论述对本病的思辨特点，是对病案的重点和精华的提炼总结" autoHeight :maxlength="500"
 						:show-word-limit="true" />
 				</uni-forms-item>
 			</scroll-view>
