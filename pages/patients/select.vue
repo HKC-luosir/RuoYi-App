@@ -141,7 +141,7 @@
 	function handleSelect(value) {
 		if(!type){
 			uni.redirectTo({
-				url: '/pages/tcmcases/addCase?type=0&person=' + JSON.stringify(value)
+				url: '/pages/tcmrecords/addRecord?type=0&person=' + JSON.stringify(value)
 			})
 		}else{
 			uni.$emit('choosePatient',value)

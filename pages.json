@@ -56,21 +56,35 @@
 			}
 		},
 		{
-			"path": "pages/tcmcases/addCase",
+			"path": "pages/tcmrecords/addRecord",
 			"style": {
 				"navigationBarTitleText": "添加病案",
 				"enablePullDownRefresh": false
 			}
 		},
 		{
-			"path": "pages/tcmcases/detail",
+			"path": "pages/tcmrecords/editRecord",
+			"style": {
+				"navigationBarTitleText": "修改病案",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/tcmrecords/saveTreatment",
+			"style": {
+				"navigationBarTitleText": "添加诊治记录",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/tcmrecords/detail",
 			"style": {
 				"navigationBarTitleText": "病案详情",
 				"enablePullDownRefresh": false
 			}
 		},
 		{
-			"path": "pages/tcmcases/prescript",
+			"path": "pages/tcmrecords/prescript",
 			"style": {
 				"navigationBarTitleText": "编辑处方",
 				"enablePullDownRefresh": false

@@ -29,7 +29,7 @@ import {
   onLoad,
   onShow
 } from '@dcloudio/uni-app';
-import CaseList from '@/pages/tcmcases/index.vue'
+import CaseList from '@/pages/tcmrecords/index.vue'
 import PatientList from '@/pages/patients/index.vue'
 import tabIcon1 from '@/static/images/tabbar/home.png'
 import tabIcon1Select from '@/static/images/tabbar/home_.png'

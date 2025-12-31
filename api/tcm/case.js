@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-
+//即将废弃使用
 
 // 查询医案列表
 export function getCaseList(query) {
