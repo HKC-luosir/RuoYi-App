@@ -24,7 +24,7 @@
 							<text class=""> | </text>
 							<text class="meta">{{ record.age }}岁</text>
 						</view>
-						<text class="time">{{ formatTimeString(record.createTime) }}</text>
+						<text class="time">{{ formatTimeString(record.lastTreatmentTime) }}</text>
 					</view>
 				</view>
 				<view class="complaint">主诉: {{ record.chiefComplaint }}</view>
