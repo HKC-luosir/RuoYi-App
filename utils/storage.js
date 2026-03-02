@@ -17,7 +17,7 @@ const storage = {
   },
   get: function(key) {
     let storageData = uni.getStorageSync(storageKey) || {}
-    return storageData[key] || ""
+    return storageData[key] != null ? storageData[key] : ""
   },
   remove: function(key) {
     let storageData = uni.getStorageSync(storageKey) || {}
