@@ -21,7 +21,7 @@
 
 			</view>
 			<view class="prescript-content">
-				<uni-easyinput type="textarea" placeholder="请输入中药处方" v-model="prescriptContent.materials"
+				<uni-easyinput type="textarea" autoHeight placeholder="请输入中药处方" v-model="prescriptContent.materials"
 					:clear-icon="false" />
 			</view>
 			<!-- 服用方法 -->

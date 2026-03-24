@@ -35,7 +35,7 @@
 
 				<!-- 望闻问切 -->
 				<uni-forms-item label="望闻问切" name="fourChecks">
-					<uni-easyinput type="textarea" v-model="tcmCase.fourChecks" :clear-icon="false"
+					<uni-easyinput type="textarea" autoHeight v-model="tcmCase.fourChecks" :clear-icon="false"
 						placeholder="简明扼要记录望、闻、问、切情况" :maxlength="500" :show-word-limit="true" />
 						<!-- 附件 -->
 					<view class="attachment-list ly-flex ly-flex-wrap">
