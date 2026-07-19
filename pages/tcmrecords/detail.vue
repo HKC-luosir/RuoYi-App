@@ -94,6 +94,10 @@
 						</view>
 
 					</uni-forms-item>
+					<!-- 诊疗医按 -->
+					<uni-forms-item label="按语" name="insight">
+						<view class="form-text">{{ currentTreatment.insight || '无' }}</view>
+					</uni-forms-item>
 				<!-- 提交按钮 -->
 				<view class="action-area">
 					<button class="add-btn" @click="handleCopy">添加复诊</button>
@@ -158,6 +162,7 @@
 		takeTimes: "",
 		whenTake: "",
 		extra: "",
+		insight: "",
 		createTime:""
 	});
 
@@ -191,6 +196,7 @@
 		whenTake: "",
 		extra: "",
 		remark: "",
+		insight: ""
 	});
 
 	// 年龄计算
@@ -375,6 +381,7 @@ function handleEdit(){
 		currentTreatment.value.takeTimes=data.takeTimes;
 		currentTreatment.value.whenTake=data.whenTake;
 		currentTreatment.value.extra=data.extra;
+		currentTreatment.value.insight=data.insight;
 	}
 	
 	onReady(() => {

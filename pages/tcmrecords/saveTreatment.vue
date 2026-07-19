@@ -99,7 +99,11 @@
 						</view>
 
 					</uni-forms-item>
-
+					<!-- 按语 -->
+					<uni-forms-item label="按语" name="insight">
+						<uni-easyinput type="textarea" v-model="tcmCase.insight" placeholder="记录本次诊疗的辨证重点和精华" autoHeight :maxlength="255"
+							:show-word-limit="true" />
+					</uni-forms-item>
 			</scroll-view>
 		</uni-forms>
 
@@ -170,6 +174,7 @@
 		whenTake: "",
 		extra: "",
 		remark: "",
+		insight:""
 	});
 
 	// 年龄计算
@@ -482,6 +487,7 @@
 			if(options.type == 2){
 				//望闻问切的图片不复制
 				tcmCase.value['attachment']=[];
+				tcmCase.value['insight']="";
 				//处方是图片的话，重置为手工输入
 				if(tcmCase.value.dataType=='IMAGE'){
 					tcmCase.value.dataType='WRITE';
